@@ -1,0 +1,1056 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import { 
+  getLiveSchemes, 
+  syncLiveSchemesNow, 
+  getLastSyncTime, 
+  checkAndTriggerAutoSync 
+} from './utils/schemesSyncService';
+import { Navbar } from './components/Navbar';
+import { Footer } from './components/Footer';
+import { NspHub } from './components/NspHub';
+import { SchemeDetailModal } from './components/SchemeDetailModal';
+import { EligibilityWizard } from './components/EligibilityWizard';
+import { calculateEligibleSchemes, DEFAULT_WIZARD_FORM_DATA } from './utils/eligibilityEngine';
+import { DocReadinessTool } from './components/DocReadinessTool';
+import { DbtGuideModal } from './components/DbtGuideModal';
+import { SchemeCompareModal } from './components/SchemeCompareModal';
+import { SavedSchemesModal } from './components/SavedSchemesModal';
+import { HelplineDirectoryModal } from './components/HelplineDirectoryModal';
+import { CurrencyLanguageModal } from './components/CurrencyLanguageModal';
+import { ScholarshipClassificationModal } from './components/ScholarshipClassificationModal';
+import { BankLoanFinder } from './components/BankLoanFinder';
+import { ChatbotAssistant } from './components/ChatbotAssistant';
+
+// Dedicated Page Components
+import { AllSchemesPage } from './components/pages/AllSchemesPage';
+import { CategoryDedicatedPage } from './components/pages/CategoryDedicatedPage';
+import { MatchedSchemesPage } from './components/pages/MatchedSchemesPage';
+import { CATEGORY_PAGE_CONFIGS } from './data/categoryPageConfigs';
+import { BankPage } from './components/pages/BankPage';
+import { ReligionsPage } from './components/pages/ReligionsPage';
+
+import { t } from './i18n/translations';
+import { 
+  parseQualificationQuery, 
+  evaluateSchemeAcademicEligibility,
+  matchesSchemeQuery 
+} from './utils/qualificationSearch';
+import { getDeadlineInfo, sortSchemes } from './utils/deadlineUtils';
+import { Scale, X, CheckCircle2 } from 'lucide-react';
+
+// URL Hash to Page Mapping for instant deep-linking and browser navigation
+const HASH_TO_PAGE = {
+  '': 'all',
+  '#/': 'all',
+  '#/all': 'all',
+  '#/all-schemes': 'all',
+  '#/matched': 'matched',
+  '#/matched-schemes': 'matched',
+  '#/eligible-schemes': 'matched',
+  '#/matches': 'matched',
+  '#/scholarships': 'scholarships',
+  '#/scholarship': 'scholarships',
+  '#/agriculture': 'agriculture',
+  '#/farmer': 'agriculture',
+  '#/farmers': 'agriculture',
+  '#/health': 'health',
+  '#/health-insurance': 'health',
+  '#/insurance': 'health',
+  '#/business': 'business',
+  '#/msme': 'business',
+  '#/business-msme': 'business',
+  '#/housing': 'housing',
+  '#/urban': 'housing',
+  '#/housing-urban': 'housing',
+  '#/women': 'women_child',
+  '#/women-child': 'women_child',
+  '#/social-security': 'social_security',
+  '#/pension': 'social_security',
+  '#/bank': 'banks',
+  '#/banks': 'banks',
+  '#/religions': 'religions',
+  '#/religion': 'religions',
+  '#/faiths': 'religions',
+  '#/nsp': 'nsp',
+  '#/nsp-hub': 'nsp'
+};
+
+const PAGE_TO_HASH = {
+  all: '#/all-schemes',
+  matched: '#/matched-schemes',
+  scholarships: '#/scholarships',
+  agriculture: '#/agriculture',
+  health: '#/health-insurance',
+  business: '#/business-msme',
+  housing: '#/housing-urban',
+  women_child: '#/women-child',
+  social_security: '#/social-security',
+  banks: '#/bank',
+  religions: '#/religions',
+  nsp: '#/nsp-hub'
+};
+
+function MainApp() {
+  // Accessibility, Theme & Language
+  const [fontSize, setFontSize] = useState(() => {
+    try {
+      return localStorage.getItem('shrie_font_size') || 'normal';
+    } catch {
+      return 'normal';
+    }
+  }); // 'sm', 'normal', 'lg'
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem('shrie_theme');
+      if (saved === 'light') return 'light';
+      if (saved === 'dark' || saved === 'dark_classic') return 'dark';
+      if (saved === 'cyber') return 'cyber';
+      if (saved === 'galaxy') return 'galaxy';
+      return 'galaxy';
+    } catch {
+      return 'galaxy';
+    }
+  });
+  const [language, setLanguage] = useState(() => {
+    try {
+      return localStorage.getItem('shrie_language') || 'en';
+    } catch {
+      return 'en';
+    }
+  });
+  
+  // Dedicated Single Page Routing (synchronized with window.location.hash)
+  const [currentPage, setCurrentPage] = useState(() => {
+    try {
+      const hash = window.location.hash || '';
+      const cleanHash = hash.split('?')[0].replace(/\/+$/, '') || '#/';
+      return HASH_TO_PAGE[cleanHash] || HASH_TO_PAGE[hash] || 'all';
+    } catch {
+      return 'all';
+    }
+  });
+
+  // Global Filter & Search State
+  const [searchQuery, setSearchQuery] = useState(() => {
+    try {
+      return localStorage.getItem('shrie_search_query') || '';
+    } catch {
+      return '';
+    }
+  });
+  const [selectedPersona, setSelectedPersona] = useState(() => {
+    try {
+      return localStorage.getItem('shrie_selected_persona') || 'all';
+    } catch {
+      return 'all';
+    }
+  });
+  const [selectedLevel, setSelectedLevel] = useState(() => {
+    try {
+      return localStorage.getItem('shrie_selected_level') || 'all';
+    } catch {
+      return 'all';
+    }
+  });
+  const [selectedState, setSelectedState] = useState(() => {
+    try {
+      return localStorage.getItem('shrie_selected_state') || 'all';
+    } catch {
+      return 'all';
+    }
+  });
+  const [sortBy, setSortBy] = useState(() => {
+    try {
+      return localStorage.getItem('shrie_sort_by') || 'popular';
+    } catch {
+      return 'popular';
+    }
+  });
+  const [statusFilter, setStatusFilter] = useState(() => {
+    try {
+      return localStorage.getItem('shrie_status_filter') || 'all';
+    } catch {
+      return 'all';
+    }
+  });
+  const [matchedSchemeIds, setMatchedSchemeIds] = useState(() => {
+    try {
+      const saved = localStorage.getItem('shrie_matched_schemes');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+  const [wizardProfile, setWizardProfile] = useState(() => {
+    try {
+      const saved = localStorage.getItem('shrie_wizard_form_data');
+      return saved ? { ...DEFAULT_WIZARD_FORM_DATA, ...JSON.parse(saved) } : DEFAULT_WIZARD_FORM_DATA;
+    } catch {
+      return DEFAULT_WIZARD_FORM_DATA;
+    }
+  });
+
+  // Modals State
+  const [selectedScheme, setSelectedScheme] = useState(null);
+  const [isEligibilityOpen, setIsEligibilityOpen] = useState(false);
+  const [isDocToolOpen, setIsDocToolOpen] = useState(false);
+  const [isDbtGuideOpen, setIsDbtGuideOpen] = useState(false);
+  const [isCompareOpen, setIsCompareOpen] = useState(false);
+  const [isSavedOpen, setIsSavedOpen] = useState(false);
+  const [isHelplineOpen, setIsHelplineOpen] = useState(false);
+  const [isCurrencyModalOpen, setIsCurrencyModalOpen] = useState(false);
+  const [isBankFinderOpen, setIsBankFinderOpen] = useState(false);
+  const [isClassificationOpen, setIsClassificationOpen] = useState(false);
+  const [isAssistantOpen, setIsAssistantOpen] = useState(false);
+
+  // Live Auto-Updated Schemes & Online Synchronization State
+  const [allSchemes, setAllSchemes] = useState(() => getLiveSchemes());
+  const [isSyncing, setIsSyncing] = useState(false);
+  const [syncStatus, setSyncStatus] = useState(() => getLastSyncTime());
+  const [syncToast, setSyncToast] = useState(null);
+
+  // Auto-sync listener & periodic background check
+  useEffect(() => {
+    checkAndTriggerAutoSync();
+
+    const handleUpdate = (e) => {
+      const updated = getLiveSchemes();
+      setAllSchemes(updated);
+      setSyncStatus(getLastSyncTime());
+      if (e?.detail?.count) {
+        setSyncToast({
+          message: `Daily internet update: ${e.detail.count} schemes & scholarships synchronized with official portals.`,
+          time: new Date().toLocaleTimeString()
+        });
+        setTimeout(() => setSyncToast(null), 5000);
+      }
+    };
+
+    window.addEventListener('shrie:schemes-updated', handleUpdate);
+    return () => window.removeEventListener('shrie:schemes-updated', handleUpdate);
+  }, []);
+
+  const handleTriggerManualSync = async () => {
+    setIsSyncing(true);
+    const result = await syncLiveSchemesNow();
+    if (result && result.schemes) {
+      setAllSchemes(result.schemes);
+    }
+    setSyncStatus(getLastSyncTime());
+    setIsSyncing(false);
+    setSyncToast({
+      message: result?.message || 'Daily Internet Sync completed with official national portals!',
+      time: new Date().toLocaleTimeString()
+    });
+    setTimeout(() => setSyncToast(null), 5000);
+    return result;
+  };
+
+  // Bookmarks / Saved Schemes (Defaults strictly empty as requested)
+  const [savedSchemeIds, setSavedSchemeIds] = useState(() => {
+    try {
+      const saved = localStorage.getItem('shrie_saved_schemes');
+      if (!saved) return [];
+      const parsed = JSON.parse(saved);
+      // Clean up legacy pre-populated defaults
+      if (Array.isArray(parsed)) {
+        const isLegacyDefault = parsed.length === 2 &&
+          parsed.includes('post-matric-sc-st-obc') &&
+          parsed.includes('ayushman-bharat-pmjay');
+        if (isLegacyDefault) {
+          localStorage.removeItem('shrie_saved_schemes');
+          return [];
+        }
+        return parsed;
+      }
+      return [];
+    } catch {
+      return [];
+    }
+  });
+
+  // Compared Schemes
+  const [comparedSchemeIds, setComparedSchemeIds] = useState(() => {
+    try {
+      const saved = localStorage.getItem('shrie_compared_schemes');
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+
+  // Sync hash changes (Browser Back / Forward / Bookmarks)
+  useEffect(() => {
+    const handleHashChange = () => {
+      try {
+        const hash = window.location.hash || '';
+        const cleanHash = hash.split('?')[0].replace(/\/+$/, '') || '#/';
+        const target = HASH_TO_PAGE[cleanHash] || HASH_TO_PAGE[hash] || 'all';
+        setCurrentPage(target);
+      } catch (err) {
+        console.error('Hash navigation error:', err);
+        setCurrentPage('all');
+      }
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  // Page Navigator function
+  const handleNavigatePage = (pageId) => {
+    setCurrentPage(pageId);
+    const targetHash = PAGE_TO_HASH[pageId] || '#/all-schemes';
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Auto-save search and filter preferences
+  useEffect(() => {
+    try {
+      localStorage.setItem('shrie_search_query', searchQuery);
+      localStorage.setItem('shrie_selected_persona', selectedPersona);
+      localStorage.setItem('shrie_selected_level', selectedLevel);
+      localStorage.setItem('shrie_selected_state', selectedState);
+      localStorage.setItem('shrie_sort_by', sortBy);
+      localStorage.setItem('shrie_status_filter', statusFilter);
+      if (matchedSchemeIds) {
+        localStorage.setItem('shrie_matched_schemes', JSON.stringify(matchedSchemeIds));
+      } else {
+        localStorage.removeItem('shrie_matched_schemes');
+      }
+      localStorage.setItem('shrie_compared_schemes', JSON.stringify(comparedSchemeIds));
+    } catch (err) {
+      console.warn('LocalStorage auto-save error:', err);
+    }
+  }, [searchQuery, selectedPersona, selectedLevel, selectedState, sortBy, statusFilter, matchedSchemeIds, comparedSchemeIds]);
+
+  // Sync theme and font size classes on documentElement
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.remove('font-sm', 'font-normal', 'font-lg');
+    root.classList.add(`font-${fontSize}`);
+    try {
+      localStorage.setItem('shrie_font_size', fontSize);
+    } catch (err) {
+      console.warn('Could not save font size to localStorage:', err);
+    }
+  }, [fontSize]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.remove('dark', 'cyber', 'light', 'galaxy');
+    if (theme === 'galaxy') {
+      root.classList.add('dark', 'galaxy');
+    } else if (theme === 'cyber') {
+      root.classList.add('dark', 'cyber');
+    } else if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.add('light');
+    }
+    try {
+      localStorage.setItem('shrie_theme', theme);
+    } catch (err) {
+      console.error(err);
+    }
+  }, [theme]);
+
+  // Persist language
+  useEffect(() => {
+    try {
+      localStorage.setItem('shrie_language', language);
+    } catch (err) {
+      console.error(err);
+    }
+  }, [language]);
+
+  // Sync saved bookmarks with localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem('shrie_saved_schemes', JSON.stringify(savedSchemeIds));
+    } catch (err) {
+      console.error('LocalStorage write error', err);
+    }
+  }, [savedSchemeIds]);
+
+  // Toggle Save Scheme
+  const handleToggleSave = (scheme) => {
+    setSavedSchemeIds((prev) => {
+      if (prev.includes(scheme.id)) {
+        return prev.filter(id => id !== scheme.id);
+      } else {
+        return [...prev, scheme.id];
+      }
+    });
+  };
+
+  // Toggle Compare Scheme
+  const handleToggleCompare = (scheme) => {
+    setComparedSchemeIds((prev) => {
+      if (prev.includes(scheme.id)) {
+        return prev.filter(id => id !== scheme.id);
+      } else {
+        if (prev.length >= 3) {
+          alert('You can compare a maximum of 3 schemes simultaneously.');
+          return prev;
+        }
+        return [...prev, scheme.id];
+      }
+    });
+  };
+
+  const handleRemoveComparedScheme = (schemeId) => {
+    setComparedSchemeIds(prev => prev.filter(id => id !== schemeId));
+  };
+
+  // Compute live scheme counts per category
+  const categoryCounts = useMemo(() => {
+    const counts = {
+      all: allSchemes.length,
+      scholarships: 0,
+      agriculture: 0,
+      health: 0,
+      business: 0,
+      housing: 0,
+      women_child: 0,
+      social_security: 0,
+      banks: '12+ Banks',
+      religions: '8 Faiths',
+      nsp: 0
+    };
+
+    for (const s of allSchemes) {
+      if (counts[s.category] !== undefined) {
+        counts[s.category]++;
+      }
+      if (
+        (s.portalName && s.portalName.toLowerCase().includes('nsp')) ||
+        s.category === 'scholarships' ||
+        (s.officialUrl && s.officialUrl.includes('scholarships.gov.in'))
+      ) {
+        counts.nsp++;
+      }
+    }
+
+    return counts;
+  }, [allSchemes]);
+
+  // Parse Academic Search queries (marks %, degree, branch)
+  const parsedAcademic = useMemo(() => {
+    return parseQualificationQuery(searchQuery);
+  }, [searchQuery]);
+
+  // Filter schemes for AllSchemesPage
+  const { activeSchemes, statusCounts } = useMemo(() => {
+    const baseMatches = allSchemes.filter((scheme) => {
+      // 1. Text Search & Academic Qualification Filter
+      if (searchQuery.trim() !== '') {
+        const textMatches = matchesSchemeQuery(scheme, searchQuery);
+
+        let academicEligible = false;
+        if (parsedAcademic.isAcademicQuery) {
+          const evalResult = evaluateSchemeAcademicEligibility(scheme, parsedAcademic);
+          academicEligible = Boolean(evalResult && evalResult.matches);
+        }
+
+        if (!textMatches && !academicEligible) return false;
+      }
+
+      // 2. Persona Filter
+      if (selectedPersona !== 'all') {
+        const audienceList = Array.isArray(scheme.targetAudience) 
+          ? scheme.targetAudience 
+          : (Array.isArray(scheme.targetCitizens) ? scheme.targetCitizens : []);
+        const audienceString = (audienceList.join(' ') + ' ' + (scheme.overview || '') + ' ' + (scheme.shortDesc || '')).toLowerCase();
+
+        let personaMatch = false;
+        if (selectedPersona === 'student') {
+          personaMatch = audienceList.some(p => p.toLowerCase().includes('student') || p.toLowerCase().includes('scholar')) || scheme.category === 'scholarships' || audienceString.includes('student');
+        } else if (selectedPersona === 'farmer') {
+          personaMatch = audienceList.some(p => p.toLowerCase().includes('farmer') || p.toLowerCase().includes('kisan')) || scheme.category === 'agriculture' || audienceString.includes('farmer') || audienceString.includes('kisan');
+        } else if (selectedPersona === 'women') {
+          personaMatch = audienceList.some(p => p.toLowerCase().includes('women') || p.toLowerCase().includes('girl')) || scheme.category === 'women_child' || audienceString.includes('women') || audienceString.includes('girl');
+        } else if (selectedPersona === 'youth') {
+          personaMatch = audienceList.some(p => p.toLowerCase().includes('youth') || p.toLowerCase().includes('job')) || scheme.category === 'business' || audienceString.includes('youth') || audienceString.includes('employment');
+        } else if (selectedPersona === 'senior') {
+          personaMatch = audienceList.some(p => p.toLowerCase().includes('senior') || p.toLowerCase().includes('elder')) || audienceString.includes('senior') || audienceString.includes('pension') || audienceString.includes('60');
+        } else if (selectedPersona === 'divyangjan') {
+          personaMatch = audienceList.some(p => p.toLowerCase().includes('divyang') || p.toLowerCase().includes('disab') || p.toLowerCase().includes('pwd')) || audienceString.includes('divyang') || audienceString.includes('disability');
+        } else if (selectedPersona === 'artisan') {
+          personaMatch = audienceList.some(p => p.toLowerCase().includes('artisan') || p.toLowerCase().includes('craft') || p.toLowerCase().includes('msme')) || audienceString.includes('artisan') || audienceString.includes('vishwakarma');
+        } else {
+          personaMatch = true;
+        }
+
+        if (!personaMatch) return false;
+      }
+
+      // 3. Central vs State Filter
+      if (selectedLevel === 'central') {
+        const isCentral = scheme.level && (
+          scheme.level.toLowerCase().includes('central') || 
+          scheme.level.toLowerCase().includes('national')
+        );
+        if (!isCentral) return false;
+      }
+      if (selectedLevel === 'state') {
+        const isState = scheme.level && scheme.level.toLowerCase().includes('state');
+        if (!isState) return false;
+      }
+
+      // 4. State / UT Filter (All-India Central Schemes + Selected State's Schemes)
+      if (selectedState !== 'all') {
+        const schemeStates = scheme.criteriaChecks?.states;
+        const isAllIndia = schemeStates === 'all' || !schemeStates;
+        const schemeStatesList = Array.isArray(schemeStates)
+          ? schemeStates
+          : (typeof schemeStates === 'string' ? [schemeStates] : []);
+        const isNorthEastMatch = selectedState && ['Assam', 'Arunachal Pradesh', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Sikkim', 'Tripura'].includes(selectedState) &&
+          schemeStatesList.some(st => st.toLowerCase().includes('north eastern'));
+        const isSpecificStateMatch = schemeStatesList.some(
+          st => st.toLowerCase() === selectedState.toLowerCase()
+        );
+        const isLevelMatch = scheme.level && scheme.level.toLowerCase().includes(selectedState.toLowerCase());
+
+        if (selectedLevel === 'state') {
+          if (!isSpecificStateMatch && !isLevelMatch && !isNorthEastMatch) return false;
+        } else {
+          if (!isAllIndia && !isSpecificStateMatch && !isLevelMatch && !isNorthEastMatch) return false;
+        }
+      }
+
+      return true;
+    });
+
+    let activeTotal = 0;
+    let urgentTotal = 0;
+    let continuousTotal = 0;
+    let expiredTotal = 0;
+
+    for (const scheme of baseMatches) {
+      const info = getDeadlineInfo(scheme);
+      if (info.isExpired) {
+        expiredTotal++;
+      } else {
+        activeTotal++;
+        if (info.statusType === 'closing_soon') urgentTotal++;
+        else if (info.statusType === 'continuous') continuousTotal++;
+      }
+    }
+
+    const counts = {
+      all: baseMatches.length,
+      active: activeTotal,
+      urgent: urgentTotal,
+      continuous: continuousTotal,
+      expired: expiredTotal
+    };
+
+    const statusFiltered = baseMatches.filter((scheme) => {
+      if (statusFilter === 'all') return true;
+      const info = getDeadlineInfo(scheme);
+      if (statusFilter === 'active') return !info.isExpired;
+      if (statusFilter === 'urgent') return !info.isExpired && info.statusType === 'closing_soon';
+      if (statusFilter === 'continuous') return !info.isExpired && info.statusType === 'continuous';
+      if (statusFilter === 'expired') return info.isExpired;
+      return true;
+    });
+
+    const sorted = sortSchemes(statusFiltered, sortBy, parsedAcademic.isAcademicQuery, searchQuery);
+
+    // When a specific State/UT is selected, surface that state's dedicated schemes at the top
+    if (selectedState !== 'all') {
+      sorted.sort((a, b) => {
+        const aIsState = Array.isArray(a.criteriaChecks?.states) && a.criteriaChecks.states.some(st => st.toLowerCase() === selectedState.toLowerCase() || (['Assam', 'Arunachal Pradesh', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Sikkim', 'Tripura'].includes(selectedState) && st.toLowerCase().includes('north eastern')));
+        const bIsState = Array.isArray(b.criteriaChecks?.states) && b.criteriaChecks.states.some(st => st.toLowerCase() === selectedState.toLowerCase() || (['Assam', 'Arunachal Pradesh', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Sikkim', 'Tripura'].includes(selectedState) && st.toLowerCase().includes('north eastern')));
+        if (aIsState && !bIsState) return -1;
+        if (!aIsState && bIsState) return 1;
+        return 0;
+      });
+    }
+
+    const activeList = [];
+    const expiredList = [];
+    for (const scheme of sorted) {
+      const info = getDeadlineInfo(scheme);
+      if (info.isExpired) {
+        expiredList.push(scheme);
+      } else {
+        activeList.push(scheme);
+      }
+    }
+
+    return {
+      allMatchingSchemes: sorted,
+      activeSchemes: activeList,
+      expiredSchemes: expiredList,
+      statusCounts: counts
+    };
+  }, [allSchemes, searchQuery, parsedAcademic, selectedPersona, selectedLevel, selectedState, sortBy, statusFilter]);
+
+  const comparedSchemesList = useMemo(() => {
+    return allSchemes.filter(s => comparedSchemeIds.includes(s.id));
+  }, [allSchemes, comparedSchemeIds]);
+
+  const savedSchemesList = useMemo(() => {
+    return allSchemes.filter(s => savedSchemeIds.includes(s.id));
+  }, [allSchemes, savedSchemeIds]);
+
+  const matchedSchemesList = useMemo(() => {
+    if (Array.isArray(matchedSchemeIds) && matchedSchemeIds.length > 0) {
+      return allSchemes.filter(s => matchedSchemeIds.includes(s.id));
+    }
+    return calculateEligibleSchemes(wizardProfile || DEFAULT_WIZARD_FORM_DATA, allSchemes);
+  }, [allSchemes, matchedSchemeIds, wizardProfile]);
+
+  return (
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      
+      {/* 1. Global Master Navbar with Sub-Navigation for all Single Pages */}
+      <Navbar 
+        fontSize={fontSize}
+        setFontSize={setFontSize}
+        theme={theme}
+        setTheme={setTheme}
+        language={language}
+        setLanguage={setLanguage}
+        savedCount={savedSchemeIds.length}
+        compareCount={comparedSchemeIds.length}
+        matchedCount={matchedSchemeIds ? matchedSchemeIds.length : 0}
+        onOpenSaved={() => setIsSavedOpen(true)}
+        onOpenCompare={() => setIsCompareOpen(true)}
+        onOpenEligibility={() => setIsEligibilityOpen(true)}
+        onOpenAssistant={() => setIsAssistantOpen(true)}
+        onOpenNspHub={() => handleNavigatePage('nsp')}
+        onOpenDocTool={() => setIsDocToolOpen(true)}
+        onOpenDbtGuide={() => setIsDbtGuideOpen(true)}
+        onOpenHelpline={() => setIsHelplineOpen(true)}
+        onOpenCurrencyLanguages={() => setIsCurrencyModalOpen(true)}
+        onOpenBankFinder={() => handleNavigatePage('banks')}
+        onOpenClassification={() => setIsClassificationOpen(true)}
+        currentPage={currentPage}
+        onNavigatePage={handleNavigatePage}
+        categoryCounts={categoryCounts}
+        onTriggerSync={handleTriggerManualSync}
+        isSyncing={isSyncing}
+        syncStatus={syncStatus}
+        totalSchemesCount={allSchemes.length}
+      />
+
+      {/* 2. Single Pages Router */}
+      <ErrorBoundary key={currentPage}>
+      {currentPage === 'matched' ? (
+        <MatchedSchemesPage
+          matchedSchemes={matchedSchemesList}
+          wizardProfile={wizardProfile}
+          onNavigatePage={handleNavigatePage}
+          onOpenEligibility={() => setIsEligibilityOpen(true)}
+          onResetMatches={() => setMatchedSchemeIds(null)}
+          onViewDetails={(s) => setSelectedScheme(s)}
+          savedSchemeIds={savedSchemeIds}
+          onToggleSave={handleToggleSave}
+          comparedSchemeIds={comparedSchemeIds}
+          onToggleCompare={handleToggleCompare}
+          onOpenDocTool={() => setIsDocToolOpen(true)}
+          onOpenDbtGuide={() => setIsDbtGuideOpen(true)}
+          onOpenNspHub={() => handleNavigatePage('nsp')}
+          language={language}
+          parsedAcademic={parsedAcademic}
+          theme={theme}
+        />
+      ) : currentPage === 'nsp' ? (
+        <NspHub onFilterNspScholarships={() => handleNavigatePage('scholarships')} language={language} />
+      ) : currentPage === 'banks' ? (
+        <BankPage 
+          onNavigatePage={handleNavigatePage}
+          userProfile={parsedAcademic.isAcademicQuery ? parsedAcademic : null}
+          language={language}
+        />
+      ) : currentPage === 'religions' ? (
+        <ReligionsPage 
+          onNavigatePage={handleNavigatePage}
+          onOpenClassification={() => setIsClassificationOpen(true)}
+        />
+      ) : currentPage !== 'all' && CATEGORY_PAGE_CONFIGS[currentPage] ? (
+        <CategoryDedicatedPage 
+          categoryId={currentPage}
+          allSchemes={allSchemes}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          onNavigatePage={handleNavigatePage}
+          onViewDetails={(s) => setSelectedScheme(s)}
+          savedSchemeIds={savedSchemeIds}
+          onToggleSave={handleToggleSave}
+          comparedSchemeIds={comparedSchemeIds}
+          onToggleCompare={handleToggleCompare}
+          language={language}
+          parsedAcademic={parsedAcademic}
+          onOpenBankFinder={() => handleNavigatePage('banks')}
+          onOpenNspHub={() => handleNavigatePage('nsp')}
+          onOpenClassification={() => setIsClassificationOpen(true)}
+          onOpenDbtGuide={() => setIsDbtGuideOpen(true)}
+          onOpenHelpline={() => setIsHelplineOpen(true)}
+        />
+      ) : (
+        <AllSchemesPage 
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          selectedPersona={selectedPersona}
+          setSelectedPersona={setSelectedPersona}
+          selectedState={selectedState}
+          setSelectedState={setSelectedState}
+          onOpenEligibility={() => setIsEligibilityOpen(true)}
+          onOpenAssistant={() => setIsAssistantOpen(true)}
+          onOpenCurrencyLanguages={() => setIsCurrencyModalOpen(true)}
+          onOpenBankFinder={() => handleNavigatePage('banks')}
+          totalSchemesCount={allSchemes.length}
+          allSchemes={allSchemes}
+          language={language}
+          matchedSchemeIds={matchedSchemeIds}
+          setMatchedSchemeIds={setMatchedSchemeIds}
+          statusFilter={statusFilter}
+          setStatusFilter={setStatusFilter}
+          statusCounts={statusCounts}
+          categoryCounts={categoryCounts}
+          onNavigatePage={handleNavigatePage}
+          setIsClassificationOpen={setIsClassificationOpen}
+          onOpenDocTool={() => setIsDocToolOpen(true)}
+          onOpenDbtGuide={() => setIsDbtGuideOpen(true)}
+          onOpenHelpline={() => setIsHelplineOpen(true)}
+          parsedAcademic={parsedAcademic}
+          activeSchemes={activeSchemes}
+          selectedLevel={selectedLevel}
+          setSelectedLevel={setSelectedLevel}
+          sortBy={sortBy}
+          setSortBy={setSortBy}
+          onViewDetails={(s) => setSelectedScheme(s)}
+          savedSchemeIds={savedSchemeIds}
+          handleToggleSave={handleToggleSave}
+          comparedSchemeIds={comparedSchemeIds}
+          handleToggleCompare={handleToggleCompare}
+        />
+      )}
+      </ErrorBoundary>
+
+      {/* Floating Compare Widget (High-contrast, theme-aware, positioned cleanly above Chatbot Launcher) */}
+      {comparedSchemeIds.length > 0 && (
+        <div 
+          className="floating-compare-widget animate-fade-in-up"
+          style={{
+            position: 'fixed',
+            bottom: isAssistantOpen ? '1.5rem' : '6.65rem',
+            right: isAssistantOpen ? 'auto' : '1.5rem',
+            left: isAssistantOpen ? '1.5rem' : 'auto',
+            background: theme === 'galaxy'
+              ? 'linear-gradient(135deg, #7c3aed 0%, #c026d3 100%)'
+              : theme === 'cyber'
+              ? 'linear-gradient(135deg, #00f2fe 0%, #0284c7 100%)'
+              : 'linear-gradient(135deg, #ea580c 0%, #1e3a8a 100%)',
+            color: theme === 'cyber' ? '#030712' : '#ffffff',
+            border: theme === 'galaxy'
+              ? '2px solid #f0abfc'
+              : theme === 'cyber'
+              ? '2px solid #ffffff'
+              : '2px solid #fdba74',
+            borderRadius: 'var(--radius-full)',
+            padding: '0.68rem 1.25rem',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.65rem',
+            boxShadow: theme === 'galaxy'
+              ? '0 12px 30px rgba(168, 85, 247, 0.65), 0 0 18px rgba(236, 72, 153, 0.5)'
+              : theme === 'cyber'
+              ? '0 12px 30px rgba(0, 242, 254, 0.65), 0 0 18px rgba(0, 242, 254, 0.5)'
+              : '0 12px 28px rgba(234, 88, 12, 0.55)',
+            zIndex: 99,
+            cursor: 'pointer',
+            transition: 'all 0.2s ease'
+          }}
+          onClick={() => setIsCompareOpen(true)}
+          title="Click to compare selected schemes side-by-side"
+        >
+          <Scale size={18} style={{ flexShrink: 0 }} />
+          <span style={{ fontSize: '0.88rem', fontWeight: 800, letterSpacing: '0.01em' }}>
+            {t('compare', language)} ({comparedSchemeIds.length}/3 Schemes)
+          </span>
+          <span
+            style={{
+              backgroundColor: theme === 'cyber' ? '#030712' : 'rgba(255, 255, 255, 0.24)',
+              color: theme === 'cyber' ? '#00f2fe' : '#ffffff',
+              fontSize: '0.7rem',
+              fontWeight: 900,
+              padding: '0.15rem 0.5rem',
+              borderRadius: 'var(--radius-full)',
+              textTransform: 'uppercase'
+            }}
+          >
+            View
+          </span>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setComparedSchemeIds([]);
+            }}
+            style={{
+              background: 'rgba(0, 0, 0, 0.25)',
+              border: 'none',
+              color: '#ffffff',
+              width: 22,
+              height: 22,
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              marginLeft: '0.15rem',
+              padding: 0
+            }}
+            title="Clear comparison list"
+            aria-label="Clear comparison list"
+          >
+            <X size={13} />
+          </button>
+        </div>
+      )}
+
+      {/* 3. Global Footer with Single Pages Navigation */}
+      <Footer 
+        onOpenHelpline={() => setIsHelplineOpen(true)}
+        onOpenDbtGuide={() => setIsDbtGuideOpen(true)}
+        onOpenDocTool={() => setIsDocToolOpen(true)}
+        onNavigatePage={handleNavigatePage}
+      />
+
+      {/* 4. Modals & Interactive Overlays */}
+      {selectedScheme && (
+        <SchemeDetailModal 
+          scheme={selectedScheme}
+          onClose={() => setSelectedScheme(null)}
+          isSaved={savedSchemeIds.includes(selectedScheme.id)}
+          onToggleSave={handleToggleSave}
+          language={language}
+        />
+      )}
+
+      {isEligibilityOpen && (
+        <EligibilityWizard 
+          onClose={() => setIsEligibilityOpen(false)}
+          onApplyMatchedFilter={(ids, profileData) => {
+            setMatchedSchemeIds(ids);
+            if (profileData) {
+              setWizardProfile(profileData);
+            }
+            handleNavigatePage('matched');
+          }}
+          onViewSchemeDetails={(scheme) => {
+            setSelectedScheme(scheme);
+            setIsEligibilityOpen(false);
+          }}
+          language={language}
+        />
+      )}
+
+      {isDocToolOpen && (
+        <DocReadinessTool 
+          onClose={() => setIsDocToolOpen(false)}
+          language={language}
+        />
+      )}
+
+      {isDbtGuideOpen && (
+        <DbtGuideModal 
+          onClose={() => setIsDbtGuideOpen(false)}
+        />
+      )}
+
+      {isCompareOpen && (
+        <SchemeCompareModal 
+          comparedSchemes={comparedSchemesList}
+          onClose={() => setIsCompareOpen(false)}
+          onRemoveScheme={handleRemoveComparedScheme}
+          onViewDetails={(s) => {
+            setSelectedScheme(s);
+            setIsCompareOpen(false);
+          }}
+        />
+      )}
+
+      {isSavedOpen && (
+        <SavedSchemesModal 
+          savedSchemes={savedSchemesList}
+          onClose={() => setIsSavedOpen(false)}
+          onRemoveScheme={handleToggleSave}
+          onViewDetails={(s) => {
+            setSelectedScheme(s);
+            setIsSavedOpen(false);
+          }}
+        />
+      )}
+
+      {isHelplineOpen && (
+        <HelplineDirectoryModal 
+          onClose={() => setIsHelplineOpen(false)}
+        />
+      )}
+
+      {/* All 22 Indian Currency Languages Modal */}
+      {isCurrencyModalOpen && (
+        <CurrencyLanguageModal 
+          currentLanguage={language}
+          onSelectLanguage={(langCode) => setLanguage(langCode)}
+          onClose={() => setIsCurrencyModalOpen(false)}
+        />
+      )}
+
+      {/* Nearest Bank & Education Loans Finder Modal */}
+      <BankLoanFinder 
+        isOpen={isBankFinderOpen}
+        onClose={() => setIsBankFinderOpen(false)}
+        userProfile={parsedAcademic}
+        language={language}
+      />
+
+      {/* Government Scholarship Classification & Minority Guidelines Modal */}
+      <ScholarshipClassificationModal 
+        isOpen={isClassificationOpen}
+        onClose={() => setIsClassificationOpen(false)}
+        onSelectScheme={(schemeId) => {
+          const found = allSchemes.find(s => s.id === schemeId);
+          if (found) setSelectedScheme(found);
+          setIsClassificationOpen(false);
+        }}
+      />
+
+      {/* 24/7 Shrie AI Scholarship & Scheme Assistant Widget */}
+      <ChatbotAssistant 
+        isOpen={isAssistantOpen}
+        onClose={() => setIsAssistantOpen(false)}
+        onToggleOpen={() => setIsAssistantOpen(prev => !prev)}
+        onViewSchemeDetails={(scheme) => setSelectedScheme(scheme)}
+        onOpenHelpline={() => setIsHelplineOpen(true)}
+        onOpenBankFinder={() => setIsBankFinderOpen(true)}
+        savedSchemeIds={savedSchemeIds}
+        onToggleSaveScheme={handleToggleSave}
+        appLanguage={language}
+        theme={theme}
+        hasCompareWidget={comparedSchemeIds.length > 0}
+      />
+
+      {/* Floating Daily Internet Sync Notification Banner */}
+      {syncToast && (
+        <div 
+          className="sync-toast-notification animate-fade-in-up"
+          style={{
+            position: 'fixed',
+            bottom: isAssistantOpen ? '5.5rem' : '2rem',
+            right: '2rem',
+            zIndex: 9999,
+            backgroundColor: 'rgba(15, 23, 42, 0.96)',
+            backdropFilter: 'blur(10px)',
+            color: '#ffffff',
+            border: '1.5px solid rgba(34, 197, 94, 0.5)',
+            boxShadow: '0 12px 32px rgba(0, 0, 0, 0.4)',
+            borderRadius: 'var(--radius-lg)',
+            padding: '0.85rem 1.25rem',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.85rem',
+            maxWidth: '440px',
+            fontSize: '0.86rem'
+          }}
+        >
+          <div style={{
+            width: 32,
+            height: 32,
+            borderRadius: '50%',
+            backgroundColor: '#16a34a',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+            boxShadow: '0 0 10px rgba(34, 197, 94, 0.5)'
+          }}>
+            <CheckCircle2 size={18} color="#ffffff" />
+          </div>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontWeight: 800, color: '#4ade80', fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <span>Daily Internet Sync Active</span>
+              <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 500 }}>({syncToast.time})</span>
+            </div>
+            <div style={{ color: '#cbd5e1', fontSize: '0.78rem', marginTop: '0.15rem', lineHeight: 1.35 }}>
+              {syncToast.message}
+            </div>
+          </div>
+          <button 
+            onClick={() => setSyncToast(null)}
+            style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: '0.2rem', display: 'flex', alignItems: 'center' }}
+            title="Dismiss notification"
+          >
+            <X size={15} />
+          </button>
+        </div>
+      )}
+
+    </div>
+  );
+}
+
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, error: null };
+  }
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error };
+  }
+  componentDidCatch(error, errorInfo) {
+    console.error('ErrorBoundary caught display error:', error, errorInfo);
+  }
+  handleReset = () => {
+    try {
+      localStorage.removeItem('shrie_search_query');
+      localStorage.removeItem('shrie_selected_persona');
+      localStorage.removeItem('shrie_selected_level');
+      localStorage.removeItem('shrie_matched_schemes');
+    } catch {}
+    this.setState({ hasError: false, error: null });
+    window.location.reload();
+  };
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem', backgroundColor: '#0f172a', color: '#f8fafc', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+          <div style={{ maxWidth: '520px', backgroundColor: '#1e293b', border: '1px solid #334155', borderRadius: '1rem', padding: '2rem', textAlign: 'center', boxShadow: '0 20px 40px rgba(0,0,0,0.5)' }}>
+            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#38bdf8', marginBottom: '0.75rem' }}>System Protection</div>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '0.5rem', color: '#f8fafc' }}>Display Protection Shield</h2>
+            <p style={{ fontSize: '0.875rem', color: '#94a3b8', lineHeight: 1.5, marginBottom: '1.5rem' }}>
+              A display error occurred. We have prevented a blank screen. Click below to safely reset search filters and reload.
+            </p>
+            <button 
+              onClick={this.handleReset} 
+              style={{ backgroundColor: '#2563eb', color: '#ffffff', border: 'none', padding: '0.75rem 1.75rem', borderRadius: '0.5rem', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer' }}
+            >
+              Reset Search & Reload Page
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+export function App() {
+  return (
+    <ErrorBoundary>
+      <MainApp />
+    </ErrorBoundary>
+  );
+}
+
+export default App;
+

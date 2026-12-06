@@ -1,0 +1,45 @@
+================================================================================
+          SHRIE (श्री) — PROGRAMMING & CODING LANGUAGES / TECH STACK
+                   Verified & Updated: November 3, 2026
+================================================================================
+
+1. JavaScript (ES2024 / Modern ECMAScript)
+   - Core frontend application logic, state management, and algorithm implementations.
+   - Interactive calculators (CSIS Loan Calculator, Multi-Year DBT Projection).
+   - RAG 2.0 retrieval engine, natural language parsing, and regex tokenizers.
+   - Live AI integration (fetch API with streaming, Gemini API, Pollinations AI).
+   - Daily Internet Scheme Synchronization service (LocalStorage cache, custom event dispatching, calendar day detection).
+
+2. TypeScript
+   - Type definitions, interfaces for Scheme models, Bank data schemas, and API contracts.
+
+3. JSX (React 19)
+   - Modern component-driven UI architecture, declarative state hooks (useState, useEffect, useMemo, useRef).
+   - Dynamic view routing, accessible interactive modals, and responsive components.
+   - Real-time reactivity for live scheme counter badges (Central Only: 65, State Only: 17).
+
+4. HTML5
+   - Semantic web markup, accessibility ARIA attributes (roles, labels, live regions).
+   - Web Storage API (localStorage), Web Speech API (SpeechRecognition for voice input).
+   - Standalone single-file compilation output with inlined assets (100% offline portable).
+
+5. CSS3 / PostCSS
+   - CSS Custom Properties (Design tokens for Light, Dark, Cyberpunk, and Galaxy themes).
+   - CSS Grid & Flexbox edge-to-edge layouts (100% full-width viewport without side gaps).
+   - Hardware-accelerated keyframe animations (aurora morphs, pulsing beacons, fade-ins).
+   - Print media queries for high-resolution citizen eligibility reports.
+
+6. JSON (JavaScript Object Notation)
+   - Structured datasets for 85+ Central and State Government Schemes (2026-27 Cycle).
+   - Database of 70+ bank districts, IFSC codes, Gramin Banks, and loan interest rates.
+   - National Scholarship Portal (NSP 2.0) biometric guidelines and FAQ structures.
+   - Multilingual translation dictionaries across 23 languages (RBI 8th Schedule).
+
+7. Node.js (v24+ / LTS)
+   - Build tooling, automated documentation generators, and standalone HTML bundler scripts.
+   - Single-file inlining pipeline (Vite + vite-plugin-singlefile).
+   - Native ISO 32000-1 PDF Compilation Pipeline (scripts/convertTxtToPdf.js) generating standard vector PDFs with zero external dependencies.
+
+8. PowerShell & Windows Batch Scripts
+   - Workspace build orchestration, automated deployment testing, and verification scripts.
+   - Cross-platform environment checks, linting, and standalone distribution builders.

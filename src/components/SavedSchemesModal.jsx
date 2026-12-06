@@ -1,0 +1,389 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import { 
+  X, 
+  Bookmark, 
+  Trash2, 
+  Printer, 
+  Calendar, 
+  Building2, 
+  ArrowRight,
+  Lock,
+  Clock,
+  Calculator,
+  CheckCircle2,
+  ExternalLink
+} from 'lucide-react';
+import { getDeadlineInfo } from '../utils/deadlineUtils';
+
+export function SavedSchemesModal({ 
+  savedSchemes, 
+  onClose, 
+  onRemoveScheme, 
+  onViewDetails 
+}) {
+  // Persistent state for application status & OTR/Application notes per scheme
+  const [statuses, setStatuses] = useState(() => {
+    try {
+      const saved = localStorage.getItem('shrie_tracker_statuses');
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+  const [notes, setNotes] = useState(() => {
+    try {
+      const saved = localStorage.getItem('shrie_tracker_notes');
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+  const [projectionYears, setProjectionYears] = useState(4);
+
+  useEffect(() => {
+    const handler = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [onClose]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('shrie_tracker_statuses', JSON.stringify(statuses));
+    } catch {}
+  }, [statuses]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('shrie_tracker_notes', JSON.stringify(notes));
+    } catch {}
+  }, [notes]);
+
+  const updateStatus = (id, newStatus) => {
+    setStatuses(prev => ({ ...prev, [id]: newStatus }));
+  };
+
+  const updateNotes = (id, newNote) => {
+    setNotes(prev => ({ ...prev, [id]: newNote }));
+  };
+
+  const handlePrint = () => {
+    window.print();
+  };
+
+  const benefitStats = useMemo(() => {
+    if (!savedSchemes || savedSchemes.length === 0) {
+      return { annualTotal: 0, multiYearTotal: 0, submittedCount: 0, approvedCount: 0 };
+    }
+    let annual = 0;
+    let submitted = 0;
+    let approved = 0;
+    for (const s of savedSchemes) {
+      const val = Number(s.amountValue) || 15000;
+      annual += val;
+      const st = statuses[s.id] || 'Not Started';
+      if (st === 'Submitted') submitted++;
+      if (st === 'Approved') approved++;
+    }
+    return {
+      annualTotal: annual,
+      multiYearTotal: annual * projectionYears,
+      submittedCount: submitted,
+      approvedCount: approved
+    };
+  }, [savedSchemes, statuses, projectionYears]);
+
+  if (!savedSchemes || savedSchemes.length === 0) {
+    return (
+      <div className="modal-overlay" onClick={onClose}>
+        <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '500px', textAlign: 'center', padding: '2.5rem' }}>
+          <Bookmark size={48} style={{ color: 'var(--text-muted)', margin: '0 auto 1rem auto' }} />
+          <h3 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '0.5rem', color: 'var(--text-main)' }}>
+            No Saved Schemes Yet
+          </h3>
+          <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginBottom: '1.5rem', lineHeight: 1.5 }}>
+            Bookmark government schemes and scholarships while exploring the catalog to calculate your multi-year DBT benefit projection and track your application status here.
+          </p>
+          <button onClick={onClose} className="btn btn-primary" style={{ margin: '0 auto' }}>
+            Explore Catalog
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div 
+        className="modal-content" 
+        onClick={(e) => e.stopPropagation()}
+        style={{ maxWidth: '880px', maxHeight: '92vh' }}
+      >
+        {/* Header */}
+        <div className="modal-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+            <Bookmark size={22} style={{ color: '#dc2626' }} />
+            <div>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)' }}>
+                Application Tracker & Multi-Year Benefit Calculator ({savedSchemes.length})
+              </h3>
+              <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                Track your OTR / Application IDs, verification status, and projected multi-year DBT financial support
+              </p>
+            </div>
+          </div>
+
+          <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '0.25rem' }}>
+            <X size={22} />
+          </button>
+        </div>
+
+        {/* Interactive Multi-Year Scholarship & DBT Benefit Calculator Banner */}
+        <div style={{
+          padding: '1rem 1.5rem',
+          background: 'linear-gradient(135deg, rgba(30, 58, 138, 0.14) 0%, rgba(16, 185, 129, 0.14) 100%)',
+          borderBottom: '1px solid var(--border-color)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '1rem'
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
+            <div>
+              <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
+                1-Year Combined DBT Benefit
+              </div>
+              <div style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary)' }}>
+                ₹{benefitStats.annualTotal.toLocaleString('en-IN')} / yr
+              </div>
+            </div>
+
+            <div style={{ height: '32px', width: '1px', backgroundColor: 'var(--border-color)' }} />
+
+            <div>
+              <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
+                {projectionYears}-Year Projected Payout
+              </div>
+              <div style={{ fontSize: '1.35rem', fontWeight: 900, color: '#10b981' }}>
+                ₹{benefitStats.multiYearTotal.toLocaleString('en-IN')}
+              </div>
+            </div>
+
+            <div style={{ height: '32px', width: '1px', backgroundColor: 'var(--border-color)' }} />
+
+            <div>
+              <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
+                Tracker Progress
+              </div>
+              <div style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.2rem' }}>
+                <CheckCircle2 size={15} style={{ color: '#10b981' }} />
+                <span>{benefitStats.submittedCount} Applied • {benefitStats.approvedCount} Sanctioned</span>
+              </div>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+              <Calculator size={13} style={{ color: 'var(--primary)' }} /> Duration:
+            </span>
+            {[
+              { yrs: 1, label: '1 Yr' },
+              { yrs: 2, label: '2 Yrs (PG)' },
+              { yrs: 3, label: '3 Yrs (UG)' },
+              { yrs: 4, label: '4 Yrs (B.Tech)' },
+              { yrs: 5, label: '5 Yrs (MBBS)' }
+            ].map((opt) => (
+              <button
+                key={opt.yrs}
+                onClick={() => setProjectionYears(opt.yrs)}
+                style={{
+                  padding: '0.25rem 0.55rem',
+                  borderRadius: 'var(--radius-sm)',
+                  border: projectionYears === opt.yrs ? '1px solid var(--primary)' : '1px solid var(--border-color)',
+                  backgroundColor: projectionYears === opt.yrs ? 'var(--primary)' : 'var(--bg-card)',
+                  color: projectionYears === opt.yrs ? '#ffffff' : 'var(--text-main)',
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Scrollable list of saved schemes */}
+        <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          {savedSchemes.map((scheme) => {
+            const currentStatus = statuses[scheme.id] || 'Not Started';
+            const currentNote = notes[scheme.id] || '';
+
+            return (
+              <div 
+                key={scheme.id}
+                style={{
+                  backgroundColor: 'var(--bg-card)',
+                  border: '1px solid var(--border-color)',
+                  borderRadius: 'var(--radius-md)',
+                  padding: '1.25rem',
+                  boxShadow: 'var(--shadow-sm)'
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap' }}>
+                  <div style={{ flex: 1, minWidth: '280px' }}>
+                    {(() => {
+                      const deadlineInfo = getDeadlineInfo(scheme);
+                      return (
+                        <>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.35rem', flexWrap: 'wrap' }}>
+                            <span className="badge badge-blue">{scheme.level}</span>
+                            {deadlineInfo.isExpired ? (
+                              <span className="badge" style={{ backgroundColor: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', border: '1px solid rgba(239, 68, 68, 0.35)' }}>
+                                <Lock size={11} />
+                                <span>Application Closed</span>
+                              </span>
+                            ) : deadlineInfo.statusType === 'closing_soon' ? (
+                              <span className="badge" style={{ backgroundColor: 'rgba(234, 88, 12, 0.15)', color: '#ea580c', border: '1px solid rgba(234, 88, 12, 0.35)' }}>
+                                <Clock size={11} />
+                                <span>Closing Soon ({deadlineInfo.daysRemaining}d left)</span>
+                              </span>
+                            ) : null}
+                            <span className="badge badge-amber">{scheme.portalName}</span>
+                          </div>
+
+                          <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.25rem' }}>
+                            {scheme.name}
+                          </h4>
+
+                          <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--ashoka-navy)', marginBottom: '0.5rem' }}>
+                            Entitlement: {scheme.maxBenefit}
+                          </div>
+
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', fontSize: '0.78rem', color: 'var(--text-muted)', flexWrap: 'wrap' }}>
+                            <span style={{ color: deadlineInfo.isExpired ? '#ef4444' : '#b91c1c', fontWeight: 600 }}>
+                              <Calendar size={13} style={{ display: 'inline', marginRight: 4 }} />
+                              {deadlineInfo.isExpired ? `Deadline Passed: ${scheme.deadline}` : `Deadline: ${scheme.deadline}`}
+                            </span>
+                            <span>
+                              <Building2 size={13} style={{ display: 'inline', marginRight: 4 }} />
+                              {scheme.ministry}
+                            </span>
+                          </div>
+                        </>
+                      );
+                    })()}
+                  </div>
+
+                  {/* Actions & Status Dropdown */}
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem' }}>
+                    <button 
+                      onClick={() => onRemoveScheme(scheme.id)}
+                      style={{ background: 'none', border: 'none', color: '#b91c1c', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.8rem' }}
+                      title="Remove from saved"
+                    >
+                      <Trash2 size={14} />
+                      <span>Remove</span>
+                    </button>
+
+                    {/* Status Pill Dropdown */}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>Status:</span>
+                      <select 
+                        value={currentStatus}
+                        onChange={(e) => updateStatus(scheme.id, e.target.value)}
+                        style={{
+                          fontSize: '0.8rem',
+                          fontWeight: 600,
+                          padding: '0.25rem 0.5rem',
+                          borderRadius: 'var(--radius-sm)',
+                          border: '1px solid var(--border-color)',
+                          backgroundColor: currentStatus === 'Approved' ? '#dcfce7' : currentStatus === 'Submitted' ? '#dbeafe' : 'var(--bg-muted)',
+                          color: currentStatus === 'Approved' ? '#166534' : currentStatus === 'Submitted' ? '#1e40af' : 'var(--text-main)',
+                          outline: 'none',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        <option value="Not Started">Not Started</option>
+                        <option value="Gathering Docs">Gathering Documents</option>
+                        <option value="Submitted">Application Submitted</option>
+                        <option value="Approved">Approved / Disbursed</option>
+                      </select>
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.25rem', flexWrap: 'wrap' }}>
+                      <button 
+                        onClick={() => {
+                          onClose();
+                          onViewDetails(scheme);
+                        }}
+                        className="btn btn-sm btn-outline"
+                        style={{ fontSize: '0.78rem', padding: '0.35rem 0.65rem' }}
+                      >
+                        <span>Checklist</span>
+                        <ArrowRight size={12} />
+                      </button>
+
+                      <a
+                        href={scheme.officialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-sm btn-saffron"
+                        style={{ 
+                          textDecoration: 'none', 
+                          display: 'inline-flex', 
+                          alignItems: 'center', 
+                          gap: '0.35rem', 
+                          fontWeight: 800,
+                          fontSize: '0.78rem',
+                          padding: '0.35rem 0.65rem',
+                          boxShadow: '0 2px 8px rgba(249, 115, 22, 0.35)'
+                        }}
+                        title={`Apply directly on official portal: ${scheme.officialUrl}`}
+                      >
+                        <span>Apply</span>
+                        <ExternalLink size={12} />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Personal Notes Box */}
+                <div style={{ marginTop: '0.85rem', paddingTop: '0.85rem', borderTop: '1px dashed var(--border-color)' }}>
+                  <input 
+                    type="text"
+                    placeholder="Add personal notes (e.g. Application No, Bank branch, CSC reference...)"
+                    value={currentNote}
+                    onChange={(e) => updateNotes(scheme.id, e.target.value)}
+                    style={{
+                      width: '100%',
+                      padding: '0.4rem 0.75rem',
+                      borderRadius: 'var(--radius-sm)',
+                      border: '1px solid var(--border-color)',
+                      backgroundColor: 'var(--bg-muted)',
+                      fontSize: '0.8rem',
+                      color: 'var(--text-main)',
+                      outline: 'none'
+                    }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Footer */}
+        <div className="modal-footer no-print" style={{ justifyContent: 'space-between' }}>
+          <button onClick={handlePrint} className="btn btn-outline">
+            <Printer size={15} />
+            <span>Print Application Planner</span>
+          </button>
+
+          <button onClick={onClose} className="btn btn-primary">
+            Close Planner
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Location Permission Command & GPS Diagnostic Center | Shrie Portal (श्री)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%231e3a8a'/><circle cx='50' cy='50' r='38' fill='none' stroke='%2310b981' stroke-width='4'/><path d='M50 25 L50 75 M25 50 L75 50' stroke='%23ffffff' stroke-width='4'/><circle cx='50' cy='50' r='12' fill='%2310b981'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Leaflet CSS for Live Interactive Radar Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <style>
+    :root {
+      --bg: #050a18;
+      --card-bg: rgba(13, 23, 48, 0.78);
+      --card-border: rgba(59, 130, 246, 0.22);
+      --card-border-glow: rgba(59, 130, 246, 0.45);
+      --primary: #3b82f6;
+      --primary-dark: #1d4ed8;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --saffron: #f97316;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius: 18px;
+      --radius-sm: 10px;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      position: relative;
+    }
+    h1, h2, h3, h4, h5 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+    }
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Background Ambient Aurora Glow */
+    .aurora-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.38;
+    }
+    .orb-1 {
+      top: -180px;
+      right: -100px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, #f97316 0%, rgba(249, 115, 22, 0.1) 70%, transparent 80%);
+      animation: float1 18s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      bottom: -150px;
+      left: -120px;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, #2563eb 0%, rgba(37, 99, 235, 0.1) 70%, transparent 80%);
+      animation: float2 22s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      top: 42%;
+      left: 30%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #10b981 0%, rgba(16, 185, 129, 0.1) 60%, transparent 80%);
+      animation: float1 15s ease-in-out infinite alternate-reverse;
+      opacity: 0.22;
+    }
+    @keyframes float1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, 35px) scale(1.15); }
+    }
+    @keyframes float2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-40px, -45px) scale(1.1); }
+    }
+
+    /* Top Tricolor Bar */
+    .tricolor-stripe {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, #ff9933 0%, #ffffff 35%, #138808 65%, #ff9933 100%);
+      background-size: 250% 100%;
+      animation: tricolorFlow 8s linear infinite;
+    }
+    @keyframes tricolorFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 250% 50%; }
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 5rem 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 2rem;
+    }
+    .logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: inherit;
+    }
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.4rem;
+      border: 2px solid #f97316;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+    }
+    .logo-text h1 {
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo-text h1 span {
+      background: linear-gradient(90deg, #f97316, #60a5fa, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .logo-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn-sound {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(30, 41, 59, 0.6);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .btn-sound:hover {
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-sound.active {
+      color: #60a5fa;
+      border-color: #3b82f6;
+      background: rgba(59, 130, 246, 0.15);
+    }
+    .btn-portal {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.25rem;
+      border-radius: 9999px;
+      border: 1px solid var(--primary);
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+    .btn-portal:hover {
+      box-shadow: 0 0 22px rgba(59, 130, 246, 0.7);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto 2.5rem auto;
+    }
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1.15rem;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1.15rem;
+      border: 1px solid transparent;
+      backdrop-filter: blur(12px);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .status-prompt {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.4);
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+    }
+    .status-granted {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.35);
+    }
+    .status-denied {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.35);
+    }
+
+    .hero h2 {
+      font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+      line-height: 1.18;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* THE SHOWPIECE: Dual Column Hero Interactive Command Center */
+    .command-center-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 960px) {
+      .command-center-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Card: The Exact Browser Prompt Mockup & Simulator */
+    .prompt-simulator-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 45px -10px rgba(0,0,0,0.6);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .prompt-simulator-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #f97316, #3b82f6, #10b981);
+    }
+    .card-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #60a5fa;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* The Authentic Browser Dialog Box */
+    .browser-dialog-frame {
+      background: #1e1e24;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      margin: 1.25rem 0;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .browser-dialog-frame.state-allow {
+      border-color: #10b981;
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+    }
+    .browser-dialog-frame.state-just-time {
+      border-color: #06b6d4;
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.4);
+    }
+    .browser-dialog-frame.state-block {
+      border-color: #ef4444;
+      box-shadow: 0 0 30px rgba(239, 68, 68, 0.4);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+    }
+    .dialog-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .dialog-close {
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+    .dialog-close:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    .dialog-body {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+    }
+    .dialog-body-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+    .dialog-body-text {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .dialog-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .dialog-btn {
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      outline: none;
+      position: relative;
+    }
+    .dialog-btn:hover {
+      transform: translateY(-1px);
+    }
+    .dialog-btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-dialog-block {
+      background: #373a40;
+      color: #f1f5f9;
+    }
+    .btn-dialog-block:hover {
+      background: #474a52;
+    }
+    .btn-dialog-block.active {
+      background: #dc2626;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(220, 38, 38, 0.6);
+    }
+
+    .btn-dialog-once {
+      background: #373a40;
+      color: #f1f5f9;
+    }
+    .btn-dialog-once:hover {
+      background: #474a52;
+    }
+    .btn-dialog-once.active {
+      background: #0891b2;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(8, 145, 178, 0.6);
+    }
+
+    .btn-dialog-allow {
+      background: #373a40;
+      color: #f1f5f9;
+    }
+    .btn-dialog-allow:hover {
+      background: #474a52;
+    }
+    .btn-dialog-allow.active {
+      background: #16a34a;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(22, 163, 74, 0.7);
+    }
+
+    /* Explanation Accordion under Prompt */
+    .choice-feedback {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .choice-feedback strong {
+      color: #fff;
+    }
+
+    /* Right Card: High-Tech Radar & Telemetry HUD */
+    .radar-hud-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 45px -10px rgba(0,0,0,0.6);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .radar-hud-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6);
+    }
+
+    /* Interactive Animated Radar Disk */
+    .radar-viewport {
+      width: 220px;
+      height: 220px;
+      position: relative;
+      margin: 1rem auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(7, 26, 46, 0.6) 70%, #030814 100%);
+      border: 2px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 0 35px rgba(16, 185, 129, 0.25), inset 0 0 30px rgba(16, 185, 129, 0.2);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .radar-viewport:hover {
+      border-color: #10b981;
+      box-shadow: 0 0 45px rgba(16, 185, 129, 0.5), inset 0 0 40px rgba(16, 185, 129, 0.3);
+      transform: scale(1.03);
+    }
+    /* Concentric Distance Rings */
+    .radar-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(16, 185, 129, 0.25);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .ring-1 { width: 60px; height: 60px; }
+    .ring-2 { width: 120px; height: 120px; }
+    .ring-3 { width: 180px; height: 180px; }
+    /* Crosshairs */
+    .radar-cross-h {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(16, 185, 129, 0.25);
+    }
+    .radar-cross-v {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(16, 185, 129, 0.25);
+    }
+    /* Rotating Sweep Arm */
+    .radar-sweep {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 110px;
+      height: 110px;
+      transform-origin: 0 0;
+      background: conic-gradient(from 0deg at 0 0, rgba(16, 185, 129, 0.6) 0deg, rgba(16, 185, 129, 0) 55deg);
+      border-radius: 100% 0 0 0;
+      animation: sweepRadar 3.2s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes sweepRadar {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    /* Radar Center Pulse Button */
+    .radar-core-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      border: 3px solid #ffffff;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      box-shadow: 0 0 20px #10b981;
+      cursor: pointer;
+      z-index: 5;
+      text-transform: uppercase;
+    }
+    .radar-core-btn:hover {
+      box-shadow: 0 0 30px #10b981;
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    /* Real-Time Telemetry Grid */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      width: 100%;
+      margin-top: 1.25rem;
+      text-align: left;
+    }
+    .telem-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      transition: all 0.2s ease;
+    }
+    .telem-box:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+      background: rgba(15, 23, 42, 0.8);
+    }
+    .telem-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .telem-val {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      word-break: break-word;
+    }
+
+    /* Apply to Portal Action Banner */
+    .portal-launch-bar {
+      margin-top: 1.25rem;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: rgba(30, 58, 138, 0.25);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 12px;
+      padding: 0.85rem 1.2rem;
+      flex-wrap: wrap;
+    }
+    .btn-apply-loc {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.35rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-apply-loc:hover {
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.7);
+      transform: translateY(-2px);
+    }
+
+    /* Live Interactive Map Section */
+    .map-section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(16px);
+    }
+    .map-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .map-title h3 {
+      font-size: 1.35rem;
+    }
+    .map-title p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    #map-wrapper {
+      height: 380px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+    #map {
+      height: 100%;
+      width: 100%;
+      background: #080f24;
+    }
+
+    /* Quick City Locks (No-Permission Needed) */
+    .quick-cities-bar {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cities-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .cities-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .city-chip {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .city-chip:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .city-chip.active {
+      background: #10b981;
+      border-color: #10b981;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+    }
+
+    /* Live Nearby Banks Radar Results */
+    .banks-radar-section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 3rem;
+      backdrop-filter: blur(16px);
+    }
+    .banks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    .bank-card {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1.25rem;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .bank-card:hover {
+      border-color: rgba(59, 130, 246, 0.45);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+    }
+    .bank-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .bank-dist-badge {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* All Browsers Step-by-Step Fix Guides */
+    .guides-section {
+      margin-top: 3.5rem;
+    }
+    .section-title {
+      font-size: 1.75rem;
+      margin-bottom: 0.4rem;
+      text-align: center;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-size: 0.96rem;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .tabs-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+    .tab-btn {
+      padding: 0.6rem 1.25rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(30, 41, 59, 0.5);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      color: #fff;
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      border-color: #3b82f6;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.45);
+    }
+
+    .guide-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .guide-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.15rem;
+      padding: 1.15rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .guide-step:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #60a5fa;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-content h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+      color: #fff;
+    }
+    .step-content p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .kbd-shortcut {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: #93c5fd;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #1e3a8a;
+      color: #fff;
+      padding: 0.85rem 1.5rem;
+      border-radius: 9999px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      border: 1px solid #3b82f6;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 0.6rem;
+      z-index: 9999;
+      animation: slideUp 0.3s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Aurora Orbs -->
+  <div class="aurora-orb orb-1"></div>
+  <div class="aurora-orb orb-2"></div>
+  <div class="aurora-orb orb-3"></div>
+
+  <!-- Top Tricolor Ribbon -->
+  <div class="tricolor-stripe"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <a href="index.html" class="logo-badge">
+        <div class="logo-icon">📍</div>
+        <div class="logo-text">
+          <h1><span>Shrie Geolocation Command Center</span></h1>
+          <p>National Portal Geolocation, GPS Radar & Privacy Hub (श्री)</p>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button id="btn-toggle-sound" class="btn-sound active" title="Toggle audio sonar feedback">
+          <span id="sound-icon">🔊</span> Sonar Audio: <strong id="sound-state-text">ON</strong>
+        </button>
+        <a href="index.html" class="btn-portal">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Return to Shrie Portal
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Title -->
+    <div class="hero">
+      <div id="live-permission-badge" class="badge-live status-prompt">
+        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:currentColor;"></span>
+        <span id="permission-text">Querying Browser Geolocation Security State...</span>
+      </div>
+      <h2>Mastering <em>"This File Wants to Know Your Location"</em></h2>
+      <p>
+        Ever wondered why your browser displays this security prompt, what each choice does, and how it safely pinpoints nearest bank branches and interest-subsidy grants? Explore the interactive simulator, test live satellite radar, and discover 1-click unblock guides below.
+      </p>
+    </div>
+
+    <!-- THE DUAL-COLUMN COMMAND CENTER -->
+    <div class="command-center-grid">
+
+      <!-- LEFT: Authentic Browser Prompt Simulator & Interactive Choice Explainer -->
+      <div class="prompt-simulator-card">
+        <div>
+          <div class="card-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Interactive Browser Permission Simulator
+          </div>
+          <h3 style="font-size: 1.25rem; color:#fff; margin-bottom: 0.35rem;">Click Any Option to See What Happens</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            Test the 3 buttons below to simulate the exact browser popup or trigger real GPS:
+          </p>
+
+          <!-- Authentic Dialog Box Replicating User's Screenshot -->
+          <div id="browser-dialog-mock" class="browser-dialog-frame">
+            <div class="dialog-header">
+              <span class="dialog-title">This file wants to</span>
+              <span class="dialog-close" onclick="simulateChoice('close')">✕</span>
+            </div>
+            <div class="dialog-body">
+              <div class="dialog-body-icon">📍</div>
+              <div class="dialog-body-text">Know your location</div>
+            </div>
+            <div class="dialog-actions">
+              <button id="btn-mock-block" class="dialog-btn btn-dialog-block" onclick="simulateChoice('block')">
+                Block
+              </button>
+              <button id="btn-mock-once" class="dialog-btn btn-dialog-once" onclick="simulateChoice('once')">
+                Just this time
+              </button>
+              <button id="btn-mock-allow" class="dialog-btn btn-dialog-allow active" onclick="simulateChoice('allow')">
+                Allow
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Explainer Box -->
+        <div id="choice-feedback-box" class="choice-feedback">
+          <div id="choice-title" style="font-size:0.95rem; font-weight:800; color:#10b981; margin-bottom:0.3rem;">
+            🟢 Option Selected: "Allow" (Recommended)
+          </div>
+          <p id="choice-desc">
+            <strong>Permanent Approval:</strong> Grants this portal permission to read your GPS coordinates. Automatically calculates driving distance to the nearest SBI, PNB, and Bank of Baroda branches and unlocks state-specific scholarship quotas. You will never be asked again on this domain!
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Futuristic High-Tech Radar HUD & Real-Time Telemetry -->
+      <div class="radar-hud-card">
+        <div class="card-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          Live Satellite Radar & Sensor Telemetry
+        </div>
+        <h3 style="font-size: 1.25rem; color:#fff; margin-bottom: 0.2rem;">Live Geolocation Sensor</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Click the pulsing radar core to request hardware GPS scan:</p>
+
+        <!-- Circular Radar Viewport -->
+        <div class="radar-viewport" onclick="triggerHardwareGps()">
+          <div class="radar-ring ring-1"></div>
+          <div class="radar-ring ring-2"></div>
+          <div class="radar-ring ring-3"></div>
+          <div class="radar-cross-h"></div>
+          <div class="radar-cross-v"></div>
+          <div class="radar-sweep"></div>
+          <div class="radar-core-btn">
+            <span id="radar-core-icon">🛰️</span>
+            <span id="radar-core-text">Scan</span>
+          </div>
+        </div>
+
+        <!-- Telemetry Matrix -->
+        <div class="telemetry-grid">
+          <div class="telem-box">
+            <div class="telem-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              Coordinates (Lat, Lng)
+            </div>
+            <div id="telem-coords" class="telem-val" style="color: #60a5fa;">28.6139° N, 77.2090° E</div>
+          </div>
+
+          <div class="telem-box">
+            <div class="telem-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+              GPS Accuracy Radius
+            </div>
+            <div id="telem-accuracy" class="telem-val" style="color: #10b981;">± 15 meters (Satellite)</div>
+          </div>
+
+          <div class="telem-box">
+            <div class="telem-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              Resolved Area / District
+            </div>
+            <div id="telem-area" class="telem-val" style="color: #fcd34d;">New Delhi (Central Hub)</div>
+          </div>
+
+          <div class="telem-box">
+            <div class="telem-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/></svg>
+              IP Triangulation Backup
+            </div>
+            <div id="telem-ip" class="telem-val" style="font-size:0.86rem; color: #a78bfa;">Resolving ISP...</div>
+          </div>
+        </div>
+
+        <!-- Launch in Shrie Portal Banner -->
+        <div class="portal-launch-bar">
+          <div style="text-align: left;">
+            <div style="font-size: 0.88rem; font-weight: 700; color: #fff;">Apply to Shrie Portal</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted);">Syncs verified coordinates with nearest banks</div>
+          </div>
+          <button id="btn-save-and-portal" class="btn-apply-loc" onclick="saveLocationAndReturn()">
+            <span>🚀 Save & View Nearby Banks</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- INTERACTIVE MAP & NEARBY BANK RADAR -->
+    <div class="map-section">
+      <div class="map-header">
+        <div class="map-title">
+          <h3>Live Geolocation Map & Nearest Bank Radar</h3>
+          <p id="map-status-sub">Visualizing your coordinates, accuracy radius, and nearest bank branches with 100% interest subsidy loans.</p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="city-chip" onclick="triggerHardwareGps()" style="background:rgba(16,185,129,0.2); border-color:#10b981; color:#6ee7b7;">
+            📍 Auto-Detect Live GPS
+          </button>
+          <button class="city-chip" onclick="recenterMap()">
+            🎯 Recenter Map
+          </button>
+        </div>
+      </div>
+
+      <div id="map-wrapper">
+        <div id="map"></div>
+      </div>
+
+      <!-- Quick 1-Click City Locks (Zero-Permission Needed!) -->
+      <div class="quick-cities-bar">
+        <div class="cities-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/></svg>
+          No GPS Permission? Lock In Any City With 1-Click (100% Offline & Private):
+        </div>
+        <div class="cities-chips">
+          <button class="city-chip active" onclick="lockCity('delhi', 28.6139, 77.2090, 'New Delhi / Central Delhi', 'Delhi (UT)')">New Delhi</button>
+          <button class="city-chip" onclick="lockCity('lucknow', 26.8467, 80.9462, 'Lucknow', 'Uttar Pradesh')">Lucknow</button>
+          <button class="city-chip" onclick="lockCity('mumbai', 18.9220, 72.8347, 'Mumbai', 'Maharashtra')">Mumbai</button>
+          <button class="city-chip" onclick="lockCity('bengaluru', 12.9716, 77.5946, 'Bengaluru', 'Karnataka')">Bengaluru</button>
+          <button class="city-chip" onclick="lockCity('hyderabad', 17.3850, 78.4867, 'Hyderabad', 'Telangana')">Hyderabad</button>
+          <button class="city-chip" onclick="lockCity('kolkata', 22.5726, 88.3639, 'Kolkata', 'West Bengal')">Kolkata</button>
+          <button class="city-chip" onclick="lockCity('chennai', 13.0827, 80.2707, 'Chennai', 'Tamil Nadu')">Chennai</button>
+          <button class="city-chip" onclick="lockCity('pune', 18.5204, 73.8567, 'Pune', 'Maharashtra')">Pune</button>
+          <button class="city-chip" onclick="lockCity('jaipur', 26.9124, 75.7873, 'Jaipur', 'Rajasthan')">Jaipur</button>
+          <button class="city-chip" onclick="lockCity('patna', 25.6120, 85.1415, 'Patna', 'Bihar')">Patna</button>
+          <button class="city-chip" onclick="lockCity('ahmedabad', 23.0225, 72.5714, 'Ahmedabad', 'Gujarat')">Ahmedabad</button>
+          <button class="city-chip" onclick="lockCity('chandigarh', 30.7333, 76.7794, 'Chandigarh', 'Punjab / Haryana')">Chandigarh</button>
+          <button class="city-chip" onclick="lockCity('bhopal', 23.2599, 77.4126, 'Bhopal', 'Madhya Pradesh')">Bhopal</button>
+          <button class="city-chip" onclick="lockCity('guwahati', 26.1445, 91.7362, 'Guwahati', 'Assam')">Guwahati</button>
+          <button class="city-chip" onclick="lockCity('kochi', 9.9312, 76.2673, 'Ernakulam / Kochi', 'Kerala')">Kochi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEARBY BANKS RADAR COMPUTATION -->
+    <div class="banks-radar-section">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <h3 style="font-size:1.35rem;">Calculated Nearest Bank Branches to You</h3>
+          <p style="font-size:0.86rem; color:var(--text-muted);">Real-time Haversine distance from your active location:</p>
+        </div>
+        <div id="active-location-pill" style="font-size:0.82rem; font-weight:700; color:#10b981; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.4); padding:0.35rem 0.85rem; border-radius:9999px;">
+          📍 Active Hub: New Delhi (28.61° N, 77.20° E)
+        </div>
+      </div>
+
+      <div id="banks-grid" class="banks-grid">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+
+    <!-- ALL BROWSERS STEP-BY-STEP UNBLOCK GUIDES -->
+    <div class="guides-section">
+      <h3 class="section-title">How to Allow Location on Every Browser</h3>
+      <p class="section-sub">
+        Accidentally clicked "Block" or browser showing "GPS Unavailable"? Select your browser or operating system below for 10-second fix steps:
+      </p>
+
+      <!-- Navigation Tabs -->
+      <div class="tabs-nav">
+        <button id="tab-btn-chrome" class="tab-btn active" onclick="switchGuide('chrome')">
+          <span>🌐</span> Google Chrome
+        </button>
+        <button id="tab-btn-edge" class="tab-btn" onclick="switchGuide('edge')">
+          <span>🌊</span> Microsoft Edge
+        </button>
+        <button id="tab-btn-firefox" class="tab-btn" onclick="switchGuide('firefox')">
+          <span>🦊</span> Mozilla Firefox
+        </button>
+        <button id="tab-btn-safari" class="tab-btn" onclick="switchGuide('safari')">
+          <span>🧭</span> Apple Safari (Mac / iPhone)
+        </button>
+        <button id="tab-btn-windows" class="tab-btn" onclick="switchGuide('windows')">
+          <span>🪟</span> Windows 11 / 10 Settings
+        </button>
+        <button id="tab-btn-android" class="tab-btn" onclick="switchGuide('android')">
+          <span>📱</span> Android Phone Settings
+        </button>
+      </div>
+
+      <!-- Tab 1: Chrome -->
+      <div id="guide-chrome" class="guide-card">
+        <h4 style="color:#60a5fa; margin-bottom:1rem; font-size:1.2rem;">Google Chrome (Desktop & Laptop)</h4>
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Click the Tune / Lock Icon in the Address Bar</h4>
+            <p>Look at the address bar at the very top of your browser, directly to the left of the website URL (e.g. <code>localhost:5173</code> or <code>file:///</code>). Click the <strong>tune icon 🎚️</strong> or <strong>lock icon 🔒</strong>.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Toggle Location to "Allow"</h4>
+            <p>In the permission menu that pops down, find <strong>Location</strong> and switch it from <em>Block</em> to <strong style="color:#10b981;">Allow</strong>.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Reload the Portal</h4>
+            <p>Chrome will show a blue prompt: <strong>"To apply your updated settings to this site, reload this page"</strong>. Click <strong>Reload</strong> (or press <span class="kbd-shortcut">Ctrl</span> + <span class="kbd-shortcut">R</span>). Your location will immediately start working!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Edge -->
+      <div id="guide-edge" class="guide-card" style="display:none;">
+        <h4 style="color:#60a5fa; margin-bottom:1rem; font-size:1.2rem;">Microsoft Edge</h4>
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Click the Lock Icon in URL Bar</h4>
+            <p>Click the <strong>Lock icon 🔒</strong> in Edge's address bar next to the URL to open site permissions.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Change "Location" to "Allow"</h4>
+            <p>Under permissions for this site, select <strong>Location</strong> and change the dropdown setting to <strong style="color:#10b981;">Allow</strong>.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Refresh the Page</h4>
+            <p>Press <span class="kbd-shortcut">F5</span> or click the Refresh button. Click the Radar button above to test!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Firefox -->
+      <div id="guide-firefox" class="guide-card" style="display:none;">
+        <h4 style="color:#60a5fa; margin-bottom:1rem; font-size:1.2rem;">Mozilla Firefox</h4>
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Click the Permissions / Cross Pin Icon</h4>
+            <p>In the address bar on the left side, click the <strong>Permissions icon</strong> (it looks like a small crossed-out pin or speech bubble).</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Clear Blocked Permission</h4>
+            <p>Click the <strong>"X"</strong> next to <em>Blocked Temporarily</em> or <em>Blocked</em> under "Access Your Location".</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Reload & Choose "Remember This Decision"</h4>
+            <p>Refresh the tab, click "Scan" on the radar, and choose <strong>"Allow"</strong> with the checkbox <em>Remember this decision</em> checked.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Safari -->
+      <div id="guide-safari" class="guide-card" style="display:none;">
+        <h4 style="color:#60a5fa; margin-bottom:1rem; font-size:1.2rem;">Apple Safari (macOS & iPhone/iPad iOS)</h4>
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>On Mac (Safari Menu)</h4>
+            <p>Click <strong>Safari</strong> in the top menu bar &gt; <strong>Settings for This Website...</strong> &gt; set <strong>Location</strong> to <strong style="color:#10b981;">Allow</strong>.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>On iPhone / iPad (iOS Settings)</h4>
+            <p>Open <strong>iPhone Settings</strong> &gt; <strong>Privacy & Security</strong> &gt; <strong>Location Services</strong> (turn ON) &gt; scroll down to <strong>Safari Websites</strong> &gt; select <strong style="color:#10b981;">"While Using the App"</strong> and turn on <em>Precise Location</em>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: Windows 11 / 10 -->
+      <div id="guide-windows" class="guide-card" style="display:none;">
+        <h4 style="color:#60a5fa; margin-bottom:1rem; font-size:1.2rem;">Windows 11 & 10 System Location Settings</h4>
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Open Windows Location Settings</h4>
+            <p>Press <span class="kbd-shortcut">Win</span> + <span class="kbd-shortcut">I</span> on your keyboard to open Windows Settings. Go to <strong>Privacy & Security</strong> &gt; <strong>Location</strong>.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Enable "Location Services"</h4>
+            <p>Ensure the master switch <strong>"Location services"</strong> is toggled to <strong style="color:#10b981;">ON</strong>.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Allow Desktop Apps & Browsers</h4>
+            <p>Scroll down to <strong>"Let desktop apps access your location"</strong> and ensure it is turned <strong>ON</strong> so Chrome and Edge can receive Wi-Fi positioning!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 6: Android -->
+      <div id="guide-android" class="guide-card" style="display:none;">
+        <h4 style="color:#60a5fa; margin-bottom:1rem; font-size:1.2rem;">Android Mobile Settings</h4>
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Turn On Mobile GPS</h4>
+            <p>Swipe down from the top of your phone screen and ensure the <strong>Location / GPS</strong> toggle is turned ON.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Grant Chrome App Permission</h4>
+            <p>Go to Android <strong>Settings &gt; Apps &gt; Chrome &gt; Permissions &gt; Location</strong> &gt; choose <strong style="color:#10b981;">"Allow only while using the app"</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Interactive Feedback Toast -->
+  <div id="toast">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">Location updated and verified!</span>
+  </div>
+
+  <!-- Leaflet JS for Map -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script>
+    // Audio Synthesizer (Web Audio API)
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playBeep(freq = 880, type = 'sine', duration = 0.15) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        console.warn('Audio play error:', e);
+      }
+    }
+
+    function playSonarChime() {
+      playBeep(520, 'sine', 0.2);
+      setTimeout(() => playBeep(784, 'sine', 0.25), 120);
+      setTimeout(() => playBeep(1046, 'sine', 0.35), 240);
+    }
+
+    // Toggle Sound Button
+    const btnSound = document.getElementById('btn-toggle-sound');
+    btnSound.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      btnSound.className = soundEnabled ? 'btn-sound active' : 'btn-sound';
+      document.getElementById('sound-icon').innerText = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-state-text').innerText = soundEnabled ? 'ON' : 'OFF';
+      if (soundEnabled) playBeep(880, 'sine', 0.15);
+      showToast(soundEnabled ? '🔊 Sonar sound effects enabled' : '🔇 Sonar sound muted');
+    });
+
+    // Preset Bank Branches Data
+    const SAMPLE_BANKS = [
+      {
+        id: 'sbi-cp',
+        name: 'State Bank of India (SBI)',
+        branch: 'Parliament Street / Connaught Place',
+        district: 'New Delhi',
+        state: 'Delhi (UT)',
+        lat: 28.6289,
+        lng: 77.2155,
+        type: 'Public Sector',
+        rate: '8.15%',
+        loans: ['Vidya Lakshmi CSIS (100% Subsidy)', 'PM Mudra Shishu/Kishor', 'Kisan Credit Card (KCC)']
+      },
+      {
+        id: 'pnb-cp',
+        name: 'Punjab National Bank (PNB)',
+        branch: 'Barakhamba Road Hub',
+        district: 'New Delhi',
+        state: 'Delhi (UT)',
+        lat: 28.6310,
+        lng: 77.2240,
+        type: 'Public Sector',
+        rate: '8.30%',
+        loans: ['PNB Saraswati Education', 'PMEGP Subsidy Loan', 'PM Vishwakarma Artisan']
+      },
+      {
+        id: 'bob-kg',
+        name: 'Bank of Baroda (BOB)',
+        branch: 'Kasturba Gandhi Marg',
+        district: 'New Delhi',
+        state: 'Delhi (UT)',
+        lat: 28.6255,
+        lng: 77.2215,
+        type: 'Public Sector',
+        rate: '8.25%',
+        loans: ['Baroda Scholar Abroad', 'Digital MSME Loan in 59 Mins', 'Stand-Up India']
+      },
+      {
+        id: 'canara-cp',
+        name: 'Canara Bank',
+        branch: 'Janpath Branch',
+        district: 'New Delhi',
+        state: 'Delhi (UT)',
+        lat: 28.6230,
+        lng: 77.2180,
+        type: 'Public Sector',
+        rate: '8.35%',
+        loans: ['Canara Vidya Turan', 'Mudra Tarun (Up to 10L)', 'PM SVANidhi Micro']
+      },
+      {
+        id: 'hdfc-cp',
+        name: 'HDFC Bank',
+        branch: 'Connaught Circus',
+        district: 'New Delhi',
+        state: 'Delhi (UT)',
+        lat: 28.6335,
+        lng: 77.2190,
+        type: 'Private Sector',
+        rate: '9.25%',
+        loans: ['HDFC Credila Higher Ed', 'SmartBiz Mudra Loan', 'Agri Gold Loan']
+      }
+    ];
+
+    // Current State
+    let currentCoords = { lat: 28.6139, lng: 77.2090 };
+    let currentAccuracy = 15;
+    let currentResolvedName = 'New Delhi / Central Delhi';
+    let currentDistrictId = 'delhi';
+    let mapInstance = null;
+    let markerInstance = null;
+    let circleInstance = null;
+    let bankMarkers = [];
+
+    // Haversine Distance Helper
+    function calcDistance(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.round((R * c) * 10) / 10;
+    }
+
+    // Interactive Prompt Mockup Simulation
+    function simulateChoice(choice) {
+      const mockFrame = document.getElementById('browser-dialog-mock');
+      const btnBlock = document.getElementById('btn-mock-block');
+      const btnOnce = document.getElementById('btn-mock-once');
+      const btnAllow = document.getElementById('btn-mock-allow');
+      const feedbackBox = document.getElementById('choice-feedback-box');
+      const choiceTitle = document.getElementById('choice-title');
+      const choiceDesc = document.getElementById('choice-desc');
+
+      // Clear states
+      mockFrame.classList.remove('state-allow', 'state-just-time', 'state-block');
+      btnBlock.classList.remove('active');
+      btnOnce.classList.remove('active');
+      btnAllow.classList.remove('active');
+
+      if (choice === 'allow') {
+        mockFrame.classList.add('state-allow');
+        btnAllow.classList.add('active');
+        choiceTitle.innerHTML = '🟢 Option Selected: "Allow" (Recommended)';
+        choiceTitle.style.color = '#10b981';
+        choiceDesc.innerHTML = '<strong>Permanent Approval:</strong> Grants this portal permission to read your GPS coordinates. Automatically calculates driving distance to the nearest SBI, PNB, and Bank of Baroda branches and unlocks state-specific scholarship quotas. You will never be asked again on this domain!';
+        playSonarChime();
+        triggerHardwareGps();
+        showToast('🟢 "Allow" selected: Live GPS scan triggered!');
+      } else if (choice === 'once') {
+        mockFrame.classList.add('state-just-time');
+        btnOnce.classList.add('active');
+        choiceTitle.innerHTML = '🔵 Option Selected: "Just this time" (Temporary)';
+        choiceTitle.style.color = '#06b6d4';
+        choiceDesc.innerHTML = '<strong>Session Permission:</strong> Introduced in modern Chrome and Edge. Grants access only while the current tab is open. Once you close this tab or restart your browser, the permission is automatically wiped for maximum privacy!';
+        playBeep(660, 'sine', 0.2);
+        triggerHardwareGps();
+        showToast('🔵 "Just this time" selected: Session location activated!');
+      } else if (choice === 'block') {
+        mockFrame.classList.add('state-block');
+        btnBlock.classList.add('active');
+        choiceTitle.innerHTML = '🔴 Option Selected: "Block" (Restricted)';
+        choiceTitle.style.color = '#ef4444';
+        choiceDesc.innerHTML = '<strong>Access Denied:</strong> Stops the browser from querying your hardware GPS chip. Don\'t worry! Shrie Portal automatically falls back to <strong>IP Triangulation</strong> or lets you select any Indian city from the quick chips below without any prompts!';
+        playBeep(330, 'square', 0.25);
+        showToast('🔴 "Block" simulated: Falling back to IP & City chips');
+        // Switch to the user\'s detected browser guide
+        autoSelectBrowserTab();
+      } else if (choice === 'close') {
+        showToast('Dialog dismissed without permanent decision');
+      }
+    }
+
+    // Trigger Real Hardware GPS
+    function triggerHardwareGps() {
+      const coreBtn = document.querySelector('.radar-core-btn');
+      const coreText = document.getElementById('radar-core-text');
+      const coreIcon = document.getElementById('radar-core-icon');
+
+      coreText.innerText = 'Syncing';
+      coreIcon.innerText = '📡';
+      playBeep(600, 'triangle', 0.15);
+
+      if (!navigator.geolocation) {
+        showToast('⚠️ Geolocation API not supported in this browser');
+        coreText.innerText = 'Scan';
+        coreIcon.innerText = '🛰️';
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const acc = pos.coords.accuracy || 20;
+
+          currentCoords = { lat, lng };
+          currentAccuracy = Math.round(acc);
+          coreText.innerText = 'Locked';
+          coreIcon.innerText = '🎯';
+
+          updatePermissionBadge('granted');
+          updateTelemetry(lat, lng, currentAccuracy, 'Live Satellite GPS');
+          renderCoordinatesOnMap(lat, lng, currentAccuracy);
+          reverseGeocode(lat, lng);
+          recalculateBanks(lat, lng);
+          playSonarChime();
+          showToast('✅ Precision GPS Coordinates Acquired!');
+        },
+        async (err) => {
+          console.warn('GPS prompt dismissed or blocked:', err);
+          updatePermissionBadge('denied');
+          coreText.innerText = 'Retry';
+          coreIcon.innerText = '⚠️';
+
+          // Automatic IP Triangulation Fallback
+          const ipData = await fetchIpData();
+          if (ipData && ipData.latitude && ipData.longitude) {
+            const lat = parseFloat(ipData.latitude);
+            const lng = parseFloat(ipData.longitude);
+            currentCoords = { lat, lng };
+            currentAccuracy = 3500;
+            updateTelemetry(lat, lng, 3500, `${ipData.city || 'Detected'}, ${ipData.region || 'India'} (IP Triangulation)`);
+            renderCoordinatesOnMap(lat, lng, 3500);
+            recalculateBanks(lat, lng);
+            showToast('📍 Located via Wi-Fi / IP Address (Zero Permission Needed)!');
+          } else {
+            showToast('⚠️ Could not detect GPS. Select a city below!');
+          }
+        },
+        { timeout: 8000, enableHighAccuracy: true, maximumAge: 60000 }
+      );
+    }
+
+    // Update Telemetry Display
+    function updateTelemetry(lat, lng, accuracy, areaName) {
+      document.getElementById('telem-coords').innerText = `${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E`;
+      document.getElementById('telem-accuracy').innerText = `± ${Math.round(accuracy)} meters`;
+      if (areaName) {
+        document.getElementById('telem-area').innerText = areaName;
+        document.getElementById('active-location-pill').innerText = `📍 Active Hub: ${areaName} (${lat.toFixed(2)}°N, ${lng.toFixed(2)}°E)`;
+      }
+    }
+
+    // Reverse Geocoding via OpenStreetMap Nominatim
+    async function reverseGeocode(lat, lng) {
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.display_name) {
+            const parts = data.display_name.split(',');
+            const shortArea = parts.slice(0, 3).join(', ');
+            currentResolvedName = shortArea;
+            document.getElementById('telem-area').innerText = shortArea;
+            document.getElementById('active-location-pill').innerText = `📍 Active Hub: ${shortArea}`;
+          }
+        }
+      } catch (e) {
+        console.warn('Geocode fetch error:', e);
+      }
+    }
+
+    // IP Geolocation Fallback
+    async function fetchIpData() {
+      const valIp = document.getElementById('telem-ip');
+      try {
+        const res = await fetch('https://get.geojs.io/v1/ip/geo.json');
+        if (res.ok) {
+          const data = await res.json();
+          valIp.innerHTML = `<strong style="color:#10b981;">${data.city || 'Detected'}, ${data.region || 'India'}</strong> (${data.ip || 'Wi-Fi'})`;
+          return data;
+        }
+      } catch (err) {
+        try {
+          const res = await fetch('https://ipapi.co/json/');
+          const data = await res.json();
+          valIp.innerHTML = `<strong style="color:#10b981;">${data.city}, ${data.region_code || 'India'}</strong> (${data.ip})`;
+          return data;
+        } catch (e) {
+          valIp.innerText = 'Localhost / Offline Mode';
+        }
+      }
+      return null;
+    }
+
+    // Lock in a specific city with 1-click
+    function lockCity(id, lat, lng, name, state) {
+      currentCoords = { lat, lng };
+      currentAccuracy = 250;
+      currentResolvedName = `${name}, ${state}`;
+      currentDistrictId = id;
+
+      // Update chips UI
+      const chips = document.querySelectorAll('.cities-chips .city-chip');
+      chips.forEach(c => c.classList.remove('active'));
+      if (event && event.currentTarget) {
+        event.currentTarget.classList.add('active');
+      }
+
+      updateTelemetry(lat, lng, 250, `${name}, ${state}`);
+      renderCoordinatesOnMap(lat, lng, 250);
+      recalculateBanks(lat, lng);
+      playBeep(740, 'sine', 0.12);
+      showToast(`📍 Locked to ${name}, ${state} (Zero Permission Needed)!`);
+    }
+
+    // Render Map Coordinates and Markers
+    function renderCoordinatesOnMap(lat, lng, accuracy) {
+      if (!mapInstance) {
+        mapInstance = L.map('map').setView([lat, lng], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '© OpenStreetMap contributors'
+        }).addTo(mapInstance);
+
+        markerInstance = L.marker([lat, lng]).addTo(mapInstance);
+        markerInstance.bindPopup(`<b>Your Active Location</b><br>${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E<br>Accuracy: ±${accuracy}m`).openPopup();
+
+        circleInstance = L.circle([lat, lng], {
+          radius: Math.max(accuracy, 250),
+          color: '#10b981',
+          fillColor: '#10b981',
+          fillOpacity: 0.18,
+          weight: 2
+        }).addTo(mapInstance);
+      } else {
+        mapInstance.setView([lat, lng], 13);
+        markerInstance.setLatLng([lat, lng]);
+        markerInstance.getPopup().setContent(`<b>Your Active Location</b><br>${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E<br>Accuracy: ±${accuracy}m`);
+        circleInstance.setLatLng([lat, lng]);
+        circleInstance.setRadius(Math.max(accuracy, 250));
+        mapInstance.invalidateSize();
+      }
+    }
+
+    function recenterMap() {
+      if (mapInstance && currentCoords) {
+        mapInstance.setView([currentCoords.lat, currentCoords.lng], 14);
+        showToast('🎯 Map recentered on active coordinates');
+      }
+    }
+
+    // Recalculate Nearby Banks
+    function recalculateBanks(userLat, userLng) {
+      const container = document.getElementById('banks-grid');
+      container.innerHTML = '';
+
+      // Clear previous bank markers on map
+      bankMarkers.forEach(m => mapInstance && mapInstance.removeLayer(m));
+      bankMarkers = [];
+
+      const sorted = SAMPLE_BANKS.map(b => {
+        const dist = calcDistance(userLat, userLng, b.lat, b.lng);
+        return { ...b, distanceKm: dist };
+      }).sort((a, b) => a.distanceKm - b.distanceKm);
+
+      sorted.slice(0, 3).forEach((bank, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bank-card';
+        card.innerHTML = `
+          <div>
+            <div class="bank-header">
+              <div>
+                <h4 style="font-size:1.05rem; color:#fff;">${bank.name}</h4>
+                <p style="font-size:0.8rem; color:var(--text-muted);">${bank.branch}</p>
+              </div>
+              <span class="bank-dist-badge">📍 ${bank.distanceKm} km away</span>
+            </div>
+            <div style="font-size:0.78rem; color:#60a5fa; margin-bottom:0.65rem; font-weight:700;">
+              ⚡ Rate from ${bank.rate} p.a. • ${bank.type}
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.35rem; margin-bottom:1rem;">
+              ${bank.loans.map(l => `
+                <div style="font-size:0.75rem; background:rgba(30,41,59,0.7); border:1px solid rgba(255,255,255,0.08); padding:0.25rem 0.5rem; border-radius:6px; color:#e2e8f0;">
+                  🎓 ${l}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <button onclick="saveLocationAndReturn()" style="background:rgba(59,130,246,0.18); border:1px solid #3b82f6; color:#93c5fd; padding:0.45rem 0.85rem; border-radius:8px; font-weight:700; font-size:0.78rem; cursor:pointer; width:100%; transition:all 0.2s ease;">
+            Select Branch in Shrie Portal ↗
+          </button>
+        `;
+        container.appendChild(card);
+
+        // Add marker to map
+        if (mapInstance) {
+          const bMarker = L.marker([bank.lat, bank.lng]).addTo(mapInstance);
+          bMarker.bindPopup(`<b>${bank.name}</b><br>${bank.branch}<br><strong>${bank.distanceKm} km</strong> from you`);
+          bankMarkers.push(bMarker);
+        }
+      });
+    }
+
+    // Save Location to LocalStorage & Navigate back to Main Portal
+    function saveLocationAndReturn() {
+      try {
+        localStorage.setItem('shrie_bank_user_coords', JSON.stringify(currentCoords));
+        localStorage.setItem('shrie_bank_resolved_name', currentResolvedName);
+        localStorage.setItem('shrie_bank_location_query', currentResolvedName.split(',')[0]);
+        localStorage.setItem('shrie_bank_district_id', currentDistrictId);
+        localStorage.setItem('shrie_bank_active_tab', 'banks');
+      } catch (e) {
+        console.warn('LocalStorage save error:', e);
+      }
+
+      playSonarChime();
+      showToast('🚀 Saved! Redirecting to Shrie Nearest Banks Finder...');
+      setTimeout(() => {
+        window.location.href = 'index.html#bank-finder';
+      }, 900);
+    }
+
+    // Browser Permission State Monitoring
+    async function checkPermissionState() {
+      if (!navigator.permissions || !navigator.permissions.query) {
+        document.getElementById('permission-text').innerText = 'GPS Sensor Ready — Click Radar to Test';
+        return;
+      }
+      try {
+        const status = await navigator.permissions.query({ name: 'geolocation' });
+        updatePermissionBadge(status.state);
+        status.onchange = () => updatePermissionBadge(status.state);
+      } catch (e) {
+        document.getElementById('permission-text').innerText = 'GPS Sensor Ready — Click Radar to Test';
+      }
+    }
+
+    function updatePermissionBadge(state) {
+      const badge = document.getElementById('live-permission-badge');
+      const text = document.getElementById('permission-text');
+      badge.className = 'badge-live';
+
+      if (state === 'granted') {
+        badge.classList.add('status-granted');
+        text.innerText = '🟢 Location Permission: GRANTED (Permanent Access)';
+      } else if (state === 'denied') {
+        badge.classList.add('status-denied');
+        text.innerText = '🔴 Location Permission: BLOCKED (See 10s Unblock Guide Below)';
+      } else {
+        badge.classList.add('status-prompt');
+        text.innerText = '🟡 Location Permission: PROMPT (Awaiting Browser Decision)';
+      }
+    }
+
+    // Tab Switcher for Browser Guides
+    function switchGuide(id) {
+      const tabs = document.querySelectorAll('.tabs-nav .tab-btn');
+      tabs.forEach(t => t.classList.remove('active'));
+      const activeBtn = document.getElementById('tab-btn-' + id);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const cards = document.querySelectorAll('.guide-card');
+      cards.forEach(c => c.style.display = 'none');
+
+      const activeCard = document.getElementById('guide-' + id);
+      if (activeCard) activeCard.style.display = 'block';
+    }
+
+    // Auto-detect user browser to highlight relevant tab
+    function autoSelectBrowserTab() {
+      const ua = navigator.userAgent;
+      if (ua.includes('Edg/')) {
+        switchGuide('edge');
+      } else if (ua.includes('Firefox/')) {
+        switchGuide('firefox');
+      } else if (ua.includes('Safari/') && !ua.includes('Chrome/')) {
+        switchGuide('safari');
+      } else if (ua.includes('Android')) {
+        switchGuide('android');
+      } else if (navigator.platform && navigator.platform.includes('Win')) {
+        switchGuide('windows');
+      } else {
+        switchGuide('chrome');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').innerText = msg;
+      toast.style.display = 'flex';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 4000);
+    }
+
+    // Window Init
+    window.addEventListener('DOMContentLoaded', () => {
+      checkPermissionState();
+      fetchIpData();
+      renderCoordinatesOnMap(currentCoords.lat, currentCoords.lng, currentAccuracy);
+      recalculateBanks(currentCoords.lat, currentCoords.lng);
+      autoSelectBrowserTab();
+    });
+  </script>
+</body>
+</html>

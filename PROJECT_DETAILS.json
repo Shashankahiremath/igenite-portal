@@ -1,0 +1,4336 @@
+{
+  "project": {
+    "name": "Shrie - National Schemes, Scholarships & Nearest Bank Loans Discovery Portal",
+    "version": "0.0.0",
+    "lastUpdated": "Sunday, 6 December 2026 at 4:37:22 pm IST",
+    "framework": "React 19 + Vite 8",
+    "totalSourceFiles": 36,
+    "totalSourceLines": 32241
+  },
+  "metrics": {
+    "totalSchemesCount": 82,
+    "totalBanksCount": 11,
+    "totalBranchesCount": 37,
+    "totalCategoriesCount": 9,
+    "totalBeneficiaryPersonas": 8,
+    "totalCurrencyLanguages": 23,
+    "totalDistrictPresets": 77,
+    "totalStatesCount": 19,
+    "totalBankCategories": 5
+  },
+  "schemes": [
+    {
+      "id": "post-matric-sc-st-obc",
+      "name": "Post Matric Scholarship for SC/ST/OBC Students",
+      "hindiName": "अनुसूचित जाति/जनजाति/अन्य पिछड़ा वर्ग हेतु पोस्ट-मैट्रिक छात्रवृत्ति",
+      "category": "scholarships",
+      "ministry": "Ministry of Social Justice and Empowerment / Tribal Affairs",
+      "level": "Centrally Sponsored",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "Up to ₹13,500/year + Full Tuition Reimbursement",
+      "deadline": "31 October 2026",
+      "portalName": "National Scholarship Portal (NSP)",
+      "officialUrl": "https://scholarships.gov.in",
+      "eligibilityCriteria": [
+        "Must belong to SC, ST, OBC, or EBC category.",
+        "Must have passed Class 10 (Matriculation) from a recognized Board.",
+        "Enrolled in recognized Post-Secondary course (Diploma, Degree, Masters, Professional).",
+        "Annual family income must not exceed ₹2,50,000 from all sources.",
+        "Must have a valid Aadhaar number and bank account seeded with Aadhaar (NPCI mapped)."
+      ],
+      "academicCutoff": {
+        "minMarks": 35,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "diploma",
+          "graduate",
+          "postgraduate"
+        ],
+        "minEduLabel": "Class 10 Pass (Matriculation)",
+        "allowedGenders": [
+          "all"
+        ],
+        "minAge": 14,
+        "maxAge": 35
+      }
+    },
+    {
+      "id": "pm-yasasvi-scholarship",
+      "name": "PM-YASASVI Scholarship Scheme",
+      "hindiName": "पीएम-यशस्वी छात्रवृत्ति योजना",
+      "category": "scholarships",
+      "ministry": "Ministry of Social Justice and Empowerment",
+      "level": "Central Sector Scheme",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹75,000/yr (Class 9-10) & ₹1,25,000/yr (Class 11-12)",
+      "deadline": "15 November 2026",
+      "portalName": "National Scholarship Portal & NTA",
+      "officialUrl": "https://scholarships.gov.in",
+      "eligibilityCriteria": [
+        "Belongs to Other Backward Classes (OBC), Economically Backward Classes (EBC), or De-notified, Nomadic Tribes (DNT).",
+        "Studying in Class 9 or Class 11 in recognized Top-Class Schools empanelled by MoSJE.",
+        "Annual parental income from all sources must not exceed ₹2,50,000 per annum.",
+        "Must have scored at least 60% marks in previous standard."
+      ],
+      "academicCutoff": {
+        "minMarks": 60,
+        "minRank": 1,
+        "maxRank": 3,
+        "acceptedLevels": [
+          "class_8",
+          "class_10",
+          "class_12"
+        ],
+        "minEduLabel": "Class 8 or 10 Pass (Min 60%)",
+        "allowedGenders": [
+          "all"
+        ],
+        "minAge": 13,
+        "maxAge": 22
+      }
+    },
+    {
+      "id": "pragati-scholarship-girls",
+      "name": "AICTE Pragati Scholarship for Girl Students",
+      "hindiName": "एआईसीटीई प्रगति छात्रवृत्ति (बालिकाओं हेतु)",
+      "category": "scholarships",
+      "ministry": "Ministry of Education / AICTE",
+      "level": "Central Sector Scheme",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹50,000 per year for entire course duration",
+      "deadline": "31 December 2026",
+      "portalName": "National Scholarship Portal",
+      "officialUrl": "https://scholarships.gov.in",
+      "eligibilityCriteria": [
+        "Must be a female student admitted to 1st year Degree or Diploma in an AICTE approved college, or 2nd year through lateral entry.",
+        "Maximum two girl children per family are eligible.",
+        "Family income must not exceed ₹8,00,000 per annum.",
+        "Must be admitted through centralized admission process."
+      ],
+      "academicCutoff": {
+        "minMarks": 50,
+        "minRank": 3,
+        "maxRank": 4,
+        "acceptedLevels": [
+          "class_12",
+          "diploma",
+          "graduate"
+        ],
+        "minEduLabel": "Class 12 / Diploma (Technical Course)",
+        "allowedGenders": [
+          "female"
+        ],
+        "minAge": 16,
+        "maxAge": 30
+      }
+    },
+    {
+      "id": "pm-research-fellowship",
+      "name": "Prime Minister Research Fellowship (PMRF)",
+      "hindiName": "प्रधानमंत्री शोध अध्येता योजना (PMRF)",
+      "category": "scholarships",
+      "ministry": "Ministry of Education",
+      "level": "Central Sector Scheme",
+      "benefitType": "Direct Fellowship Stipend",
+      "maxBenefit": "₹70,000 - ₹80,000/month + ₹2,00,000/year Research Contingency",
+      "deadline": "30 November 2026",
+      "portalName": "PMRF Official Portal",
+      "officialUrl": "https://pmrf.in",
+      "eligibilityCriteria": [
+        "Completed or in final year of B.Tech/Integrated M.Tech/M.Sc with minimum 8.0 CGPA / CPI from top tier institutes.",
+        "Or qualified GATE with minimum score in relevant engineering/science discipline.",
+        "Admitted or shortlisted into Ph.D. program in PMRF granting institutions (IITs, IISc, NITs, Central Universities)."
+      ],
+      "academicCutoff": {
+        "minMarks": 80,
+        "minRank": 4,
+        "maxRank": 6,
+        "acceptedLevels": [
+          "graduate",
+          "postgraduate",
+          "phd"
+        ],
+        "minEduLabel": "B.Tech / Masters with min 8.0 CGPA (80%)",
+        "allowedGenders": [
+          "all"
+        ],
+        "minAge": 20,
+        "maxAge": 35
+      }
+    },
+    {
+      "id": "pm-kisan-samman-nidhi",
+      "name": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+      "hindiName": "प्रधानमंत्री किसान सम्मान निधि योजना",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "level": "Central Sector Scheme",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹6,000 per year in 3 equal installments of ₹2,000",
+      "deadline": "Continuous (Next Installment Dec 2026)",
+      "portalName": "PM-Kisan Official Portal",
+      "officialUrl": "https://pmkisan.gov.in",
+      "eligibilityCriteria": [
+        "Small and marginal farmer families having cultivable landholding in their name.",
+        "Land records (Khasra/Khatauni/7-12) must be in the applicant’s name.",
+        "Must have Aadhaar number linked and active e-KYC completed.",
+        "Bank account must be NPCI Aadhaar seeded.",
+        "Exclusions: Institutional landholders, serving/retired government officers, income tax payers, doctors, engineers, lawyers, constitutional post holders."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-fasal-bima-yojana",
+      "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      "hindiName": "प्रधानमंत्री फसल बीमा योजना",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "level": "Centrally Sponsored",
+      "benefitType": "Crop Insurance & Disaster Compensation",
+      "maxBenefit": "Full Claim against Non-Preventable Natural Calamities",
+      "deadline": "31 December 2026 (Rabi)",
+      "portalName": "PMFBY National Portal",
+      "officialUrl": "https://pmfby.gov.in",
+      "eligibilityCriteria": [
+        "All farmers including sharecroppers and tenant farmers growing notified crops in notified areas.",
+        "Both loanee farmers (with KCC loans) and non-loanee farmers are eligible.",
+        "Must enroll before the cut-off date of sowing season."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "kisan-credit-card",
+      "name": "Kisan Credit Card (KCC) Scheme",
+      "hindiName": "किसान क्रेडिट कार्ड योजना",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture / RBI / NABARD",
+      "level": "Central Scheme",
+      "benefitType": "Concessional Agricultural Credit",
+      "maxBenefit": "Up to ₹3,00,000 Loan at effective 4% interest rate",
+      "deadline": "Always Open",
+      "portalName": "JanSamarth Portal & Banks",
+      "officialUrl": "https://jansamarth.in",
+      "eligibilityCriteria": [
+        "Individual farmers, joint borrowers, tenant farmers, oral lessees, and sharecroppers.",
+        "Self Help Groups (SHGs) or Joint Liability Groups (JLGs) of farmers.",
+        "Animal husbandry, dairy, poultry, and fish farmers are also covered.",
+        "Age between 18 and 75 years."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "ayushman-bharat-pmjay",
+      "name": "Ayushman Bharat - PM-JAY",
+      "hindiName": "आयुष्मान भारत - प्रधानमंत्री जन आरोग्य योजना",
+      "category": "health",
+      "ministry": "Ministry of Health and Family Welfare / NHA",
+      "level": "Centrally Sponsored",
+      "benefitType": "Cashless Health Insurance Cover",
+      "maxBenefit": "₹5,00,000 Cashless Hospitalization per family per year",
+      "deadline": "Year-round Open",
+      "portalName": "Beneficiary NHA Portal",
+      "officialUrl": "https://beneficiary.nha.gov.in",
+      "eligibilityCriteria": [
+        "Families identified in SECC 2011 database or NFSA Ration Card list.",
+        "Universal Coverage for ALL Senior Citizens aged 70 years and above (Ayushman Vay Vandana Card) regardless of income.",
+        "No restriction on family size, age, or gender.",
+        "No premium required from beneficiary."
+      ],
+      "academicCutoff": {
+        "minMarks": 0,
+        "minRank": 0,
+        "maxRank": 10,
+        "acceptedLevels": [
+          "all"
+        ],
+        "minEduLabel": "Any / No Education Barrier",
+        "allowedGenders": [
+          "all"
+        ],
+        "minAge": 0,
+        "maxAge": 120
+      }
+    },
+    {
+      "id": "pm-matru-vandana-yojana",
+      "name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+      "hindiName": "प्रधानमंत्री मातृ वंदना योजना",
+      "category": "women_child",
+      "ministry": "Ministry of Women and Child Development",
+      "level": "Centrally Sponsored",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹5,000 (First Child) & ₹6,000 (Second Girl Child)",
+      "deadline": "Within 270 days of pregnancy / childbirth",
+      "portalName": "PMMVY Official Portal",
+      "officialUrl": "https://pmmvy.wcd.gov.in",
+      "eligibilityCriteria": [
+        "Pregnant Women and Lactating Mothers (PW&LM) who are not regular employees of Central/State Government or PSUs.",
+        "For First Child: ₹5,000 in two installments (on ANC registration & child birth + vaccination).",
+        "For Second Child: ₹6,000 lump sum if the newborn child is a girl.",
+        "Belongs to economically weaker section, BPL, MGNREGA job card holder, or income < ₹8 Lakh."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-mudra-yojana",
+      "name": "Pradhan Mantri MUDRA Yojana (PMMY)",
+      "hindiName": "प्रधानमंत्री मुद्रा योजना",
+      "category": "business",
+      "ministry": "Ministry of Finance / DFS",
+      "level": "Central Scheme",
+      "benefitType": "Collateral-Free Business Loan",
+      "maxBenefit": "Collateral-free loans up to ₹20,00,000 (Tarun Plus)",
+      "deadline": "Always Open",
+      "portalName": "UdyamiMitra & JanSamarth Portal",
+      "officialUrl": "https://www.mudra.org.in",
+      "eligibilityCriteria": [
+        "Any Indian citizen having a business plan for non-farm income generating activity (trading, manufacturing, services, allied agriculture).",
+        "No collateral security or third-party guarantee required.",
+        "Borrower should not be a defaulter to any financial institution."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-vishwakarma-yojana",
+      "name": "PM Vishwakarma Yojana",
+      "hindiName": "पीएम विश्वकर्मा योजना",
+      "category": "business",
+      "ministry": "Ministry of Micro, Small and Medium Enterprises",
+      "level": "Central Sector Scheme",
+      "benefitType": "Free Toolkit + Concessional 5% Loan + Stipend",
+      "maxBenefit": "₹15,000 Modern Toolkit + ₹3,00,000 Loan @ 5% interest",
+      "deadline": "Year-round Open",
+      "portalName": "PM Vishwakarma Portal",
+      "officialUrl": "https://pmvishwakarma.gov.in",
+      "eligibilityCriteria": [
+        "Artisan or craftsperson working with hands and tools in one of the 18 traditional trades.",
+        "Minimum age 18 years on date of registration.",
+        "Engaged in relevant trade on self-employment basis.",
+        "Registration is restricted to one member per family.",
+        "Beneficiary should not have availed loans under PMEGP or PM SVANidhi within last 5 years."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-surya-ghar-muft-bijli",
+      "name": "PM Surya Ghar: Muft Bijli Yojana",
+      "hindiName": "पीएम सूर्य घर: मुफ्त बिजली योजना",
+      "category": "housing",
+      "ministry": "Ministry of New and Renewable Energy",
+      "level": "Central Sector Scheme",
+      "benefitType": "Rooftop Solar Subsidy & Free Power",
+      "maxBenefit": "Up to ₹78,000 Direct Subsidy + 300 Units Free Electricity/mo",
+      "deadline": "Year-round Open",
+      "portalName": "National Rooftop Solar Portal",
+      "officialUrl": "https://pmsuryaghar.gov.in",
+      "eligibilityCriteria": [
+        "The applicant household must possess a residential electricity connection in their name.",
+        "Must have adequate roof space for installation of solar panels (approx 100 sq ft per 1 kW).",
+        "Must have an existing active DISCOM electricity meter.",
+        "Should not have availed central financial assistance for solar on the same roof previously."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-awas-yojana-gramin",
+      "name": "Pradhan Mantri Awas Yojana - Gramin (PMAY-G)",
+      "hindiName": "प्रधानमंत्री आवास योजना - ग्रामीण",
+      "category": "housing",
+      "ministry": "Ministry of Rural Development",
+      "level": "Centrally Sponsored",
+      "benefitType": "Direct Financial Housing Grant",
+      "maxBenefit": "₹1,20,000 (Plains) / ₹1,30,000 (Hilly) + MGNREGA wages + Toilet aid",
+      "deadline": "Continuous Registration",
+      "portalName": "PMAY-G Official Portal",
+      "officialUrl": "https://pmayg.nic.in",
+      "eligibilityCriteria": [
+        "Families residing in rural areas without a pucca house or living in zero/one/two room kutcha houses.",
+        "Selection based on SECC 2011 housing deprivation parameters and validated Awaas+ list.",
+        "Priority to SC/ST, widows, disabled persons, and primitive tribal groups."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "sukanya-samriddhi-yojana",
+      "name": "Sukanya Samriddhi Yojana (SSY)",
+      "hindiName": "सुकन्या समृद्धि योजना",
+      "category": "women_child",
+      "ministry": "Ministry of Finance / India Post",
+      "level": "Central Scheme",
+      "benefitType": "High Interest & Tax-Free Savings",
+      "maxBenefit": "8.2% Guaranteed Sovereign Interest + 100% Tax Free (EEE)",
+      "deadline": "Anytime before girl turns 10",
+      "portalName": "India Post & Participating Banks",
+      "officialUrl": "https://www.indiapost.gov.in",
+      "eligibilityCriteria": [
+        "Girl child must be an Indian resident.",
+        "Age of girl child must be 10 years or younger at the time of opening the account.",
+        "Only one account per girl child, and maximum two accounts per family (three in case of twin/triplet girls)."
+      ],
+      "academicCutoff": {
+        "minMarks": 0,
+        "minRank": 0,
+        "maxRank": 10,
+        "acceptedLevels": [
+          "all"
+        ],
+        "minEduLabel": "Girl Child Account",
+        "allowedGenders": [
+          "female"
+        ],
+        "minAge": 0,
+        "maxAge": 10
+      }
+    },
+    {
+      "id": "lakhpati-didi-scheme",
+      "name": "Lakhpati Didi Initiative",
+      "hindiName": "लखपति दीदी योजना",
+      "category": "women_child",
+      "ministry": "Ministry of Rural Development / DAY-NRLM",
+      "level": "Central Scheme",
+      "benefitType": "Livelihood Training, Community Funds & Bank Credit",
+      "maxBenefit": "Target sustainable income > ₹1,00,000/yr per woman SHG member",
+      "deadline": "Always Open",
+      "portalName": "DAY-NRLM Official Portal",
+      "officialUrl": "https://nrlm.gov.in",
+      "eligibilityCriteria": [
+        "Must be an active member of a registered Women Self Help Group (SHG) under Deendayal Antyodaya Yojana - NRLM.",
+        "Resident of rural area.",
+        "Willing to undertake skill training in agri-processing, dairy, handloom, retail, or drone piloting."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "nsap-old-age-pension",
+      "name": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)",
+      "hindiName": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना",
+      "category": "social_security",
+      "ministry": "Ministry of Rural Development",
+      "level": "Centrally Sponsored",
+      "benefitType": "Monthly Direct Pension",
+      "maxBenefit": "Monthly Pension up to ₹1,000 - ₹3,000 (Central + State Top-up)",
+      "deadline": "Always Open",
+      "portalName": "NSAP National Portal & State Social Welfare",
+      "officialUrl": "https://nsap.nic.in",
+      "eligibilityCriteria": [
+        "Age must be 60 years or above.",
+        "Applicant must belong to a household living Below Poverty Line (BPL) as per central/state norms.",
+        "Must have valid age proof and Aadhaar-seeded bank or postal account."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "saksham-scholarship-divyangjan",
+      "name": "AICTE Saksham Scholarship for Divyangjan Students",
+      "hindiName": "एआईसीटीई सक्षम छात्रवृत्ति (दिव्यांगजन छात्रों हेतु)",
+      "category": "scholarships",
+      "ministry": "Ministry of Education / AICTE",
+      "level": "Central Sector Scheme",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹50,000 per year for technical degree/diploma",
+      "deadline": "31 December 2026",
+      "portalName": "National Scholarship Portal",
+      "officialUrl": "https://scholarships.gov.in",
+      "eligibilityCriteria": [
+        "Specially-abled student having disability of not less than 40% (holding valid UDID card or disability certificate).",
+        "Admitted to 1st year Degree/Diploma course in an AICTE approved institution (or 2nd year through lateral entry).",
+        "Family income must not exceed ₹8,00,000 per annum from all sources."
+      ],
+      "academicCutoff": {
+        "minMarks": 40,
+        "minRank": 3,
+        "maxRank": 4,
+        "acceptedLevels": [
+          "class_12",
+          "diploma",
+          "graduate"
+        ],
+        "minEduLabel": "Class 12 / Diploma (Technical Course)",
+        "allowedGenders": [
+          "all"
+        ],
+        "minAge": 16,
+        "maxAge": 35
+      }
+    },
+    {
+      "id": "pm-ujjwala-yojana",
+      "name": "Pradhan Mantri Ujjwala Yojana 2.0 (PMUY)",
+      "hindiName": "प्रधानमंत्री उज्ज्वला योजना 2.0",
+      "category": "housing",
+      "ministry": "Ministry of Petroleum and Natural Gas",
+      "level": "Central Scheme",
+      "benefitType": "Free LPG Connection & Targeted Subsidy",
+      "maxBenefit": "Free LPG Connection + First Refill + Stove + ₹300 Subsidy/cylinder",
+      "deadline": "Always Open",
+      "portalName": "PMUY 2.0 Portal",
+      "officialUrl": "https://www.pmuy.gov.in",
+      "eligibilityCriteria": [
+        "Applicant must be an adult woman (aged 18 or above).",
+        "No other LPG connection must exist in the same household.",
+        "Belongs to SC/ST, PMAY beneficiary, Antyodaya, Forest Dwellers, Most Backward Classes, or eligible under 14-point declaration."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "national-means-cum-merit-scholarship",
+      "name": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+      "hindiName": "राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति योजना",
+      "category": "scholarships",
+      "ministry": "Ministry of Education / Department of School Education",
+      "level": "Central Sector Scheme",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹12,000 per year (₹1,000/month) from Class 9 to 12",
+      "deadline": "15 November 2026",
+      "portalName": "National Scholarship Portal",
+      "officialUrl": "https://scholarships.gov.in",
+      "eligibilityCriteria": [
+        "Studying as a regular student in Class 9 in a Government, Local Body, or Govt-aided school.",
+        "Cleared the Class 8 examination with minimum 55% marks (50% for SC/ST).",
+        "Qualified the state-conducted NMMSS written exam (Mental Ability Test + Scholastic Aptitude Test).",
+        "Parental annual income from all sources must not exceed ₹3,50,000 per annum."
+      ],
+      "academicCutoff": {
+        "minMarks": 55,
+        "minRank": 1,
+        "maxRank": 2,
+        "acceptedLevels": [
+          "class_8",
+          "class_10"
+        ],
+        "minEduLabel": "Class 8 Pass (Min 55% marks)",
+        "allowedGenders": [
+          "all"
+        ],
+        "minAge": 12,
+        "maxAge": 16
+      }
+    },
+    {
+      "id": "pm-employment-generation-programme",
+      "name": "Prime Minister’s Employment Generation Programme (PMEGP)",
+      "hindiName": "प्रधानमंत्री रोजगार सृजन कार्यक्रम (PMEGP)",
+      "category": "business",
+      "ministry": "Ministry of MSME / KVIC",
+      "level": "Central Sector Scheme",
+      "benefitType": "Margin Money Capital Subsidy (15% to 35%)",
+      "maxBenefit": "Up to ₹17.5 Lakh Subsidy on ₹50 Lakh Project",
+      "deadline": "Always Open",
+      "portalName": "PMEGP e-Portal & KVIC",
+      "officialUrl": "https://www.kviconline.gov.in/pmegpeportal",
+      "eligibilityCriteria": [
+        "Any individual above 18 years of age.",
+        "At least Class 8 pass for projects costing above ₹10 Lakh in manufacturing and ₹5 Lakh in services.",
+        "Subsidy: 25% (General Urban), 35% (Special Categories: SC, ST, OBC, Women, Ex-Servicemen, Divyang, NER in Rural areas).",
+        "Existing units or units that have already availed government subsidy are not eligible."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "central-sector-scholarship-csss",
+      "name": "Central Sector Scheme of Scholarships for College & University Students (CSSS)",
+      "hindiName": "महाविद्यालय एवं विश्वविद्यालय के विद्यार्थियों हेतु केंद्रीय क्षेत्र छात्रवृत्ति योजना",
+      "category": "scholarships",
+      "ministry": "Ministry of Education / Department of Higher Education",
+      "level": "Central Sector Scheme",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹12,000/yr (Graduation) & ₹20,000/yr (Post-Graduation)",
+      "deadline": "31 October 2026",
+      "portalName": "National Scholarship Portal",
+      "officialUrl": "https://scholarships.gov.in",
+      "eligibilityCriteria": [
+        "Above 80th percentile of successful candidates in the relevant stream from a recognized Class 12 Board.",
+        "Pursuing regular full-time degree course in recognized College/University.",
+        "Gross family income must not exceed ₹4,50,000 per annum.",
+        "Not receiving any other Central or State government scholarship."
+      ],
+      "academicCutoff": {
+        "minMarks": 80,
+        "minRank": 3,
+        "maxRank": 4,
+        "acceptedLevels": [
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Class 12 Pass (Above 80th percentile / 80%)",
+        "allowedGenders": [
+          "all"
+        ],
+        "minAge": 17,
+        "maxAge": 25
+      }
+    },
+    {
+      "id": "swami-vivekananda-svmcm-bengal",
+      "name": "Swami Vivekananda Merit-cum-Means Scholarship (SVMCM)",
+      "hindiName": "स्वामी विवेकानंद मेरिट-कम-मीन्स छात्रवृत्ति (पश्चिम बंगाल)",
+      "category": "scholarships",
+      "ministry": "Higher Education Department, Government of West Bengal",
+      "level": "State Scheme (West Bengal)",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "Up to ₹60,000 per year (₹1,000 to ₹5,000/month)",
+      "deadline": "30 November 2026",
+      "portalName": "SVMCM West Bengal Portal",
+      "officialUrl": "https://svmcm.wbhed.gov.in",
+      "eligibilityCriteria": [
+        "Must be a permanent resident of West Bengal.",
+        "Passed Class 10 (Madhyamik) or Class 12 (WBCHSE/CBSE/ICSE) with at least 60% aggregate marks.",
+        "Annual family income must not exceed ₹2,50,000.",
+        "Enrolled in recognized institution in West Bengal."
+      ],
+      "academicCutoff": {
+        "minMarks": 60,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate",
+          "postgraduate"
+        ],
+        "minEduLabel": "Class 10 or 12 Pass (Min 60% aggregate)",
+        "allowedGenders": [
+          "all"
+        ],
+        "minAge": 15,
+        "maxAge": 30
+      }
+    },
+    {
+      "id": "inspire-scholarship-she",
+      "name": "INSPIRE Scholarship for Higher Education (SHE)",
+      "hindiName": "इंस्पायर उच्च शिक्षा छात्रवृत्ति योजना (SHE)",
+      "category": "scholarships",
+      "ministry": "Department of Science and Technology (DST)",
+      "level": "Central Sector Scheme",
+      "benefitType": "Direct Fellowship & Mentorship Grant",
+      "maxBenefit": "₹80,000 per year (₹5,000/month + ₹20,000 research project)",
+      "deadline": "31 December 2026",
+      "portalName": "INSPIRE DST Portal",
+      "officialUrl": "https://online-inspire.gov.in",
+      "eligibilityCriteria": [
+        "Must have passed Class 12 in the current academic year within the top 1% aggregate marks cutoff (typically 85%+ depending on Board).",
+        "Or ranked within top 10,000 in JEE Advanced or NEET examination.",
+        "Enrolled in regular full-time B.Sc, B.S., or 5-year Integrated M.Sc program in Physics, Chemistry, Mathematics, Biology, Statistics, Geology, or Natural Sciences.",
+        "Age between 17 and 22 years."
+      ],
+      "academicCutoff": {
+        "minMarks": 85,
+        "minRank": 3,
+        "maxRank": 4,
+        "acceptedLevels": [
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Class 12 Pass (Top 1% or 85%+ in Science)",
+        "allowedGenders": [
+          "all"
+        ],
+        "minAge": 17,
+        "maxAge": 22
+      }
+    },
+    {
+      "id": "begum-hazrat-mahal-scholarship",
+      "name": "Begum Hazrat Mahal National Scholarship",
+      "hindiName": "बेगम हज़रत महल राष्ट्रीय छात्रवृत्ति",
+      "category": "scholarships",
+      "ministry": "Ministry of Minority Affairs",
+      "level": "Central Sector Scheme",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹12,000 per year (Class 9-12)",
+      "deadline": "15 November 2026",
+      "portalName": "National Scholarship Portal",
+      "officialUrl": "https://scholarships.gov.in",
+      "eligibilityCriteria": [
+        "Only girl students belonging to notified national minority communities.",
+        "Studying in Class 9, 10, 11, or 12.",
+        "Must have secured at least 50% marks or equivalent grade in the previous standard.",
+        "Annual family income from all sources must not exceed ₹2,00,000."
+      ],
+      "academicCutoff": {
+        "minMarks": 50,
+        "minRank": 2,
+        "maxRank": 3,
+        "acceptedLevels": [
+          "class_10",
+          "class_12"
+        ],
+        "minEduLabel": "Class 9 to 12 (Min 50% marks in previous exam)",
+        "allowedGenders": [
+          "female"
+        ],
+        "minAge": 13,
+        "maxAge": 20
+      }
+    },
+    {
+      "id": "ishan-uday-ner-scholarship",
+      "name": "Ishan Uday Special Scholarship for North East Region",
+      "hindiName": "ईशान उदय विशेष छात्रवृत्ति योजना (पूर्वोत्तर क्षेत्र)",
+      "category": "scholarships",
+      "ministry": "Ministry of Education / UGC",
+      "level": "Central Sector Scheme",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹7,800/month (Technical) & ₹5,400/month (General Degree)",
+      "deadline": "31 October 2026",
+      "portalName": "National Scholarship Portal",
+      "officialUrl": "https://scholarships.gov.in",
+      "eligibilityCriteria": [
+        "Must have permanent domicile of any North Eastern State.",
+        "Passed Class 12 from a recognized Board situated in NER or recognized Central Board.",
+        "Secured admission in 1st year of general degree, technical, or professional course in recognized College/University.",
+        "Annual parental income from all sources must not exceed ₹4,50,000."
+      ],
+      "academicCutoff": {
+        "minMarks": 50,
+        "minRank": 3,
+        "maxRank": 4,
+        "acceptedLevels": [
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Class 12 Pass (Enrolled in UG Degree in NER)",
+        "allowedGenders": [
+          "all"
+        ],
+        "minAge": 17,
+        "maxAge": 25
+      }
+    },
+    {
+      "id": "aicte-swanath-scholarship",
+      "name": "AICTE Swanath Scholarship Scheme",
+      "hindiName": "एआईसीटीई स्वनाथ छात्रवृत्ति योजना (सत्र समाप्त)",
+      "category": "scholarships",
+      "ministry": "Ministry of Education / AICTE",
+      "level": "Central Sector Scheme",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹50,000 per annum (Tuition & Living Support)",
+      "deadline": "31 August 2026",
+      "portalName": "National Scholarship Portal",
+      "officialUrl": "https://scholarships.gov.in",
+      "eligibilityCriteria": [
+        "Orphan student, or ward of parents who died of COVID-19, or ward of martyred Armed Forces/CAPFs.",
+        "Studying in AICTE approved institution in Degree or Diploma course.",
+        "Annual family income must not exceed ₹8,00,000 per annum.",
+        "Valid Aadhaar linked bank account."
+      ],
+      "academicCutoff": {
+        "minMarks": 40,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 40% marks in previous standard"
+      }
+    },
+    {
+      "id": "pre-matric-minority-scholarship",
+      "name": "Pre-Matric Scholarship Scheme for Minorities (Previous Cycle)",
+      "hindiName": "अल्पसंख्यक वर्ग हेतु प्री-मैट्रिक छात्रवृत्ति (सत्र समाप्त)",
+      "category": "scholarships",
+      "ministry": "Ministry of Minority Affairs",
+      "level": "Centrally Sponsored",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "Up to ₹10,700/year (Tuition + Maintenance)",
+      "deadline": "15 September 2026",
+      "portalName": "National Scholarship Portal",
+      "officialUrl": "https://scholarships.gov.in",
+      "eligibilityCriteria": [
+        "Belong to notified minority community (Muslim, Christian, Sikh, Buddhist, Jain, Parsi).",
+        "Studying in Class 9 or 10 in recognized Government or private school.",
+        "Scored at least 50% marks in previous final exam.",
+        "Annual parental income not exceeding ₹1,00,000."
+      ],
+      "academicCutoff": {
+        "minMarks": 50,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 50% marks in previous standard"
+      }
+    },
+    {
+      "id": "national-overseas-scholarship-sc",
+      "name": "National Overseas Scholarship for SC/ST Candidates (Cycle 1)",
+      "hindiName": "अनुसूचित जाति हेतु राष्ट्रीय समुद्रपारीय छात्रवृत्ति (प्रथम चक्र समाप्त)",
+      "category": "scholarships",
+      "ministry": "Ministry of Social Justice and Empowerment",
+      "level": "Central Sector Scheme",
+      "benefitType": "Full Overseas Study Grant",
+      "maxBenefit": "Full Tuition + $15,400 / £9,900 Annual Allowance",
+      "deadline": "31 July 2026",
+      "portalName": "NOS Portal (nosmsje.gov.in)",
+      "officialUrl": "https://nosmsje.gov.in",
+      "eligibilityCriteria": [
+        "Belong to SC, De-notified Nomadic Tribes (DNT), or traditional artisan families.",
+        "Secured unconditional admission offer from Top 500 QS World Ranked foreign university.",
+        "Minimum 60% marks in qualifying Bachelor / Master degree.",
+        "Total family income not exceeding ₹8,00,000 per annum."
+      ],
+      "academicCutoff": {
+        "minMarks": 60,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 60% marks in previous standard"
+      }
+    },
+    {
+      "id": "pm-scholarship-capf-ar",
+      "name": "Prime Minister’s Scholarship Scheme for CAPFs & Assam Rifles (WARB)",
+      "hindiName": "केंद्रीय सशस्त्र पुलिस बल हेतु प्रधानमंत्री छात्रवृत्ति (सत्र समाप्त)",
+      "category": "scholarships",
+      "ministry": "Ministry of Home Affairs / WARB",
+      "level": "Central Sector Scheme",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹36,000/year (Girls) & ₹30,000/year (Boys)",
+      "deadline": "15 August 2026",
+      "portalName": "National Scholarship Portal",
+      "officialUrl": "https://scholarships.gov.in",
+      "eligibilityCriteria": [
+        "Dependent wards and widows of deceased or disabled CAPFs / Assam Rifles personnel.",
+        "Scored minimum 60% marks in Class 12 / Diploma / Graduation.",
+        "Pursuing recognized technical / professional degree (Engineering, MBBS, Dental, Nursing, etc.)."
+      ],
+      "academicCutoff": {
+        "minMarks": 60,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 60% marks in previous standard"
+      }
+    },
+    {
+      "id": "subhadra-yojana-phase1",
+      "name": "Subhadra Yojana - Phase 1 Direct Financial Aid",
+      "hindiName": "सुभद्रा योजना - प्रथम चरण प्रत्यक्ष सहायता (सत्र समाप्त)",
+      "category": "women_child",
+      "ministry": "Women & Child Development Department",
+      "level": "State Specific (Odisha)",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹10,000 per year (₹50,000 over 5 years)",
+      "deadline": "15 September 2026",
+      "portalName": "Subhadra Portal (subhadra.odisha.gov.in)",
+      "officialUrl": "https://subhadra.odisha.gov.in",
+      "eligibilityCriteria": [
+        "Resident of Odisha aged 21 to 60 years.",
+        "Belong to NFSA / SFSS ration card holding family.",
+        "Family income not exceeding ₹2,50,000 per annum.",
+        "Bank account must be Aadhaar enabled & NPCI DBT linked."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "maulana-azad-fellowship",
+      "name": "Maulana Azad National Fellowship (MANF - Archived Session)",
+      "hindiName": "मौलाना आज़ाद राष्ट्रीय अध्येतावृत्ति (अभिलेखागार सत्र)",
+      "category": "scholarships",
+      "ministry": "Ministry of Minority Affairs / UGC",
+      "level": "Central Sector Scheme",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹31,000/month JRF + Contingency Grant",
+      "deadline": "30 June 2026",
+      "portalName": "UGC Fellowship Portal",
+      "officialUrl": "https://ugc.ac.in",
+      "eligibilityCriteria": [
+        "Minority community research scholar admitted to regular M.Phil / Ph.D.",
+        "Cleared UGC-NET or CSIR-NET examination.",
+        "Total annual family income less than ₹6,00,000."
+      ],
+      "academicCutoff": {
+        "minMarks": 40,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 40% marks in previous standard"
+      }
+    },
+    {
+      "id": "moma-merit-cum-means",
+      "name": "Merit-cum-Means Scholarship for Professional and Technical Courses (CS)",
+      "hindiName": "व्यावसायिक एवं तकनीकी पाठ्यक्रमों हेतु मेरिट-कम-मीन्स छात्रवृत्ति",
+      "category": "scholarships",
+      "ministry": "Ministry of Minority Affairs",
+      "level": "Central Sector Scheme",
+      "benefitType": "Direct Benefit Transfer (DBT) + Full Tuition Reimbursement",
+      "maxBenefit": "Up to ₹20,000/yr (or 100% full course fee in 85+ listed institutes like IIT/NIT) + ₹1,000/mo maintenance",
+      "deadline": "31 October 2026",
+      "portalName": "National Scholarship Portal (NSP)",
+      "officialUrl": "https://scholarships.gov.in",
+      "eligibilityCriteria": [
+        "Must belong to one of the six nationally notified religious-minority communities: Muslim, Christian, Sikh, Buddhist, Jain, or Parsi/Zoroastrian.",
+        "Secured admission in recognized undergraduate or postgraduate professional/technical course (e.g., Engineering/B.Tech, MBBS, B.Arch, MCA, MBA).",
+        "Secured at least 50% marks or equivalent grade in previous qualifying examination.",
+        "Annual family income from all sources must not exceed ₹2,50,000."
+      ],
+      "academicCutoff": {
+        "minMarks": 50,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 50% marks in previous standard"
+      }
+    },
+    {
+      "id": "moma-post-matric-minorities",
+      "name": "Post-Matric Scholarship Scheme for Minorities",
+      "hindiName": "अल्पसंख्यक वर्ग हेतु पोस्ट-मैट्रिक छात्रवृत्ति योजना",
+      "category": "scholarships",
+      "ministry": "Ministry of Minority Affairs",
+      "level": "Centrally Sponsored",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "Admission & Tuition Fee (up to ₹10,000/yr) + Up to ₹1,200/month Maintenance Allowance",
+      "deadline": "31 October 2026",
+      "portalName": "National Scholarship Portal (NSP)",
+      "officialUrl": "https://scholarships.gov.in",
+      "eligibilityCriteria": [
+        "Belong to notified religious minority (Muslim, Christian, Sikh, Buddhist, Jain, Parsi).",
+        "Studying in Class 11, 12, ITI, Polytechnic Diploma, General Degree, or Master course.",
+        "Scored minimum 50% marks in previous final examination.",
+        "Annual parental income from all sources must not exceed ₹2,00,000."
+      ],
+      "academicCutoff": {
+        "minMarks": 50,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 50% marks in previous standard"
+      }
+    },
+    {
+      "id": "pm-vikas-scheme",
+      "name": "PM VIKAS (Pradhan Mantri Virasat Ka Samvardhan)",
+      "hindiName": "प्रधानमंत्री विरासत का संवर्धन (पीएम विकास)",
+      "category": "business",
+      "ministry": "Ministry of Minority Affairs",
+      "level": "Central Sector Scheme",
+      "benefitType": "Skill Grant + Monthly Stipend + Credit Linkage",
+      "maxBenefit": "Free NSQF Certified Skill Training + ₹1,500/month Stipend + MUDRA / KMDC Credit Linkage",
+      "deadline": "Always Open",
+      "portalName": "Skill India Digital & MoMA",
+      "officialUrl": "https://minorityaffairs.gov.in",
+      "eligibilityCriteria": [
+        "Belong to one of the six nationally notified minority communities (Muslim, Christian, Sikh, Buddhist, Jain, Parsi).",
+        "Age between 18 and 45 years.",
+        "Artisan, craftsperson, school dropout, or unemployed youth aiming for vocational self-reliance."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "karnataka-ssp-post-matric",
+      "name": "Karnataka SSP Post-Matric Scholarship (SC/ST/OBC/Minorities)",
+      "hindiName": "कर्नाटक राज्य छात्रवृत्ति पोर्टल (एसएसपी) पोस्ट-मैट्रिक छात्रवृत्ति",
+      "category": "scholarships",
+      "ministry": "Social Welfare, BCWD & Directorate of Minorities, Karnataka",
+      "level": "State Specific (Karnataka)",
+      "benefitType": "Direct Benefit Transfer (DBT) & Fee Waiver",
+      "maxBenefit": "100% Tuition Fee Concession + Maintenance Allowance (₹1,500 - ₹3,500/month)",
+      "deadline": "30 November 2026",
+      "portalName": "Karnataka State Scholarship Portal (SSP)",
+      "officialUrl": "https://ssp.postmatric.karnataka.gov.in",
+      "eligibilityCriteria": [
+        "Permanent resident of Karnataka state with valid domicile.",
+        "Belong to SC, ST, Category-1, 2A, 2B (Muslims), 3A, 3B, or Religious Minority.",
+        "Admitted in recognized post-matric course (PUC, B.Tech, MBBS, B.Com, B.Sc, M.Tech, etc.).",
+        "Annual family income <= ₹2.5 Lakh (SC/ST/Cat-1/Minorities) or <= ₹1.0 Lakh (2A/3A/3B)."
+      ],
+      "academicCutoff": {
+        "minMarks": 40,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 40% marks in previous standard"
+      }
+    },
+    {
+      "id": "karnataka-vidyasiri-epass",
+      "name": "Vidyasiri - Food & Accommodation Scheme (Karnataka ePASS)",
+      "hindiName": "विद्यासिरी - भोजन एवं आवास योजना (कर्नाटक)",
+      "category": "scholarships",
+      "ministry": "Backward Classes Welfare Department, Government of Karnataka",
+      "level": "State Specific (Karnataka)",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹1,500/month for 10 months (₹15,000/year living grant)",
+      "deadline": "15 November 2026",
+      "portalName": "Karnataka SSP & ePASS",
+      "officialUrl": "https://ssp.postmatric.karnataka.gov.in",
+      "eligibilityCriteria": [
+        "Karnataka domicile student studying in recognized post-matric course.",
+        "Student native place must be at least 5 km away from the college location.",
+        "Must NOT be admitted in any government, university, or grant-in-aid hostel.",
+        "Family income limit: ₹2.5 Lakh for SC/ST/Cat-1/Minorities, ₹1.0 Lakh for 2A/2B/3A/3B."
+      ],
+      "academicCutoff": {
+        "minMarks": 40,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 40% marks in previous standard"
+      }
+    },
+    {
+      "id": "karnataka-arivu-education-loan",
+      "name": "Arivu Education Loan Scheme (KMDC Karnataka)",
+      "hindiName": "अरिवु रियायती शिक्षा ऋण योजना (केएमडीसी कर्नाटक)",
+      "category": "scholarships",
+      "ministry": "Directorate of Minorities / KMDC, Karnataka",
+      "level": "State Specific (Karnataka)",
+      "benefitType": "Subsidized Low-Interest Education Loan",
+      "maxBenefit": "₹1,00,000 to ₹3,00,000/year (Up to ₹12 Lakhs total) at only 2% nominal interest",
+      "deadline": "31 October 2026",
+      "portalName": "KMDC Portal & KEA",
+      "officialUrl": "https://kmdc.karnataka.gov.in",
+      "eligibilityCriteria": [
+        "Permanent resident of Karnataka belonging to notified religious minority (Muslim, Christian, Jain, Buddhist, Sikh, Parsi).",
+        "Secured seat through KEA CET / NEET in Engineering, Medical, Dental, Architecture, or Ayush.",
+        "Annual family income not exceeding ₹3,50,000.",
+        "Loan repayable after 1 year of course completion with nominal 2% service charge."
+      ],
+      "academicCutoff": {
+        "minMarks": 40,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 40% marks in previous standard"
+      }
+    },
+    {
+      "id": "karnataka-minorities-overseas-scholarship",
+      "name": "Karnataka Directorate of Minorities Overseas Education Fellowship",
+      "hindiName": "कर्नाटक अल्पसंख्यक समुद्रपारीय उच्च शिक्षा छात्रवृत्ति",
+      "category": "scholarships",
+      "ministry": "Directorate of Minorities, Government of Karnataka",
+      "level": "State Specific (Karnataka)",
+      "benefitType": "Direct Foreign Grant",
+      "maxBenefit": "₹20,00,000 (₹20 Lakhs over 2 years @ ₹10 Lakh/yr) 100% Grant",
+      "deadline": "15 November 2026",
+      "portalName": "Directorate of Minorities Karnataka (dom.karnataka.gov.in)",
+      "officialUrl": "https://dom.karnataka.gov.in",
+      "eligibilityCriteria": [
+        "Karnataka domicile student belonging to Muslim, Christian, Jain, Buddhist, Sikh, or Parsi community.",
+        "Unconditional admission in recognized Top World Ranked foreign university.",
+        "Minimum 60% marks in qualifying Bachelor degree.",
+        "Total parental income from all sources must not exceed ₹8,00,000 per annum."
+      ],
+      "academicCutoff": {
+        "minMarks": 60,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 60% marks in previous standard"
+      }
+    },
+    {
+      "id": "karnataka-free-coaching-upsc-gate",
+      "name": "Karnataka Free Residential Coaching & Stipend Scheme",
+      "hindiName": "कर्नाटक निःशुल्क आवासीय कोचिंग एवं वजीफा योजना",
+      "category": "scholarships",
+      "ministry": "Directorate of Minorities & Social Welfare, Karnataka",
+      "level": "State Specific (Karnataka)",
+      "benefitType": "100% Free Coaching + Monthly Stipend",
+      "maxBenefit": "Free Premier Institute Coaching (UPSC/KPSC/GATE/Banking) + ₹5,000/month Stipend",
+      "deadline": "31 October 2026",
+      "portalName": "dom.karnataka.gov.in & sw.karnataka.gov.in",
+      "officialUrl": "https://dom.karnataka.gov.in",
+      "eligibilityCriteria": [
+        "Domicile of Karnataka state with Bachelor degree or in final year.",
+        "Belong to SC, ST, OBC, or Notified Religious Minority community.",
+        "Selection based on Karnataka State Level Common Entrance Test.",
+        "Family income under ₹5,00,000 per annum."
+      ],
+      "academicCutoff": {
+        "minMarks": 40,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 40% marks in previous standard"
+      }
+    },
+    {
+      "id": "pmksy-irrigation-scheme",
+      "name": "Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)",
+      "hindiName": "प्रधानमंत्री कृषि सिंचाई योजना (पीएमकेएसवाई)",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture & Farmers Welfare / Ministry of Jal Shakti",
+      "level": "Centrally Sponsored",
+      "benefitType": "Direct Capital Subsidy & Micro-Irrigation",
+      "maxBenefit": "Up to 55% subsidy for Small & Marginal Farmers (45% for others) on Drip & Sprinkler Systems",
+      "deadline": "Continuous 365 Days",
+      "portalName": "PMKSY National Portal",
+      "officialUrl": "https://pmksy.gov.in",
+      "eligibilityCriteria": [
+        "All farmers cultivating agricultural land (owner-cultivators, tenant farmers, and members of water user groups).",
+        "Subsidy up to 55% of benchmark cost for Small & Marginal Farmers (landholding <= 2 hectares).",
+        "Subsidy up to 45% of benchmark cost for Other Farmers.",
+        "Must possess verified land ownership records (Pahani / RTC / 7/12 extract)."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "soil-health-card-scheme",
+      "name": "Soil Health Card Scheme",
+      "hindiName": "मृदा स्वास्थ्य कार्ड योजना",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "level": "Central Sector Scheme",
+      "benefitType": "100% Free Soil Nutrient Testing & Advisory",
+      "maxBenefit": "Free 12-parameter soil lab testing + customized crop-wise fertilizer dosage card every 2 years",
+      "deadline": "Continuous 365 Days",
+      "portalName": "Soil Health Management Portal",
+      "officialUrl": "https://soilhealth.dac.gov.in",
+      "eligibilityCriteria": [
+        "All farmers cultivating agricultural land in India.",
+        "Soil samples are collected by agriculture extension staff or Village Level Entrepreneurs (VLEs).",
+        "Completely free of cost to the farmer."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "enam-national-agriculture-market",
+      "name": "e-NAM (National Agriculture Market)",
+      "hindiName": "राष्ट्रीय कृषि बाजार (ई-नाम)",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "level": "Central Sector Scheme",
+      "benefitType": "Digital Trading Platform & Transparent Price Discovery",
+      "maxBenefit": "Access to 1,361+ wholesale APMC mandis across 27 States/UTs with unified national trading licence",
+      "deadline": "Always Open",
+      "portalName": "National Agriculture Market Portal",
+      "officialUrl": "https://enam.gov.in",
+      "eligibilityCriteria": [
+        "All farmers, Farmer Producer Organisations (FPOs), traders, and buyers operating in notified APMC mandis.",
+        "Commodity must be brought to an e-NAM integrated mandi for automated assaying, weighing, and electronic auctioning."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-kusum-solar-scheme",
+      "name": "PM-KUSUM (Kisan Urja Suraksha evam Utthaan Mahabhiyan)",
+      "hindiName": "पीएम-कुसुम (किसान ऊर्जा सुरक्षा एवं उत्थान महाभियान)",
+      "category": "agriculture",
+      "ministry": "Ministry of New and Renewable Energy",
+      "level": "Central Sector Scheme",
+      "benefitType": "Up to 60% Solar Pump Capital Subsidy + Grid Income",
+      "maxBenefit": "60% subsidy on Standalone Solar Pumps (Component B) & Feeder Solarisation + power sale revenue",
+      "deadline": "31 December 2026",
+      "portalName": "PM-KUSUM National Portal",
+      "officialUrl": "https://pmkusum.mnre.gov.in",
+      "eligibilityCriteria": [
+        "Individual farmers, groups of farmers, FPOs, and water user associations.",
+        "Farmer contributes only 10% of total cost; Central Government provides 30% and State Government provides 30% subsidy (remaining 30% via bank loan).",
+        "Applicable for 3 HP, 5 HP, 7.5 HP, and 10 HP solar submersible/surface pumps."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "agriculture-infrastructure-fund",
+      "name": "Agriculture Infrastructure Fund (AIF)",
+      "hindiName": "कृषि अवसंरचना कोष (एआईएफ)",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "level": "Central Sector Scheme",
+      "benefitType": "3% Interest Subvention + CGTMSE Credit Guarantee",
+      "maxBenefit": "Medium-to-long term debt financing up to ₹2 Crore with 3% interest subvention for up to 7 years",
+      "deadline": "Continuous 365 Days",
+      "portalName": "Agriculture Infrastructure Fund Portal",
+      "officialUrl": "https://agriinfra.dac.gov.in",
+      "eligibilityCriteria": [
+        "Primary Agricultural Credit Societies (PACS), Marketing Cooperative Societies, FPOs, SHGs, Joint Liability Groups, and Agri-entrepreneurs.",
+        "Loans up to ₹2 Crore qualify for 3% per annum interest subvention for a maximum period of 7 years.",
+        "Credit guarantee coverage available under CGTMSE for loans up to ₹2 Crore."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "rkvy-agriculture-development",
+      "name": "Rashtriya Krishi Vikas Yojana (RKVY-RAFTAAR)",
+      "hindiName": "राष्ट्रीय कृषि विकास योजना (रफ्तार)",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "level": "Centrally Sponsored",
+      "benefitType": "Grant-in-aid & Agri-Startup Incubation",
+      "maxBenefit": "₹5 Lakhs (Idea Stage) & up to ₹25 Lakhs (Seed Stage) grant for agri-startups, plus farm mechanization subsidies",
+      "deadline": "30 November 2026",
+      "portalName": "RKVY Knowledge Network",
+      "officialUrl": "https://rkvy.nic.in",
+      "eligibilityCriteria": [
+        "Progressive farmers, youth entrepreneurs, agri-graduates, and startups in agriculture and allied domains.",
+        "Agri-entrepreneurs selected through designated Knowledge Partners (IARI, MANAGE, state agricultural universities).",
+        "Idea/Pre-seed stage: up to ₹5 Lakhs grant; Seed stage: up to ₹25 Lakhs grant (85% grant, 15% founder contribution)."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "ayushman-arogya-mandir",
+      "name": "Ayushman Bharat - Ayushman Arogya Mandirs (Health & Wellness Centres)",
+      "hindiName": "आयुष्मान भारत - आयुष्मान आरोग्य मंदिर (स्वास्थ्य एवं कल्याण केंद्र)",
+      "category": "health",
+      "ministry": "Ministry of Health and Family Welfare",
+      "level": "National Health Mission",
+      "benefitType": "100% Free Primary Healthcare, Diagnostics & Medicine",
+      "maxBenefit": "Free CPHC care, 172+ essential medicines, 63+ diagnostic tests & e-Sanjeevani tele-consultation",
+      "deadline": "Continuous 365 Days",
+      "portalName": "Ayushman Arogya Mandir Portal",
+      "officialUrl": "https://ab-hwc.nhp.gov.in",
+      "eligibilityCriteria": [
+        "Universal entitlement for every resident Indian citizen regardless of income or age.",
+        "No registration fees, consultation charges, or charges for diagnostic tests and prescribed generic medicines.",
+        "Comprehensive annual screening for all citizens aged 30+ for hypertension, diabetes, and oral/breast/cervical cancers."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-abhim-health-infrastructure",
+      "name": "PM Ayushman Bharat Health Infrastructure Mission (PM-ABHIM)",
+      "hindiName": "पीएम आयुष्मान भारत स्वास्थ्य अवसंरचना मिशन",
+      "category": "health",
+      "ministry": "Ministry of Health and Family Welfare",
+      "level": "Centrally Sponsored & Central Sector",
+      "benefitType": "Integrated Public Health Labs & Critical Care Hospital Blocks",
+      "maxBenefit": "State-of-the-art critical care hospital beds, district surveillance units, and pandemic preparedness",
+      "deadline": "Always Open",
+      "portalName": "Ministry of Health & Family Welfare",
+      "officialUrl": "https://pmabhim.mohfw.gov.in",
+      "eligibilityCriteria": [
+        "All Indian citizens needing critical care, emergency trauma support, and advanced laboratory diagnosis at government healthcare facilities.",
+        "Universal public infrastructure available to all patients without out-of-pocket commercial rates."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-janaushadhi-pariyojana",
+      "name": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP)",
+      "hindiName": "प्रधानमंत्री भारतीय जनऔषधि परियोजना",
+      "category": "health",
+      "ministry": "Ministry of Chemicals and Fertilizers",
+      "level": "Central Sector Scheme",
+      "benefitType": "50% to 90% Subsidized Generic Medicines & Surgical Items",
+      "maxBenefit": "WHO-GMP quality generic medicines at 50-90% lower prices than branded equivalents across 10,000+ Kendras",
+      "deadline": "Always Open",
+      "portalName": "Pharmaceuticals & Medical Devices Bureau of India (PMBI)",
+      "officialUrl": "https://janaushadhi.gov.in",
+      "eligibilityCriteria": [
+        "Open to all citizens across India without any income, caste, or category restriction.",
+        "Purchase requires only a valid doctor prescription for scheduled pharmaceutical drugs."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "national-health-mission-nhm",
+      "name": "National Health Mission (NHM - NRHM & NUHM)",
+      "hindiName": "राष्ट्रीय स्वास्थ्य मिशन (एनएचएम)",
+      "category": "health",
+      "ministry": "Ministry of Health and Family Welfare",
+      "level": "Centrally Sponsored",
+      "benefitType": "Free Maternal, Child & Emergency Health Services (JSSK & JSY)",
+      "maxBenefit": "100% cashless hospital deliveries, free C-sections, 108/102 free ambulance, and newborn sick-care",
+      "deadline": "Always Open",
+      "portalName": "National Health Mission Portal",
+      "officialUrl": "https://nhm.gov.in",
+      "eligibilityCriteria": [
+        "All pregnant women delivering in public health institutions (PHCs, CHCs, District Hospitals).",
+        "Sick infants up to 1 year of age receiving care at Special Newborn Care Units (SNCUs).",
+        "All citizens requiring emergency medical transport (toll-free 108 emergency / 102 maternal ambulance)."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "mission-indradhanush-immunisation",
+      "name": "Mission Indradhanush (Intensified Mission Indradhanush / U-WIN)",
+      "hindiName": "मिशन इंद्रधनुष (सघन टीकाकरण अभियान)",
+      "category": "health",
+      "ministry": "Ministry of Health and Family Welfare",
+      "level": "National Mission",
+      "benefitType": "100% Free Complete Immunisation for Children & Pregnant Women",
+      "maxBenefit": "Free vaccination against 12 life-threatening diseases with digital U-WIN vaccination certificate",
+      "deadline": "Always Open",
+      "portalName": "U-WIN Digital Immunisation Platform",
+      "officialUrl": "https://uwin.mohfw.gov.in",
+      "eligibilityCriteria": [
+        "All children from birth up to 5 years of age who have missed routine vaccine doses.",
+        "All pregnant women requiring Tetanus and adult Diphtheria (Td) immunization.",
+        "Available completely free at all government hospitals, PHCs, Sub-Centres, and Anganwadis."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-national-dialysis-programme",
+      "name": "Pradhan Mantri National Dialysis Programme (PMNDP)",
+      "hindiName": "प्रधानमंत्री राष्ट्रीय डायलिसिस कार्यक्रम",
+      "category": "health",
+      "ministry": "Ministry of Health and Family Welfare",
+      "level": "Centrally Sponsored (under NHM)",
+      "benefitType": "100% Free Haemodialysis & Peritoneal Dialysis",
+      "maxBenefit": "Complete cashless dialysis sessions at District Hospitals for all BPL renal failure patients",
+      "deadline": "Always Open",
+      "portalName": "National Dialysis Portal",
+      "officialUrl": "https://dialysis.nhp.gov.in",
+      "eligibilityCriteria": [
+        "Patients diagnosed with End Stage Renal Disease (ESRD) requiring regular renal replacement therapy.",
+        "100% free of cost for all Below Poverty Line (BPL) cardholders, NFSA ration cardholders, and Ayushman Bharat PM-JAY beneficiaries.",
+        "Available to non-BPL patients at concessional government-fixed rates."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "cgtmse-credit-guarantee",
+      "name": "Credit Guarantee Scheme for Micro & Small Enterprises (CGTMSE)",
+      "hindiName": "सूक्ष्म एवं लघु उद्यम क्रेडिट गारंटी योजना",
+      "category": "business",
+      "ministry": "Ministry of Micro, Small and Medium Enterprises",
+      "level": "Central Sector",
+      "benefitType": "Collateral-Free Credit Guarantee",
+      "maxBenefit": "100% collateral-free bank loans up to ₹5 Crore with up to 85% credit guarantee coverage",
+      "deadline": "Always Open",
+      "portalName": "CGTMSE Portal",
+      "officialUrl": "https://www.cgtmse.in",
+      "eligibilityCriteria": [
+        "New and existing Micro and Small Enterprises engaged in manufacturing or service activities.",
+        "Maximum credit facility eligible for guarantee cover is ₹500 Lakhs (₹5 Crore).",
+        "No collateral security or third-party guarantee required from the borrower."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "stand-up-india-scheme",
+      "name": "Stand-Up India Scheme",
+      "hindiName": "स्टैंड-अप इंडिया योजना",
+      "category": "business",
+      "ministry": "Ministry of Finance",
+      "level": "Central Sector Scheme",
+      "benefitType": "Bank Loans for Greenfield Enterprises",
+      "maxBenefit": "₹10 Lakhs to ₹1 Crore composite loan per bank branch for SC/ST and Women entrepreneurs",
+      "deadline": "Always Open",
+      "portalName": "Stand-Up Mitra Portal (SIDBI)",
+      "officialUrl": "https://www.standupmitra.in",
+      "eligibilityCriteria": [
+        "Applicant must belong to Scheduled Caste (SC), Scheduled Tribe (ST), or be a Woman entrepreneur.",
+        "Age must be 18 years or above.",
+        "Loan is sanctioned for greenfield enterprises (first-time venture of the beneficiary in manufacturing, services, or trading).",
+        "In non-individual enterprises, 51% shareholding and controlling stake must be held by SC/ST or Woman."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "startup-india-initiative",
+      "name": "Startup India Initiative (DPIIT Recognition)",
+      "hindiName": "स्टार्टअप इंडिया पहल (डीपीआईआईटी मान्यता)",
+      "category": "business",
+      "ministry": "Ministry of Commerce and Industry",
+      "level": "Central Sector Initiative",
+      "benefitType": "Tax Holidays, Seed Grants & Regulatory Relaxations",
+      "maxBenefit": "3-year complete income tax holiday (80-IAC), ₹50 Lakh seed fund, and 80% patent fee rebate",
+      "deadline": "Always Open",
+      "portalName": "Startup India Hub",
+      "officialUrl": "https://www.startupindia.gov.in",
+      "eligibilityCriteria": [
+        "Entity incorporated as Private Limited Company, Registered Partnership, or Limited Liability Partnership (LLP).",
+        "Incorporated within past 10 years with annual turnover not exceeding ₹100 Crore in any financial year.",
+        "Working towards innovation, development, or improvement of products/services with scalable business model."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "udyam-msme-registration",
+      "name": "Udyam MSME Registration Portal",
+      "hindiName": "उद्यम एमएसएमई पंजीकरण पोर्टल",
+      "category": "business",
+      "ministry": "Ministry of Micro, Small and Medium Enterprises",
+      "level": "Central Sector Scheme",
+      "benefitType": "Official MSME Certificate & Priority Lending Benefits",
+      "maxBenefit": "Zero cost instant registration, 1% interest exemption on overdraft, and delayed payment legal protection",
+      "deadline": "Always Open",
+      "portalName": "Udyam Registration Portal",
+      "officialUrl": "https://udyamregistration.gov.in",
+      "eligibilityCriteria": [
+        "Any individual or enterprise operating or planning a business in manufacturing or services.",
+        "Aadhaar number of proprietor, managing partner, or authorized director is mandatory.",
+        "Completely free of charge — no fees are charged by Ministry of MSME."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pmay-urban-housing",
+      "name": "Pradhan Mantri Awas Yojana – Urban (PMAY-U 2.0)",
+      "hindiName": "प्रधानमंत्री आवास योजना – शहरी 2.0",
+      "category": "housing",
+      "ministry": "Ministry of Housing and Urban Affairs",
+      "level": "Centrally Sponsored",
+      "benefitType": "Direct Capital Grant & Home Loan Interest Subsidy",
+      "maxBenefit": "₹1.5 Lakh to ₹2.67 Lakhs central assistance (or 4% interest subsidy up to ₹1.80 Lakh) for urban pucca house",
+      "deadline": "Continuous 365 Days",
+      "portalName": "PMAY-Urban National Portal",
+      "officialUrl": "https://pmay-urban.gov.in",
+      "eligibilityCriteria": [
+        "Beneficiary family must not own a pucca house in their name anywhere in India.",
+        "Economically Weaker Section (EWS): Annual family income up to ₹3,00,000.",
+        "Low Income Group (LIG): Annual family income from ₹3,00,001 to ₹6,00,000.",
+        "House title must include the female head of the family as owner or co-owner."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-svanidhi-scheme",
+      "name": "PM SVANidhi (PM Street Vendor's AtmaNirbhar Nidhi)",
+      "hindiName": "पीएम स्वनिधि (पीएम स्ट्रीट वेंडर्स आत्मनिर्भर निधि)",
+      "category": "housing",
+      "ministry": "Ministry of Housing and Urban Affairs",
+      "level": "Central Sector Scheme",
+      "benefitType": "Micro Working Capital Loan + 7% Interest Subsidy",
+      "maxBenefit": "Collateral-free working capital loan of ₹10,000 (1st tranche), ₹20,000 (2nd), and ₹50,000 (3rd) + ₹1,200/yr digital cashback",
+      "deadline": "Always Open",
+      "portalName": "PM SVANidhi Portal",
+      "officialUrl": "https://pmsvanidhi.mohua.gov.in",
+      "eligibilityCriteria": [
+        "Street vendors engaged in vending in urban areas on or before the cut-off date.",
+        "Possess Certificate of Vending / Identity Card issued by Urban Local Body (ULB) / Town Vending Committee (TVC), or Letter of Recommendation (LoR).",
+        "No collateral or third-party guarantee needed."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "amrut-urban-transformation",
+      "name": "AMRUT 2.0 (Atal Mission for Rejuvenation and Urban Transformation)",
+      "hindiName": "अमृत 2.0 (अटल नवीनीकरण और शहरी परिवर्तन मिशन)",
+      "category": "housing",
+      "ministry": "Ministry of Housing and Urban Affairs",
+      "level": "Centrally Sponsored",
+      "benefitType": "Universal Functional Tap Water & Sewage Infrastructure",
+      "maxBenefit": "100% piped household water connection, municipal sewerage networking, and green urban park spaces",
+      "deadline": "Always Open",
+      "portalName": "AMRUT Portal",
+      "officialUrl": "https://amrut.gov.in",
+      "eligibilityCriteria": [
+        "Universal civic infrastructure initiative benefiting all urban households and city residents across statutory cities and towns."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "smart-cities-mission",
+      "name": "Smart Cities Mission (SCM)",
+      "hindiName": "स्मार्ट सिटी मिशन",
+      "category": "housing",
+      "ministry": "Ministry of Housing and Urban Affairs",
+      "level": "Centrally Sponsored",
+      "benefitType": "Urban Infrastructure & Digital Citizen Services",
+      "maxBenefit": "Integrated Command and Control Centres (ICCC), smart mobility, digital municipal kiosks, and public safety",
+      "deadline": "Always Open",
+      "portalName": "Smart Cities Mission Portal",
+      "officialUrl": "https://smartcities.gov.in",
+      "eligibilityCriteria": [
+        "Citizens residing in the 100 designated Smart Cities across India."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "swachh-bharat-mission-urban",
+      "name": "Swachh Bharat Mission – Urban 2.0 (SBM-U 2.0)",
+      "hindiName": "स्वच्छ भारत मिशन – शहरी 2.0",
+      "category": "housing",
+      "ministry": "Ministry of Housing and Urban Affairs",
+      "level": "Centrally Sponsored",
+      "benefitType": "Individual Household Latrine Subsidy & Clean City Services",
+      "maxBenefit": "Up to ₹12,000 subsidy for Individual Household Latrines (IHHL) + 100% scientific solid & liquid waste management",
+      "deadline": "Always Open",
+      "portalName": "Swachh Bharat Urban Portal",
+      "officialUrl": "https://sbmurban.org",
+      "eligibilityCriteria": [
+        "Urban households without access to an individual sanitary toilet.",
+        "Residing in unauthorized or authorized urban colonies / slums across all ULBs."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "beti-bachao-beti-padhao",
+      "name": "Beti Bachao Beti Padhao (BBBP)",
+      "hindiName": "बेटी बचाओ बेटी पढ़ाओ योजना",
+      "category": "women_child",
+      "ministry": "Ministry of Women and Child Development",
+      "level": "National Initiative",
+      "benefitType": "Girl Child Welfare, Anti-Discrimination & School Retention",
+      "maxBenefit": "Free school education assistance, institutional monitoring of Sex Ratio at Birth, and Sukanya Samriddhi linkage",
+      "deadline": "Always Open",
+      "portalName": "BBBP National Portal",
+      "officialUrl": "https://wcd.nic.in/bbbp-schemes",
+      "eligibilityCriteria": [
+        "All girl children born in India.",
+        "Covers pre-natal care, birth registration, secondary school retention, and skill training for adolescent girls."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "mission-shakti-scheme",
+      "name": "Mission Shakti (Sambal & Samarthya)",
+      "hindiName": "मिशन शक्ति (संबल एवं समर्थ्य)",
+      "category": "women_child",
+      "ministry": "Ministry of Women and Child Development",
+      "level": "Centrally Sponsored Umbrella Scheme",
+      "benefitType": "Safety, Protection, Crèches & Economic Empowerment",
+      "maxBenefit": "Integrated safety via 181/One Stop Centres, Sakhi Niwas working women hostels, and livelihood grants",
+      "deadline": "Always Open",
+      "portalName": "Ministry of Women & Child Development",
+      "officialUrl": "https://wcd.nic.in",
+      "eligibilityCriteria": [
+        "All Indian women across urban and rural areas.",
+        "Covers women facing distress, violence, single working women needing urban accommodation, and mothers needing childcare crèches."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "poshan-2-anganwadi",
+      "name": "Saksham Anganwadi and Poshan 2.0",
+      "hindiName": "सक्षम आंगनवाड़ी एवं पोषण 2.0",
+      "category": "women_child",
+      "ministry": "Ministry of Women and Child Development",
+      "level": "Centrally Sponsored",
+      "benefitType": "Supplementary Nutrition, Fortified Food & Early Child Care",
+      "maxBenefit": "Free hot cooked meals, fortified Take-Home Rations (THR), micronutrients, and smart preschool stimulation",
+      "deadline": "Always Open",
+      "portalName": "Poshan Tracker Portal",
+      "officialUrl": "https://poshantracker.in",
+      "eligibilityCriteria": [
+        "Children aged 6 months to 6 years.",
+        "Pregnant women and lactating mothers.",
+        "Adolescent girls aged 14 to 18 years in notified districts."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "mission-vatsalya-child-welfare",
+      "name": "Mission Vatsalya (Child Protection Services)",
+      "hindiName": "मिशन वात्सल्य (बाल संरक्षण सेवाएँ)",
+      "category": "women_child",
+      "ministry": "Ministry of Women and Child Development",
+      "level": "Centrally Sponsored",
+      "benefitType": "Child Protection, Foster Sponsorship & Rehabilitation",
+      "maxBenefit": "₹4,00,000/month sponsorship per child for foster care, institutional shelter, and CARA legal adoption",
+      "deadline": "Always Open",
+      "portalName": "CARA & Mission Vatsalya Portal",
+      "officialUrl": "https://cara.wcd.gov.in",
+      "eligibilityCriteria": [
+        "Orphan children, children who lost both parents, children of single or terminally ill parents, and children in conflict with law or needing urgent protection.",
+        "Family income of foster parents / guardian must not exceed ₹72,000/year in rural areas and ₹96,000/year in urban areas."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "one-stop-centre-sakhi",
+      "name": "One Stop Centre Scheme (Sakhi Centre / 181)",
+      "hindiName": "वन स्टॉप सेंटर योजना (सखी केंद्र)",
+      "category": "women_child",
+      "ministry": "Ministry of Women and Child Development",
+      "level": "Central Sector Scheme",
+      "benefitType": "24x7 Emergency Medical, Legal, Police & Shelter Aid",
+      "maxBenefit": "100% free integrated emergency hospital care, FIR registration, video-conferencing court aid & temporary shelter",
+      "deadline": "Always Open (24x7 Emergency)",
+      "portalName": "National Portal for One Stop Centres",
+      "officialUrl": "https://wcd.nic.in",
+      "eligibilityCriteria": [
+        "Any woman or girl facing violence, abuse, sexual harassment, dowry harassment, or domestic distress regardless of age, caste, or religion."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "palna-national-creche-scheme",
+      "name": "Palna (National Crèche Scheme under Mission Shakti)",
+      "hindiName": "पालना योजना (राष्ट्रीय पालना गृह योजना)",
+      "category": "women_child",
+      "ministry": "Ministry of Women and Child Development",
+      "level": "Centrally Sponsored",
+      "benefitType": "Safe Day-Care, Meals & Early Cognitive Development",
+      "maxBenefit": "Quality day-care (7.5 hours/day, 26 days/month), supplementary nutrition, immunization monitoring, and preschool play",
+      "deadline": "Always Open",
+      "portalName": "Ministry of Women & Child Development",
+      "officialUrl": "https://wcd.nic.in",
+      "eligibilityCriteria": [
+        "Children aged 6 months to 6 years of working mothers in rural or urban areas (unorganized sector, daily wage earners, office workers).",
+        "Priority given to low-income families and single working mothers."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-jan-dhan-yojana",
+      "name": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+      "hindiName": "प्रधानमंत्री जन धन योजना",
+      "category": "social_security",
+      "ministry": "Ministry of Finance",
+      "level": "National Financial Inclusion Mission",
+      "benefitType": "Zero-Balance Account + ₹2 Lakh Insurance + ₹10,000 OD",
+      "maxBenefit": "Zero balance BSBD account, free RuPay debit card with ₹2 Lakh accidental insurance, and ₹10,000 overdraft",
+      "deadline": "Always Open",
+      "portalName": "PMJDY National Portal",
+      "officialUrl": "https://pmjdy.gov.in",
+      "eligibilityCriteria": [
+        "Any Indian citizen aged 10 years and above who does not have an existing bank account.",
+        "No minimum balance requirement (zero balance account).",
+        "Overdraft facility of up to ₹10,000 available to one member per household (preferably the female head)."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-jeevan-jyoti-bima-pmjjby",
+      "name": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+      "hindiName": "प्रधानमंत्री जीवन ज्योति बीमा योजना",
+      "category": "social_security",
+      "ministry": "Ministry of Finance",
+      "level": "Central Sector Scheme",
+      "benefitType": "₹2,00,000 Life Insurance Cover",
+      "maxBenefit": "₹2,00,000 term life insurance payout on death due to any reason for an annual premium of just ₹436",
+      "deadline": "Continuous 365 Days",
+      "portalName": "Jan Suraksha Portal",
+      "officialUrl": "https://jansuraksha.gov.in",
+      "eligibilityCriteria": [
+        "All individual bank or post office savings account holders aged between 18 and 50 years.",
+        "Aadhaar-linked bank account with auto-debit consent.",
+        "Cover terminates when subscriber reaches age 55."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-suraksha-bima-pmsby",
+      "name": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+      "hindiName": "प्रधानमंत्री सुरक्षा बीमा योजना",
+      "category": "social_security",
+      "ministry": "Ministry of Finance",
+      "level": "Central Sector Scheme",
+      "benefitType": "₹2,00,000 Accident & Disability Insurance",
+      "maxBenefit": "₹2,00,000 on accidental death or permanent total disability (₹1,00,000 on partial disability) for just ₹20/year",
+      "deadline": "Continuous 365 Days",
+      "portalName": "Jan Suraksha Portal",
+      "officialUrl": "https://jansuraksha.gov.in",
+      "eligibilityCriteria": [
+        "All individual bank or post office account holders aged between 18 and 70 years.",
+        "Aadhaar-linked bank account with auto-debit consent.",
+        "Cover terminates when subscriber attains age 70."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "atal-pension-yojana-apy",
+      "name": "Atal Pension Yojana (APY)",
+      "hindiName": "अटल पेंशन योजना",
+      "category": "social_security",
+      "ministry": "Ministry of Finance (PFRDA)",
+      "level": "Central Sector Scheme",
+      "benefitType": "Guaranteed Monthly Pension of ₹1,00,0 to ₹5,000",
+      "maxBenefit": "Guaranteed lifetime pension after age 60, continuing to spouse for life, with return of 100% corpus to nominee",
+      "deadline": "Always Open",
+      "portalName": "PFRDA / Protean APY Portal",
+      "officialUrl": "https://www.npscra.nsdl.co.in",
+      "eligibilityCriteria": [
+        "Any Indian citizen aged between 18 and 40 years holding a savings bank or post office account.",
+        "Must make monthly, quarterly, or half-yearly contributions based on entry age until age 60 (e.g., ₹210/month at age 18 for ₹5,000 pension).",
+        "Citizens who are income tax payers are not eligible to open new APY accounts."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-shram-yogi-maandhan",
+      "name": "Pradhan Mantri Shram Yogi Maandhan (PM-SYM)",
+      "hindiName": "प्रधानमंत्री श्रम योगी मान-धन योजना",
+      "category": "social_security",
+      "ministry": "Ministry of Labour and Employment",
+      "level": "Central Sector Scheme",
+      "benefitType": "Guaranteed ₹3,000/Month Old Age Pension",
+      "maxBenefit": "Assured monthly pension of ₹3,000 after age 60 with 50:50 matching contribution by Central Government",
+      "deadline": "Always Open",
+      "portalName": "Maandhan National Portal",
+      "officialUrl": "https://maandhan.in",
+      "eligibilityCriteria": [
+        "Unorganized workers aged between 18 and 40 years.",
+        "Monthly income must not exceed ₹15,000 per month.",
+        "Must NOT be engaged in organized sector or covered under EPFO / ESIC / NPS.",
+        "Must not be an income tax payer."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "national-family-benefit-scheme",
+      "name": "National Family Benefit Scheme (NFBS under NSAP)",
+      "hindiName": "राष्ट्रीय पारिवारिक लाभ योजना",
+      "category": "social_security",
+      "ministry": "Ministry of Rural Development",
+      "level": "Centrally Sponsored (under NSAP)",
+      "benefitType": "One-Time Immediate Bereavement Financial Grant",
+      "maxBenefit": "Lump-sum cash assistance of ₹20,000 transferred via DBT to bereaved BPL family upon death of primary breadwinner",
+      "deadline": "Within 6 months of death",
+      "portalName": "National Social Assistance Programme (NSAP)",
+      "officialUrl": "https://nsap.nic.in",
+      "eligibilityCriteria": [
+        "The deceased person must have been the primary breadwinner of the family (whose earnings contributed the largest proportion to household income).",
+        "Age of the deceased primary breadwinner must have been between 18 and 59 years at the time of death.",
+        "The bereaved household must belong to the Below Poverty Line (BPL) category or satisfy state BPL income ceiling.",
+        "Application should be submitted within 6 months of the death."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "mahadbt-post-matric-maharashtra",
+      "name": "MahaDBT Post-Matric Scholarship & Rajarshi Chhatrapati Shahu Maharaj Fee Reimbursement (Maharashtra)",
+      "hindiName": "महाडीबीटी पोस्ट-मैट्रिक छात्रवृत्ति एवं राजर्षि शाहू महाराज शुल्क प्रतिपूर्ति (महाराष्ट्र)",
+      "category": "scholarships",
+      "ministry": "Government of Maharashtra (Social Justice, Tribal, OBC & Higher Education Depts)",
+      "level": "State Scheme (Maharashtra)",
+      "benefitType": "100% Tuition & Exam Fee Reimbursement + Maintenance Allowance",
+      "maxBenefit": "Up to ₹1,00,000 / Year (50% to 100% Tuition Fee Waiver + Hostel Maintenance)",
+      "deadline": "31 March 2027",
+      "portalName": "Aaple Sarkar MahaDBT Portal",
+      "officialUrl": "https://mahadbt.maharashtra.gov.in",
+      "eligibilityCriteria": [
+        "Must be a permanent domicile resident of Maharashtra.",
+        "Enrolled in Class 11, 12, Diploma, UG, PG, Engineering, Pharmacy, Medical, or Professional courses.",
+        "Family annual income up to ₹8,00,000 for EBC/OBC/SEBC/VJNT and ₹2,50,000 for 100% Free-ship/Scholarship.",
+        "Must possess Aadhaar-linked NPCI seeded bank account."
+      ],
+      "academicCutoff": {
+        "minMarks": 40,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 40% marks in previous standard"
+      }
+    },
+    {
+      "id": "majhi-ladki-bahin-maharashtra",
+      "name": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+      "hindiName": "मुख्यमंत्री माझी लाड़की बहिन योजना (महाराष्ट्र)",
+      "category": "women_child",
+      "ministry": "Women and Child Development Department, Government of Maharashtra",
+      "level": "State Scheme (Maharashtra)",
+      "benefitType": "Monthly Direct Cash Transfer (DBT)",
+      "maxBenefit": "₹18,000 / Year (₹1,500 per month direct bank transfer)",
+      "deadline": "Continuous",
+      "portalName": "Ladki Bahin Maharashtra Portal / Nari Shakti Doot",
+      "officialUrl": "https://ladkibahin.maharashtra.gov.in",
+      "eligibilityCriteria": [
+        "Woman must be a permanent resident of Maharashtra aged between 21 and 65 years.",
+        "Annual family income must not exceed ₹2,50,000 (or holder of Yellow/Orange Ration Card).",
+        "Applicable to married, widowed, divorced, abandoned women, and 1 unmarried woman in the family.",
+        "Must have an Aadhaar-seeded bank account."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "tn-pudhumai-penn-tamizh-pudhalvan",
+      "name": "Pudhumai Penn & Tamizh Pudhalvan Higher Education Scheme (Tamil Nadu)",
+      "hindiName": "पुधुमई पेन एवं तमिल पुधलवन उच्च शिक्षा योजना (तमिलनाडु)",
+      "category": "scholarships",
+      "ministry": "Social Welfare & Special Programme Implementation Dept, Govt of Tamil Nadu",
+      "level": "State Scheme (Tamil Nadu)",
+      "benefitType": "Monthly Higher Education Stipend (DBT)",
+      "maxBenefit": "₹12,000 / Year (₹1,000 per month till completion of UG Degree / Diploma / ITI)",
+      "deadline": "31 December 2026",
+      "portalName": "UMS Tamil Nadu / Pudhumai Penn Portal",
+      "officialUrl": "https://pudhumaipenn.tn.gov.in",
+      "eligibilityCriteria": [
+        "Student must have studied from Class 6 to Class 12 in a Government School or Tamil-medium Government-Aided School in Tamil Nadu.",
+        "Must be enrolled in a recognized Undergraduate Degree, Engineering, Medical, Law, Polytechnic Diploma, or ITI course.",
+        "No family income ceiling — all eligible government school students qualify regardless of income or caste.",
+        "Can be availed alongside other merit/community scholarships."
+      ],
+      "academicCutoff": {
+        "minMarks": 40,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 40% marks in previous standard"
+      }
+    },
+    {
+      "id": "up-post-matric-scholarship",
+      "name": "UP Scholarship & Fee Reimbursement Online System (Uttar Pradesh)",
+      "hindiName": "उत्तर प्रदेश दशमोत्तर छात्रवृत्ति एवं शुल्क प्रतिपूर्ति योजना (UP Scholarship)",
+      "category": "scholarships",
+      "ministry": "Social Welfare, OBC, Minority & Tribal Welfare Departments, Govt of Uttar Pradesh",
+      "level": "State Scheme (Uttar Pradesh)",
+      "benefitType": "Annual Tuition Fee Reimbursement + Academic Allowance",
+      "maxBenefit": "Up to ₹55,000 / Year (Full Non-Refundable Fee Reimbursement + Maintenance Allowance)",
+      "deadline": "31 December 2026",
+      "portalName": "UP Scholarship SAKSHAM Portal",
+      "officialUrl": "https://scholarship.up.gov.in",
+      "eligibilityCriteria": [
+        "Must be a domicile resident of Uttar Pradesh studying in a recognized school, college, or university.",
+        "Family annual income must not exceed ₹2,50,000 for SC/ST students and ₹2,00,000 for General, OBC, and Minority students.",
+        "Must complete OTR / Aadhaar demographic & biometric authentication on scholarship.up.gov.in."
+      ],
+      "academicCutoff": {
+        "minMarks": 40,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 40% marks in previous standard"
+      }
+    },
+    {
+      "id": "up-kanya-sumangala-yojana",
+      "name": "Mukhyamantri Kanya Sumangala Yojana (Uttar Pradesh)",
+      "hindiName": "मुख्यमंत्री कन्या सुमंगला योजना (उत्तर प्रदेश)",
+      "category": "women_child",
+      "ministry": "Department of Women and Child Development, Government of Uttar Pradesh",
+      "level": "State Scheme (Uttar Pradesh)",
+      "benefitType": "6-Stage Milestone Financial Grant (DBT)",
+      "maxBenefit": "₹25,000 Total Grant (From Birth, Immunization, Class 1, 6, 9 up to Degree/Diploma Admission)",
+      "deadline": "Continuous 365 Days",
+      "portalName": "MKSY UP Official Portal",
+      "officialUrl": "https://mksy.up.gov.in",
+      "eligibilityCriteria": [
+        "Family must be a permanent resident of Uttar Pradesh.",
+        "Annual family income must not exceed ₹3,00,000.",
+        "Maximum of 2 girls per family are eligible (3 girls if twin girls are born in the second delivery)."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "telangana-ap-epass-scholarship",
+      "name": "ePASS Post-Matric Scholarship (RTF & MTF) & Jnanabhumi (Telangana & Andhra Pradesh)",
+      "hindiName": "ई-पास पोस्ट-मैट्रिक छात्रवृत्ति एवं शुल्क प्रतिपूर्ति (तेलंगाना एवं आंध्र प्रदेश)",
+      "category": "scholarships",
+      "ministry": "Social, Tribal, BC & Minority Welfare Departments (Telangana & Andhra Pradesh)",
+      "level": "State Scheme (Telangana & AP)",
+      "benefitType": "100% Reimbursement of Tuition Fee (RTF) + Maintenance Fee (MTF)",
+      "maxBenefit": "Up to ₹65,000 / Year (Full College Tuition Fee Waiver + Monthly Mess/Hostel Charges)",
+      "deadline": "31 March 2027",
+      "portalName": "Telangana ePASS / AP Jnanabhumi",
+      "officialUrl": "https://telanganaepass.cgg.gov.in",
+      "eligibilityCriteria": [
+        "Domicile student of Telangana or Andhra Pradesh admitted through convener quota or recognized institution.",
+        "Family annual income <= ₹2,00,000 for SC/ST and <= ₹1,50,000 (Rural) / ₹2,00,000 (Urban) for BC/EBC/Minorities.",
+        "Minimum 75% college attendance required in each semester/quarter."
+      ],
+      "academicCutoff": {
+        "minMarks": 40,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 40% marks in previous standard"
+      }
+    },
+    {
+      "id": "bihar-kanya-utthan-student-credit",
+      "name": "Mukhyamantri Kanya Utthan Yojana & Bihar PMS / Student Credit Card (Bihar)",
+      "hindiName": "मुख्यमंत्री कन्या उत्थान योजना एवं बिहार पोस्ट-मैट्रिक छात्रवृत्ति (बिहार)",
+      "category": "scholarships",
+      "ministry": "Education Department, Government of Bihar",
+      "level": "State Scheme (Bihar)",
+      "benefitType": "₹50,000 Graduation Grant + Up to ₹4 Lakh Education Support",
+      "maxBenefit": "₹50,000 One-Time Grant on Graduation ( ₹25,000 on Class 12) + PMS Tuition Grant",
+      "deadline": "31 March 2027",
+      "portalName": "MedhaSoft Bihar & PMS Portal",
+      "officialUrl": "https://medhasoft.bih.nic.in",
+      "eligibilityCriteria": [
+        "Permanent resident of Bihar.",
+        "For Kanya Utthan ₹50,000 Grant: Any girl student who has passed Graduation (BA/B.Sc/B.Com/B.Tech/Vocational) from a recognized university in Bihar (no income or caste limit).",
+        "For Bihar PMS: SC, ST, BC (OBC), and EBC students with family income up to ₹3,00,000."
+      ],
+      "academicCutoff": {
+        "minMarks": 40,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 40% marks in previous standard"
+      }
+    },
+    {
+      "id": "mp-medhavi-vidyarthi-yojana",
+      "name": "Mukhyamantri Medhavi Vidyarthi Yojana (MMVY) & MPTAAS (Madhya Pradesh)",
+      "hindiName": "मुख्यमंत्री मेधावी विद्यार्थी योजना एवं एमपीटास छात्रवृत्ति (मध्य प्रदेश)",
+      "category": "scholarships",
+      "ministry": "Department of Technical Education, Skill Development & Tribal/SC Welfare, Govt of MP",
+      "level": "State Scheme (Madhya Pradesh)",
+      "benefitType": "100% Full College Tuition Fee Payment by State Government",
+      "maxBenefit": "Up to ₹1,50,000 / Year (100% Fee Waiver for Engineering, Medical, Law & UG Courses)",
+      "deadline": "28 February 2027",
+      "portalName": "MP Scholarship Portal 2.0 & MPTAAS",
+      "officialUrl": "https://scholarshipportal.mp.nic.in",
+      "eligibilityCriteria": [
+        "Permanent domicile of Madhya Pradesh.",
+        "Scored at least 70% marks in Class 12 (MP Board) or 85% marks in Class 12 (CBSE/ICSE Board).",
+        "Annual family income must be below ₹6,00,000 (recently enhanced up to ₹8,00,000).",
+        "Applicable to ALL categories (General, OBC, SC, ST, EWS)."
+      ],
+      "academicCutoff": {
+        "minMarks": 70,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 70% marks in previous standard"
+      }
+    },
+    {
+      "id": "gujarat-mysy-scholarship",
+      "name": "Mukhyamantri Yuva Swavalamban Yojana (MYSY) & Digital Gujarat Scholarship",
+      "hindiName": "मुख्यमंत्री युवा स्वावलंबन योजना (MYSY) एवं डिजिटल गुजरात छात्रवृत्ति",
+      "category": "scholarships",
+      "ministry": "Education Department, Government of Gujarat",
+      "level": "State Scheme (Gujarat)",
+      "benefitType": "Tuition Grant + Hostel Assistance + Book/Instrument Grant",
+      "maxBenefit": "Up to ₹2,00,000 / Year (Medical/Dental) or ₹50,000 / Year (Engineering) + ₹12,000 Hostel Grant",
+      "deadline": "31 January 2027",
+      "portalName": "MYSY & Digital Gujarat Portal",
+      "officialUrl": "https://mysy.guj.nic.in",
+      "eligibilityCriteria": [
+        "Student must have passed Class 10 or Class 12 from a recognized board in Gujarat with at least 80 percentile.",
+        "Annual family income must not exceed ₹6,00,000.",
+        "Open to students of all categories (General, EWS, SEBC/OBC, SC, ST)."
+      ],
+      "academicCutoff": {
+        "minMarks": 40,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 40% marks in previous standard"
+      }
+    },
+    {
+      "id": "rajasthan-uchcha-shiksha-scholarship",
+      "name": "Rajasthan Chief Minister Higher Education & Uttar Matric Scholarship (SSO Portal)",
+      "hindiName": "मुख्यमंत्री उच्च शिक्षा छात्रवृत्ति एवं उत्तर मैट्रिक छात्रवृत्ति योजना (राजस्थान)",
+      "category": "scholarships",
+      "ministry": "College Education & Social Justice and Empowerment Dept, Govt of Rajasthan",
+      "level": "State Scheme (Rajasthan)",
+      "benefitType": "Full Tuition Fee Reimbursement + Annual Merit Stipend",
+      "maxBenefit": "Up to ₹50,000 / Year (Uttar Matric Fee Reimbursement) + Kali Bai Bheel Scooty & Stipend",
+      "deadline": "31 March 2027",
+      "portalName": "Rajasthan SSO / Jan Aadhaar Portal",
+      "officialUrl": "https://sso.rajasthan.gov.in",
+      "eligibilityCriteria": [
+        "Permanent resident of Rajasthan possessing an updated Jan Aadhaar Card.",
+        "Family annual income up to ₹2,50,000 (for CM Higher Education & Uttar Matric scholarships).",
+        "Minimum 60% marks in Class 12 (RBSE) for CM Higher Education Scholarship."
+      ],
+      "academicCutoff": {
+        "minMarks": 60,
+        "minRank": 2,
+        "maxRank": 5,
+        "acceptedLevels": [
+          "class_10",
+          "class_12",
+          "graduate"
+        ],
+        "minEduLabel": "Minimum 60% marks in previous standard"
+      }
+    }
+  ],
+  "banks": [
+    {
+      "id": "sbi",
+      "name": "State Bank of India (SBI)",
+      "shortName": "SBI",
+      "type": "psb",
+      "typeLabel": "Public Sector Bank (Largest Nodal Bank)",
+      "headquarters": "Mumbai, Maharashtra",
+      "tollFree": "1800-1234 / 1800-2100",
+      "ifscPrefix": "SBIN",
+      "portalUrl": "https://www.vidyalakshmi.co.in",
+      "branchesCount": 9,
+      "branches": [
+        {
+          "id": "sbi-delhi-main",
+          "branchName": "SBI Parliament Street Main Branch",
+          "district": "New Delhi",
+          "state": "Delhi (UT)",
+          "address": "11, Parliament Street, Connaught Place, New Delhi - 110001",
+          "lat": 28.627,
+          "lng": 77.2155,
+          "pincode": "110001",
+          "phone": "011-23374112",
+          "specialLoanDesk": "Vidya Lakshmi Nodal Hub"
+        },
+        {
+          "id": "sbi-mumbai-fort",
+          "branchName": "SBI Mumbai Samachar Marg Branch",
+          "district": "Mumbai",
+          "state": "Maharashtra",
+          "address": "Madame Cama Road, Fort, Mumbai - 400001",
+          "lat": 18.928,
+          "lng": 72.833,
+          "pincode": "400001",
+          "phone": "022-22821234",
+          "specialLoanDesk": "Higher Education Loan Centre (HELC)"
+        },
+        {
+          "id": "sbi-blr-mg",
+          "branchName": "SBI Bengaluru City Branch",
+          "district": "Bengaluru",
+          "state": "Karnataka",
+          "address": "St. Marks Road, Bengaluru - 560001",
+          "lat": 12.9716,
+          "lng": 77.5946,
+          "pincode": "560001",
+          "phone": "080-25943200",
+          "specialLoanDesk": "Tech & Engineering Scholar Desk"
+        },
+        {
+          "id": "sbi-lko-main",
+          "branchName": "SBI Lucknow Main Branch (Hazratganj)",
+          "district": "Lucknow",
+          "state": "Uttar Pradesh",
+          "address": "M.G. Marg, Hazratganj, Lucknow - 226001",
+          "lat": 26.85,
+          "lng": 80.9499,
+          "pincode": "226001",
+          "phone": "0522-2200341",
+          "specialLoanDesk": "Vidya Lakshmi State Nodal Cell"
+        },
+        {
+          "id": "sbi-kolkata-dalhousie",
+          "branchName": "SBI Kolkata Strand Road Main Branch",
+          "district": "Kolkata",
+          "state": "West Bengal",
+          "address": "1, Strand Road, Samriddhi Bhavan, Kolkata - 700001",
+          "lat": 22.5726,
+          "lng": 88.3639,
+          "pincode": "700001",
+          "phone": "033-22485500",
+          "specialLoanDesk": "Education Loan Specialized Hub"
+        },
+        {
+          "id": "sbi-patna-gandhi",
+          "branchName": "SBI Patna Main Branch (Gandhi Maidan)",
+          "district": "Patna",
+          "state": "Bihar",
+          "address": "West Gandhi Maidan, Patna - 800001",
+          "lat": 25.612,
+          "lng": 85.1415,
+          "pincode": "800001",
+          "phone": "0612-2223401",
+          "specialLoanDesk": "Student Credit Card & CSIS Nodal Hub"
+        },
+        {
+          "id": "sbi-jaipur-mi",
+          "branchName": "SBI Jaipur Main Branch",
+          "district": "Jaipur",
+          "state": "Rajasthan",
+          "address": "Tilak Marg, C-Scheme, Jaipur - 302005",
+          "lat": 26.9124,
+          "lng": 75.7873,
+          "pincode": "302005",
+          "phone": "0141-2385100",
+          "specialLoanDesk": "Vidya Lakshmi Desk"
+        },
+        {
+          "id": "sbi-hyd-koti",
+          "branchName": "SBI Hyderabad Main Branch (Bank Street)",
+          "district": "Hyderabad",
+          "state": "Telangana",
+          "address": "Bank Street, Koti, Hyderabad - 500095",
+          "lat": 17.385,
+          "lng": 78.4867,
+          "pincode": "500095",
+          "phone": "040-23466100",
+          "specialLoanDesk": "PMRF & Scholar Loan Hub"
+        },
+        {
+          "id": "sbi-belagavi-camp",
+          "branchName": "SBI Belagavi Main Branch (Camp)",
+          "district": "Belagavi",
+          "state": "Karnataka",
+          "address": "Club Road, Camp, Belagavi - 590001",
+          "lat": 15.8523,
+          "lng": 74.5065,
+          "pincode": "590001",
+          "phone": "0831-2420114",
+          "specialLoanDesk": "Vidya Lakshmi Specialized Education Loan Hub"
+        }
+      ],
+      "loanProducts": [
+        {
+          "id": "sbi-student-loan",
+          "name": "SBI Student Loan Scheme (CSIS Eligible)",
+          "forQualifications": [
+            "class_12",
+            "graduate",
+            "postgraduate"
+          ],
+          "minQualificationLabel": "Class 12 Pass (Admission in Recognized UG/PG Course)",
+          "maxAmount": "Up to ₹7.50 Lakhs (Zero Collateral) / Up to ₹1.50 Crore (With Collateral)",
+          "maxAmountNum": 750000,
+          "interestRate": "8.15% - 8.55% p.a. (0.50% concession for girl students)",
+          "interestRateNum": 8.15,
+          "moratoriumPeriod": "Course Duration + 1 Year",
+          "collateralRequirement": "No Collateral up to ₹7.50 Lakhs (Guaranteed by CGFSEL)",
+          "subsidyAvailable": "100% Full Interest Subsidy (CSIS) during moratorium if annual family income ≤ ₹4.50 Lakhs",
+          "features": [
+            "Direct disbursement through Vidya Lakshmi Portal",
+            "Covers Tuition fees, hostel charges, books, equipment, and study laptop",
+            "Repayment tenure up to 15 years after moratorium",
+            "Tax deduction under Section 80E on full interest paid"
+          ]
+        },
+        {
+          "id": "sbi-scholar-loan",
+          "name": "SBI Scholar Loan (Premier Institutes: IIT, IIM, NIT, AIIMS, BITS)",
+          "forQualifications": [
+            "class_12",
+            "graduate",
+            "postgraduate",
+            "phd"
+          ],
+          "minQualificationLabel": "Class 12 Pass / Graduate entering List A/B Premier Institute",
+          "maxAmount": "Up to ₹40.00 Lakhs (100% Collateral-Free)",
+          "maxAmountNum": 4000000,
+          "interestRate": "7.85% - 8.15% p.a. (Premier campus special rate)",
+          "interestRateNum": 7.85,
+          "moratoriumPeriod": "Course Duration + 1 Year",
+          "collateralRequirement": "Zero Collateral, Zero Third-Party Guarantee required",
+          "subsidyAvailable": "Central Sector Interest Subsidy (CSIS) eligible",
+          "features": [
+            "Pre-approved sanction for students clearing JEE Advanced / NEET / CAT / GATE",
+            "Zero processing charges for premier institutions",
+            "Instant sanction letter for fee counseling"
+          ]
+        },
+        {
+          "id": "sbi-skill-loan",
+          "name": "SBI Skill Loan Scheme (Vocational, ITI, Polytechnic)",
+          "forQualifications": [
+            "class_8",
+            "class_10",
+            "diploma"
+          ],
+          "minQualificationLabel": "Class 8 or 10 Pass entering ITI / NSQF Aligned Skill Training",
+          "maxAmount": "₹5,000 to ₹1,50,000",
+          "maxAmountNum": 150000,
+          "interestRate": "8.65% p.a.",
+          "interestRateNum": 8.65,
+          "moratoriumPeriod": "Course Duration + 6 Months",
+          "collateralRequirement": "Zero Collateral, Zero Margin money",
+          "subsidyAvailable": "Skill Ministry Credit Guarantee coverage",
+          "features": [
+            "Designed specifically for ITI, Polytechnic, and NSDC skill certificate courses",
+            "Direct payment to training institute",
+            "Simple Aadhaar & Marks verification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pnb",
+      "name": "Punjab National Bank (PNB)",
+      "shortName": "PNB",
+      "type": "psb",
+      "typeLabel": "Public Sector Bank",
+      "headquarters": "New Delhi, Delhi",
+      "tollFree": "1800-180-2222",
+      "ifscPrefix": "PUNB",
+      "portalUrl": "https://www.vidyalakshmi.co.in",
+      "branchesCount": 3,
+      "branches": [
+        {
+          "id": "pnb-delhi-cp",
+          "branchName": "PNB Connaught Circus Branch",
+          "district": "New Delhi",
+          "state": "Delhi (UT)",
+          "address": "Antriksh Bhawan, 22 K.G. Marg, New Delhi - 110001",
+          "lat": 28.6295,
+          "lng": 77.2225,
+          "pincode": "110001",
+          "phone": "011-23737521",
+          "specialLoanDesk": "Vidya Lakshmi Processing Cell"
+        },
+        {
+          "id": "pnb-chandigarh-17",
+          "branchName": "PNB Sector 17 Main Branch",
+          "district": "Chandigarh",
+          "state": "Punjab",
+          "address": "Bank Square, Sector 17-B, Chandigarh - 160017",
+          "lat": 30.7398,
+          "lng": 76.7827,
+          "pincode": "160017",
+          "phone": "0172-2703411",
+          "specialLoanDesk": "PNB Saraswati Desk"
+        },
+        {
+          "id": "pnb-lko-ashok",
+          "branchName": "PNB Ashok Marg Branch",
+          "district": "Lucknow",
+          "state": "Uttar Pradesh",
+          "address": "4, Ashok Marg, Hazratganj, Lucknow - 226001",
+          "lat": 26.852,
+          "lng": 80.946,
+          "pincode": "226001",
+          "phone": "0522-2287401",
+          "specialLoanDesk": "Education Loan Hub"
+        }
+      ],
+      "loanProducts": [
+        {
+          "id": "pnb-saraswati",
+          "name": "PNB Saraswati Education Loan (CSIS Linked)",
+          "forQualifications": [
+            "class_12",
+            "graduate",
+            "postgraduate"
+          ],
+          "minQualificationLabel": "Class 12 Pass (Admission in AICTE/UGC Recognized Degree)",
+          "maxAmount": "Up to ₹7.50 Lakhs (Collateral-Free) / Up to ₹1.00 Crore (Higher Studies)",
+          "maxAmountNum": 750000,
+          "interestRate": "8.20% - 8.60% p.a. (0.50% concession for girls)",
+          "interestRateNum": 8.2,
+          "moratoriumPeriod": "Course Duration + 1 Year",
+          "collateralRequirement": "No Collateral up to ₹7.5 Lakhs (CGFSEL Backed)",
+          "subsidyAvailable": "100% MoE CSIS Interest Subsidy for family income ≤ ₹4.5L",
+          "features": [
+            "No processing fee for studies in India",
+            "Fast-track digital sanction via JanSamarth & Vidya Lakshmi"
+          ]
+        },
+        {
+          "id": "pnb-pratibha",
+          "name": "PNB Pratibha (Collateral-Free for Top 200 NIRF Colleges)",
+          "forQualifications": [
+            "class_12",
+            "graduate"
+          ],
+          "minQualificationLabel": "Class 12 Pass (Ranked Engineering/Medical/Management College)",
+          "maxAmount": "Up to ₹30.00 Lakhs (Zero Collateral)",
+          "maxAmountNum": 3000000,
+          "interestRate": "7.90% - 8.10% p.a.",
+          "interestRateNum": 7.9,
+          "moratoriumPeriod": "Course Duration + 1 Year",
+          "collateralRequirement": "Nil Collateral / Nil Third-Party Guarantee",
+          "subsidyAvailable": "CSIS eligible",
+          "features": [
+            "Lowest interest rate tier for merit students",
+            "Quick 48-hour in-principle sanction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bob",
+      "name": "Bank of Baroda (BOB)",
+      "shortName": "Bank of Baroda",
+      "type": "psb",
+      "typeLabel": "Public Sector Bank",
+      "headquarters": "Vadodara, Gujarat",
+      "tollFree": "1800-5700",
+      "ifscPrefix": "BARB",
+      "portalUrl": "https://www.vidyalakshmi.co.in",
+      "branchesCount": 4,
+      "branches": [
+        {
+          "id": "bob-ahmedabad-ashram",
+          "branchName": "BOB Ashram Road Main Branch",
+          "district": "Ahmedabad",
+          "state": "Gujarat",
+          "address": "Opp. Old High Court, Ashram Road, Ahmedabad - 380009",
+          "lat": 23.03,
+          "lng": 72.57,
+          "pincode": "380009",
+          "phone": "079-26588200",
+          "specialLoanDesk": "Baroda Scholar Desk"
+        },
+        {
+          "id": "bob-delhi-parliament",
+          "branchName": "BOB Bank of Baroda Bhawan",
+          "district": "New Delhi",
+          "state": "Delhi (UT)",
+          "address": "16, Sansad Marg, New Delhi - 110001",
+          "lat": 28.6255,
+          "lng": 77.214,
+          "pincode": "110001",
+          "phone": "011-23441200",
+          "specialLoanDesk": "Vidya Lakshmi Central Hub"
+        },
+        {
+          "id": "bob-kanpur-mall",
+          "branchName": "BOB The Mall Branch",
+          "district": "Kanpur",
+          "state": "Uttar Pradesh",
+          "address": "M.G. Road, The Mall, Kanpur - 208001",
+          "lat": 26.472,
+          "lng": 80.345,
+          "pincode": "208001",
+          "phone": "0512-2304111",
+          "specialLoanDesk": "IIT Kanpur Scholar Loan Desk"
+        },
+        {
+          "id": "bob-belagavi-tilakwadi",
+          "branchName": "Bank of Baroda Belagavi Tilakwadi Branch",
+          "district": "Belagavi",
+          "state": "Karnataka",
+          "address": "Khanapur Road, Tilakwadi, Belagavi - 590006",
+          "lat": 15.836,
+          "lng": 74.501,
+          "pincode": "590006",
+          "phone": "0831-2481022",
+          "specialLoanDesk": "Baroda Scholar & Vidya Desk"
+        }
+      ],
+      "loanProducts": [
+        {
+          "id": "bob-vidya",
+          "name": "Baroda Vidya (School & Higher Secondary Vocational)",
+          "forQualifications": [
+            "class_8",
+            "class_10"
+          ],
+          "minQualificationLabel": "Class 8 or 10 Pass",
+          "maxAmount": "Up to ₹4.00 Lakhs",
+          "maxAmountNum": 400000,
+          "interestRate": "8.40% p.a.",
+          "interestRateNum": 8.4,
+          "moratoriumPeriod": "Course Duration + 6 Months",
+          "collateralRequirement": "Zero Collateral, Parent co-obligation only",
+          "subsidyAvailable": "State skill subsidies applicable",
+          "features": [
+            "No processing charges",
+            "Covers books, school fees, uniform, and lab kits"
+          ]
+        },
+        {
+          "id": "bob-scholar",
+          "name": "Baroda Scholar (Domestic & Global Higher Education)",
+          "forQualifications": [
+            "class_12",
+            "graduate",
+            "postgraduate"
+          ],
+          "minQualificationLabel": "Class 12 Pass / Graduate",
+          "maxAmount": "Up to ₹7.50 Lakhs (Collateral-Free) / Up to ₹1.50 Crore (Abroad/Premier)",
+          "maxAmountNum": 750000,
+          "interestRate": "8.10% - 8.50% p.a.",
+          "interestRateNum": 8.1,
+          "moratoriumPeriod": "Course Duration + 1 Year",
+          "collateralRequirement": "Nil up to ₹7.5 Lakhs under CGFSEL",
+          "subsidyAvailable": "100% CSIS Interest Subsidy eligible",
+          "features": [
+            "Comprehensive cover for tuition, living, and airfare",
+            "Full Section 80E tax deduction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canara",
+      "name": "Canara Bank",
+      "shortName": "Canara Bank",
+      "type": "psb",
+      "typeLabel": "Public Sector Bank",
+      "headquarters": "Bengaluru, Karnataka",
+      "tollFree": "1800-425-0018",
+      "ifscPrefix": "CNRB",
+      "portalUrl": "https://www.vidyalakshmi.co.in",
+      "branchesCount": 3,
+      "branches": [
+        {
+          "id": "canara-blr-head",
+          "branchName": "Canara Bank Head Office Circle Branch",
+          "district": "Bengaluru",
+          "state": "Karnataka",
+          "address": "112, J.C. Road, Town Hall, Bengaluru - 560002",
+          "lat": 12.964,
+          "lng": 77.585,
+          "pincode": "560002",
+          "phone": "080-22221581",
+          "specialLoanDesk": "National CSIS Subsidy Processing Node"
+        },
+        {
+          "id": "canara-delhi-nehru",
+          "branchName": "Canara Bank Nehru Place Branch",
+          "district": "New Delhi",
+          "state": "Delhi (UT)",
+          "address": "Hemkunt Tower, 98 Nehru Place, New Delhi - 110019",
+          "lat": 28.549,
+          "lng": 77.251,
+          "pincode": "110019",
+          "phone": "011-26418820",
+          "specialLoanDesk": "Vidya Turan Student Desk"
+        },
+        {
+          "id": "canara-belagavi-khade",
+          "branchName": "Canara Bank Belagavi Khade Bazar Branch",
+          "district": "Belagavi",
+          "state": "Karnataka",
+          "address": "Khade Bazar, Raviwar Peth, Belagavi - 590002",
+          "lat": 15.861,
+          "lng": 74.5125,
+          "pincode": "590002",
+          "phone": "0831-2422550",
+          "specialLoanDesk": "National CSIS Subsidy Processing Node"
+        }
+      ],
+      "loanProducts": [
+        {
+          "id": "canara-vidya-turan",
+          "name": "Canara Vidya Turan (Higher Technical Degrees)",
+          "forQualifications": [
+            "class_12",
+            "graduate",
+            "postgraduate"
+          ],
+          "minQualificationLabel": "Class 12 Pass (Admission in B.Tech, MBBS, MBA, Law)",
+          "maxAmount": "Up to ₹7.50 Lakhs (Zero Collateral) / Up to ₹40.00 Lakhs (Premier)",
+          "maxAmountNum": 750000,
+          "interestRate": "8.15% p.a. (Special 0.50% concession for girl students)",
+          "interestRateNum": 8.15,
+          "moratoriumPeriod": "Course Duration + 1 Year",
+          "collateralRequirement": "Nil up to ₹7.5 Lakhs",
+          "subsidyAvailable": "100% CSIS Subsidy administered directly by Canara Bank for MoE",
+          "features": [
+            "Canara Bank is the designated Nodal Bank by the Ministry of Education for CSIS Subsidy credit",
+            "Fastest subsidy claim processing across India"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aryavart-bank",
+      "name": "Aryavart Bank (Regional Rural / Gramin Bank)",
+      "shortName": "Aryavart Gramin Bank",
+      "type": "rrb_gramin",
+      "typeLabel": "Regional Rural Bank (Gramin Bank - UP)",
+      "headquarters": "Lucknow, Uttar Pradesh",
+      "tollFree": "1800-102-0304",
+      "ifscPrefix": "ARYA",
+      "portalUrl": "https://www.jansamarth.in",
+      "branchesCount": 3,
+      "branches": [
+        {
+          "id": "arya-lko-gomti",
+          "branchName": "Aryavart Bank Gomti Nagar Head Branch",
+          "district": "Lucknow",
+          "state": "Uttar Pradesh",
+          "address": "A-2/46, Vijay Khand, Gomti Nagar, Lucknow - 226010",
+          "lat": 26.8528,
+          "lng": 80.9984,
+          "pincode": "226010",
+          "phone": "0522-2398873",
+          "specialLoanDesk": "Gramin Student & Kisan Loan Hub"
+        },
+        {
+          "id": "arya-ayodhya-main",
+          "branchName": "Aryavart Bank Ayodhya Civil Lines",
+          "district": "Ayodhya",
+          "state": "Uttar Pradesh",
+          "address": "Station Road, Civil Lines, Ayodhya/Faizabad - 224001",
+          "lat": 26.773,
+          "lng": 82.146,
+          "pincode": "224001",
+          "phone": "05278-223450",
+          "specialLoanDesk": "Vidya Lakshmi Local Desk"
+        },
+        {
+          "id": "arya-varanasi-rohania",
+          "branchName": "Aryavart Bank Varanasi Branch",
+          "district": "Varanasi",
+          "state": "Uttar Pradesh",
+          "address": "G.T. Road, Rohania, Varanasi - 221108",
+          "lat": 25.295,
+          "lng": 82.942,
+          "pincode": "221108",
+          "phone": "0542-2255100",
+          "specialLoanDesk": "Gramin Yuva Loan Desk"
+        }
+      ],
+      "loanProducts": [
+        {
+          "id": "arya-vidya-gramin",
+          "name": "Aryavart Gramin Vidya Loan (Higher Education)",
+          "forQualifications": [
+            "class_10",
+            "class_12",
+            "diploma",
+            "graduate"
+          ],
+          "minQualificationLabel": "Class 10 or 12 Pass (Admission in Degree / Polytechnic / ITI)",
+          "maxAmount": "Up to ₹7.50 Lakhs (Zero Collateral)",
+          "maxAmountNum": 750000,
+          "interestRate": "8.35% p.a. (0.50% concession for girl students in UP)",
+          "interestRateNum": 8.35,
+          "moratoriumPeriod": "Course Duration + 1 Year",
+          "collateralRequirement": "Nil up to ₹7.5 Lakhs (Backed by CGFSEL)",
+          "subsidyAvailable": "100% CSIS Central Interest Subsidy + UP State Scholar Linkage",
+          "features": [
+            "Tailored specifically for rural students from agriculture & artisan families",
+            "Fast local verification without excessive urban documentation",
+            "Aadhaar-seeded direct DBT disbursement"
+          ]
+        },
+        {
+          "id": "arya-mudra-skill",
+          "name": "Aryavart Mudra Shishu & Tarun (Vocational / Trade)",
+          "forQualifications": [
+            "class_8",
+            "class_10",
+            "diploma"
+          ],
+          "minQualificationLabel": "Class 8 or 10 Pass (Skilled Youth / MSME)",
+          "maxAmount": "₹50,000 to ₹10,000,00 (Mudra)",
+          "maxAmountNum": 1000000,
+          "interestRate": "8.50% - 9.10% p.a.",
+          "interestRateNum": 8.5,
+          "moratoriumPeriod": "6 Months",
+          "collateralRequirement": "Nil Collateral (MUDRA guarantee)",
+          "subsidyAvailable": "JanSamarth Portal 2% interest subvention for eligible trades",
+          "features": [
+            "Funds local repair workshops, dairy setups, tech kiosks, digital service centers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baroda-up-bank",
+      "name": "Baroda UP Bank (Regional Rural / Gramin Bank)",
+      "shortName": "Baroda UP Gramin Bank",
+      "type": "rrb_gramin",
+      "typeLabel": "Regional Rural Bank (Gramin Bank - Eastern UP)",
+      "headquarters": "Gorakhpur, Uttar Pradesh",
+      "tollFree": "1800-180-0222",
+      "ifscPrefix": "BARB",
+      "portalUrl": "https://www.jansamarth.in",
+      "branchesCount": 3,
+      "branches": [
+        {
+          "id": "bup-gorakhpur-head",
+          "branchName": "Baroda UP Bank Head Office Branch (Buddh Vihar)",
+          "district": "Gorakhpur",
+          "state": "Uttar Pradesh",
+          "address": "Taramandal, Buddh Vihar Commercial Complex, Gorakhpur - 273016",
+          "lat": 26.745,
+          "lng": 83.395,
+          "pincode": "273016",
+          "phone": "0551-2230011",
+          "specialLoanDesk": "Vidya Lakshmi Gramin Desk"
+        },
+        {
+          "id": "bup-prayagraj-civil",
+          "branchName": "Baroda UP Bank Prayagraj Main Branch",
+          "district": "Prayagraj (Allahabad)",
+          "state": "Uttar Pradesh",
+          "address": "Civil Lines, Sardar Patel Marg, Prayagraj - 211001",
+          "lat": 25.452,
+          "lng": 81.835,
+          "pincode": "211001",
+          "phone": "0532-2420044",
+          "specialLoanDesk": "University Student Loan Desk"
+        },
+        {
+          "id": "bup-bareilly-main",
+          "branchName": "Baroda UP Bank Bareilly Branch",
+          "district": "Bareilly",
+          "state": "Uttar Pradesh",
+          "address": "Station Road, Civil Lines, Bareilly - 243001",
+          "lat": 28.367,
+          "lng": 79.43,
+          "pincode": "243001",
+          "phone": "0581-2510022",
+          "specialLoanDesk": "Gramin Skill Loan Desk"
+        }
+      ],
+      "loanProducts": [
+        {
+          "id": "bup-vidya-loan",
+          "name": "Baroda UP Gramin Vidya Jyoti Scheme",
+          "forQualifications": [
+            "class_12",
+            "diploma",
+            "graduate"
+          ],
+          "minQualificationLabel": "Class 12 Pass (Admission in Professional Course)",
+          "maxAmount": "Up to ₹7.50 Lakhs (Zero Collateral)",
+          "maxAmountNum": 750000,
+          "interestRate": "8.25% p.a. (Concessional for girl students)",
+          "interestRateNum": 8.25,
+          "moratoriumPeriod": "Course Duration + 1 Year",
+          "collateralRequirement": "Nil up to ₹7.5 Lakhs (CGFSEL Backed)",
+          "subsidyAvailable": "100% CSIS Full Interest Subsidy eligible",
+          "features": [
+            "Immediate local sanction for students from rural backgrounds",
+            "Zero processing and documentation charges"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kerala-gramin-bank",
+      "name": "Kerala Gramin Bank (KGB)",
+      "shortName": "Kerala Gramin Bank",
+      "type": "rrb_gramin",
+      "typeLabel": "Regional Rural Bank (Gramin Bank - Kerala)",
+      "headquarters": "Malappuram, Kerala",
+      "tollFree": "1800-425-1122",
+      "ifscPrefix": "KLGB",
+      "portalUrl": "https://www.vidyalakshmi.co.in",
+      "branchesCount": 2,
+      "branches": [
+        {
+          "id": "kgb-kochi-edappally",
+          "branchName": "Kerala Gramin Bank Kochi Main Branch",
+          "district": "Ernakulam (Kochi)",
+          "state": "Kerala",
+          "address": "Metro Pillar 412, Edappally, Kochi - 682024",
+          "lat": 10.024,
+          "lng": 76.308,
+          "pincode": "682024",
+          "phone": "0484-2554100",
+          "specialLoanDesk": "Higher Studies & Overseas Guidance Cell"
+        },
+        {
+          "id": "kgb-tvm-statue",
+          "branchName": "Kerala Gramin Bank Thiruvananthapuram Branch",
+          "district": "Thiruvananthapuram",
+          "state": "Kerala",
+          "address": "M.G. Road, Statue Junction, Thiruvananthapuram - 695001",
+          "lat": 8.49,
+          "lng": 76.95,
+          "pincode": "695001",
+          "phone": "0471-2470033",
+          "specialLoanDesk": "Vidya Lakshmi State Cell"
+        }
+      ],
+      "loanProducts": [
+        {
+          "id": "kgb-vidyanidhi",
+          "name": "KGB Vidyanidhi Education Loan (CSIS Eligible)",
+          "forQualifications": [
+            "class_12",
+            "graduate",
+            "postgraduate"
+          ],
+          "minQualificationLabel": "Class 12 Pass / Graduate (Nursing, Engineering, Medicine, IT)",
+          "maxAmount": "Up to ₹7.50 Lakhs (No Collateral) / Up to ₹30.00 Lakhs (Domestic)",
+          "maxAmountNum": 750000,
+          "interestRate": "8.20% p.a.",
+          "interestRateNum": 8.2,
+          "moratoriumPeriod": "Course Duration + 1 Year",
+          "collateralRequirement": "Nil up to ₹7.5 Lakhs (CGFSEL)",
+          "subsidyAvailable": "100% MoE CSIS Interest Subsidy + Kerala State Interest Subvention",
+          "features": [
+            "High approval rate for Nursing, Allied Healthcare, and B.Tech courses",
+            "Fast online tracking on Vidya Lakshmi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "karnataka-vikas-bank",
+      "name": "Karnataka Vikas Grameena Bank (KVGB)",
+      "shortName": "KVG Bank",
+      "type": "rrb_gramin",
+      "typeLabel": "Regional Rural Bank (Gramin Bank - Karnataka)",
+      "headquarters": "Dharwad, Karnataka",
+      "tollFree": "1800-425-1666",
+      "ifscPrefix": "KVGB",
+      "portalUrl": "https://www.vidyalakshmi.co.in",
+      "branchesCount": 3,
+      "branches": [
+        {
+          "id": "kvg-dharwad-head",
+          "branchName": "KVGB Head Office Branch (Belgaum Road)",
+          "district": "Dharwad",
+          "state": "Karnataka",
+          "address": "Belgaum Road, Dharwad - 580008",
+          "lat": 15.4589,
+          "lng": 75.0078,
+          "pincode": "580008",
+          "phone": "0836-2448328",
+          "specialLoanDesk": "Vidya Vikas Nodal Cell"
+        },
+        {
+          "id": "kvg-blr-rajajinagar",
+          "branchName": "KVGB Bengaluru Regional Branch",
+          "district": "Bengaluru",
+          "state": "Karnataka",
+          "address": "Dr. Rajkumar Road, Rajajinagar, Bengaluru - 560010",
+          "lat": 12.998,
+          "lng": 77.553,
+          "pincode": "560010",
+          "phone": "080-23321155",
+          "specialLoanDesk": "Scholar Loan Desk"
+        },
+        {
+          "id": "kvg-belagavi-kirloskar",
+          "branchName": "KVGB Belagavi City Branch",
+          "district": "Belagavi",
+          "state": "Karnataka",
+          "address": "Kirloskar Road, Near Bogarves, Belagavi - 590001",
+          "lat": 15.8505,
+          "lng": 74.5082,
+          "pincode": "590001",
+          "phone": "0831-2467210",
+          "specialLoanDesk": "Vidya Chetana Karnataka Loan Desk"
+        }
+      ],
+      "loanProducts": [
+        {
+          "id": "kvgb-vidya-chetana",
+          "name": "KVGB Vidya Chetana (Collateral-Free for Karnataka Students)",
+          "forQualifications": [
+            "class_12",
+            "graduate"
+          ],
+          "minQualificationLabel": "Class 12 Pass (Admission in Engineering / Medical / Agriculture)",
+          "maxAmount": "Up to ₹7.50 Lakhs (Zero Collateral)",
+          "maxAmountNum": 750000,
+          "interestRate": "8.25% p.a.",
+          "interestRateNum": 8.25,
+          "moratoriumPeriod": "Course Duration + 1 Year",
+          "collateralRequirement": "Nil up to ₹7.5 Lakhs (CGFSEL Backed)",
+          "subsidyAvailable": "CSIS 100% Interest Subsidy + Arivu Education Loan Scheme synergy",
+          "features": [
+            "Pre-approved for Karnataka CET & COMEDK qualified students",
+            "Fast sanction in 3 business days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paschim-banga-gramin",
+      "name": "Paschim Banga Gramin Bank (PBGB)",
+      "shortName": "Paschim Banga Gramin Bank",
+      "type": "rrb_gramin",
+      "typeLabel": "Regional Rural Bank (Gramin Bank - West Bengal)",
+      "headquarters": "Howrah, West Bengal",
+      "tollFree": "1800-345-0222",
+      "ifscPrefix": "UCBA",
+      "portalUrl": "https://www.vidyalakshmi.co.in",
+      "branchesCount": 2,
+      "branches": [
+        {
+          "id": "pbgb-howrah-head",
+          "branchName": "PBGB Head Office Branch",
+          "district": "Howrah",
+          "state": "West Bengal",
+          "address": "Nataraj Bhaban, 3, N.S. Road, Howrah - 711101",
+          "lat": 22.5958,
+          "lng": 88.2636,
+          "pincode": "711101",
+          "phone": "033-26679478",
+          "specialLoanDesk": "WBSCC & Vidya Lakshmi Desk"
+        },
+        {
+          "id": "pbgb-kolkata-bidhan",
+          "branchName": "PBGB Bidhannagar Branch",
+          "district": "Kolkata",
+          "state": "West Bengal",
+          "address": "Salt Lake Sector 1, Bidhannagar, Kolkata - 700064",
+          "lat": 22.5867,
+          "lng": 88.4178,
+          "pincode": "700064",
+          "phone": "033-23371199",
+          "specialLoanDesk": "Higher Studies Loan Desk"
+        }
+      ],
+      "loanProducts": [
+        {
+          "id": "pbgb-student-credit",
+          "name": "PBGB Student Credit Card Scheme (WBSCC Linked)",
+          "forQualifications": [
+            "class_10",
+            "class_12",
+            "graduate"
+          ],
+          "minQualificationLabel": "Class 10 or 12 Pass (Bengal Resident)",
+          "maxAmount": "Up to ₹10.00 Lakhs (Zero Collateral, State Guaranteed)",
+          "maxAmountNum": 1000000,
+          "interestRate": "4.00% simple interest (Subsidized by WB State Government)",
+          "interestRateNum": 4,
+          "moratoriumPeriod": "Course Duration + 1 Year",
+          "collateralRequirement": "Nil Collateral (100% State Government Guarantee)",
+          "subsidyAvailable": "West Bengal Government Interest Subvention",
+          "features": [
+            "Ultra-low 4% simple interest rate",
+            "Covers Class 10/12 coaching for competitive exams, laptops, and college fees"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hdfc-credila",
+      "name": "HDFC Bank (HDFC Credila)",
+      "shortName": "HDFC Credila",
+      "type": "private",
+      "typeLabel": "Private Bank (Specialized Education Financier)",
+      "headquarters": "Mumbai, Maharashtra",
+      "tollFree": "1800-209-3636",
+      "ifscPrefix": "HDFC",
+      "portalUrl": "https://www.hdfccredila.com",
+      "branchesCount": 3,
+      "branches": [
+        {
+          "id": "hdfc-delhi-connaught",
+          "branchName": "HDFC Bank Barakhamba Branch",
+          "district": "New Delhi",
+          "state": "Delhi (UT)",
+          "address": "Kanchenjunga Building, 18 Barakhamba Road, New Delhi - 110001",
+          "lat": 28.631,
+          "lng": 77.228,
+          "pincode": "110001",
+          "phone": "011-41512300",
+          "specialLoanDesk": "HDFC Credila Global Education Center"
+        },
+        {
+          "id": "hdfc-blr-koramangala",
+          "branchName": "HDFC Bank Koramangala Branch",
+          "district": "Bengaluru",
+          "state": "Karnataka",
+          "address": "100 Feet Road, 4th Block, Koramangala, Bengaluru - 560034",
+          "lat": 12.934,
+          "lng": 77.625,
+          "pincode": "560034",
+          "phone": "080-41238900",
+          "specialLoanDesk": "Tech Degree Education Desk"
+        },
+        {
+          "id": "hdfc-belagavi-civil",
+          "branchName": "HDFC Bank Belagavi Branch",
+          "district": "Belagavi",
+          "state": "Karnataka",
+          "address": "Dr. B.R. Ambedkar Road, Civil Hospital Circle, Belagavi - 590001",
+          "lat": 15.855,
+          "lng": 74.515,
+          "pincode": "590001",
+          "phone": "0831-4209500",
+          "specialLoanDesk": "HDFC Credila Higher Education Desk"
+        }
+      ],
+      "loanProducts": [
+        {
+          "id": "hdfc-domestic-loan",
+          "name": "HDFC Bank Custom Education Loan",
+          "forQualifications": [
+            "class_12",
+            "graduate",
+            "postgraduate"
+          ],
+          "minQualificationLabel": "Class 12 Pass (Admission in UG Degree or Overseas University)",
+          "maxAmount": "Up to ₹20.00 Lakhs (Unsecured / No Collateral) / Up to ₹1.50 Crore (Secured)",
+          "maxAmountNum": 2000000,
+          "interestRate": "9.25% - 10.50% p.a.",
+          "interestRateNum": 9.25,
+          "moratoriumPeriod": "Course Duration + 6 Months (Partial simple interest service option)",
+          "collateralRequirement": "Nil up to ₹20 Lakhs for top 150 accredited institutes",
+          "subsidyAvailable": "Section 80E tax deduction benefits",
+          "features": [
+            "Pre-admission sanction letter before getting university I-20 / offer letter",
+            "Fast 3-day digital approval",
+            "Flexible repayment up to 14 years"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "au-small-finance",
+      "name": "AU Small Finance Bank",
+      "shortName": "AU Small Finance Bank",
+      "type": "small_finance",
+      "typeLabel": "Small Finance Bank (RBI Scheduled)",
+      "headquarters": "Jaipur, Rajasthan",
+      "tollFree": "1800-1200-1300",
+      "ifscPrefix": "AUBL",
+      "portalUrl": "https://www.jansamarth.in",
+      "branchesCount": 2,
+      "branches": [
+        {
+          "id": "au-jaipur-head",
+          "branchName": "AU Bank Bank House Branch (Ashok Marg)",
+          "district": "Jaipur",
+          "state": "Rajasthan",
+          "address": "19-A, Dhuleshwar Garden, Ajmer Road, Jaipur - 302001",
+          "lat": 26.915,
+          "lng": 75.792,
+          "pincode": "302001",
+          "phone": "0141-6660666",
+          "specialLoanDesk": "Skill & Higher Education Loan Cell"
+        },
+        {
+          "id": "au-delhi-lajpat",
+          "branchName": "AU Bank Lajpat Nagar Branch",
+          "district": "South Delhi",
+          "state": "Delhi (UT)",
+          "address": "Ring Road, Lajpat Nagar IV, New Delhi - 110024",
+          "lat": 28.568,
+          "lng": 77.243,
+          "pincode": "110024",
+          "phone": "011-49503300",
+          "specialLoanDesk": "Priority Sector Loan Desk"
+        }
+      ],
+      "loanProducts": [
+        {
+          "id": "au-pragati-skill",
+          "name": "AU Pragati Skill & Higher Education Loan",
+          "forQualifications": [
+            "class_10",
+            "class_12",
+            "diploma"
+          ],
+          "minQualificationLabel": "Class 10 or 12 Pass (Technical, ITI or Degree Admission)",
+          "maxAmount": "Up to ₹5.00 Lakhs (Zero Collateral)",
+          "maxAmountNum": 500000,
+          "interestRate": "8.75% - 9.50% p.a.",
+          "interestRateNum": 8.75,
+          "moratoriumPeriod": "Course Duration + 6 Months",
+          "collateralRequirement": "Nil Collateral up to ₹5.00 Lakhs",
+          "subsidyAvailable": "JanSamarth linked interest subvention",
+          "features": [
+            "Minimal documentation for semi-urban & rural tier-2/3 students",
+            "Fast approval with doorstep assistance"
+          ]
+        }
+      ]
+    }
+  ],
+  "currencyLanguages": [
+    {
+      "code": "en",
+      "name": "English",
+      "nativeName": "English",
+      "script": "Latin",
+      "panelPosition": "Front & Back Face",
+      "denominationSample": "Five Hundred Rupees",
+      "currencySymbol": "₹500",
+      "region": "National / Official"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "nativeName": "हिन्दी",
+      "script": "Devanagari",
+      "panelPosition": "Front & Back Face",
+      "denominationSample": "पाँच सौ रुपये",
+      "currencySymbol": "₹५००",
+      "region": "Official / North & Central India"
+    },
+    {
+      "code": "as",
+      "name": "Assamese",
+      "nativeName": "অসমীয়া",
+      "script": "Bengali-Assamese",
+      "panelPosition": "Language Panel #1",
+      "denominationSample": "পাঁচশ টকা",
+      "currencySymbol": "₹৫০০",
+      "region": "Assam & North East"
+    },
+    {
+      "code": "bn",
+      "name": "Bengali",
+      "nativeName": "বাংলা",
+      "script": "Bengali",
+      "panelPosition": "Language Panel #2",
+      "denominationSample": "পাঁচশত টাকা",
+      "currencySymbol": "₹৫০০",
+      "region": "West Bengal & Tripura"
+    },
+    {
+      "code": "gu",
+      "name": "Gujarati",
+      "nativeName": "ગુજરાતી",
+      "script": "Gujarati",
+      "panelPosition": "Language Panel #3",
+      "denominationSample": "પાંચ સો રૂપિયા",
+      "currencySymbol": "₹૫૦૦",
+      "region": "Gujarat, Daman & Diu"
+    },
+    {
+      "code": "kn",
+      "name": "Kannada",
+      "nativeName": "ಕನ್ನಡ",
+      "script": "Kannada",
+      "panelPosition": "Language Panel #4",
+      "denominationSample": "ಐದು ನೂರು ರೂಪಾಯಿಗಳು",
+      "currencySymbol": "₹೫೦೦",
+      "region": "Karnataka"
+    },
+    {
+      "code": "ks",
+      "name": "Kashmiri",
+      "nativeName": "कॉशुर / كٲشُر",
+      "script": "Perso-Arabic / Devanagari",
+      "panelPosition": "Language Panel #5",
+      "denominationSample": "پانٛژھ ہَتھ رۄپیہِ",
+      "currencySymbol": "₹۵۰۰",
+      "region": "Jammu & Kashmir"
+    },
+    {
+      "code": "gom",
+      "name": "Konkani",
+      "nativeName": "कोंकणी",
+      "script": "Devanagari",
+      "panelPosition": "Language Panel #6",
+      "denominationSample": "पांचशें रुपया",
+      "currencySymbol": "₹५००",
+      "region": "Goa & Konkan Coast"
+    },
+    {
+      "code": "ml",
+      "name": "Malayalam",
+      "nativeName": "മലയാളം",
+      "script": "Malayalam",
+      "panelPosition": "Language Panel #7",
+      "denominationSample": "അഞ്ഞൂറു രൂപ",
+      "currencySymbol": "₹൫൦൦",
+      "region": "Kerala & Lakshadweep"
+    },
+    {
+      "code": "mr",
+      "name": "Marathi",
+      "nativeName": "मराठी",
+      "script": "Devanagari",
+      "panelPosition": "Language Panel #8",
+      "denominationSample": "पाचशे रुपये",
+      "currencySymbol": "₹५००",
+      "region": "Maharashtra & Goa"
+    },
+    {
+      "code": "ne",
+      "name": "Nepali",
+      "nativeName": "नेपाली",
+      "script": "Devanagari",
+      "panelPosition": "Language Panel #9",
+      "denominationSample": "पाँच सय रुपियाँ",
+      "currencySymbol": "₹५००",
+      "region": "Sikkim & West Bengal"
+    },
+    {
+      "code": "or",
+      "name": "Odia",
+      "nativeName": "ଓଡ଼ିଆ",
+      "script": "Odia",
+      "panelPosition": "Language Panel #10",
+      "denominationSample": "ପାଞ୍ଚ ଶତ ଟଙ୍କା",
+      "currencySymbol": "₹୫୦୦",
+      "region": "Odisha"
+    },
+    {
+      "code": "pa",
+      "name": "Punjabi",
+      "nativeName": "ਪੰਜਾਬੀ",
+      "script": "Gurmukhi",
+      "panelPosition": "Language Panel #11",
+      "denominationSample": "ਪੰਜ ਸੌ ਰੁਪਏ",
+      "currencySymbol": "₹੫੦੦",
+      "region": "Punjab & Chandigarh"
+    },
+    {
+      "code": "sa",
+      "name": "Sanskrit",
+      "nativeName": "संस्कृतम्",
+      "script": "Devanagari",
+      "panelPosition": "Language Panel #12",
+      "denominationSample": "पञ्चशतं रूप्यकाणि",
+      "currencySymbol": "₹५००",
+      "region": "Classical / Pan-India"
+    },
+    {
+      "code": "ta",
+      "name": "Tamil",
+      "nativeName": "தமிழ்",
+      "script": "Tamil",
+      "panelPosition": "Language Panel #13",
+      "denominationSample": "ஐந்நூறு ரூபாய்",
+      "currencySymbol": "₹௫00",
+      "region": "Tamil Nadu & Puducherry"
+    },
+    {
+      "code": "te",
+      "name": "Telugu",
+      "nativeName": "తెలుగు",
+      "script": "Telugu",
+      "panelPosition": "Language Panel #14",
+      "denominationSample": "ఐదువందల రూపాయలు",
+      "currencySymbol": "₹౫౦౦",
+      "region": "Andhra Pradesh & Telangana"
+    },
+    {
+      "code": "ur",
+      "name": "Urdu",
+      "nativeName": "اردو",
+      "script": "Perso-Arabic",
+      "panelPosition": "Language Panel #15",
+      "denominationSample": "پانچ سو روپئے",
+      "currencySymbol": "₹۵۰۰",
+      "region": "Pan-India / Jammu & Kashmir, Telangana, UP, Bihar"
+    },
+    {
+      "code": "brx",
+      "name": "Bodo",
+      "nativeName": "बड़ो",
+      "script": "Devanagari",
+      "panelPosition": "8th Schedule Language #16",
+      "denominationSample": "बा रोजा रां",
+      "currencySymbol": "₹५००",
+      "region": "Bodoland Territorial Region, Assam"
+    },
+    {
+      "code": "doi",
+      "name": "Dogri",
+      "nativeName": "डोगरी",
+      "script": "Devanagari",
+      "panelPosition": "8th Schedule Language #17",
+      "denominationSample": "पंज सौ रपे",
+      "currencySymbol": "₹५००",
+      "region": "Jammu & Kashmir / Himachal Pradesh"
+    },
+    {
+      "code": "mai",
+      "name": "Maithili",
+      "nativeName": "मैथिली",
+      "script": "Devanagari / Tirhuta",
+      "panelPosition": "8th Schedule Language #18",
+      "denominationSample": "पाँच सय टाका",
+      "currencySymbol": "₹५००",
+      "region": "Bihar & Jharkhand"
+    },
+    {
+      "code": "mni",
+      "name": "Manipuri",
+      "nativeName": "মৈতৈলোন্",
+      "script": "Meitei Mayek / Bengali",
+      "panelPosition": "8th Schedule Language #19",
+      "denominationSample": "লুপা চামঙা",
+      "currencySymbol": "₹৫০০",
+      "region": "Manipur"
+    },
+    {
+      "code": "sat",
+      "name": "Santali",
+      "nativeName": "संताली / ᱥᱟᱱᱛᱟᱲᱤ",
+      "script": "Ol Chiki / Devanagari",
+      "panelPosition": "8th Schedule Language #20",
+      "denominationSample": "ᱢᱚᱬᱮ ᱥᱟᱭ ᱴᱟᱠᱟ",
+      "currencySymbol": "₹500",
+      "region": "Jharkhand, Odisha, West Bengal"
+    },
+    {
+      "code": "sd",
+      "name": "Sindhi",
+      "nativeName": "सिंधी / سنڌي",
+      "script": "Arabic / Devanagari",
+      "panelPosition": "8th Schedule Language #21",
+      "denominationSample": "پنج سو رپيا",
+      "currencySymbol": "₹۵۰۰",
+      "region": "Gujarat, Maharashtra, Rajasthan"
+    }
+  ],
+  "qualificationLevels": [
+    {
+      "id": "class_8",
+      "label": "Class 8 / Middle School",
+      "rank": 1,
+      "synonyms": [
+        "8th",
+        "class 8",
+        "class 8th",
+        "8th pass",
+        "middle school",
+        "grade 8",
+        "standard 8"
+      ]
+    },
+    {
+      "id": "class_10",
+      "label": "Class 10 / Matriculation",
+      "rank": 2,
+      "synonyms": [
+        "10th",
+        "class 10",
+        "class 10th",
+        "10th pass",
+        "matric",
+        "matriculation",
+        "ssc",
+        "madhyamik",
+        "high school",
+        "grade 10",
+        "standard 10"
+      ]
+    },
+    {
+      "id": "class_12",
+      "label": "Class 12 / Higher Secondary (10+2)",
+      "rank": 3,
+      "synonyms": [
+        "12th",
+        "class 12",
+        "class 12th",
+        "12th pass",
+        "inter",
+        "intermediate",
+        "hsc",
+        "higher secondary",
+        "10+2",
+        "plus two",
+        "+2",
+        "senior secondary",
+        "grade 12",
+        "standard 12"
+      ]
+    },
+    {
+      "id": "diploma",
+      "label": "Diploma / Polytechnic / ITI",
+      "rank": 3.5,
+      "synonyms": [
+        "diploma",
+        "polytechnic",
+        "iti",
+        "vocational diploma",
+        "technical diploma"
+      ]
+    },
+    {
+      "id": "graduate",
+      "label": "Undergraduate / College Degree / B.Tech / B.Sc",
+      "rank": 4,
+      "synonyms": [
+        "graduate",
+        "graduation",
+        "undergraduate",
+        "undergrad",
+        "ug",
+        "degree",
+        "bachelor",
+        "btech",
+        "b.tech",
+        "be",
+        "b.e",
+        "bsc",
+        "b.sc",
+        "bcom",
+        "b.com",
+        "ba",
+        "b.a",
+        "bba",
+        "bca",
+        "mbbs",
+        "engineering",
+        "college"
+      ]
+    },
+    {
+      "id": "postgraduate",
+      "label": "Postgraduate / Masters / M.Tech / M.Sc",
+      "rank": 5,
+      "synonyms": [
+        "postgraduate",
+        "postgrad",
+        "post graduation",
+        "pg",
+        "masters",
+        "master",
+        "mtech",
+        "m.tech",
+        "msc",
+        "m.sc",
+        "mba",
+        "mca",
+        "mcom",
+        "m.com",
+        "ma",
+        "m.a"
+      ]
+    },
+    {
+      "id": "phd",
+      "label": "Doctorate / Ph.D. / Research Fellowship",
+      "rank": 6,
+      "synonyms": [
+        "phd",
+        "ph.d",
+        "doctorate",
+        "doctoral",
+        "research scholar",
+        "fellowship"
+      ]
+    }
+  ],
+  "districtPresets": [
+    {
+      "id": "delhi",
+      "name": "New Delhi / Central Delhi",
+      "state": "Delhi (UT)",
+      "lat": 28.6139,
+      "lng": 77.209,
+      "aliases": [
+        "delhi",
+        "new delhi",
+        "ncr",
+        "central delhi"
+      ]
+    },
+    {
+      "id": "noida",
+      "name": "Noida / Greater Noida",
+      "state": "Uttar Pradesh",
+      "lat": 28.5355,
+      "lng": 77.391,
+      "aliases": [
+        "noida",
+        "greater noida"
+      ]
+    },
+    {
+      "id": "gurugram",
+      "name": "Gurugram (Gurgaon)",
+      "state": "Haryana",
+      "lat": 28.4595,
+      "lng": 77.0266,
+      "aliases": [
+        "gurgaon",
+        "gurugram"
+      ]
+    },
+    {
+      "id": "faridabad",
+      "name": "Faridabad",
+      "state": "Haryana",
+      "lat": 28.4089,
+      "lng": 77.3178,
+      "aliases": [
+        "faridabad"
+      ]
+    },
+    {
+      "id": "ghaziabad",
+      "name": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "lat": 28.6692,
+      "lng": 77.4538,
+      "aliases": [
+        "ghaziabad"
+      ]
+    },
+    {
+      "id": "lucknow",
+      "name": "Lucknow",
+      "state": "Uttar Pradesh",
+      "lat": 26.8467,
+      "lng": 80.9462,
+      "aliases": [
+        "lucknow"
+      ]
+    },
+    {
+      "id": "kanpur",
+      "name": "Kanpur",
+      "state": "Uttar Pradesh",
+      "lat": 26.4499,
+      "lng": 80.3319,
+      "aliases": [
+        "kanpur"
+      ]
+    },
+    {
+      "id": "varanasi",
+      "name": "Varanasi (Kashi)",
+      "state": "Uttar Pradesh",
+      "lat": 25.3176,
+      "lng": 82.9739,
+      "aliases": [
+        "varanasi",
+        "banaras",
+        "kashi"
+      ]
+    },
+    {
+      "id": "prayagraj",
+      "name": "Prayagraj (Allahabad)",
+      "state": "Uttar Pradesh",
+      "lat": 25.4358,
+      "lng": 81.8463,
+      "aliases": [
+        "prayagraj",
+        "allahabad"
+      ]
+    },
+    {
+      "id": "agra",
+      "name": "Agra",
+      "state": "Uttar Pradesh",
+      "lat": 27.1767,
+      "lng": 78.0081,
+      "aliases": [
+        "agra"
+      ]
+    },
+    {
+      "id": "meerut",
+      "name": "Meerut",
+      "state": "Uttar Pradesh",
+      "lat": 28.9845,
+      "lng": 77.7064,
+      "aliases": [
+        "meerut"
+      ]
+    },
+    {
+      "id": "bareilly",
+      "name": "Bareilly",
+      "state": "Uttar Pradesh",
+      "lat": 28.367,
+      "lng": 79.43,
+      "aliases": [
+        "bareilly"
+      ]
+    },
+    {
+      "id": "gorakhpur",
+      "name": "Gorakhpur",
+      "state": "Uttar Pradesh",
+      "lat": 26.7606,
+      "lng": 83.3732,
+      "aliases": [
+        "gorakhpur"
+      ]
+    },
+    {
+      "id": "ayodhya",
+      "name": "Ayodhya / Faizabad",
+      "state": "Uttar Pradesh",
+      "lat": 26.773,
+      "lng": 82.146,
+      "aliases": [
+        "ayodhya",
+        "faizabad"
+      ]
+    },
+    {
+      "id": "aligarh",
+      "name": "Aligarh",
+      "state": "Uttar Pradesh",
+      "lat": 27.8974,
+      "lng": 78.088,
+      "aliases": [
+        "aligarh"
+      ]
+    },
+    {
+      "id": "moradabad",
+      "name": "Moradabad",
+      "state": "Uttar Pradesh",
+      "lat": 28.8353,
+      "lng": 78.7747,
+      "aliases": [
+        "moradabad"
+      ]
+    },
+    {
+      "id": "jhansi",
+      "name": "Jhansi",
+      "state": "Uttar Pradesh",
+      "lat": 25.4484,
+      "lng": 78.5685,
+      "aliases": [
+        "jhansi"
+      ]
+    },
+    {
+      "id": "mathura",
+      "name": "Mathura",
+      "state": "Uttar Pradesh",
+      "lat": 27.4924,
+      "lng": 77.6737,
+      "aliases": [
+        "mathura"
+      ]
+    },
+    {
+      "id": "mumbai",
+      "name": "Mumbai / Suburban",
+      "state": "Maharashtra",
+      "lat": 18.922,
+      "lng": 72.8347,
+      "aliases": [
+        "mumbai",
+        "bombay",
+        "navi mumbai",
+        "thane"
+      ]
+    },
+    {
+      "id": "pune",
+      "name": "Pune",
+      "state": "Maharashtra",
+      "lat": 18.5204,
+      "lng": 73.8567,
+      "aliases": [
+        "pune",
+        "poona"
+      ]
+    },
+    {
+      "id": "nagpur",
+      "name": "Nagpur",
+      "state": "Maharashtra",
+      "lat": 21.1458,
+      "lng": 79.0882,
+      "aliases": [
+        "nagpur"
+      ]
+    },
+    {
+      "id": "nashik",
+      "name": "Nashik",
+      "state": "Maharashtra",
+      "lat": 19.9975,
+      "lng": 73.7898,
+      "aliases": [
+        "nashik",
+        "nasik"
+      ]
+    },
+    {
+      "id": "aurangabad",
+      "name": "Chhatrapati Sambhajinagar (Aurangabad)",
+      "state": "Maharashtra",
+      "lat": 19.8762,
+      "lng": 75.3433,
+      "aliases": [
+        "aurangabad",
+        "sambhajinagar"
+      ]
+    },
+    {
+      "id": "belagavi",
+      "name": "Belagavi (Belgaum)",
+      "state": "Karnataka",
+      "lat": 15.8497,
+      "lng": 74.4977,
+      "aliases": [
+        "belagavi",
+        "belgaum",
+        "beglavi",
+        "belgav",
+        "belgavi",
+        "belgaun",
+        "belgam",
+        "590001",
+        "590002",
+        "590003",
+        "590006",
+        "590008",
+        "590010",
+        "590016",
+        "karnataka north",
+        "suvarna soudha"
+      ]
+    },
+    {
+      "id": "bengaluru",
+      "name": "Bengaluru / Urban",
+      "state": "Karnataka",
+      "lat": 12.9716,
+      "lng": 77.5946,
+      "aliases": [
+        "bengaluru",
+        "bangalore",
+        "banglore",
+        "blr"
+      ]
+    },
+    {
+      "id": "dharwad",
+      "name": "Dharwad / Hubballi",
+      "state": "Karnataka",
+      "lat": 15.4589,
+      "lng": 75.0078,
+      "aliases": [
+        "hubli",
+        "hubballi",
+        "dharwad",
+        "hubli-dharwad"
+      ]
+    },
+    {
+      "id": "mysuru",
+      "name": "Mysuru (Mysore)",
+      "state": "Karnataka",
+      "lat": 12.2958,
+      "lng": 76.6394,
+      "aliases": [
+        "mysore",
+        "mysuru"
+      ]
+    },
+    {
+      "id": "mangaluru",
+      "name": "Mangaluru (Mangalore)",
+      "state": "Karnataka",
+      "lat": 12.9141,
+      "lng": 74.856,
+      "aliases": [
+        "mangaluru",
+        "mangalore"
+      ]
+    },
+    {
+      "id": "kalaburagi",
+      "name": "Kalaburagi (Gulbarga)",
+      "state": "Karnataka",
+      "lat": 17.3297,
+      "lng": 76.8343,
+      "aliases": [
+        "kalaburagi",
+        "gulbarga"
+      ]
+    },
+    {
+      "id": "ballari",
+      "name": "Ballari (Bellary)",
+      "state": "Karnataka",
+      "lat": 15.1394,
+      "lng": 76.9214,
+      "aliases": [
+        "ballari",
+        "bellary"
+      ]
+    },
+    {
+      "id": "vijayapura",
+      "name": "Vijayapura (Bijapur)",
+      "state": "Karnataka",
+      "lat": 16.8302,
+      "lng": 75.71,
+      "aliases": [
+        "vijayapura",
+        "bijapur"
+      ]
+    },
+    {
+      "id": "shivamogga",
+      "name": "Shivamogga (Shimoga)",
+      "state": "Karnataka",
+      "lat": 13.9299,
+      "lng": 75.5681,
+      "aliases": [
+        "shivamogga",
+        "shimoga"
+      ]
+    },
+    {
+      "id": "udupi",
+      "name": "Udupi / Manipal",
+      "state": "Karnataka",
+      "lat": 13.3409,
+      "lng": 74.7421,
+      "aliases": [
+        "udupi",
+        "manipal"
+      ]
+    },
+    {
+      "id": "davanagere",
+      "name": "Davanagere",
+      "state": "Karnataka",
+      "lat": 14.4644,
+      "lng": 75.9218,
+      "aliases": [
+        "davanagere",
+        "davangere"
+      ]
+    },
+    {
+      "id": "chennai",
+      "name": "Chennai",
+      "state": "Tamil Nadu",
+      "lat": 13.0827,
+      "lng": 80.2707,
+      "aliases": [
+        "chennai",
+        "madras"
+      ]
+    },
+    {
+      "id": "coimbatore",
+      "name": "Coimbatore",
+      "state": "Tamil Nadu",
+      "lat": 11.0168,
+      "lng": 76.9558,
+      "aliases": [
+        "coimbatore"
+      ]
+    },
+    {
+      "id": "madurai",
+      "name": "Madurai",
+      "state": "Tamil Nadu",
+      "lat": 9.9252,
+      "lng": 78.1198,
+      "aliases": [
+        "madurai"
+      ]
+    },
+    {
+      "id": "trichy",
+      "name": "Tiruchirappalli (Trichy)",
+      "state": "Tamil Nadu",
+      "lat": 10.7905,
+      "lng": 78.7047,
+      "aliases": [
+        "trichy",
+        "tiruchirappalli"
+      ]
+    },
+    {
+      "id": "hyderabad",
+      "name": "Hyderabad",
+      "state": "Telangana",
+      "lat": 17.385,
+      "lng": 78.4867,
+      "aliases": [
+        "hyderabad",
+        "secunderabad"
+      ]
+    },
+    {
+      "id": "visakhapatnam",
+      "name": "Visakhapatnam (Vizag)",
+      "state": "Andhra Pradesh",
+      "lat": 17.6868,
+      "lng": 83.2185,
+      "aliases": [
+        "visakhapatnam",
+        "vizag"
+      ]
+    },
+    {
+      "id": "vijayawada",
+      "name": "Vijayawada",
+      "state": "Andhra Pradesh",
+      "lat": 16.5062,
+      "lng": 80.648,
+      "aliases": [
+        "vijayawada"
+      ]
+    },
+    {
+      "id": "guntur",
+      "name": "Guntur",
+      "state": "Andhra Pradesh",
+      "lat": 16.3067,
+      "lng": 80.4365,
+      "aliases": [
+        "guntur"
+      ]
+    },
+    {
+      "id": "kolkata",
+      "name": "Kolkata",
+      "state": "West Bengal",
+      "lat": 22.5726,
+      "lng": 88.3639,
+      "aliases": [
+        "kolkata",
+        "calcutta"
+      ]
+    },
+    {
+      "id": "howrah",
+      "name": "Howrah",
+      "state": "West Bengal",
+      "lat": 22.5958,
+      "lng": 88.2636,
+      "aliases": [
+        "howrah"
+      ]
+    },
+    {
+      "id": "siliguri",
+      "name": "Siliguri",
+      "state": "West Bengal",
+      "lat": 26.7271,
+      "lng": 88.3953,
+      "aliases": [
+        "siliguri"
+      ]
+    },
+    {
+      "id": "ahmedabad",
+      "name": "Ahmedabad",
+      "state": "Gujarat",
+      "lat": 23.0225,
+      "lng": 72.5714,
+      "aliases": [
+        "ahmedabad",
+        "amdavad"
+      ]
+    },
+    {
+      "id": "surat",
+      "name": "Surat",
+      "state": "Gujarat",
+      "lat": 21.1702,
+      "lng": 72.8311,
+      "aliases": [
+        "surat"
+      ]
+    },
+    {
+      "id": "vadodara",
+      "name": "Vadodara (Baroda)",
+      "state": "Gujarat",
+      "lat": 22.3072,
+      "lng": 73.1812,
+      "aliases": [
+        "vadodara",
+        "baroda"
+      ]
+    },
+    {
+      "id": "rajkot",
+      "name": "Rajkot",
+      "state": "Gujarat",
+      "lat": 22.3039,
+      "lng": 70.8022,
+      "aliases": [
+        "rajkot"
+      ]
+    },
+    {
+      "id": "jaipur",
+      "name": "Jaipur",
+      "state": "Rajasthan",
+      "lat": 26.9124,
+      "lng": 75.7873,
+      "aliases": [
+        "jaipur"
+      ]
+    },
+    {
+      "id": "jodhpur",
+      "name": "Jodhpur",
+      "state": "Rajasthan",
+      "lat": 26.2389,
+      "lng": 73.0243,
+      "aliases": [
+        "jodhpur"
+      ]
+    },
+    {
+      "id": "udaipur",
+      "name": "Udaipur",
+      "state": "Rajasthan",
+      "lat": 24.5854,
+      "lng": 73.7125,
+      "aliases": [
+        "udaipur"
+      ]
+    },
+    {
+      "id": "kota",
+      "name": "Kota",
+      "state": "Rajasthan",
+      "lat": 25.2138,
+      "lng": 75.8648,
+      "aliases": [
+        "kota"
+      ]
+    },
+    {
+      "id": "bhopal",
+      "name": "Bhopal",
+      "state": "Madhya Pradesh",
+      "lat": 23.2599,
+      "lng": 77.4126,
+      "aliases": [
+        "bhopal"
+      ]
+    },
+    {
+      "id": "indore",
+      "name": "Indore",
+      "state": "Madhya Pradesh",
+      "lat": 22.7196,
+      "lng": 75.8577,
+      "aliases": [
+        "indore"
+      ]
+    },
+    {
+      "id": "gwalior",
+      "name": "Gwalior",
+      "state": "Madhya Pradesh",
+      "lat": 26.2183,
+      "lng": 78.1828,
+      "aliases": [
+        "gwalior"
+      ]
+    },
+    {
+      "id": "jabalpur",
+      "name": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "lat": 23.1815,
+      "lng": 79.9864,
+      "aliases": [
+        "jabalpur"
+      ]
+    },
+    {
+      "id": "patna",
+      "name": "Patna",
+      "state": "Bihar",
+      "lat": 25.612,
+      "lng": 85.1415,
+      "aliases": [
+        "patna"
+      ]
+    },
+    {
+      "id": "gaya",
+      "name": "Gaya",
+      "state": "Bihar",
+      "lat": 24.7955,
+      "lng": 85.0002,
+      "aliases": [
+        "gaya"
+      ]
+    },
+    {
+      "id": "ranchi",
+      "name": "Ranchi",
+      "state": "Jharkhand",
+      "lat": 23.3441,
+      "lng": 85.3096,
+      "aliases": [
+        "ranchi"
+      ]
+    },
+    {
+      "id": "jamshedpur",
+      "name": "Jamshedpur",
+      "state": "Jharkhand",
+      "lat": 22.8046,
+      "lng": 86.2029,
+      "aliases": [
+        "jamshedpur",
+        "tatanagar"
+      ]
+    },
+    {
+      "id": "chandigarh",
+      "name": "Chandigarh (Capital)",
+      "state": "Punjab / Haryana",
+      "lat": 30.7333,
+      "lng": 76.7794,
+      "aliases": [
+        "chandigarh",
+        "mohali",
+        "panchkula"
+      ]
+    },
+    {
+      "id": "ludhiana",
+      "name": "Ludhiana",
+      "state": "Punjab",
+      "lat": 30.901,
+      "lng": 75.8573,
+      "aliases": [
+        "ludhiana"
+      ]
+    },
+    {
+      "id": "amritsar",
+      "name": "Amritsar",
+      "state": "Punjab",
+      "lat": 31.634,
+      "lng": 74.8723,
+      "aliases": [
+        "amritsar"
+      ]
+    },
+    {
+      "id": "kochi",
+      "name": "Ernakulam / Kochi",
+      "state": "Kerala",
+      "lat": 9.9312,
+      "lng": 76.2673,
+      "aliases": [
+        "kochi",
+        "cochin",
+        "ernakulam"
+      ]
+    },
+    {
+      "id": "thiruvananthapuram",
+      "name": "Thiruvananthapuram",
+      "state": "Kerala",
+      "lat": 8.5241,
+      "lng": 76.9366,
+      "aliases": [
+        "thiruvananthapuram",
+        "trivandrum"
+      ]
+    },
+    {
+      "id": "kozhikode",
+      "name": "Kozhikode (Calicut)",
+      "state": "Kerala",
+      "lat": 11.2588,
+      "lng": 75.7804,
+      "aliases": [
+        "kozhikode",
+        "calicut"
+      ]
+    },
+    {
+      "id": "bhubaneswar",
+      "name": "Bhubaneswar",
+      "state": "Odisha",
+      "lat": 20.2961,
+      "lng": 85.8245,
+      "aliases": [
+        "bhubaneswar"
+      ]
+    },
+    {
+      "id": "cuttack",
+      "name": "Cuttack",
+      "state": "Odisha",
+      "lat": 20.4625,
+      "lng": 85.8828,
+      "aliases": [
+        "cuttack"
+      ]
+    },
+    {
+      "id": "raipur",
+      "name": "Raipur",
+      "state": "Chhattisgarh",
+      "lat": 21.2514,
+      "lng": 81.6296,
+      "aliases": [
+        "raipur"
+      ]
+    },
+    {
+      "id": "guwahati",
+      "name": "Guwahati",
+      "state": "Assam",
+      "lat": 26.1445,
+      "lng": 91.7362,
+      "aliases": [
+        "guwahati",
+        "gauhati",
+        "dispur"
+      ]
+    },
+    {
+      "id": "shillong",
+      "name": "Shillong",
+      "state": "Meghalaya",
+      "lat": 25.5788,
+      "lng": 91.8933,
+      "aliases": [
+        "shillong"
+      ]
+    },
+    {
+      "id": "dehradun",
+      "name": "Dehradun",
+      "state": "Uttarakhand",
+      "lat": 30.3165,
+      "lng": 78.0322,
+      "aliases": [
+        "dehradun"
+      ]
+    },
+    {
+      "id": "shimla",
+      "name": "Shimla",
+      "state": "Himachal Pradesh",
+      "lat": 31.1048,
+      "lng": 77.1734,
+      "aliases": [
+        "shimla"
+      ]
+    },
+    {
+      "id": "srinagar",
+      "name": "Srinagar",
+      "state": "Jammu & Kashmir",
+      "lat": 34.0837,
+      "lng": 74.7973,
+      "aliases": [
+        "srinagar"
+      ]
+    },
+    {
+      "id": "jammu",
+      "name": "Jammu",
+      "state": "Jammu & Kashmir",
+      "lat": 32.7266,
+      "lng": 74.857,
+      "aliases": [
+        "jammu"
+      ]
+    },
+    {
+      "id": "goa",
+      "name": "Panaji / Goa",
+      "state": "Goa",
+      "lat": 15.4909,
+      "lng": 73.8278,
+      "aliases": [
+        "goa",
+        "panaji"
+      ]
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/App.jsx",
+      "sizeBytes": 39614,
+      "lines": 1057
+    },
+    {
+      "path": "src/components/BankLoanFinder.jsx",
+      "sizeBytes": 81121,
+      "lines": 1820
+    },
+    {
+      "path": "src/components/ChatbotAssistant.jsx",
+      "sizeBytes": 119955,
+      "lines": 2498
+    },
+    {
+      "path": "src/components/CurrencyLanguageModal.jsx",
+      "sizeBytes": 11331,
+      "lines": 282
+    },
+    {
+      "path": "src/components/DbtGuideModal.jsx",
+      "sizeBytes": 14417,
+      "lines": 262
+    },
+    {
+      "path": "src/components/DocReadinessTool.jsx",
+      "sizeBytes": 11574,
+      "lines": 292
+    },
+    {
+      "path": "src/components/EligibilityWizard.jsx",
+      "sizeBytes": 30882,
+      "lines": 665
+    },
+    {
+      "path": "src/components/Footer.jsx",
+      "sizeBytes": 9030,
+      "lines": 208
+    },
+    {
+      "path": "src/components/HelplineDirectoryModal.jsx",
+      "sizeBytes": 4985,
+      "lines": 134
+    },
+    {
+      "path": "src/components/HeroBanner.jsx",
+      "sizeBytes": 23749,
+      "lines": 611
+    },
+    {
+      "path": "src/components/Navbar.jsx",
+      "sizeBytes": 30971,
+      "lines": 705
+    },
+    {
+      "path": "src/components/NspHub.jsx",
+      "sizeBytes": 47768,
+      "lines": 1017
+    },
+    {
+      "path": "src/components/pages/AllSchemesPage.jsx",
+      "sizeBytes": 51630,
+      "lines": 1205
+    },
+    {
+      "path": "src/components/pages/BankPage.jsx",
+      "sizeBytes": 10336,
+      "lines": 240
+    },
+    {
+      "path": "src/components/pages/CategoryDedicatedPage.jsx",
+      "sizeBytes": 43259,
+      "lines": 1029
+    },
+    {
+      "path": "src/components/pages/MatchedSchemesPage.jsx",
+      "sizeBytes": 45116,
+      "lines": 1002
+    },
+    {
+      "path": "src/components/pages/ReligionsPage.jsx",
+      "sizeBytes": 63126,
+      "lines": 1463
+    },
+    {
+      "path": "src/components/SavedSchemesModal.jsx",
+      "sizeBytes": 17119,
+      "lines": 390
+    },
+    {
+      "path": "src/components/SchemeCard.jsx",
+      "sizeBytes": 18077,
+      "lines": 441
+    },
+    {
+      "path": "src/components/SchemeCompareModal.jsx",
+      "sizeBytes": 11016,
+      "lines": 239
+    },
+    {
+      "path": "src/components/SchemeDetailModal.jsx",
+      "sizeBytes": 23076,
+      "lines": 523
+    },
+    {
+      "path": "src/components/ScholarshipClassificationModal.jsx",
+      "sizeBytes": 38043,
+      "lines": 675
+    },
+    {
+      "path": "src/data/banksData.js",
+      "sizeBytes": 34771,
+      "lines": 958
+    },
+    {
+      "path": "src/data/categoryPageConfigs.js",
+      "sizeBytes": 10819,
+      "lines": 195
+    },
+    {
+      "path": "src/data/religionsData.js",
+      "sizeBytes": 24204,
+      "lines": 399
+    },
+    {
+      "path": "src/data/schemesData.js",
+      "sizeBytes": 228764,
+      "lines": 4631
+    },
+    {
+      "path": "src/i18n/translations.js",
+      "sizeBytes": 104270,
+      "lines": 2565
+    },
+    {
+      "path": "src/index.css",
+      "sizeBytes": 70526,
+      "lines": 2463
+    },
+    {
+      "path": "src/main.jsx",
+      "sizeBytes": 229,
+      "lines": 11
+    },
+    {
+      "path": "src/utils/chatbotEngine.js",
+      "sizeBytes": 108857,
+      "lines": 1879
+    },
+    {
+      "path": "src/utils/deadlineUtils.js",
+      "sizeBytes": 6636,
+      "lines": 199
+    },
+    {
+      "path": "src/utils/eligibilityEngine.js",
+      "sizeBytes": 4977,
+      "lines": 128
+    },
+    {
+      "path": "src/utils/geoUtils.js",
+      "sizeBytes": 19757,
+      "lines": 420
+    },
+    {
+      "path": "src/utils/liveAiService.js",
+      "sizeBytes": 5451,
+      "lines": 161
+    },
+    {
+      "path": "src/utils/qualificationSearch.js",
+      "sizeBytes": 50708,
+      "lines": 1049
+    },
+    {
+      "path": "src/utils/schemesSyncService.js",
+      "sizeBytes": 19452,
+      "lines": 425
+    }
+  ]
+}

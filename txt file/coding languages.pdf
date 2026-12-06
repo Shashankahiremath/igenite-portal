@@ -1,0 +1,162 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 3648 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (coding languages) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 1 of 1) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
+(================================================================================) Tj
+T*
+(          SHRIE \(Shrie\) - PROGRAMMING & CODING LANGUAGES / TECH STACK) Tj
+T*
+(                   Verified & Updated: November 3, 2026) Tj
+T*
+(================================================================================) Tj
+T*
+() Tj
+T*
+(1. JavaScript \(ES2024 / Modern ECMAScript\)) Tj
+T*
+(   - Core frontend application logic, state management, and algorithm implementations.) Tj
+T*
+(   - Interactive calculators \(CSIS Loan Calculator, Multi-Year DBT Projection\).) Tj
+T*
+(   - RAG 2.0 retrieval engine, natural language parsing, and regex tokenizers.) Tj
+T*
+(   - Live AI integration \(fetch API with streaming, Gemini API, Pollinations AI\).) Tj
+T*
+(- Daily Internet Scheme Synchronization service \(LocalStorage cache, custom event dispatching,) Tj
+T*
+(calendar day detection\).) Tj
+T*
+() Tj
+T*
+(2. TypeScript) Tj
+T*
+(   - Type definitions, interfaces for Scheme models, Bank data schemas, and API contracts.) Tj
+T*
+() Tj
+T*
+(3. JSX \(React 19\)) Tj
+T*
+(- Modern component-driven UI architecture, declarative state hooks \(useState, useEffect,) Tj
+T*
+(useMemo, useRef\).) Tj
+T*
+(   - Dynamic view routing, accessible interactive modals, and responsive components.) Tj
+T*
+(   - Real-time reactivity for live scheme counter badges \(Central Only: 65, State Only: 17\).) Tj
+T*
+() Tj
+T*
+(4. HTML5) Tj
+T*
+(   - Semantic web markup, accessibility ARIA attributes \(roles, labels, live regions\).) Tj
+T*
+(   - Web Storage API \(localStorage\), Web Speech API \(SpeechRecognition for voice input\).) Tj
+T*
+(   - Standalone single-file compilation output with inlined assets \(100% offline portable\).) Tj
+T*
+() Tj
+T*
+(5. CSS3 / PostCSS) Tj
+T*
+(   - CSS Custom Properties \(Design tokens for Light, Dark, Cyberpunk, and Galaxy themes\).) Tj
+T*
+(   - CSS Grid & Flexbox edge-to-edge layouts \(100% full-width viewport without side gaps\).) Tj
+T*
+(   - Hardware-accelerated keyframe animations \(aurora morphs, pulsing beacons, fade-ins\).) Tj
+T*
+(   - Print media queries for high-resolution citizen eligibility reports.) Tj
+T*
+() Tj
+T*
+(6. JSON \(JavaScript Object Notation\)) Tj
+T*
+(   - Structured datasets for 85+ Central and State Government Schemes \(2026-27 Cycle\).) Tj
+T*
+(   - Database of 70+ bank districts, IFSC codes, Gramin Banks, and loan interest rates.) Tj
+T*
+(   - National Scholarship Portal \(NSP 2.0\) biometric guidelines and FAQ structures.) Tj
+T*
+(   - Multilingual translation dictionaries across 23 languages \(RBI 8th Schedule\).) Tj
+T*
+() Tj
+T*
+(7. Node.js \(v24+ / LTS\)) Tj
+T*
+(   - Build tooling, automated documentation generators, and standalone HTML bundler scripts.) Tj
+T*
+(   - Single-file inlining pipeline \(Vite + vite-plugin-singlefile\).) Tj
+T*
+(- Native ISO 32000-1 PDF Compilation Pipeline \(scripts/convertTxtToPdf.js\) generating standard) Tj
+T*
+(vector PDFs with zero external dependencies.) Tj
+T*
+() Tj
+T*
+(8. PowerShell & Windows Batch Scripts) Tj
+T*
+(   - Workspace build orchestration, automated deployment testing, and verification scripts.) Tj
+T*
+(   - Cross-platform environment checks, linting, and standalone distribution builders.) Tj
+T*
+() Tj
+ET
+
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000415 00000 n 
+0000004115 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info << /Title (coding languages) /Creator (SHRIE PDF Converter) /CreationDate (D:20261103134120Z) >> >>
+startxref
+4267
+%%EOF
