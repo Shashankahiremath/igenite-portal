@@ -1,25 +1,35 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { 
   X, 
   Bookmark, 
   Trash2, 
   Printer, 
   Calendar, 
+  CalendarPlus,
   Building2, 
   ArrowRight,
   Lock,
   Clock,
   Calculator,
   CheckCircle2,
-  ExternalLink
+  ExternalLink,
+  Download,
+  Upload
 } from 'lucide-react';
 import { getDeadlineInfo } from '../utils/deadlineUtils';
+import {
+  buildSchemeCalendarIcs,
+  buildSavedPlanBackup,
+  parseSavedPlanBackup
+} from '../utils/userFriendlyHelpers';
+import { sanitizeExternalUrl, safeJsonParse } from '../utils/security';
 
 export function SavedSchemesModal({ 
   savedSchemes, 
   onClose, 
   onRemoveScheme, 
-  onViewDetails 
+  onViewDetails,
+  onImportPlan
 }) {
   // Persistent state for application status & OTR/Application notes per scheme
   const [statuses, setStatuses] = useState(() => {
@@ -39,6 +49,74 @@ export function SavedSchemesModal({
     }
   });
   const [projectionYears, setProjectionYears] = useState(4);
+  const [backupFeedback, setBackupFeedback] = useState(null);
+  const fileInputRef = useRef(null);
+
+  const triggerDownload = (content, filename, mimeType) => {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const handleDownloadCalendar = (scheme) => {
+    const ics = buildSchemeCalendarIcs(scheme);
+    if (!ics) return;
+    triggerDownload(ics.icsContent, ics.filename, 'text/calendar;charset=utf-8');
+  };
+
+  const handleExportBackup = () => {
+    let docChecklists = {};
+    try {
+      const savedDocs = localStorage.getItem('shrie_scheme_doc_checklist');
+      docChecklists = savedDocs ? safeJsonParse(savedDocs, {}) : {};
+    } catch {}
+    const payload = buildSavedPlanBackup({
+      savedIds: (savedSchemes || []).map(s => s.id),
+      statuses,
+      notes,
+      docChecklists
+    });
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    triggerDownload(JSON.stringify(payload, null, 2), `igenite-planner-backup-${dateStamp}.json`, 'application/json');
+    setBackupFeedback({ type: 'success', text: 'Backup exported successfully.' });
+    setTimeout(() => setBackupFeedback(null), 3500);
+  };
+
+  const handleImportFile = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.size > 512 * 1024) {
+      setBackupFeedback({ type: 'error', text: 'Backup file exceeds 512 KB security limit.' });
+      setTimeout(() => setBackupFeedback(null), 4500);
+      return;
+    }
+    try {
+      const text = await file.text();
+      const restored = parseSavedPlanBackup(text);
+      setStatuses(restored.statuses);
+      setNotes(restored.notes);
+      try {
+        localStorage.setItem('shrie_tracker_statuses', JSON.stringify(restored.statuses));
+        localStorage.setItem('shrie_tracker_notes', JSON.stringify(restored.notes));
+        localStorage.setItem('shrie_scheme_doc_checklist', JSON.stringify(restored.docChecklists));
+      } catch {}
+      if (onImportPlan) {
+        onImportPlan(restored.savedSchemeIds);
+      }
+      setBackupFeedback({ type: 'success', text: `Restored ${restored.savedSchemeIds.length} saved schemes.` });
+      setTimeout(() => setBackupFeedback(null), 4000);
+    } catch (err) {
+      setBackupFeedback({ type: 'error', text: err?.message || 'Could not read backup file.' });
+      setTimeout(() => setBackupFeedback(null), 4500);
+    }
+  };
 
   useEffect(() => {
     const handler = (e) => { if (e.key === 'Escape') onClose(); };
@@ -95,7 +173,7 @@ export function SavedSchemesModal({
   if (!savedSchemes || savedSchemes.length === 0) {
     return (
       <div className="modal-overlay" onClick={onClose}>
-        <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '500px', textAlign: 'center', padding: '2.5rem' }}>
+        <div className="modal-content" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '500px', textAlign: 'center', padding: '2.5rem' }}>
           <Bookmark size={48} style={{ color: 'var(--text-muted)', margin: '0 auto 1rem auto' }} />
           <h3 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '0.5rem', color: 'var(--text-main)' }}>
             No Saved Schemes Yet
@@ -103,9 +181,31 @@ export function SavedSchemesModal({
           <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginBottom: '1.5rem', lineHeight: 1.5 }}>
             Bookmark government schemes and scholarships while exploring the catalog to calculate your multi-year DBT benefit projection and track your application status here.
           </p>
-          <button onClick={onClose} className="btn btn-primary" style={{ margin: '0 auto' }}>
-            Explore Catalog
-          </button>
+          {backupFeedback && (
+            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: backupFeedback.type === 'error' ? '#ef4444' : '#16a34a', marginBottom: '0.85rem' }}>
+              {backupFeedback.text}
+            </div>
+          )}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json,.json"
+            onChange={handleImportFile}
+            style={{ display: 'none' }}
+          />
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+            <button onClick={onClose} className="btn btn-primary">
+              Explore Catalog
+            </button>
+            <button
+              onClick={() => fileInputRef.current?.click()}
+              className="btn btn-outline"
+              style={{ gap: '0.4rem' }}
+            >
+              <Upload size={15} />
+              <span>Restore Backup (.json)</span>
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -115,6 +215,8 @@ export function SavedSchemesModal({
     <div className="modal-overlay" onClick={onClose}>
       <div 
         className="modal-content" 
+        role="dialog"
+        aria-modal="true"
         onClick={(e) => e.stopPropagation()}
         style={{ maxWidth: '880px', maxHeight: '92vh' }}
       >
@@ -312,6 +414,17 @@ export function SavedSchemesModal({
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.25rem', flexWrap: 'wrap' }}>
+                      {buildSchemeCalendarIcs(scheme) && (
+                        <button
+                          onClick={() => handleDownloadCalendar(scheme)}
+                          className="btn btn-sm btn-outline"
+                          style={{ fontSize: '0.76rem', padding: '0.35rem 0.6rem', gap: '0.3rem' }}
+                          title="Download .ics deadline reminder with 7-day & 1-day alerts"
+                        >
+                          <CalendarPlus size={13} style={{ color: 'var(--primary)' }} />
+                          <span>Remind (.ics)</span>
+                        </button>
+                      )}
                       <button 
                         onClick={() => {
                           onClose();
@@ -325,7 +438,7 @@ export function SavedSchemesModal({
                       </button>
 
                       <a
-                        href={scheme.officialUrl}
+                        href={sanitizeExternalUrl(scheme.officialUrl)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-sm btn-saffron"
@@ -373,11 +486,33 @@ export function SavedSchemesModal({
         </div>
 
         {/* Footer */}
-        <div className="modal-footer no-print" style={{ justifyContent: 'space-between' }}>
-          <button onClick={handlePrint} className="btn btn-outline">
-            <Printer size={15} />
-            <span>Print Application Planner</span>
-          </button>
+        <div className="modal-footer no-print" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.6rem' }}>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json,.json"
+            onChange={handleImportFile}
+            style={{ display: 'none' }}
+          />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <button onClick={handlePrint} className="btn btn-outline btn-sm" style={{ gap: '0.35rem' }}>
+              <Printer size={14} />
+              <span>Print Planner</span>
+            </button>
+            <button onClick={handleExportBackup} className="btn btn-outline btn-sm" style={{ gap: '0.35rem' }} title="Export saved schemes, notes & checklists as JSON backup">
+              <Download size={14} />
+              <span>Export Backup</span>
+            </button>
+            <button onClick={() => fileInputRef.current?.click()} className="btn btn-outline btn-sm" style={{ gap: '0.35rem' }} title="Restore saved planner from a JSON backup file">
+              <Upload size={14} />
+              <span>Import</span>
+            </button>
+            {backupFeedback && (
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: backupFeedback.type === 'error' ? '#ef4444' : '#16a34a' }}>
+                {backupFeedback.text}
+              </span>
+            )}
+          </div>
 
           <button onClick={onClose} className="btn btn-primary">
             Close Planner

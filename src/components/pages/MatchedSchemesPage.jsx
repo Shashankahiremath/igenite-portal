@@ -26,7 +26,9 @@ import {
   Briefcase,
   Home,
   Users,
-  ChevronRight
+  ChevronRight,
+  Search,
+  X
 } from 'lucide-react';
 
 const PERSONA_LABELS = {
@@ -73,7 +75,7 @@ export function MatchedSchemesPage({
   // View mode: 'all' (shows both Scholarships & Schemes sections), 'scholarships', or 'schemes'
   const [activeTab, setActiveTab] = useState('all');
   const [selectedSector, setSelectedSector] = useState('all');
-  const localSearch = '';
+  const [localSearch, setLocalSearch] = useState('');
   const [levelFilter, setLevelFilter] = useState('all'); // all, central, state
   const [statusFilter, setStatusFilter] = useState('all'); // all, active, urgent, continuous, expired
   const [sortBy, setSortBy] = useState('popular');
@@ -643,13 +645,60 @@ export function MatchedSchemesPage({
             </div>
           </div>
 
-          {/* Second Row: Jurisdiction + Sort */}
+          {/* Second Row: Search + Jurisdiction + Sort */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.85rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-muted)', fontSize: '0.86rem', fontWeight: 600 }}>
-              <SlidersHorizontal size={15} style={{ color: 'var(--primary)' }} />
-              <span>
-                {language === 'hi' ? 'पात्र योजनाएं फ़िल्टर व क्रमबद्ध करें:' : language === 'kn' ? 'ಅರ್ಹ ಯೋಜನೆಗಳನ್ನು ವಿಂಗಡಿಸಿ:' : 'Filter & Sort Eligible Schemes:'}
-              </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap', flex: 1, minWidth: '240px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-muted)', fontSize: '0.86rem', fontWeight: 600 }}>
+                <SlidersHorizontal size={15} style={{ color: 'var(--primary)' }} />
+                <span>
+                  {language === 'hi' ? 'पात्र योजनाएं फ़िल्टर व क्रमबद्ध करें:' : language === 'kn' ? 'ಅರ್ಹ ಯೋಜನೆಗಳನ್ನು ವಿಂಗಡಿಸಿ:' : 'Filter & Sort:'}
+                </span>
+              </div>
+
+              <div style={{ position: 'relative', flex: 1, minWidth: '200px', maxWidth: '380px' }}>
+                <Search size={15} style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+                <input
+                  type="text"
+                  value={localSearch}
+                  onChange={(e) => setLocalSearch(e.target.value)}
+                  placeholder="Search within your eligible schemes..."
+                  aria-label="Search within eligible schemes"
+                  style={{
+                    width: '100%',
+                    padding: '0.48rem 2.1rem 0.48rem 2.25rem',
+                    borderRadius: 'var(--radius-sm)',
+                    border: localSearch ? '1.5px solid var(--primary)' : '1px solid var(--border-color)',
+                    backgroundColor: 'var(--bg-muted)',
+                    color: 'var(--text-main)',
+                    fontSize: '0.83rem',
+                    fontWeight: 500,
+                    outline: 'none',
+                    boxSizing: 'border-box'
+                  }}
+                />
+                {localSearch && (
+                  <button
+                    onClick={() => setLocalSearch('')}
+                    aria-label="Clear search"
+                    title="Clear search"
+                    style={{
+                      position: 'absolute',
+                      right: '0.5rem',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      background: 'none',
+                      border: 'none',
+                      color: 'var(--text-muted)',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      padding: '0.15rem'
+                    }}
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>

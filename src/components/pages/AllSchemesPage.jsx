@@ -1,8 +1,9 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { HeroBanner } from '../HeroBanner';
 import { SchemeCard } from '../SchemeCard';
 import { SCHEMES_DATA } from '../../data/schemesData';
 import { t } from '../../i18n/translations';
+import { sanitizeExternalUrl } from '../../utils/security';
 import { 
   Sparkles, 
   Search,
@@ -16,6 +17,8 @@ import {
   ShieldCheck, 
   Landmark, 
   ArrowRight,
+  ArrowUp,
+  Layers,
   FileCheck2,
   HelpCircle,
   PhoneCall,
@@ -27,7 +30,10 @@ import {
   Bot,
   Globe,
   MapPin,
-  ExternalLink
+  ExternalLink,
+  Clock,
+  Infinity as InfinityIcon,
+  Lock
 } from 'lucide-react';
 
 const INDIA_STATES_UTS = [
@@ -237,14 +243,33 @@ export function AllSchemesPage({
   onOpenDbtGuide,
   onOpenHelpline,
   parsedAcademic,
-  activeSchemes,
+  activeSchemes = [],
+  expiredSchemes = [],
+  statusFilter = 'all',
+  setStatusFilter,
+  statusCounts = {},
+  sortBy = 'popular',
+  setSortBy,
   onViewDetails,
   savedSchemeIds,
   handleToggleSave,
   comparedSchemeIds,
   handleToggleCompare
 }) {
-  const isSearchActive = searchQuery.trim() !== '' || selectedPersona !== 'all' || selectedState !== 'all' || selectedLevel !== 'all';
+  const [showAllCatalog, setShowAllCatalog] = useState(false);
+  const [visibleLimit, setVisibleLimit] = useState(12);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 420);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const isSearchActive = searchQuery.trim() !== '' || selectedPersona !== 'all' || selectedState !== 'all' || selectedLevel !== 'all' || statusFilter !== 'all' || showAllCatalog;
+  const liveTotalCount = totalSchemesCount || (allSchemes ? allSchemes.length : SCHEMES_DATA.length);
 
   // Compute live Central vs State counts
   const levelCounts = useMemo(() => {
@@ -264,7 +289,8 @@ export function AllSchemesPage({
   }, [allSchemes]);
 
   const handleFlagshipClick = (schemeId) => {
-    const found = SCHEMES_DATA.find(s => s.id === schemeId);
+    const schemesList = allSchemes && allSchemes.length > 0 ? allSchemes : SCHEMES_DATA;
+    const found = schemesList.find(s => s.id === schemeId) || SCHEMES_DATA.find(s => s.id === schemeId);
     if (found && onViewDetails) {
       onViewDetails(found);
     }
@@ -306,7 +332,7 @@ export function AllSchemesPage({
             <Search size={16} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
             <input
               type="text"
-              placeholder={language === 'hi' ? 'सभी 82 सरकारी योजनाओं, छात्रवृत्तियों व सब्सिडी में खोजें (उदा. PM-KISAN, NSP, Mudra, Post Matric)...' : language === 'kn' ? 'ಎಲ್ಲಾ 82 ಯೋಜನೆಗಳು, ವಿದ್ಯಾರ್ಥಿವೇತನಗಳು ಮತ್ತು ಸಾಲಗಳನ್ನು ಹುಡುಕಿ...' : 'Search all 82 government schemes, scholarships, loans & welfare programs (e.g. PM-KISAN, NSP, Mudra, Post Matric)...'}
+              placeholder={language === 'hi' ? `सभी ${liveTotalCount} सरकारी योजनाओं, छात्रवृत्तियों व सब्सिडी में खोजें (उदा. PM-KISAN, NSP, Mudra, Post Matric)...` : language === 'kn' ? `ಎಲ್ಲಾ ${liveTotalCount} ಯೋಜನೆಗಳು, ವಿದ್ಯಾರ್ಥಿವೇತನಗಳು ಮತ್ತು ಸಾಲಗಳನ್ನು ಹುಡುಕಿ...` : `Search all ${liveTotalCount} government schemes, scholarships, loans & welfare programs (e.g. PM-KISAN, NSP, Mudra, Post Matric)...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery && setSearchQuery(e.target.value)}
               style={{
@@ -439,31 +465,71 @@ export function AllSchemesPage({
             </div>
           </div>
 
-          {/* Quick State Pills */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap', fontSize: '0.75rem' }}>
-            <span style={{ color: 'var(--text-muted)', fontWeight: 700 }}>Quick States:</span>
-            {QUICK_STATE_CHIPS.map((st) => {
-              const active = selectedState === st;
-              return (
+          {/* Quick State Pills & Browse All Toggle */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.65rem', flexWrap: 'wrap', fontSize: '0.75rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+              <span style={{ color: 'var(--text-muted)', fontWeight: 700 }}>Quick States:</span>
+              {QUICK_STATE_CHIPS.map((st) => {
+                const active = selectedState === st;
+                return (
+                  <button
+                    key={st}
+                    onClick={() => setSelectedState && setSelectedState(active ? 'all' : st)}
+                    style={{
+                      padding: '0.22rem 0.6rem',
+                      borderRadius: 'var(--radius-full)',
+                      border: active ? '1px solid var(--primary)' : '1px solid var(--border-color)',
+                      backgroundColor: active ? 'var(--primary)' : 'var(--bg-muted)',
+                      color: active ? '#ffffff' : 'var(--text-main)',
+                      fontWeight: active ? 700 : 500,
+                      fontSize: '0.73rem',
+                      cursor: 'pointer',
+                      transition: 'all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1)'
+                    }}
+                  >
+                    {st}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+              {(statusCounts.urgent ?? 0) > 0 && (
                 <button
-                  key={st}
-                  onClick={() => setSelectedState && setSelectedState(active ? 'all' : st)}
+                  onClick={() => setStatusFilter && setStatusFilter(statusFilter === 'urgent' ? 'all' : 'urgent')}
+                  className="btn btn-sm btn-outline"
                   style={{
-                    padding: '0.22rem 0.6rem',
-                    borderRadius: 'var(--radius-full)',
-                    border: active ? '1px solid var(--primary)' : '1px solid var(--border-color)',
-                    backgroundColor: active ? 'var(--primary)' : 'var(--bg-muted)',
-                    color: active ? '#ffffff' : 'var(--text-main)',
-                    fontWeight: active ? 700 : 500,
+                    padding: '0.28rem 0.7rem',
                     fontSize: '0.73rem',
-                    cursor: 'pointer',
-                    transition: 'all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1)'
+                    fontWeight: 700,
+                    color: statusFilter === 'urgent' ? '#ffffff' : '#ea580c',
+                    backgroundColor: statusFilter === 'urgent' ? '#ea580c' : 'rgba(234, 88, 12, 0.1)',
+                    borderColor: 'rgba(234, 88, 12, 0.4)',
+                    gap: '0.3rem'
                   }}
                 >
-                  {st}
+                  <Clock size={12} />
+                  <span>Closing Soon ({statusCounts.urgent})</span>
                 </button>
-              );
-            })}
+              )}
+
+              <button
+                onClick={() => {
+                  setShowAllCatalog(prev => !prev);
+                  setVisibleLimit(12);
+                }}
+                className={`btn btn-sm ${showAllCatalog ? 'btn-primary' : 'btn-outline'}`}
+                style={{
+                  padding: '0.28rem 0.75rem',
+                  fontSize: '0.74rem',
+                  fontWeight: 800,
+                  gap: '0.35rem'
+                }}
+              >
+                <Layers size={13} />
+                <span>{showAllCatalog ? 'Hide Full Catalog' : `Browse All (${liveTotalCount})`}</span>
+              </button>
+            </div>
           </div>
         </div>
         {/* Personalized Eligibility Matches Banner (if user checked eligibility) */}
@@ -569,28 +635,116 @@ export function AllSchemesPage({
                   </span>
                 </div>
                 <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: 'var(--text-main)', margin: 0 }}>
-                  {activeSchemes.length} {t('matchingSchemesFound', language)}
+                  {statusFilter === 'expired' ? expiredSchemes.length : activeSchemes.length + expiredSchemes.length} {t('matchingSchemesFound', language)}
                   {selectedState !== 'all' && <span> in <span style={{ color: '#f97316' }}>{selectedState}</span></span>}
                   {searchQuery && <span> for "<span style={{ color: 'var(--primary)' }}>{searchQuery}</span>"</span>}
                 </h3>
               </div>
 
-              <button
-                onClick={() => {
-                  setSearchQuery('');
-                  setSelectedPersona('all');
-                  if (setSelectedState) setSelectedState('all');
-                  if (setSelectedLevel) setSelectedLevel('all');
-                  setMatchedSchemeIds(null);
-                }}
-                className="btn btn-sm btn-outline"
-                style={{ color: '#ef4444', borderColor: 'rgba(239, 68, 68, 0.4)', gap: '0.35rem' }}
-                title="Reset all search queries and persona filters"
-              >
-                <X size={15} />
-                <span>{t('resetAllFilters', language)}</span>
-              </button>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
+                {setSortBy && (
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value)}
+                    style={{
+                      padding: '0.4rem 0.75rem',
+                      borderRadius: 'var(--radius-sm)',
+                      border: '1px solid var(--border-color)',
+                      backgroundColor: 'var(--bg-muted)',
+                      color: 'var(--text-main)',
+                      fontSize: '0.8rem',
+                      fontWeight: 600,
+                      cursor: 'pointer'
+                    }}
+                    aria-label="Sort matching schemes"
+                  >
+                    <option value="popular">{t('sortPopular', language)}</option>
+                    <option value="deadline">{t('closingSoon', language)}</option>
+                    <option value="benefit_high">{t('sortBenefit', language)}</option>
+                  </select>
+                )}
+
+                <button
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSelectedPersona('all');
+                    if (setSelectedState) setSelectedState('all');
+                    if (setSelectedLevel) setSelectedLevel('all');
+                    if (setStatusFilter) setStatusFilter('all');
+                    if (setSortBy) setSortBy('popular');
+                    setShowAllCatalog(false);
+                    setMatchedSchemeIds(null);
+                  }}
+                  className="btn btn-sm btn-outline"
+                  style={{ color: '#ef4444', borderColor: 'rgba(239, 68, 68, 0.4)', gap: '0.35rem' }}
+                  title="Reset all search queries and persona filters"
+                >
+                  <X size={15} />
+                  <span>{t('resetAllFilters', language)}</span>
+                </button>
+              </div>
             </div>
+
+            {/* Application Status Filter Bar */}
+            {setStatusFilter && (
+              <div style={{
+                marginBottom: '1.25rem',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                flexWrap: 'wrap',
+                backgroundColor: 'var(--bg-card)',
+                border: '1px solid var(--border-color)',
+                borderRadius: 'var(--radius-md)',
+                padding: '0.6rem 1rem',
+                boxShadow: 'var(--shadow-sm)'
+              }}>
+                <span style={{ fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-muted)', marginRight: '0.2rem' }}>
+                  {t('cycleStatus', language)}:
+                </span>
+                <button
+                  onClick={() => setStatusFilter('all')}
+                  className={`status-pill-btn ${statusFilter === 'all' ? 'active' : ''}`}
+                >
+                  <Sparkles size={13} />
+                  <span>All ({statusCounts.all ?? (activeSchemes.length + expiredSchemes.length)})</span>
+                </button>
+                <button
+                  onClick={() => setStatusFilter('active')}
+                  className={`status-pill-btn ${statusFilter === 'active' ? 'active' : ''}`}
+                  style={statusFilter !== 'active' ? { color: '#22c55e', borderColor: 'rgba(34, 197, 94, 0.4)' } : {}}
+                >
+                  <span className="pulse-indicator" style={{ width: 6, height: 6 }} />
+                  <span>{t('statusActive', language)} ({statusCounts.active ?? activeSchemes.length})</span>
+                </button>
+                <button
+                  onClick={() => setStatusFilter('urgent')}
+                  className={`status-pill-btn ${statusFilter === 'urgent' ? 'active' : ''}`}
+                  style={statusFilter !== 'urgent' ? { color: '#ea580c', borderColor: 'rgba(234, 88, 12, 0.4)' } : {}}
+                >
+                  <Clock size={13} />
+                  <span>{t('closingSoon', language)} ({statusCounts.urgent ?? 0})</span>
+                </button>
+                <button
+                  onClick={() => setStatusFilter('continuous')}
+                  className={`status-pill-btn ${statusFilter === 'continuous' ? 'active' : ''}`}
+                  style={statusFilter !== 'continuous' ? { color: '#60a5fa', borderColor: 'rgba(59, 130, 246, 0.4)' } : {}}
+                >
+                  <InfinityIcon size={13} />
+                  <span>{t('continuousOpen', language)} ({statusCounts.continuous ?? 0})</span>
+                </button>
+                {(statusCounts.expired ?? expiredSchemes.length) > 0 && (
+                  <button
+                    onClick={() => setStatusFilter('expired')}
+                    className={`status-pill-btn ${statusFilter === 'expired' ? 'active' : ''}`}
+                    style={statusFilter !== 'expired' ? { color: '#ef4444', borderColor: 'rgba(239, 68, 68, 0.4)' } : {}}
+                  >
+                    <Lock size={13} />
+                    <span>{t('statusExpired', language)} ({statusCounts.expired ?? expiredSchemes.length})</span>
+                  </button>
+                )}
+              </div>
+            )}
 
             {/* Academic profile pill if parsed */}
             {parsedAcademic.isAcademicQuery && (
@@ -614,29 +768,46 @@ export function AllSchemesPage({
             )}
 
             {/* Matching Schemes Grid */}
-            {activeSchemes.length > 0 ? (
-              <div style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
-                gap: '1.5rem',
-                width: '100%'
-              }}>
-                {activeSchemes.map((scheme, index) => (
-                  <div key={scheme.id} className="scheme-card-animated" style={{ animationDelay: `${(index % 6) * 60}ms` }}>
-                    <SchemeCard 
-                      scheme={scheme}
-                      academicProfile={parsedAcademic}
-                      onViewDetails={onViewDetails}
-                      isSaved={savedSchemeIds.includes(scheme.id)}
-                      onToggleSave={handleToggleSave}
-                      isCompared={comparedSchemeIds.includes(scheme.id)}
-                      onToggleCompare={handleToggleCompare}
-                      language={language}
-                    />
+            {activeSchemes.length > 0 && statusFilter !== 'expired' ? (
+              <>
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
+                  gap: '1.5rem',
+                  width: '100%'
+                }}>
+                  {(showAllCatalog && searchQuery.trim() === '' && selectedPersona === 'all' && selectedState === 'all' && selectedLevel === 'all' && statusFilter === 'all'
+                    ? activeSchemes.slice(0, visibleLimit)
+                    : activeSchemes
+                  ).map((scheme, index) => (
+                    <div key={scheme.id} className="scheme-card-animated" style={{ animationDelay: `${(index % 6) * 60}ms` }}>
+                      <SchemeCard 
+                        scheme={scheme}
+                        academicProfile={parsedAcademic}
+                        onViewDetails={onViewDetails}
+                        isSaved={savedSchemeIds.includes(scheme.id)}
+                        onToggleSave={handleToggleSave}
+                        isCompared={comparedSchemeIds.includes(scheme.id)}
+                        onToggleCompare={handleToggleCompare}
+                        language={language}
+                      />
+                    </div>
+                  ))}
+                </div>
+                {showAllCatalog && searchQuery.trim() === '' && selectedPersona === 'all' && selectedState === 'all' && selectedLevel === 'all' && statusFilter === 'all' && activeSchemes.length > visibleLimit && (
+                  <div style={{ textAlign: 'center', marginTop: '1.75rem' }}>
+                    <button
+                      onClick={() => setVisibleLimit(prev => prev + 12)}
+                      className="btn btn-outline"
+                      style={{ fontWeight: 800, padding: '0.65rem 1.75rem', gap: '0.45rem' }}
+                    >
+                      <span>Show More Schemes ({activeSchemes.length - visibleLimit} remaining)</span>
+                      <ArrowRight size={15} />
+                    </button>
                   </div>
-                ))}
-              </div>
-            ) : (
+                )}
+              </>
+            ) : (statusFilter !== 'expired' || expiredSchemes.length === 0) ? (
               <div style={{
                 textAlign: 'center',
                 padding: '3rem 1.5rem',
@@ -657,6 +828,7 @@ export function AllSchemesPage({
                       setSelectedPersona('all');
                       if (setSelectedState) setSelectedState('all');
                       if (setSelectedLevel) setSelectedLevel('all');
+                      if (setStatusFilter) setStatusFilter('all');
                       setMatchedSchemeIds(null);
                     }}
                     className="btn btn-outline btn-sm"
@@ -673,6 +845,63 @@ export function AllSchemesPage({
                       <span>{t('askAiAssistant', language)}</span>
                     </button>
                   )}
+                </div>
+              </div>
+            ) : null}
+
+            {/* Expired / Concluded Matching Schemes */}
+            {expiredSchemes.length > 0 && statusFilter !== 'active' && (
+              <div style={{
+                marginTop: activeSchemes.length > 0 && statusFilter !== 'expired' ? '2.5rem' : '0.5rem',
+                borderTop: activeSchemes.length > 0 && statusFilter !== 'expired' ? '2px dashed var(--border-color)' : 'none',
+                paddingTop: activeSchemes.length > 0 && statusFilter !== 'expired' ? '2rem' : '0'
+              }}>
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.6rem',
+                  flexWrap: 'wrap',
+                  marginBottom: '1.25rem'
+                }}>
+                  <span style={{
+                    backgroundColor: 'rgba(239, 68, 68, 0.15)',
+                    color: '#ef4444',
+                    border: '1px solid rgba(239, 68, 68, 0.35)',
+                    padding: '0.2rem 0.65rem',
+                    borderRadius: 'var(--radius-full)',
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.35rem'
+                  }}>
+                    <Lock size={12} />
+                    <span>Concluded Application Cycles</span>
+                  </span>
+                  <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
+                    Expired / Closed Schemes ({expiredSchemes.length})
+                  </h4>
+                </div>
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
+                  gap: '1.5rem',
+                  width: '100%'
+                }}>
+                  {expiredSchemes.map((scheme, index) => (
+                    <div key={scheme.id} className="scheme-card-animated" style={{ animationDelay: `${(index % 6) * 60}ms` }}>
+                      <SchemeCard 
+                        scheme={scheme}
+                        academicProfile={parsedAcademic}
+                        onViewDetails={onViewDetails}
+                        isSaved={savedSchemeIds.includes(scheme.id)}
+                        onToggleSave={handleToggleSave}
+                        isCompared={comparedSchemeIds.includes(scheme.id)}
+                        onToggleCompare={handleToggleCompare}
+                        language={language}
+                      />
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
@@ -976,12 +1205,14 @@ export function AllSchemesPage({
 
                         {(() => {
                           const targetScheme = allSchemes.find(s => s.id === scheme.id);
-                          const applyUrl = targetScheme?.officialUrl || (
-                            scheme.id.includes('kisan') ? 'https://pmkisan.gov.in' :
-                            scheme.id.includes('ayushman') ? 'https://beneficiary.nha.gov.in' :
-                            scheme.id.includes('matric') ? 'https://scholarships.gov.in' :
-                            scheme.id.includes('surya') ? 'https://pmsuryaghar.gov.in' :
-                            'https://myscheme.gov.in'
+                          const applyUrl = sanitizeExternalUrl(
+                            targetScheme?.officialUrl || (
+                              scheme.id.includes('kisan') ? 'https://pmkisan.gov.in' :
+                              scheme.id.includes('ayushman') ? 'https://beneficiary.nha.gov.in' :
+                              scheme.id.includes('matric') ? 'https://scholarships.gov.in' :
+                              scheme.id.includes('surya') ? 'https://pmsuryaghar.gov.in' :
+                              'https://myscheme.gov.in'
+                            )
                           );
                           return (
                             <a
@@ -1197,6 +1428,34 @@ export function AllSchemesPage({
         )}
 
       </main>
+
+      {showBackToTop && (
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="no-print animate-fade-in-up"
+          aria-label="Back to top"
+          title="Scroll back to top"
+          style={{
+            position: 'fixed',
+            bottom: '5.25rem',
+            left: '1.5rem',
+            zIndex: 98,
+            width: 42,
+            height: 42,
+            borderRadius: '50%',
+            backgroundColor: 'var(--bg-card)',
+            color: 'var(--primary)',
+            border: '1.5px solid var(--primary)',
+            boxShadow: 'var(--shadow-lg)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: 'pointer'
+          }}
+        >
+          <ArrowUp size={18} />
+        </button>
+      )}
     </div>
   );
 }

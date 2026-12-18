@@ -4,18 +4,17 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/prepareDev.js && vite",
+    "dev": "vite",
     "build": "node scripts/prepareDev.js && vite build && node scripts/makeStandalone.js",
     "lint": "oxlint",
+    "test": "node --test tests/*.test.js",
     "preview": "vite preview",
     "docs:update": "node scripts/updateProjectDetails.js",
     "docs:pdf": "node scripts/convertTxtToPdf.js"
   },
   "dependencies": {
-    "chart.js": "^4.5.1",
     "lucide-react": "^1.48.0",
     "react": "^19.2.8",
-    "react-chartjs-2": "^5.3.1",
     "react-dom": "^19.2.8"
   },
   "devDependencies": {

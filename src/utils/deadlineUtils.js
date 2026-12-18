@@ -9,8 +9,11 @@ import { scoreSchemeMatch } from './qualificationSearch.js';
  * - 'continuous': Scheme is continuous, year-round, or always open
  */
 
-// Reference date for current portal session (October 1, 2026)
-export const CURRENT_PORTAL_DATE = new Date(2026, 9, 1); // 2026-10-01
+// Dynamic reference date for current portal session
+export function getCurrentPortalDate() {
+  return new Date();
+}
+export const CURRENT_PORTAL_DATE = new Date();
 
 /**
  * Parses human-readable date strings into JavaScript Date objects.
@@ -56,7 +59,7 @@ export function parseDeadlineDate(deadlineStr) {
 /**
  * Evaluates comprehensive deadline status for any scheme object.
  */
-export function getDeadlineInfo(scheme, refDate = CURRENT_PORTAL_DATE) {
+export function getDeadlineInfo(scheme, refDate = new Date()) {
   if (!scheme) {
     return {
       isExpired: false,

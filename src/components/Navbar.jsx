@@ -4,7 +4,6 @@ import {
   HelpCircle, 
   Bookmark, 
   Scale, 
-  Moon, 
   Sun, 
   Zap,
   Globe, 
@@ -58,8 +57,7 @@ export function Navbar({
   const toggleTheme = () => {
     setTheme(prev => {
       if (prev === 'galaxy') return 'cyber';
-      if (prev === 'cyber') return 'dark';
-      if (prev === 'dark') return 'light';
+      if (prev === 'cyber') return 'light';
       return 'galaxy';
     });
   };
@@ -162,7 +160,7 @@ export function Navbar({
               </span>
             </button>
 
-            {/* Theme Toggle Button (Galaxy / Cyber Mecha / Dark / Light) */}
+            {/* Theme Toggle Button (1: Galaxy / 2: Cyber / 3: Light) */}
             <button 
               onClick={toggleTheme} 
               className="btn btn-sm btn-outline"
@@ -170,18 +168,16 @@ export function Navbar({
                 padding: '0.2rem 0.65rem', 
                 fontSize: '0.76rem', 
                 gap: '0.35rem',
-                borderColor: theme === 'galaxy' ? '#a855f7' : theme === 'cyber' ? '#00f2fe' : theme === 'dark' ? '#3b82f6' : '#f59e0b',
-                color: theme === 'galaxy' ? '#c084fc' : theme === 'cyber' ? '#00f2fe' : theme === 'dark' ? '#60a5fa' : '#d97706',
+                borderColor: theme === 'galaxy' ? '#a855f7' : theme === 'cyber' ? '#00f2fe' : '#f59e0b',
+                color: theme === 'galaxy' ? '#c084fc' : theme === 'cyber' ? '#00f2fe' : '#d97706',
                 boxShadow: theme === 'galaxy' ? '0 0 12px rgba(168, 85, 247, 0.45)' : theme === 'cyber' ? '0 0 10px rgba(0, 242, 254, 0.35)' : undefined
               }}
               title={
                 theme === 'galaxy' 
-                  ? "Galaxy Cosmic Theme Active (Click to switch to Cyber Neon Theme)" 
+                  ? "Galaxy Cosmic Theme Active (Click to switch to Cyber Theme)" 
                   : theme === 'cyber' 
-                  ? "Cyber Neon Theme Active (Click to switch to Deep Dark Theme)" 
-                  : theme === 'dark' 
-                  ? "Deep Dark Theme Active (Click to switch to Clean Light Theme)" 
-                  : "Clean Light Theme Active (Click to switch to Galaxy Cosmic Theme)"
+                  ? "Cyber Theme Active (Click to switch to Light Theme)" 
+                  : "Light Theme Active (Click to switch to Galaxy Cosmic Theme)"
               }
             >
               {theme === 'galaxy' ? (
@@ -193,11 +189,6 @@ export function Navbar({
                 <>
                   <Zap size={13} style={{ color: '#00f2fe' }} />
                   <span style={{ fontWeight: 800 }}>Cyber</span>
-                </>
-              ) : theme === 'dark' ? (
-                <>
-                  <Moon size={13} style={{ color: '#60a5fa' }} />
-                  <span style={{ fontWeight: 700 }}>{t('themeDark', language)}</span>
                 </>
               ) : (
                 <>
@@ -290,7 +281,7 @@ export function Navbar({
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <span style={{ fontSize: '1.55rem', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--ashoka-navy)' }}>
-                Shrie<span style={{ color: '#f97316' }}>.</span>
+                IGENITE<span style={{ color: '#f97316' }}>.</span>
               </span>
               <span className="badge badge-green" style={{ fontSize: '0.68rem', padding: '0.15rem 0.45rem' }}>
                 <CheckCircle2 size={10} /> {t('officialBadge', language)}

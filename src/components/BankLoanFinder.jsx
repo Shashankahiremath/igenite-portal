@@ -101,6 +101,8 @@ export function BankLoanFinder({
   const [locationStatus, setLocationStatus] = useState('resolved');
   const [searchBranchQuery, setSearchBranchQuery] = useState('');
   const [searchBankQuery, setSearchBankQuery] = useState('');
+  const [nearestViewMode, setNearestViewMode] = useState('list'); // 'list' | 'map'
+  const [selectedMapBranchId, setSelectedMapBranchId] = useState(null);
 
   // Loan Calculator state (Auto-saved)
   const [calcAmount, setCalcAmount] = useState(() => {
@@ -351,12 +353,16 @@ export function BankLoanFinder({
         }
         setIsLocating(false);
       },
-      { timeout: 15000, enableHighAccuracy: true, maximumAge: 0 }
+      { timeout: 6000, enableHighAccuracy: false, maximumAge: 300000 }
     );
   }, []);
 
-  // On mount: If permission is already granted, auto-refresh live GPS
+  // On mount/open: only auto-refresh live GPS if finder is visible and no manual location was previously saved
   useEffect(() => {
+    if (!isOpen && !isInline) return;
+    try {
+      if (localStorage.getItem('shrie_bank_location_query')) return;
+    } catch {}
     if (typeof navigator !== 'undefined' && navigator.permissions && navigator.permissions.query) {
       navigator.permissions.query({ name: 'geolocation' }).then((status) => {
         if (status.state === 'granted') {
@@ -364,7 +370,7 @@ export function BankLoanFinder({
         }
       }).catch(() => {});
     }
-  }, [handleDetectLocation]);
+  }, [isOpen, isInline, handleDetectLocation]);
 
   // Compute nearest branches matching the qualification
   const nearestBranches = useMemo(() => {
@@ -587,8 +593,11 @@ export function BankLoanFinder({
                 </span>
               )}
               {locationStatus === 'detecting' && (
-                <span className="badge badge-amber" style={{ fontSize: '0.72rem' }}>
-                  <span className="pulse-indicator" style={{ width: 6, height: 6 }} /> Detecting Live Location (GPS & Wi-Fi)...
+                <span className="loc-scan-banner" role="status" aria-live="polite">
+                  <span className="loc-sonar-beacon" aria-hidden="true">
+                    <span className="loc-sonar-core" />
+                  </span>
+                  <span>Scanning GPS, Wi-Fi &amp; Nearest District Hub...</span>
                 </span>
               )}
               {locationStatus === 'not_found' && (
@@ -690,7 +699,7 @@ export function BankLoanFinder({
               <button
                 onClick={handleDetectLocation}
                 disabled={isLocating}
-                className="btn btn-sm btn-primary card-interactive"
+                className={`btn btn-sm btn-primary card-interactive ${isLocating ? 'loc-btn-scanning' : ''}`}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -700,10 +709,17 @@ export function BankLoanFinder({
                   fontWeight: 700,
                   whiteSpace: 'nowrap'
                 }}
-                title="Detect your live location using high-accuracy GPS or network"
+                title="Detect your live location using GPS or network"
               >
-                <Navigation size={14} className={isLocating ? 'pulse-indicator' : ''} />
-                <span>{isLocating ? 'Detecting...' : 'Use Current Location'}</span>
+                {isLocating ? (
+                  <span className="loc-radar-icon-wrap" aria-hidden="true">
+                    <span className="loc-radar-ring-spin" />
+                    <Navigation size={11} />
+                  </span>
+                ) : (
+                  <Navigation size={14} />
+                )}
+                <span>{isLocating ? 'Scanning Location...' : 'Use Current Location'}</span>
               </button>
             </div>
 
@@ -983,12 +999,188 @@ export function BankLoanFinder({
                   )}
                 </div>
 
-                <div style={{ fontSize: '0.825rem', color: 'var(--text-muted)' }}>
-                  Sorted by <strong>distance to your location</strong>, Displaying <strong>{nearestBranches.length}</strong> branches
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                  <div style={{
+                    display: 'inline-flex',
+                    backgroundColor: 'var(--bg-muted)',
+                    border: '1px solid var(--border-color)',
+                    borderRadius: 'var(--radius-md)',
+                    padding: '0.2rem',
+                    gap: '0.2rem'
+                  }}>
+                    <button
+                      type="button"
+                      onClick={() => setNearestViewMode('list')}
+                      style={{
+                        padding: '0.35rem 0.75rem',
+                        borderRadius: 'var(--radius-sm)',
+                        border: 'none',
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        backgroundColor: nearestViewMode === 'list' ? 'var(--primary)' : 'transparent',
+                        color: nearestViewMode === 'list' ? '#ffffff' : 'var(--text-muted)'
+                      }}
+                    >
+                      List View
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setNearestViewMode('map')}
+                      style={{
+                        padding: '0.35rem 0.75rem',
+                        borderRadius: 'var(--radius-sm)',
+                        border: 'none',
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.3rem',
+                        backgroundColor: nearestViewMode === 'map' ? 'var(--primary)' : 'transparent',
+                        color: nearestViewMode === 'map' ? '#ffffff' : 'var(--text-muted)'
+                      }}
+                    >
+                      <MapPin size={13} /> Map View
+                    </button>
+                  </div>
+
+                  <div style={{ fontSize: '0.825rem', color: 'var(--text-muted)' }}>
+                    Sorted by <strong>distance to your location</strong>, Displaying <strong>{nearestBranches.length}</strong> branches
+                  </div>
                 </div>
               </div>
 
+              {/* Interactive Map View inside Nearest Branches Tab */}
+              {nearestViewMode === 'map' && (() => {
+                const activeMapBranch = nearestBranches.find(b => b.id === selectedMapBranchId) || nearestBranches[0] || null;
+                const targetLat = activeMapBranch?.lat ?? userCoords?.lat ?? 15.8497;
+                const targetLng = activeMapBranch?.lng ?? userCoords?.lng ?? 74.4977;
+                const userLat = userCoords?.lat ?? targetLat;
+                const userLng = userCoords?.lng ?? targetLng;
+                const embedMapUrl = `location-permission.html?embed=map&lat=${encodeURIComponent(userLat)}&lng=${encodeURIComponent(userLng)}${activeMapBranch ? `&bLat=${encodeURIComponent(activeMapBranch.lat)}&bLng=${encodeURIComponent(activeMapBranch.lng)}&bName=${encodeURIComponent(activeMapBranch.branchName)}` : ''}`;
+                const dirOrigin = userCoords ? `${userCoords.lat},${userCoords.lng}` : '';
+                const directionsUrl = activeMapBranch
+                  ? `https://www.google.com/maps/dir/?api=1${dirOrigin ? `&origin=${dirOrigin}` : ''}&destination=${activeMapBranch.lat},${activeMapBranch.lng}`
+                  : `https://www.google.com/maps/search/?api=1&query=${targetLat},${targetLng}`;
+
+                return (
+                  <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                    gap: '1.25rem',
+                    marginBottom: '1.75rem',
+                    backgroundColor: 'var(--bg-card)',
+                    border: '1px solid var(--border-color)',
+                    borderRadius: 'var(--radius-lg)',
+                    padding: '1.25rem'
+                  }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                      <div style={{
+                        borderRadius: 'var(--radius-md)',
+                        overflow: 'hidden',
+                        border: '1px solid var(--border-color)',
+                        height: '360px',
+                        backgroundColor: 'var(--bg-muted)'
+                      }}>
+                        <iframe
+                          title="Nearest Bank Branch Interactive Map"
+                          src={embedMapUrl}
+                          style={{ width: '100%', height: '100%', border: 'none' }}
+                          loading="lazy"
+                        />
+                      </div>
+
+                      {activeMapBranch && (
+                        <div style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          flexWrap: 'wrap',
+                          gap: '0.75rem',
+                          padding: '0.75rem 1rem',
+                          borderRadius: 'var(--radius-md)',
+                          backgroundColor: 'var(--bg-muted)',
+                          border: '1px solid var(--border-color)'
+                        }}>
+                          <div>
+                            <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-main)' }}>
+                              {activeMapBranch.branchName}
+                            </div>
+                            <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+                              {activeMapBranch.address} {activeMapBranch.distanceKm !== null ? `• ${activeMapBranch.distanceKm} km away` : ''}
+                            </div>
+                          </div>
+                          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                            <a
+                              href={directionsUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn btn-sm btn-primary"
+                              style={{ textDecoration: 'none', fontSize: '0.76rem', fontWeight: 700 }}
+                            >
+                              <Navigation size={13} /> Directions ↗
+                            </a>
+                            <a
+                              href="location-permission.html"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn btn-sm btn-outline"
+                              style={{ textDecoration: 'none', fontSize: '0.76rem', fontWeight: 700 }}
+                            >
+                              <Compass size={13} /> Full Radar Map ↗
+                            </a>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', maxHeight: '435px', overflowY: 'auto', paddingRight: '0.25rem' }}>
+                      <div style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.25rem' }}>
+                        Select a Branch to Pin on Map ({Math.min(nearestBranches.length, 10)} closest)
+                      </div>
+                      {nearestBranches.slice(0, 10).map((branch) => {
+                        const isSelected = activeMapBranch?.id === branch.id;
+                        return (
+                          <button
+                            key={branch.id}
+                            type="button"
+                            onClick={() => setSelectedMapBranchId(branch.id)}
+                            style={{
+                              textAlign: 'left',
+                              padding: '0.75rem 0.9rem',
+                              borderRadius: 'var(--radius-md)',
+                              border: isSelected ? '1.5px solid var(--primary)' : '1px solid var(--border-color)',
+                              backgroundColor: isSelected ? 'rgba(59, 130, 246, 0.12)' : 'var(--bg-muted)',
+                              color: 'var(--text-main)',
+                              cursor: 'pointer',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              gap: '0.6rem'
+                            }}
+                          >
+                            <div>
+                              <div style={{ fontSize: '0.86rem', fontWeight: 800 }}>
+                                {branch.bankShortName} — {branch.branchName}
+                              </div>
+                              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>
+                                {branch.district}, {branch.state} • IFSC: {branch.ifscPrefix}
+                              </div>
+                            </div>
+                            <span className="badge badge-green" style={{ fontSize: '0.72rem', whiteSpace: 'nowrap' }}>
+                              {branch.distanceKm !== null ? `${branch.distanceKm} km` : 'India'}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })()}
+
               {/* Nearest Branches Grid */}
+              {nearestViewMode === 'list' && (
               <div style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))',
@@ -1165,6 +1357,7 @@ export function BankLoanFinder({
                   );
                 })}
               </div>
+              )}
             </div>
           )}
 

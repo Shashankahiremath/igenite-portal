@@ -136,7 +136,7 @@ export function ChatbotAssistant({
   const botAccentColor = isGalaxy ? '#c084fc' : isCyber ? '#00f2fe' : '#3b82f6';
   const botGlowShadow = isGalaxy ? '0 0 16px rgba(168, 85, 247, 0.65)' : isCyber ? '0 0 16px rgba(0, 242, 254, 0.75)' : '0 0 14px rgba(59, 130, 246, 0.5)';
   const botBadgeBg = isGalaxy ? '#a855f7' : isCyber ? '#00f2fe' : '#2563eb';
-  const botBadgeText = isGalaxy ? '#ffffff' : isCyber ? '#040711' : '#ffffff';
+  const botBadgeText = isCyber ? '#060515' : '#ffffff';
   const botBadgeLabel = '24/7 AI';
 
   // Full-screen by default as requested!
@@ -155,6 +155,12 @@ export function ChatbotAssistant({
   const [showAiSettings, setShowAiSettings] = useState(false);
   const [customApiKey, setCustomApiKey] = useState(() => getCustomApiKey());
   const [apiKeyInput, setApiKeyInput] = useState('');
+  const [aiStatusNotice, setAiStatusNotice] = useState(null);
+
+  const showNotice = (text, tone = 'info') => {
+    setAiStatusNotice({ text, tone });
+    setTimeout(() => setAiStatusNotice(null), 4000);
+  };
 
   // Online / Offline Connectivity Monitor
   useEffect(() => {
@@ -548,18 +554,18 @@ export function ChatbotAssistant({
       ? `**ಮಾನವ ಬೆಂಬಲ ಮತ್ತು ಕುಂದುಕೊರತೆ ನಿವಾರಣೆ (Human Escalation):**\n\n` +
         `ನಿಮ್ಮ ಅಪ್ಲಿಕೇಶನ್ ತಿರಸ್ಕೃತವಾಗಿದ್ದರೆ ಅಥವಾ ತಾಂತ್ರಿಕ ಸಮಸ್ಯೆಗಳಿದ್ದರೆ ನೀವು ನಮ್ಮೊಂದಿಗೆ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಬಹುದು:\n\n` +
         `• **WhatsApp ತ್ವರಿತ ಸಹಾಯ:** ನಮ್ಮ WhatsApp ಸಹಾಯವಾಣಿಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ.\n` +
-        `• **ಇಮೇಲ್ ಸಹಾಯವಾಣಿ:** grievance@shrie.gov.in ಗೆ ನಿಮ್ಮ ವಿವರ ಕಳುಹಿಸಿ.\n` +
+        `• **ಇಮೇಲ್ ಸಹಾಯವಾಣಿ:** grievance@igenite.gov.in ಗೆ ನಿಮ್ಮ ವಿವರ ಕಳುಹಿಸಿ.\n` +
         `• **ರಾಷ್ಟ್ರೀಯ ಟೋಲ್-ಫ್ರೀ:** NSP (0120-6619540) | ಕರ್ನಾಟಕ SSP (1902)`
       : language === 'hi'
       ? `**मानव सहायता एवं शिकायत निवारण (Human Escalation):**\n\n` +
         `यदि आपका आवेदन अस्वीकृत हो गया है या कोई जटिल तकनीकी समस्या है, तो आप नीचे दिए गए माध्यमों से संपर्क कर सकते हैं:\n\n` +
         `• **WhatsApp सहायता:** सीधे हमारे हेल्पडेस्क से चैट करें।\n` +
-        `• **ईमेल सहायता:** grievance@shrie.gov.in पर विवरण भेजें।\n` +
+        `• **ईमेल सहायता:** grievance@igenite.gov.in पर विवरण भेजें।\n` +
         `• **राष्ट्रीय टोल-फ्री:** NSP (0120-6619540) | राष्ट्रीय हेल्पलाइन (1800-11-2001)`
       : `**Human Escalation & Grievance Resolution:**\n\n` +
         `For complicated edge cases, rejected scholarship appeals, or Aadhaar seeding discrepancies, connect with our dedicated human helpdesk:\n\n` +
         `• **WhatsApp Quick Desk:** Instant resolution for application doubts.\n` +
-        `• **Email Grievance Desk:** grievance@shrie.gov.in with CPGRAMS ticket logging.\n` +
+        `• **Email Grievance Desk:** grievance@igenite.gov.in with CPGRAMS ticket logging.\n` +
         `• **National Toll-Free Helplines:** NSP (0120-6619540) | DBT Bharat (1800-11-2001)`;
 
     const botMsg = {
@@ -580,17 +586,17 @@ export function ChatbotAssistant({
 
   const openWhatsAppSupport = () => {
     const text = encodeURIComponent(
-      `Hello Shrie Helpdesk! I need assistance regarding my scholarship application. Query: "${sessionContext.lastQueryTopic || 'Eligibility and application status'}"`
+      `Hello IGENITE Helpdesk! I need assistance regarding my scholarship application. Query: "${sessionContext.lastQueryTopic || 'Eligibility and application status'}"`
     );
-    window.open(`https://wa.me/911800112001?text=${text}`, '_blank');
+    window.open(`https://wa.me/911800112001?text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
   const openEmailSupport = () => {
     const subject = encodeURIComponent(`Scholarship Query Escalation - Academic Year 2026-27`);
     const body = encodeURIComponent(
-      `Dear Shrie Support Desk,\n\nI need human guidance on the following matter:\nTopic: ${sessionContext.lastQueryTopic || 'Application edge case'}\nState: ${sessionContext.state || 'Karnataka/All India'}\nCategory: ${sessionContext.category || 'General/SC/ST/OBC'}\n\nPlease review and guide me.\nThank you.`
+      `Dear IGENITE Support Desk,\n\nI need human guidance on the following matter:\nTopic: ${sessionContext.lastQueryTopic || 'Application edge case'}\nState: ${sessionContext.state || 'Karnataka/All India'}\nCategory: ${sessionContext.category || 'General/SC/ST/OBC'}\n\nPlease review and guide me.\nThank you.`
     );
-    window.open(`mailto:grievance@shrie.gov.in?subject=${subject}&body=${body}`, '_blank');
+    window.open(`mailto:grievance@igenite.gov.in?subject=${subject}&body=${body}`, '_blank', 'noopener,noreferrer');
   };
 
   // Feedback handler (Thumbs Up / Down)
@@ -618,7 +624,7 @@ export function ChatbotAssistant({
   // Download Analytics report as JSON
   const handleDownloadAnalytics = () => {
     const report = {
-      project: 'Shrie - National Schemes & Scholarships Assistant',
+      project: 'IGENITE - National Schemes & Scholarships Assistant',
       generatedAt: new Date().toISOString(),
       analytics: analyticsData,
       unansweredQueries: unansweredList
@@ -627,7 +633,7 @@ export function ChatbotAssistant({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `shrie-assistant-analytics-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `igenite-assistant-analytics-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -647,7 +653,7 @@ export function ChatbotAssistant({
               }}
             >
               <Sparkles size={14} style={{ color: '#f97316' }} />
-              <span>Need scheme or scholarship help? Ask Shrie AI!</span>
+              <span>Need scheme or scholarship help? Ask IGENITE AI!</span>
             </div>
           )}
 
@@ -665,7 +671,7 @@ export function ChatbotAssistant({
               borderColor: botAccentColor,
               boxShadow: botGlowShadow
             }}
-            title="Open 24/7 Shrie AI Scholarship & Scheme Assistant"
+            title="Open 24/7 IGENITE AI Scholarship & Scheme Assistant"
           >
             {/* Glowing Bot Avatar */}
             <div style={{ position: 'relative', display: 'flex' }}>
@@ -681,7 +687,7 @@ export function ChatbotAssistant({
               />
               <img
                 src={botAvatarImg}
-                alt="Shrie AI Avatar"
+                alt="IGENITE AI Avatar"
                 style={{
                   position: 'relative',
                   width: 42,
@@ -697,7 +703,7 @@ export function ChatbotAssistant({
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <span style={{ fontSize: '0.96rem', fontWeight: 800, letterSpacing: '-0.01em', color: '#ffffff' }}>
-                  Shrie AI
+                  IGENITE AI
                 </span>
                 <span
                   style={{
@@ -728,7 +734,7 @@ export function ChatbotAssistant({
           className={isFullScreen ? "chatbot-fullscreen-container" : "chatbot-compact-container"}
           role="dialog"
           aria-modal="true"
-          aria-label="Shrie AI Assistant"
+          aria-label="IGENITE AI Assistant"
         >
           {/* Top Indian Tricolor Accent Line */}
           <div style={{
@@ -765,7 +771,7 @@ export function ChatbotAssistant({
                     <div style={{ position: 'relative' }}>
                       <img
                         src={botAvatarImg}
-                        alt="Shrie AI"
+                        alt="IGENITE AI"
                         style={{
                           width: 42,
                           height: 42,
@@ -792,7 +798,7 @@ export function ChatbotAssistant({
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                         <span style={{ fontSize: '1rem', fontWeight: 900, color: 'var(--text-main)', letterSpacing: '-0.02em' }}>
-                          Shrie AI
+                          IGENITE AI
                         </span>
                         <span
                           style={{
@@ -1066,7 +1072,7 @@ export function ChatbotAssistant({
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                       <h3 style={{ fontSize: '0.98rem', fontWeight: 800, margin: 0, color: isFullScreen ? 'var(--text-main)' : '#ffffff' }}>
-                        Shrie AI Scholarship Navigator
+                        IGENITE AI Scholarship Navigator
                       </h3>
                       <span
                         style={{
@@ -1286,14 +1292,19 @@ export function ChatbotAssistant({
                         <button
                           onClick={() => {
                             if (apiKeyInput.trim()) {
-                              saveCustomApiKey(apiKeyInput.trim());
-                              setCustomApiKey(apiKeyInput.trim());
+                              const cleanedKey = apiKeyInput.trim();
+                              if (!/^AIza[0-9A-Za-z_-]{20,}$/.test(cleanedKey) && !/^[A-Za-z0-9_-]{20,120}$/.test(cleanedKey)) {
+                                showNotice('Invalid API key format. Key must be 20-120 alphanumeric characters.', 'warning');
+                                return;
+                              }
+                              saveCustomApiKey(cleanedKey);
+                              setCustomApiKey(cleanedKey);
                               setApiKeyInput('');
-                              alert('Gemini API key saved! Live queries will now use your key.');
+                              showNotice('Gemini API key saved for this browser tab session only.', 'success');
                             } else if (customApiKey) {
                               saveCustomApiKey('');
                               setCustomApiKey('');
-                              alert('Cleared custom key. Returned to Free Zero-Config Live AI.');
+                              showNotice('Cleared custom key. Returned to Free Zero-Config Live AI.', 'info');
                             }
                           }}
                           className="btn btn-sm btn-primary"
@@ -1303,8 +1314,22 @@ export function ChatbotAssistant({
                         </button>
                       </div>
                       <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}>
-                        {customApiKey ? 'Personal key active. Free engine available as fallback.' : 'Leave empty to use built-in free live search automatically.'}
+                        {customApiKey ? 'Session-only key active (auto-clears when tab closes).' : 'Leave empty to use built-in free live search automatically.'}
                       </div>
+                      {aiStatusNotice && (
+                        <div style={{
+                          marginTop: '0.5rem',
+                          padding: '0.4rem 0.65rem',
+                          borderRadius: 'var(--radius-sm)',
+                          fontSize: '0.75rem',
+                          fontWeight: 600,
+                          backgroundColor: aiStatusNotice.tone === 'success' ? 'rgba(34, 197, 94, 0.14)' : aiStatusNotice.tone === 'warning' ? 'rgba(245, 158, 11, 0.14)' : 'rgba(59, 130, 246, 0.14)',
+                          color: aiStatusNotice.tone === 'success' ? '#22c55e' : aiStatusNotice.tone === 'warning' ? '#f59e0b' : 'var(--primary)',
+                          border: '1px solid currentColor'
+                        }}>
+                          {aiStatusNotice.text}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -1381,7 +1406,7 @@ export function ChatbotAssistant({
                             >
                               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                                 <Sparkles size={14} style={{ color: '#f97316' }} />
-                                <span>Shrie AI Assistant</span>
+                                <span>IGENITE AI Assistant</span>
                               </div>
                               <span style={{ 
                                 fontSize: '0.65rem', 
@@ -2167,7 +2192,8 @@ export function ChatbotAssistant({
                     onClick={() => {
                       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
                       if (!SpeechRecognition) {
-                        alert('Voice input is supported in Chrome, Edge, and Safari browsers.');
+                        setShowAiSettings(true);
+                        showNotice('Voice input is supported in Chrome, Edge, and Safari browsers.', 'warning');
                         return;
                       }
                       if (isListening && recognitionRef.current) {

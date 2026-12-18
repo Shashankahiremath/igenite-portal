@@ -61,12 +61,12 @@ export function Footer({ onOpenHelpline, onOpenDbtGuide, onOpenDocTool, onNaviga
                 <Landmark size={20} />
               </div>
               <span style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--ashoka-navy)' }}>
-                Shrie<span style={{ color: '#f97316' }}>.</span>
+                IGENITE<span style={{ color: '#f97316' }}>.</span>
               </span>
             </div>
 
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-              Shrie (श्री) — Unified National Gateway for Central and State Government Welfare Schemes, Direct Benefit Transfers (DBT), and Higher Education Scholarships in India.
+              IGENITE — Unified National Gateway for Central and State Government Welfare Schemes, Direct Benefit Transfers (DBT), and Higher Education Scholarships in India.
             </p>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.78rem', color: '#15803d', fontWeight: 600 }}>
@@ -190,7 +190,7 @@ export function Footer({ onOpenHelpline, onOpenDbtGuide, onOpenDocTool, onNaviga
           color: 'var(--text-muted)'
         }}>
           <div>
-            © 2026-27 Shrie (श्री). Designed for Indian Citizens under Digital India & National e-Governance standards.
+            © 2026-27 IGENITE. Designed for Indian Citizens under Digital India & National e-Governance standards.
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>

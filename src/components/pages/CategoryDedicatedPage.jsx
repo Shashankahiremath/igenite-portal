@@ -35,8 +35,10 @@ export function CategoryDedicatedPage({
   onOpenNspHub,
   onOpenClassification,
   onOpenDbtGuide,
-  onOpenHelpline
+  onOpenHelpline,
+  theme = 'galaxy'
 }) {
+  const isGalaxy = theme === 'galaxy';
   const config = CATEGORY_PAGE_CONFIGS[categoryId] || CATEGORY_PAGE_CONFIGS.scholarships;
   const CategoryIcon = config.icon || Sparkles;
 
@@ -261,7 +263,7 @@ export function CategoryDedicatedPage({
             <div style={{ maxWidth: '780px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.75rem', flexWrap: 'wrap' }}>
                 <span style={{
-                  backgroundColor: 'rgba(255, 255, 255, 0.18)',
+                  backgroundColor: isGalaxy ? 'rgba(168, 85, 247, 0.22)' : 'rgba(255, 255, 255, 0.18)',
                   backdropFilter: 'blur(8px)',
                   padding: '0.3rem 0.75rem',
                   borderRadius: 'var(--radius-full)',
@@ -272,40 +274,46 @@ export function CategoryDedicatedPage({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.4rem',
-                  border: '1px solid rgba(255,255,255,0.3)'
+                  border: isGalaxy ? '1px solid rgba(192, 132, 252, 0.5)' : '1px solid rgba(255,255,255,0.3)',
+                  color: isGalaxy ? '#e9d5ff' : '#ffffff',
+                  boxShadow: isGalaxy ? '0 0 12px rgba(168, 85, 247, 0.35)' : undefined
                 }}>
-                  <CategoryIcon size={14} />
+                  <CategoryIcon size={14} style={isGalaxy ? { color: '#c084fc' } : undefined} />
                   <span>Dedicated Sector Page</span>
                 </span>
 
                 <span style={{
-                  backgroundColor: 'rgba(249, 115, 22, 0.85)',
+                  background: isGalaxy ? 'linear-gradient(135deg, #ec4899 0%, #a855f7 100%)' : undefined,
+                  backgroundColor: isGalaxy ? undefined : 'rgba(249, 115, 22, 0.85)',
+                  border: isGalaxy ? '1px solid rgba(244, 114, 182, 0.5)' : 'none',
+                  color: '#ffffff',
                   padding: '0.25rem 0.65rem',
                   borderRadius: 'var(--radius-full)',
                   fontSize: '0.74rem',
-                  fontWeight: 700,
+                  fontWeight: isGalaxy ? 800 : 700,
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '0.3rem'
+                  gap: '0.3rem',
+                  boxShadow: isGalaxy ? '0 0 14px rgba(236, 72, 153, 0.35)' : undefined
                 }}>
                   <CheckCircle2 size={12} />
                   <span>Direct Govt Disbursal (DBT)</span>
                 </span>
               </div>
 
-              <h1 style={{ fontSize: '2.1rem', fontWeight: 900, margin: '0 0 0.4rem 0', letterSpacing: '-0.02em', lineHeight: 1.15 }}>
+              <h1 style={{ fontSize: '2.1rem', fontWeight: 900, margin: '0 0 0.4rem 0', letterSpacing: '-0.02em', lineHeight: 1.15, color: isGalaxy ? '#fdf4ff' : undefined }}>
                 {language === 'hi' && config.hindiTitle 
                   ? config.hindiTitle 
                   : (language === 'kn' && config.kannadaTitle ? config.kannadaTitle : config.title)}
               </h1>
 
               {((language === 'hi' && config.hindiTitle) || (language === 'kn' && config.kannadaTitle)) && (
-                <div style={{ fontSize: '1.05rem', opacity: 0.92, fontWeight: 600, marginBottom: '0.85rem', color: '#ffedd5' }}>
+                <div style={{ fontSize: '1.05rem', opacity: 0.92, fontWeight: 600, marginBottom: '0.85rem', color: isGalaxy ? '#f472b6' : '#ffedd5' }}>
                   {config.title}
                 </div>
               )}
 
-              <p style={{ margin: 0, fontSize: '0.96rem', lineHeight: 1.55, opacity: 0.92, maxWidth: '720px' }}>
+              <p style={{ margin: 0, fontSize: '0.96rem', lineHeight: 1.55, opacity: 0.92, color: isGalaxy ? '#cbd5e1' : undefined, maxWidth: '720px' }}>
                 {config.tagline}
               </p>
             </div>
@@ -313,34 +321,34 @@ export function CategoryDedicatedPage({
             {/* Quick Actions Shortcuts */}
             {config.relatedActions && config.relatedActions.length > 0 && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', alignSelf: 'center' }}>
-                <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 800, opacity: 0.85 }}>
+                <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 800, opacity: isGalaxy ? 0.95 : 0.85, color: isGalaxy ? '#d8b4fe' : undefined }}>
                   Sector Fast Track:
                 </span>
-                {config.relatedActions.map(act => {
+                {config.relatedActions.map((act) => {
                   const ActIcon = act.icon || ExternalLink;
                   return (
                     <button
                       key={act.id}
                       onClick={() => handleActionClick(act.id)}
-                      className="btn btn-sm"
+                      className={`btn btn-sm ${isGalaxy ? 'card-interactive' : ''}`}
                       style={{
-                        backgroundColor: 'rgba(255, 255, 255, 0.18)',
+                        backgroundColor: isGalaxy ? 'rgba(18, 16, 48, 0.82)' : 'rgba(255, 255, 255, 0.18)',
                         backdropFilter: 'blur(8px)',
-                        color: '#ffffff',
-                        border: '1px solid rgba(255, 255, 255, 0.35)',
+                        color: isGalaxy ? '#fdf4ff' : '#ffffff',
+                        border: isGalaxy ? '1px solid rgba(168, 85, 247, 0.45)' : '1px solid rgba(255, 255, 255, 0.35)',
                         fontSize: '0.82rem',
                         fontWeight: 700,
                         padding: '0.45rem 0.95rem',
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '0.45rem',
-                        boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
+                        boxShadow: isGalaxy ? '0 4px 16px rgba(168, 85, 247, 0.25)' : '0 2px 8px rgba(0,0,0,0.15)',
                         textAlign: 'left'
                       }}
                     >
-                      <ActIcon size={14} />
+                      <ActIcon size={14} style={isGalaxy ? { color: '#c084fc' } : undefined} />
                       <span>{act.label}</span>
-                      <ChevronRight size={13} style={{ marginLeft: 'auto', opacity: 0.8 }} />
+                      <ChevronRight size={13} style={{ marginLeft: 'auto', opacity: 0.8, color: isGalaxy ? '#c084fc' : undefined }} />
                     </button>
                   );
                 })}
@@ -359,20 +367,21 @@ export function CategoryDedicatedPage({
               <div 
                 key={idx}
                 style={{
-                  backgroundColor: 'rgba(0, 0, 0, 0.22)',
+                  backgroundColor: isGalaxy ? 'rgba(12, 11, 36, 0.72)' : 'rgba(0, 0, 0, 0.22)',
                   backdropFilter: 'blur(10px)',
-                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  border: isGalaxy ? '1px solid rgba(168, 85, 247, 0.38)' : '1px solid rgba(255, 255, 255, 0.2)',
                   borderRadius: 'var(--radius-md)',
-                  padding: '1rem 1.15rem'
+                  padding: '1rem 1.15rem',
+                  boxShadow: isGalaxy ? '0 8px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(168, 85, 247, 0.18)' : undefined
                 }}
               >
-                <div style={{ fontSize: '0.76rem', textTransform: 'uppercase', letterSpacing: '0.04em', opacity: 0.85, fontWeight: 700, marginBottom: '0.25rem' }}>
+                <div style={{ fontSize: '0.76rem', textTransform: 'uppercase', letterSpacing: '0.04em', opacity: isGalaxy ? 0.95 : 0.85, fontWeight: 700, marginBottom: '0.25rem', color: isGalaxy ? '#c084fc' : undefined }}>
                   {m.label}
                 </div>
-                <div style={{ fontSize: '1.45rem', fontWeight: 900, letterSpacing: '-0.01em', marginBottom: '0.2rem' }}>
+                <div style={{ fontSize: '1.45rem', fontWeight: 900, letterSpacing: '-0.01em', marginBottom: '0.2rem', color: isGalaxy ? '#fdf4ff' : undefined }}>
                   {m.value}
                 </div>
-                <div style={{ fontSize: '0.78rem', opacity: 0.85 }}>
+                <div style={{ fontSize: '0.78rem', opacity: isGalaxy ? 0.9 : 0.85, color: isGalaxy ? '#cbd5e1' : undefined }}>
                   {m.sub}
                 </div>
               </div>

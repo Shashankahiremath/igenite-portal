@@ -36,10 +36,29 @@ function devTemplatePlugin() {
   };
 }
 
+function securityHeadersPlugin() {
+  const applyHeaders = (_req, res, next) => {
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), payment=(), usb=(), geolocation=(self), microphone=(self)');
+    next();
+  };
+  return {
+    name: 'security-headers',
+    configureServer(server) {
+      server.middlewares.use(applyHeaders);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(applyHeaders);
+    }
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   base: './',
-  plugins: [devTemplatePlugin(), react(), autoUpdateDocsPlugin(), viteSingleFile()],
+  plugins: [securityHeadersPlugin(), devTemplatePlugin(), react(), autoUpdateDocsPlugin(), viteSingleFile()],
   build: {
     assetsInlineLimit: 10000000 // Inlines all images up to 10MB into single-file bundle
   }

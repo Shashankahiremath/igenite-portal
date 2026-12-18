@@ -3,9 +3,9 @@
                      COMPREHENSIVE MASTER PROJECT DOCUMENTATION
 ================================================================================
 Platform: Single-Window Government Welfare, Scholarship & Education Loan Discovery
-Last Synchronized: Sunday, 6 December 2026 at 4:37:22 pm IST
+Last Synchronized: Friday, 18 December 2026 at 7:05:56 pm IST
 Framework: React 19 + Vite 8
-Total Source Code: 36 Files | 32,241 Lines of Code
+Total Source Code: 45 Files | 34,699 Lines of Code
 
 ================================================================================
 1. EXECUTIVE SUMMARY & KEY PORTAL METRICS
@@ -91,115 +91,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 30 November 2026
      Official Portal: PMRF Official Portal (https://pmrf.in)
 --------------------------------------------------------------------------------
-[05] PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)
-     Hindi Title: प्रधानमंत्री किसान सम्मान निधि योजना
-     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare
-     Maximum Benefit: ₹6,000 per year in 3 equal installments of ₹2,000
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Continuous (Next Installment Dec 2026)
-     Official Portal: PM-Kisan Official Portal (https://pmkisan.gov.in)
---------------------------------------------------------------------------------
-[06] Pradhan Mantri Fasal Bima Yojana (PMFBY)
-     Hindi Title: प्रधानमंत्री फसल बीमा योजना
-     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare
-     Maximum Benefit: Full Claim against Non-Preventable Natural Calamities
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: 31 December 2026 (Rabi)
-     Official Portal: PMFBY National Portal (https://pmfby.gov.in)
---------------------------------------------------------------------------------
-[07] Kisan Credit Card (KCC) Scheme
-     Hindi Title: किसान क्रेडिट कार्ड योजना
-     Category: AGRICULTURE | Ministry: Ministry of Agriculture / RBI / NABARD
-     Maximum Benefit: Up to ₹3,00,000 Loan at effective 4% interest rate
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: JanSamarth Portal & Banks (https://jansamarth.in)
---------------------------------------------------------------------------------
-[08] Ayushman Bharat - PM-JAY
-     Hindi Title: आयुष्मान भारत - प्रधानमंत्री जन आरोग्य योजना
-     Category: HEALTH | Ministry: Ministry of Health and Family Welfare / NHA
-     Maximum Benefit: ₹5,00,000 Cashless Hospitalization per family per year
-     Academic Eligibility: Minimum Passing marks / None (Any / No Education Barrier)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Year-round Open
-     Official Portal: Beneficiary NHA Portal (https://beneficiary.nha.gov.in)
---------------------------------------------------------------------------------
-[09] Pradhan Mantri Matru Vandana Yojana (PMMVY)
-     Hindi Title: प्रधानमंत्री मातृ वंदना योजना
-     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development
-     Maximum Benefit: ₹5,000 (First Child) & ₹6,000 (Second Girl Child)
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Within 270 days of pregnancy / childbirth
-     Official Portal: PMMVY Official Portal (https://pmmvy.wcd.gov.in)
---------------------------------------------------------------------------------
-[10] Pradhan Mantri MUDRA Yojana (PMMY)
-     Hindi Title: प्रधानमंत्री मुद्रा योजना
-     Category: BUSINESS | Ministry: Ministry of Finance / DFS
-     Maximum Benefit: Collateral-free loans up to ₹20,00,000 (Tarun Plus)
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: UdyamiMitra & JanSamarth Portal (https://www.mudra.org.in)
---------------------------------------------------------------------------------
-[11] PM Vishwakarma Yojana
-     Hindi Title: पीएम विश्वकर्मा योजना
-     Category: BUSINESS | Ministry: Ministry of Micro, Small and Medium Enterprises
-     Maximum Benefit: ₹15,000 Modern Toolkit + ₹3,00,000 Loan @ 5% interest
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Year-round Open
-     Official Portal: PM Vishwakarma Portal (https://pmvishwakarma.gov.in)
---------------------------------------------------------------------------------
-[12] PM Surya Ghar: Muft Bijli Yojana
-     Hindi Title: पीएम सूर्य घर: मुफ्त बिजली योजना
-     Category: HOUSING | Ministry: Ministry of New and Renewable Energy
-     Maximum Benefit: Up to ₹78,000 Direct Subsidy + 300 Units Free Electricity/mo
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Year-round Open
-     Official Portal: National Rooftop Solar Portal (https://pmsuryaghar.gov.in)
---------------------------------------------------------------------------------
-[13] Pradhan Mantri Awas Yojana - Gramin (PMAY-G)
-     Hindi Title: प्रधानमंत्री आवास योजना - ग्रामीण
-     Category: HOUSING | Ministry: Ministry of Rural Development
-     Maximum Benefit: ₹1,20,000 (Plains) / ₹1,30,000 (Hilly) + MGNREGA wages + Toilet aid
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Continuous Registration
-     Official Portal: PMAY-G Official Portal (https://pmayg.nic.in)
---------------------------------------------------------------------------------
-[14] Sukanya Samriddhi Yojana (SSY)
-     Hindi Title: सुकन्या समृद्धि योजना
-     Category: WOMEN_CHILD | Ministry: Ministry of Finance / India Post
-     Maximum Benefit: 8.2% Guaranteed Sovereign Interest + 100% Tax Free (EEE)
-     Academic Eligibility: Minimum Passing marks / None (Girl Child Account)
-     Age & Gender Eligibility: Age Open | Gender: female
-     Application Deadline: Anytime before girl turns 10
-     Official Portal: India Post & Participating Banks (https://www.indiapost.gov.in)
---------------------------------------------------------------------------------
-[15] Lakhpati Didi Initiative
-     Hindi Title: लखपति दीदी योजना
-     Category: WOMEN_CHILD | Ministry: Ministry of Rural Development / DAY-NRLM
-     Maximum Benefit: Target sustainable income > ₹1,00,000/yr per woman SHG member
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: DAY-NRLM Official Portal (https://nrlm.gov.in)
---------------------------------------------------------------------------------
-[16] Indira Gandhi National Old Age Pension Scheme (IGNOAPS)
-     Hindi Title: इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना
-     Category: SOCIAL_SECURITY | Ministry: Ministry of Rural Development
-     Maximum Benefit: Monthly Pension up to ₹1,000 - ₹3,000 (Central + State Top-up)
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: NSAP National Portal & State Social Welfare (https://nsap.nic.in)
---------------------------------------------------------------------------------
-[17] AICTE Saksham Scholarship for Divyangjan Students
+[05] AICTE Saksham Scholarship for Divyangjan Students
      Hindi Title: एआईसीटीई सक्षम छात्रवृत्ति (दिव्यांगजन छात्रों हेतु)
      Category: SCHOLARSHIPS | Ministry: Ministry of Education / AICTE
      Maximum Benefit: ₹50,000 per year for technical degree/diploma
@@ -208,16 +100,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 December 2026
      Official Portal: National Scholarship Portal (https://scholarships.gov.in)
 --------------------------------------------------------------------------------
-[18] Pradhan Mantri Ujjwala Yojana 2.0 (PMUY)
-     Hindi Title: प्रधानमंत्री उज्ज्वला योजना 2.0
-     Category: HOUSING | Ministry: Ministry of Petroleum and Natural Gas
-     Maximum Benefit: Free LPG Connection + First Refill + Stove + ₹300 Subsidy/cylinder
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: PMUY 2.0 Portal (https://www.pmuy.gov.in)
---------------------------------------------------------------------------------
-[19] National Means-cum-Merit Scholarship Scheme (NMMSS)
+[06] National Means-cum-Merit Scholarship Scheme (NMMSS)
      Hindi Title: राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति योजना
      Category: SCHOLARSHIPS | Ministry: Ministry of Education / Department of School Education
      Maximum Benefit: ₹12,000 per year (₹1,000/month) from Class 9 to 12
@@ -226,16 +109,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 15 November 2026
      Official Portal: National Scholarship Portal (https://scholarships.gov.in)
 --------------------------------------------------------------------------------
-[20] Prime Minister’s Employment Generation Programme (PMEGP)
-     Hindi Title: प्रधानमंत्री रोजगार सृजन कार्यक्रम (PMEGP)
-     Category: BUSINESS | Ministry: Ministry of MSME / KVIC
-     Maximum Benefit: Up to ₹17.5 Lakh Subsidy on ₹50 Lakh Project
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: PMEGP e-Portal & KVIC (https://www.kviconline.gov.in/pmegpeportal)
---------------------------------------------------------------------------------
-[21] Central Sector Scheme of Scholarships for College & University Students (CSSS)
+[07] Central Sector Scheme of Scholarships for College & University Students (CSSS)
      Hindi Title: महाविद्यालय एवं विश्वविद्यालय के विद्यार्थियों हेतु केंद्रीय क्षेत्र छात्रवृत्ति योजना
      Category: SCHOLARSHIPS | Ministry: Ministry of Education / Department of Higher Education
      Maximum Benefit: ₹12,000/yr (Graduation) & ₹20,000/yr (Post-Graduation)
@@ -244,7 +118,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 October 2026
      Official Portal: National Scholarship Portal (https://scholarships.gov.in)
 --------------------------------------------------------------------------------
-[22] Swami Vivekananda Merit-cum-Means Scholarship (SVMCM)
+[08] Swami Vivekananda Merit-cum-Means Scholarship (SVMCM)
      Hindi Title: स्वामी विवेकानंद मेरिट-कम-मीन्स छात्रवृत्ति (पश्चिम बंगाल)
      Category: SCHOLARSHIPS | Ministry: Higher Education Department, Government of West Bengal
      Maximum Benefit: Up to ₹60,000 per year (₹1,000 to ₹5,000/month)
@@ -253,7 +127,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 30 November 2026
      Official Portal: SVMCM West Bengal Portal (https://svmcm.wbhed.gov.in)
 --------------------------------------------------------------------------------
-[23] INSPIRE Scholarship for Higher Education (SHE)
+[09] INSPIRE Scholarship for Higher Education (SHE)
      Hindi Title: इंस्पायर उच्च शिक्षा छात्रवृत्ति योजना (SHE)
      Category: SCHOLARSHIPS | Ministry: Department of Science and Technology (DST)
      Maximum Benefit: ₹80,000 per year (₹5,000/month + ₹20,000 research project)
@@ -262,7 +136,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 December 2026
      Official Portal: INSPIRE DST Portal (https://online-inspire.gov.in)
 --------------------------------------------------------------------------------
-[24] Begum Hazrat Mahal National Scholarship
+[10] Begum Hazrat Mahal National Scholarship
      Hindi Title: बेगम हज़रत महल राष्ट्रीय छात्रवृत्ति
      Category: SCHOLARSHIPS | Ministry: Ministry of Minority Affairs
      Maximum Benefit: ₹12,000 per year (Class 9-12)
@@ -271,7 +145,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 15 November 2026
      Official Portal: National Scholarship Portal (https://scholarships.gov.in)
 --------------------------------------------------------------------------------
-[25] Ishan Uday Special Scholarship for North East Region
+[11] Ishan Uday Special Scholarship for North East Region
      Hindi Title: ईशान उदय विशेष छात्रवृत्ति योजना (पूर्वोत्तर क्षेत्र)
      Category: SCHOLARSHIPS | Ministry: Ministry of Education / UGC
      Maximum Benefit: ₹7,800/month (Technical) & ₹5,400/month (General Degree)
@@ -280,7 +154,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 October 2026
      Official Portal: National Scholarship Portal (https://scholarships.gov.in)
 --------------------------------------------------------------------------------
-[26] AICTE Swanath Scholarship Scheme
+[12] AICTE Swanath Scholarship Scheme
      Hindi Title: एआईसीटीई स्वनाथ छात्रवृत्ति योजना (सत्र समाप्त)
      Category: SCHOLARSHIPS | Ministry: Ministry of Education / AICTE
      Maximum Benefit: ₹50,000 per annum (Tuition & Living Support)
@@ -289,7 +163,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 August 2026
      Official Portal: National Scholarship Portal (https://scholarships.gov.in)
 --------------------------------------------------------------------------------
-[27] Pre-Matric Scholarship Scheme for Minorities (Previous Cycle)
+[13] Pre-Matric Scholarship Scheme for Minorities (Previous Cycle)
      Hindi Title: अल्पसंख्यक वर्ग हेतु प्री-मैट्रिक छात्रवृत्ति (सत्र समाप्त)
      Category: SCHOLARSHIPS | Ministry: Ministry of Minority Affairs
      Maximum Benefit: Up to ₹10,700/year (Tuition + Maintenance)
@@ -298,7 +172,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 15 September 2026
      Official Portal: National Scholarship Portal (https://scholarships.gov.in)
 --------------------------------------------------------------------------------
-[28] National Overseas Scholarship for SC/ST Candidates (Cycle 1)
+[14] National Overseas Scholarship for SC/ST Candidates (Cycle 1)
      Hindi Title: अनुसूचित जाति हेतु राष्ट्रीय समुद्रपारीय छात्रवृत्ति (प्रथम चक्र समाप्त)
      Category: SCHOLARSHIPS | Ministry: Ministry of Social Justice and Empowerment
      Maximum Benefit: Full Tuition + $15,400 / £9,900 Annual Allowance
@@ -307,7 +181,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 July 2026
      Official Portal: NOS Portal (nosmsje.gov.in) (https://nosmsje.gov.in)
 --------------------------------------------------------------------------------
-[29] Prime Minister’s Scholarship Scheme for CAPFs & Assam Rifles (WARB)
+[15] Prime Minister’s Scholarship Scheme for CAPFs & Assam Rifles (WARB)
      Hindi Title: केंद्रीय सशस्त्र पुलिस बल हेतु प्रधानमंत्री छात्रवृत्ति (सत्र समाप्त)
      Category: SCHOLARSHIPS | Ministry: Ministry of Home Affairs / WARB
      Maximum Benefit: ₹36,000/year (Girls) & ₹30,000/year (Boys)
@@ -316,16 +190,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 15 August 2026
      Official Portal: National Scholarship Portal (https://scholarships.gov.in)
 --------------------------------------------------------------------------------
-[30] Subhadra Yojana - Phase 1 Direct Financial Aid
-     Hindi Title: सुभद्रा योजना - प्रथम चरण प्रत्यक्ष सहायता (सत्र समाप्त)
-     Category: WOMEN_CHILD | Ministry: Women & Child Development Department
-     Maximum Benefit: ₹10,000 per year (₹50,000 over 5 years)
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: 15 September 2026
-     Official Portal: Subhadra Portal (subhadra.odisha.gov.in) (https://subhadra.odisha.gov.in)
---------------------------------------------------------------------------------
-[31] Maulana Azad National Fellowship (MANF - Archived Session)
+[16] Maulana Azad National Fellowship (MANF - Archived Session)
      Hindi Title: मौलाना आज़ाद राष्ट्रीय अध्येतावृत्ति (अभिलेखागार सत्र)
      Category: SCHOLARSHIPS | Ministry: Ministry of Minority Affairs / UGC
      Maximum Benefit: ₹31,000/month JRF + Contingency Grant
@@ -334,7 +199,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 30 June 2026
      Official Portal: UGC Fellowship Portal (https://ugc.ac.in)
 --------------------------------------------------------------------------------
-[32] Merit-cum-Means Scholarship for Professional and Technical Courses (CS)
+[17] Merit-cum-Means Scholarship for Professional and Technical Courses (CS)
      Hindi Title: व्यावसायिक एवं तकनीकी पाठ्यक्रमों हेतु मेरिट-कम-मीन्स छात्रवृत्ति
      Category: SCHOLARSHIPS | Ministry: Ministry of Minority Affairs
      Maximum Benefit: Up to ₹20,000/yr (or 100% full course fee in 85+ listed institutes like IIT/NIT) + ₹1,000/mo maintenance
@@ -343,7 +208,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 October 2026
      Official Portal: National Scholarship Portal (NSP) (https://scholarships.gov.in)
 --------------------------------------------------------------------------------
-[33] Post-Matric Scholarship Scheme for Minorities
+[18] Post-Matric Scholarship Scheme for Minorities
      Hindi Title: अल्पसंख्यक वर्ग हेतु पोस्ट-मैट्रिक छात्रवृत्ति योजना
      Category: SCHOLARSHIPS | Ministry: Ministry of Minority Affairs
      Maximum Benefit: Admission & Tuition Fee (up to ₹10,000/yr) + Up to ₹1,200/month Maintenance Allowance
@@ -352,16 +217,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 October 2026
      Official Portal: National Scholarship Portal (NSP) (https://scholarships.gov.in)
 --------------------------------------------------------------------------------
-[34] PM VIKAS (Pradhan Mantri Virasat Ka Samvardhan)
-     Hindi Title: प्रधानमंत्री विरासत का संवर्धन (पीएम विकास)
-     Category: BUSINESS | Ministry: Ministry of Minority Affairs
-     Maximum Benefit: Free NSQF Certified Skill Training + ₹1,500/month Stipend + MUDRA / KMDC Credit Linkage
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: Skill India Digital & MoMA (https://minorityaffairs.gov.in)
---------------------------------------------------------------------------------
-[35] Karnataka SSP Post-Matric Scholarship (SC/ST/OBC/Minorities)
+[19] Karnataka SSP Post-Matric Scholarship (SC/ST/OBC/Minorities)
      Hindi Title: कर्नाटक राज्य छात्रवृत्ति पोर्टल (एसएसपी) पोस्ट-मैट्रिक छात्रवृत्ति
      Category: SCHOLARSHIPS | Ministry: Social Welfare, BCWD & Directorate of Minorities, Karnataka
      Maximum Benefit: 100% Tuition Fee Concession + Maintenance Allowance (₹1,500 - ₹3,500/month)
@@ -370,7 +226,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 30 November 2026
      Official Portal: Karnataka State Scholarship Portal (SSP) (https://ssp.postmatric.karnataka.gov.in)
 --------------------------------------------------------------------------------
-[36] Vidyasiri - Food & Accommodation Scheme (Karnataka ePASS)
+[20] Vidyasiri - Food & Accommodation Scheme (Karnataka ePASS)
      Hindi Title: विद्यासिरी - भोजन एवं आवास योजना (कर्नाटक)
      Category: SCHOLARSHIPS | Ministry: Backward Classes Welfare Department, Government of Karnataka
      Maximum Benefit: ₹1,500/month for 10 months (₹15,000/year living grant)
@@ -379,7 +235,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 15 November 2026
      Official Portal: Karnataka SSP & ePASS (https://ssp.postmatric.karnataka.gov.in)
 --------------------------------------------------------------------------------
-[37] Arivu Education Loan Scheme (KMDC Karnataka)
+[21] Arivu Education Loan Scheme (KMDC Karnataka)
      Hindi Title: अरिवु रियायती शिक्षा ऋण योजना (केएमडीसी कर्नाटक)
      Category: SCHOLARSHIPS | Ministry: Directorate of Minorities / KMDC, Karnataka
      Maximum Benefit: ₹1,00,000 to ₹3,00,000/year (Up to ₹12 Lakhs total) at only 2% nominal interest
@@ -388,7 +244,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 October 2026
      Official Portal: KMDC Portal & KEA (https://kmdc.karnataka.gov.in)
 --------------------------------------------------------------------------------
-[38] Karnataka Directorate of Minorities Overseas Education Fellowship
+[22] Karnataka Directorate of Minorities Overseas Education Fellowship
      Hindi Title: कर्नाटक अल्पसंख्यक समुद्रपारीय उच्च शिक्षा छात्रवृत्ति
      Category: SCHOLARSHIPS | Ministry: Directorate of Minorities, Government of Karnataka
      Maximum Benefit: ₹20,00,000 (₹20 Lakhs over 2 years @ ₹10 Lakh/yr) 100% Grant
@@ -397,7 +253,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 15 November 2026
      Official Portal: Directorate of Minorities Karnataka (dom.karnataka.gov.in) (https://dom.karnataka.gov.in)
 --------------------------------------------------------------------------------
-[39] Karnataka Free Residential Coaching & Stipend Scheme
+[23] Karnataka Free Residential Coaching & Stipend Scheme
      Hindi Title: कर्नाटक निःशुल्क आवासीय कोचिंग एवं वजीफा योजना
      Category: SCHOLARSHIPS | Ministry: Directorate of Minorities & Social Welfare, Karnataka
      Maximum Benefit: Free Premier Institute Coaching (UPSC/KPSC/GATE/Banking) + ₹5,000/month Stipend
@@ -406,304 +262,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 October 2026
      Official Portal: dom.karnataka.gov.in & sw.karnataka.gov.in (https://dom.karnataka.gov.in)
 --------------------------------------------------------------------------------
-[40] Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)
-     Hindi Title: प्रधानमंत्री कृषि सिंचाई योजना (पीएमकेएसवाई)
-     Category: AGRICULTURE | Ministry: Ministry of Agriculture & Farmers Welfare / Ministry of Jal Shakti
-     Maximum Benefit: Up to 55% subsidy for Small & Marginal Farmers (45% for others) on Drip & Sprinkler Systems
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Continuous 365 Days
-     Official Portal: PMKSY National Portal (https://pmksy.gov.in)
---------------------------------------------------------------------------------
-[41] Soil Health Card Scheme
-     Hindi Title: मृदा स्वास्थ्य कार्ड योजना
-     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare
-     Maximum Benefit: Free 12-parameter soil lab testing + customized crop-wise fertilizer dosage card every 2 years
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Continuous 365 Days
-     Official Portal: Soil Health Management Portal (https://soilhealth.dac.gov.in)
---------------------------------------------------------------------------------
-[42] e-NAM (National Agriculture Market)
-     Hindi Title: राष्ट्रीय कृषि बाजार (ई-नाम)
-     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare
-     Maximum Benefit: Access to 1,361+ wholesale APMC mandis across 27 States/UTs with unified national trading licence
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: National Agriculture Market Portal (https://enam.gov.in)
---------------------------------------------------------------------------------
-[43] PM-KUSUM (Kisan Urja Suraksha evam Utthaan Mahabhiyan)
-     Hindi Title: पीएम-कुसुम (किसान ऊर्जा सुरक्षा एवं उत्थान महाभियान)
-     Category: AGRICULTURE | Ministry: Ministry of New and Renewable Energy
-     Maximum Benefit: 60% subsidy on Standalone Solar Pumps (Component B) & Feeder Solarisation + power sale revenue
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: 31 December 2026
-     Official Portal: PM-KUSUM National Portal (https://pmkusum.mnre.gov.in)
---------------------------------------------------------------------------------
-[44] Agriculture Infrastructure Fund (AIF)
-     Hindi Title: कृषि अवसंरचना कोष (एआईएफ)
-     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare
-     Maximum Benefit: Medium-to-long term debt financing up to ₹2 Crore with 3% interest subvention for up to 7 years
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Continuous 365 Days
-     Official Portal: Agriculture Infrastructure Fund Portal (https://agriinfra.dac.gov.in)
---------------------------------------------------------------------------------
-[45] Rashtriya Krishi Vikas Yojana (RKVY-RAFTAAR)
-     Hindi Title: राष्ट्रीय कृषि विकास योजना (रफ्तार)
-     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare
-     Maximum Benefit: ₹5 Lakhs (Idea Stage) & up to ₹25 Lakhs (Seed Stage) grant for agri-startups, plus farm mechanization subsidies
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: 30 November 2026
-     Official Portal: RKVY Knowledge Network (https://rkvy.nic.in)
---------------------------------------------------------------------------------
-[46] Ayushman Bharat - Ayushman Arogya Mandirs (Health & Wellness Centres)
-     Hindi Title: आयुष्मान भारत - आयुष्मान आरोग्य मंदिर (स्वास्थ्य एवं कल्याण केंद्र)
-     Category: HEALTH | Ministry: Ministry of Health and Family Welfare
-     Maximum Benefit: Free CPHC care, 172+ essential medicines, 63+ diagnostic tests & e-Sanjeevani tele-consultation
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Continuous 365 Days
-     Official Portal: Ayushman Arogya Mandir Portal (https://ab-hwc.nhp.gov.in)
---------------------------------------------------------------------------------
-[47] PM Ayushman Bharat Health Infrastructure Mission (PM-ABHIM)
-     Hindi Title: पीएम आयुष्मान भारत स्वास्थ्य अवसंरचना मिशन
-     Category: HEALTH | Ministry: Ministry of Health and Family Welfare
-     Maximum Benefit: State-of-the-art critical care hospital beds, district surveillance units, and pandemic preparedness
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: Ministry of Health & Family Welfare (https://pmabhim.mohfw.gov.in)
---------------------------------------------------------------------------------
-[48] Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP)
-     Hindi Title: प्रधानमंत्री भारतीय जनऔषधि परियोजना
-     Category: HEALTH | Ministry: Ministry of Chemicals and Fertilizers
-     Maximum Benefit: WHO-GMP quality generic medicines at 50-90% lower prices than branded equivalents across 10,000+ Kendras
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: Pharmaceuticals & Medical Devices Bureau of India (PMBI) (https://janaushadhi.gov.in)
---------------------------------------------------------------------------------
-[49] National Health Mission (NHM - NRHM & NUHM)
-     Hindi Title: राष्ट्रीय स्वास्थ्य मिशन (एनएचएम)
-     Category: HEALTH | Ministry: Ministry of Health and Family Welfare
-     Maximum Benefit: 100% cashless hospital deliveries, free C-sections, 108/102 free ambulance, and newborn sick-care
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: National Health Mission Portal (https://nhm.gov.in)
---------------------------------------------------------------------------------
-[50] Mission Indradhanush (Intensified Mission Indradhanush / U-WIN)
-     Hindi Title: मिशन इंद्रधनुष (सघन टीकाकरण अभियान)
-     Category: HEALTH | Ministry: Ministry of Health and Family Welfare
-     Maximum Benefit: Free vaccination against 12 life-threatening diseases with digital U-WIN vaccination certificate
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: U-WIN Digital Immunisation Platform (https://uwin.mohfw.gov.in)
---------------------------------------------------------------------------------
-[51] Pradhan Mantri National Dialysis Programme (PMNDP)
-     Hindi Title: प्रधानमंत्री राष्ट्रीय डायलिसिस कार्यक्रम
-     Category: HEALTH | Ministry: Ministry of Health and Family Welfare
-     Maximum Benefit: Complete cashless dialysis sessions at District Hospitals for all BPL renal failure patients
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: National Dialysis Portal (https://dialysis.nhp.gov.in)
---------------------------------------------------------------------------------
-[52] Credit Guarantee Scheme for Micro & Small Enterprises (CGTMSE)
-     Hindi Title: सूक्ष्म एवं लघु उद्यम क्रेडिट गारंटी योजना
-     Category: BUSINESS | Ministry: Ministry of Micro, Small and Medium Enterprises
-     Maximum Benefit: 100% collateral-free bank loans up to ₹5 Crore with up to 85% credit guarantee coverage
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: CGTMSE Portal (https://www.cgtmse.in)
---------------------------------------------------------------------------------
-[53] Stand-Up India Scheme
-     Hindi Title: स्टैंड-अप इंडिया योजना
-     Category: BUSINESS | Ministry: Ministry of Finance
-     Maximum Benefit: ₹10 Lakhs to ₹1 Crore composite loan per bank branch for SC/ST and Women entrepreneurs
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: Stand-Up Mitra Portal (SIDBI) (https://www.standupmitra.in)
---------------------------------------------------------------------------------
-[54] Startup India Initiative (DPIIT Recognition)
-     Hindi Title: स्टार्टअप इंडिया पहल (डीपीआईआईटी मान्यता)
-     Category: BUSINESS | Ministry: Ministry of Commerce and Industry
-     Maximum Benefit: 3-year complete income tax holiday (80-IAC), ₹50 Lakh seed fund, and 80% patent fee rebate
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: Startup India Hub (https://www.startupindia.gov.in)
---------------------------------------------------------------------------------
-[55] Udyam MSME Registration Portal
-     Hindi Title: उद्यम एमएसएमई पंजीकरण पोर्टल
-     Category: BUSINESS | Ministry: Ministry of Micro, Small and Medium Enterprises
-     Maximum Benefit: Zero cost instant registration, 1% interest exemption on overdraft, and delayed payment legal protection
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: Udyam Registration Portal (https://udyamregistration.gov.in)
---------------------------------------------------------------------------------
-[56] Pradhan Mantri Awas Yojana – Urban (PMAY-U 2.0)
-     Hindi Title: प्रधानमंत्री आवास योजना – शहरी 2.0
-     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs
-     Maximum Benefit: ₹1.5 Lakh to ₹2.67 Lakhs central assistance (or 4% interest subsidy up to ₹1.80 Lakh) for urban pucca house
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Continuous 365 Days
-     Official Portal: PMAY-Urban National Portal (https://pmay-urban.gov.in)
---------------------------------------------------------------------------------
-[57] PM SVANidhi (PM Street Vendor's AtmaNirbhar Nidhi)
-     Hindi Title: पीएम स्वनिधि (पीएम स्ट्रीट वेंडर्स आत्मनिर्भर निधि)
-     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs
-     Maximum Benefit: Collateral-free working capital loan of ₹10,000 (1st tranche), ₹20,000 (2nd), and ₹50,000 (3rd) + ₹1,200/yr digital cashback
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: PM SVANidhi Portal (https://pmsvanidhi.mohua.gov.in)
---------------------------------------------------------------------------------
-[58] AMRUT 2.0 (Atal Mission for Rejuvenation and Urban Transformation)
-     Hindi Title: अमृत 2.0 (अटल नवीनीकरण और शहरी परिवर्तन मिशन)
-     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs
-     Maximum Benefit: 100% piped household water connection, municipal sewerage networking, and green urban park spaces
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: AMRUT Portal (https://amrut.gov.in)
---------------------------------------------------------------------------------
-[59] Smart Cities Mission (SCM)
-     Hindi Title: स्मार्ट सिटी मिशन
-     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs
-     Maximum Benefit: Integrated Command and Control Centres (ICCC), smart mobility, digital municipal kiosks, and public safety
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: Smart Cities Mission Portal (https://smartcities.gov.in)
---------------------------------------------------------------------------------
-[60] Swachh Bharat Mission – Urban 2.0 (SBM-U 2.0)
-     Hindi Title: स्वच्छ भारत मिशन – शहरी 2.0
-     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs
-     Maximum Benefit: Up to ₹12,000 subsidy for Individual Household Latrines (IHHL) + 100% scientific solid & liquid waste management
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: Swachh Bharat Urban Portal (https://sbmurban.org)
---------------------------------------------------------------------------------
-[61] Beti Bachao Beti Padhao (BBBP)
-     Hindi Title: बेटी बचाओ बेटी पढ़ाओ योजना
-     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development
-     Maximum Benefit: Free school education assistance, institutional monitoring of Sex Ratio at Birth, and Sukanya Samriddhi linkage
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: BBBP National Portal (https://wcd.nic.in/bbbp-schemes)
---------------------------------------------------------------------------------
-[62] Mission Shakti (Sambal & Samarthya)
-     Hindi Title: मिशन शक्ति (संबल एवं समर्थ्य)
-     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development
-     Maximum Benefit: Integrated safety via 181/One Stop Centres, Sakhi Niwas working women hostels, and livelihood grants
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: Ministry of Women & Child Development (https://wcd.nic.in)
---------------------------------------------------------------------------------
-[63] Saksham Anganwadi and Poshan 2.0
-     Hindi Title: सक्षम आंगनवाड़ी एवं पोषण 2.0
-     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development
-     Maximum Benefit: Free hot cooked meals, fortified Take-Home Rations (THR), micronutrients, and smart preschool stimulation
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: Poshan Tracker Portal (https://poshantracker.in)
---------------------------------------------------------------------------------
-[64] Mission Vatsalya (Child Protection Services)
-     Hindi Title: मिशन वात्सल्य (बाल संरक्षण सेवाएँ)
-     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development
-     Maximum Benefit: ₹4,00,000/month sponsorship per child for foster care, institutional shelter, and CARA legal adoption
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: CARA & Mission Vatsalya Portal (https://cara.wcd.gov.in)
---------------------------------------------------------------------------------
-[65] One Stop Centre Scheme (Sakhi Centre / 181)
-     Hindi Title: वन स्टॉप सेंटर योजना (सखी केंद्र)
-     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development
-     Maximum Benefit: 100% free integrated emergency hospital care, FIR registration, video-conferencing court aid & temporary shelter
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open (24x7 Emergency)
-     Official Portal: National Portal for One Stop Centres (https://wcd.nic.in)
---------------------------------------------------------------------------------
-[66] Palna (National Crèche Scheme under Mission Shakti)
-     Hindi Title: पालना योजना (राष्ट्रीय पालना गृह योजना)
-     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development
-     Maximum Benefit: Quality day-care (7.5 hours/day, 26 days/month), supplementary nutrition, immunization monitoring, and preschool play
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: Ministry of Women & Child Development (https://wcd.nic.in)
---------------------------------------------------------------------------------
-[67] Pradhan Mantri Jan Dhan Yojana (PMJDY)
-     Hindi Title: प्रधानमंत्री जन धन योजना
-     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance
-     Maximum Benefit: Zero balance BSBD account, free RuPay debit card with ₹2 Lakh accidental insurance, and ₹10,000 overdraft
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: PMJDY National Portal (https://pmjdy.gov.in)
---------------------------------------------------------------------------------
-[68] Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)
-     Hindi Title: प्रधानमंत्री जीवन ज्योति बीमा योजना
-     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance
-     Maximum Benefit: ₹2,00,000 term life insurance payout on death due to any reason for an annual premium of just ₹436
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Continuous 365 Days
-     Official Portal: Jan Suraksha Portal (https://jansuraksha.gov.in)
---------------------------------------------------------------------------------
-[69] Pradhan Mantri Suraksha Bima Yojana (PMSBY)
-     Hindi Title: प्रधानमंत्री सुरक्षा बीमा योजना
-     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance
-     Maximum Benefit: ₹2,00,000 on accidental death or permanent total disability (₹1,00,000 on partial disability) for just ₹20/year
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Continuous 365 Days
-     Official Portal: Jan Suraksha Portal (https://jansuraksha.gov.in)
---------------------------------------------------------------------------------
-[70] Atal Pension Yojana (APY)
-     Hindi Title: अटल पेंशन योजना
-     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance (PFRDA)
-     Maximum Benefit: Guaranteed lifetime pension after age 60, continuing to spouse for life, with return of 100% corpus to nominee
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: PFRDA / Protean APY Portal (https://www.npscra.nsdl.co.in)
---------------------------------------------------------------------------------
-[71] Pradhan Mantri Shram Yogi Maandhan (PM-SYM)
-     Hindi Title: प्रधानमंत्री श्रम योगी मान-धन योजना
-     Category: SOCIAL_SECURITY | Ministry: Ministry of Labour and Employment
-     Maximum Benefit: Assured monthly pension of ₹3,000 after age 60 with 50:50 matching contribution by Central Government
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Always Open
-     Official Portal: Maandhan National Portal (https://maandhan.in)
---------------------------------------------------------------------------------
-[72] National Family Benefit Scheme (NFBS under NSAP)
-     Hindi Title: राष्ट्रीय पारिवारिक लाभ योजना
-     Category: SOCIAL_SECURITY | Ministry: Ministry of Rural Development
-     Maximum Benefit: Lump-sum cash assistance of ₹20,000 transferred via DBT to bereaved BPL family upon death of primary breadwinner
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Within 6 months of death
-     Official Portal: National Social Assistance Programme (NSAP) (https://nsap.nic.in)
---------------------------------------------------------------------------------
-[73] MahaDBT Post-Matric Scholarship & Rajarshi Chhatrapati Shahu Maharaj Fee Reimbursement (Maharashtra)
+[24] MahaDBT Post-Matric Scholarship & Rajarshi Chhatrapati Shahu Maharaj Fee Reimbursement (Maharashtra)
      Hindi Title: महाडीबीटी पोस्ट-मैट्रिक छात्रवृत्ति एवं राजर्षि शाहू महाराज शुल्क प्रतिपूर्ति (महाराष्ट्र)
      Category: SCHOLARSHIPS | Ministry: Government of Maharashtra (Social Justice, Tribal, OBC & Higher Education Depts)
      Maximum Benefit: Up to ₹1,00,000 / Year (50% to 100% Tuition Fee Waiver + Hostel Maintenance)
@@ -712,16 +271,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 March 2027
      Official Portal: Aaple Sarkar MahaDBT Portal (https://mahadbt.maharashtra.gov.in)
 --------------------------------------------------------------------------------
-[74] Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)
-     Hindi Title: मुख्यमंत्री माझी लाड़की बहिन योजना (महाराष्ट्र)
-     Category: WOMEN_CHILD | Ministry: Women and Child Development Department, Government of Maharashtra
-     Maximum Benefit: ₹18,000 / Year (₹1,500 per month direct bank transfer)
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Continuous
-     Official Portal: Ladki Bahin Maharashtra Portal / Nari Shakti Doot (https://ladkibahin.maharashtra.gov.in)
---------------------------------------------------------------------------------
-[75] Pudhumai Penn & Tamizh Pudhalvan Higher Education Scheme (Tamil Nadu)
+[25] Pudhumai Penn & Tamizh Pudhalvan Higher Education Scheme (Tamil Nadu)
      Hindi Title: पुधुमई पेन एवं तमिल पुधलवन उच्च शिक्षा योजना (तमिलनाडु)
      Category: SCHOLARSHIPS | Ministry: Social Welfare & Special Programme Implementation Dept, Govt of Tamil Nadu
      Maximum Benefit: ₹12,000 / Year (₹1,000 per month till completion of UG Degree / Diploma / ITI)
@@ -730,7 +280,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 December 2026
      Official Portal: UMS Tamil Nadu / Pudhumai Penn Portal (https://pudhumaipenn.tn.gov.in)
 --------------------------------------------------------------------------------
-[76] UP Scholarship & Fee Reimbursement Online System (Uttar Pradesh)
+[26] UP Scholarship & Fee Reimbursement Online System (Uttar Pradesh)
      Hindi Title: उत्तर प्रदेश दशमोत्तर छात्रवृत्ति एवं शुल्क प्रतिपूर्ति योजना (UP Scholarship)
      Category: SCHOLARSHIPS | Ministry: Social Welfare, OBC, Minority & Tribal Welfare Departments, Govt of Uttar Pradesh
      Maximum Benefit: Up to ₹55,000 / Year (Full Non-Refundable Fee Reimbursement + Maintenance Allowance)
@@ -739,16 +289,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 December 2026
      Official Portal: UP Scholarship SAKSHAM Portal (https://scholarship.up.gov.in)
 --------------------------------------------------------------------------------
-[77] Mukhyamantri Kanya Sumangala Yojana (Uttar Pradesh)
-     Hindi Title: मुख्यमंत्री कन्या सुमंगला योजना (उत्तर प्रदेश)
-     Category: WOMEN_CHILD | Ministry: Department of Women and Child Development, Government of Uttar Pradesh
-     Maximum Benefit: ₹25,000 Total Grant (From Birth, Immunization, Class 1, 6, 9 up to Degree/Diploma Admission)
-     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
-     Age & Gender Eligibility: Age Open | Gender: All Genders
-     Application Deadline: Continuous 365 Days
-     Official Portal: MKSY UP Official Portal (https://mksy.up.gov.in)
---------------------------------------------------------------------------------
-[78] ePASS Post-Matric Scholarship (RTF & MTF) & Jnanabhumi (Telangana & Andhra Pradesh)
+[27] ePASS Post-Matric Scholarship (RTF & MTF) & Jnanabhumi (Telangana & Andhra Pradesh)
      Hindi Title: ई-पास पोस्ट-मैट्रिक छात्रवृत्ति एवं शुल्क प्रतिपूर्ति (तेलंगाना एवं आंध्र प्रदेश)
      Category: SCHOLARSHIPS | Ministry: Social, Tribal, BC & Minority Welfare Departments (Telangana & Andhra Pradesh)
      Maximum Benefit: Up to ₹65,000 / Year (Full College Tuition Fee Waiver + Monthly Mess/Hostel Charges)
@@ -757,7 +298,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 March 2027
      Official Portal: Telangana ePASS / AP Jnanabhumi (https://telanganaepass.cgg.gov.in)
 --------------------------------------------------------------------------------
-[79] Mukhyamantri Kanya Utthan Yojana & Bihar PMS / Student Credit Card (Bihar)
+[28] Mukhyamantri Kanya Utthan Yojana & Bihar PMS / Student Credit Card (Bihar)
      Hindi Title: मुख्यमंत्री कन्या उत्थान योजना एवं बिहार पोस्ट-मैट्रिक छात्रवृत्ति (बिहार)
      Category: SCHOLARSHIPS | Ministry: Education Department, Government of Bihar
      Maximum Benefit: ₹50,000 One-Time Grant on Graduation ( ₹25,000 on Class 12) + PMS Tuition Grant
@@ -766,7 +307,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 March 2027
      Official Portal: MedhaSoft Bihar & PMS Portal (https://medhasoft.bih.nic.in)
 --------------------------------------------------------------------------------
-[80] Mukhyamantri Medhavi Vidyarthi Yojana (MMVY) & MPTAAS (Madhya Pradesh)
+[29] Mukhyamantri Medhavi Vidyarthi Yojana (MMVY) & MPTAAS (Madhya Pradesh)
      Hindi Title: मुख्यमंत्री मेधावी विद्यार्थी योजना एवं एमपीटास छात्रवृत्ति (मध्य प्रदेश)
      Category: SCHOLARSHIPS | Ministry: Department of Technical Education, Skill Development & Tribal/SC Welfare, Govt of MP
      Maximum Benefit: Up to ₹1,50,000 / Year (100% Fee Waiver for Engineering, Medical, Law & UG Courses)
@@ -775,7 +316,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 28 February 2027
      Official Portal: MP Scholarship Portal 2.0 & MPTAAS (https://scholarshipportal.mp.nic.in)
 --------------------------------------------------------------------------------
-[81] Mukhyamantri Yuva Swavalamban Yojana (MYSY) & Digital Gujarat Scholarship
+[30] Mukhyamantri Yuva Swavalamban Yojana (MYSY) & Digital Gujarat Scholarship
      Hindi Title: मुख्यमंत्री युवा स्वावलंबन योजना (MYSY) एवं डिजिटल गुजरात छात्रवृत्ति
      Category: SCHOLARSHIPS | Ministry: Education Department, Government of Gujarat
      Maximum Benefit: Up to ₹2,00,000 / Year (Medical/Dental) or ₹50,000 / Year (Engineering) + ₹12,000 Hostel Grant
@@ -784,7 +325,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Application Deadline: 31 January 2027
      Official Portal: MYSY & Digital Gujarat Portal (https://mysy.guj.nic.in)
 --------------------------------------------------------------------------------
-[82] Rajasthan Chief Minister Higher Education & Uttar Matric Scholarship (SSO Portal)
+[31] Rajasthan Chief Minister Higher Education & Uttar Matric Scholarship (SSO Portal)
      Hindi Title: मुख्यमंत्री उच्च शिक्षा छात्रवृत्ति एवं उत्तर मैट्रिक छात्रवृत्ति योजना (राजस्थान)
      Category: SCHOLARSHIPS | Ministry: College Education & Social Justice and Empowerment Dept, Govt of Rajasthan
      Maximum Benefit: Up to ₹50,000 / Year (Uttar Matric Fee Reimbursement) + Kali Bai Bheel Scooty & Stipend
@@ -792,6 +333,465 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
      Age & Gender Eligibility: Age Open | Gender: All Genders
      Application Deadline: 31 March 2027
      Official Portal: Rajasthan SSO / Jan Aadhaar Portal (https://sso.rajasthan.gov.in)
+--------------------------------------------------------------------------------
+[32] PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)
+     Hindi Title: प्रधानमंत्री किसान सम्मान निधि योजना
+     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare
+     Maximum Benefit: ₹6,000 per year in 3 equal installments of ₹2,000
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Continuous (Next Installment Dec 2026)
+     Official Portal: PM-Kisan Official Portal (https://pmkisan.gov.in)
+--------------------------------------------------------------------------------
+[33] Pradhan Mantri Fasal Bima Yojana (PMFBY)
+     Hindi Title: प्रधानमंत्री फसल बीमा योजना
+     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare
+     Maximum Benefit: Full Claim against Non-Preventable Natural Calamities
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: 31 December 2026 (Rabi)
+     Official Portal: PMFBY National Portal (https://pmfby.gov.in)
+--------------------------------------------------------------------------------
+[34] Kisan Credit Card (KCC) Scheme
+     Hindi Title: किसान क्रेडिट कार्ड योजना
+     Category: AGRICULTURE | Ministry: Ministry of Agriculture / RBI / NABARD
+     Maximum Benefit: Up to ₹3,00,000 Loan at effective 4% interest rate
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: JanSamarth Portal & Banks (https://jansamarth.in)
+--------------------------------------------------------------------------------
+[35] Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)
+     Hindi Title: प्रधानमंत्री कृषि सिंचाई योजना (पीएमकेएसवाई)
+     Category: AGRICULTURE | Ministry: Ministry of Agriculture & Farmers Welfare / Ministry of Jal Shakti
+     Maximum Benefit: Up to 55% subsidy for Small & Marginal Farmers (45% for others) on Drip & Sprinkler Systems
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Continuous 365 Days
+     Official Portal: PMKSY National Portal (https://pmksy.gov.in)
+--------------------------------------------------------------------------------
+[36] Soil Health Card Scheme
+     Hindi Title: मृदा स्वास्थ्य कार्ड योजना
+     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare
+     Maximum Benefit: Free 12-parameter soil lab testing + customized crop-wise fertilizer dosage card every 2 years
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Continuous 365 Days
+     Official Portal: Soil Health Management Portal (https://soilhealth.dac.gov.in)
+--------------------------------------------------------------------------------
+[37] e-NAM (National Agriculture Market)
+     Hindi Title: राष्ट्रीय कृषि बाजार (ई-नाम)
+     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare
+     Maximum Benefit: Access to 1,361+ wholesale APMC mandis across 27 States/UTs with unified national trading licence
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: National Agriculture Market Portal (https://enam.gov.in)
+--------------------------------------------------------------------------------
+[38] PM-KUSUM (Kisan Urja Suraksha evam Utthaan Mahabhiyan)
+     Hindi Title: पीएम-कुसुम (किसान ऊर्जा सुरक्षा एवं उत्थान महाभियान)
+     Category: AGRICULTURE | Ministry: Ministry of New and Renewable Energy
+     Maximum Benefit: 60% subsidy on Standalone Solar Pumps (Component B) & Feeder Solarisation + power sale revenue
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: 31 December 2026
+     Official Portal: PM-KUSUM National Portal (https://pmkusum.mnre.gov.in)
+--------------------------------------------------------------------------------
+[39] Agriculture Infrastructure Fund (AIF)
+     Hindi Title: कृषि अवसंरचना कोष (एआईएफ)
+     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare
+     Maximum Benefit: Medium-to-long term debt financing up to ₹2 Crore with 3% interest subvention for up to 7 years
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Continuous 365 Days
+     Official Portal: Agriculture Infrastructure Fund Portal (https://agriinfra.dac.gov.in)
+--------------------------------------------------------------------------------
+[40] Rashtriya Krishi Vikas Yojana (RKVY-RAFTAAR)
+     Hindi Title: राष्ट्रीय कृषि विकास योजना (रफ्तार)
+     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare
+     Maximum Benefit: ₹5 Lakhs (Idea Stage) & up to ₹25 Lakhs (Seed Stage) grant for agri-startups, plus farm mechanization subsidies
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: 30 November 2026
+     Official Portal: RKVY Knowledge Network (https://rkvy.nic.in)
+--------------------------------------------------------------------------------
+[41] Ayushman Bharat - PM-JAY
+     Hindi Title: आयुष्मान भारत - प्रधानमंत्री जन आरोग्य योजना
+     Category: HEALTH | Ministry: Ministry of Health and Family Welfare / NHA
+     Maximum Benefit: ₹5,00,000 Cashless Hospitalization per family per year
+     Academic Eligibility: Minimum Passing marks / None (Any / No Education Barrier)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Year-round Open
+     Official Portal: Beneficiary NHA Portal (https://beneficiary.nha.gov.in)
+--------------------------------------------------------------------------------
+[42] Ayushman Bharat - Ayushman Arogya Mandirs (Health & Wellness Centres)
+     Hindi Title: आयुष्मान भारत - आयुष्मान आरोग्य मंदिर (स्वास्थ्य एवं कल्याण केंद्र)
+     Category: HEALTH | Ministry: Ministry of Health and Family Welfare
+     Maximum Benefit: Free CPHC care, 172+ essential medicines, 63+ diagnostic tests & e-Sanjeevani tele-consultation
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Continuous 365 Days
+     Official Portal: Ayushman Arogya Mandir Portal (https://ab-hwc.nhp.gov.in)
+--------------------------------------------------------------------------------
+[43] PM Ayushman Bharat Health Infrastructure Mission (PM-ABHIM)
+     Hindi Title: पीएम आयुष्मान भारत स्वास्थ्य अवसंरचना मिशन
+     Category: HEALTH | Ministry: Ministry of Health and Family Welfare
+     Maximum Benefit: State-of-the-art critical care hospital beds, district surveillance units, and pandemic preparedness
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: Ministry of Health & Family Welfare (https://pmabhim.mohfw.gov.in)
+--------------------------------------------------------------------------------
+[44] Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP)
+     Hindi Title: प्रधानमंत्री भारतीय जनऔषधि परियोजना
+     Category: HEALTH | Ministry: Ministry of Chemicals and Fertilizers
+     Maximum Benefit: WHO-GMP quality generic medicines at 50-90% lower prices than branded equivalents across 10,000+ Kendras
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: Pharmaceuticals & Medical Devices Bureau of India (PMBI) (https://janaushadhi.gov.in)
+--------------------------------------------------------------------------------
+[45] National Health Mission (NHM - NRHM & NUHM)
+     Hindi Title: राष्ट्रीय स्वास्थ्य मिशन (एनएचएम)
+     Category: HEALTH | Ministry: Ministry of Health and Family Welfare
+     Maximum Benefit: 100% cashless hospital deliveries, free C-sections, 108/102 free ambulance, and newborn sick-care
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: National Health Mission Portal (https://nhm.gov.in)
+--------------------------------------------------------------------------------
+[46] Mission Indradhanush (Intensified Mission Indradhanush / U-WIN)
+     Hindi Title: मिशन इंद्रधनुष (सघन टीकाकरण अभियान)
+     Category: HEALTH | Ministry: Ministry of Health and Family Welfare
+     Maximum Benefit: Free vaccination against 12 life-threatening diseases with digital U-WIN vaccination certificate
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: U-WIN Digital Immunisation Platform (https://uwin.mohfw.gov.in)
+--------------------------------------------------------------------------------
+[47] Pradhan Mantri National Dialysis Programme (PMNDP)
+     Hindi Title: प्रधानमंत्री राष्ट्रीय डायलिसिस कार्यक्रम
+     Category: HEALTH | Ministry: Ministry of Health and Family Welfare
+     Maximum Benefit: Complete cashless dialysis sessions at District Hospitals for all BPL renal failure patients
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: National Dialysis Portal (https://dialysis.nhp.gov.in)
+--------------------------------------------------------------------------------
+[48] Pradhan Mantri Matru Vandana Yojana (PMMVY)
+     Hindi Title: प्रधानमंत्री मातृ वंदना योजना
+     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development
+     Maximum Benefit: ₹5,000 (First Child) & ₹6,000 (Second Girl Child)
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Within 270 days of pregnancy / childbirth
+     Official Portal: PMMVY Official Portal (https://pmmvy.wcd.gov.in)
+--------------------------------------------------------------------------------
+[49] Sukanya Samriddhi Yojana (SSY)
+     Hindi Title: सुकन्या समृद्धि योजना
+     Category: WOMEN_CHILD | Ministry: Ministry of Finance / India Post
+     Maximum Benefit: 8.2% Guaranteed Sovereign Interest + 100% Tax Free (EEE)
+     Academic Eligibility: Minimum Passing marks / None (Girl Child Account)
+     Age & Gender Eligibility: Age Open | Gender: female
+     Application Deadline: Anytime before girl turns 10
+     Official Portal: India Post & Participating Banks (https://www.indiapost.gov.in)
+--------------------------------------------------------------------------------
+[50] Lakhpati Didi Initiative
+     Hindi Title: लखपति दीदी योजना
+     Category: WOMEN_CHILD | Ministry: Ministry of Rural Development / DAY-NRLM
+     Maximum Benefit: Target sustainable income > ₹1,00,000/yr per woman SHG member
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: DAY-NRLM Official Portal (https://nrlm.gov.in)
+--------------------------------------------------------------------------------
+[51] Subhadra Yojana - Phase 1 Direct Financial Aid
+     Hindi Title: सुभद्रा योजना - प्रथम चरण प्रत्यक्ष सहायता (सत्र समाप्त)
+     Category: WOMEN_CHILD | Ministry: Women & Child Development Department
+     Maximum Benefit: ₹10,000 per year (₹50,000 over 5 years)
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: 15 September 2026
+     Official Portal: Subhadra Portal (subhadra.odisha.gov.in) (https://subhadra.odisha.gov.in)
+--------------------------------------------------------------------------------
+[52] Beti Bachao Beti Padhao (BBBP)
+     Hindi Title: बेटी बचाओ बेटी पढ़ाओ योजना
+     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development
+     Maximum Benefit: Free school education assistance, institutional monitoring of Sex Ratio at Birth, and Sukanya Samriddhi linkage
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: BBBP National Portal (https://wcd.nic.in/bbbp-schemes)
+--------------------------------------------------------------------------------
+[53] Mission Shakti (Sambal & Samarthya)
+     Hindi Title: मिशन शक्ति (संबल एवं समर्थ्य)
+     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development
+     Maximum Benefit: Integrated safety via 181/One Stop Centres, Sakhi Niwas working women hostels, and livelihood grants
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: Ministry of Women & Child Development (https://wcd.nic.in)
+--------------------------------------------------------------------------------
+[54] Saksham Anganwadi and Poshan 2.0
+     Hindi Title: सक्षम आंगनवाड़ी एवं पोषण 2.0
+     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development
+     Maximum Benefit: Free hot cooked meals, fortified Take-Home Rations (THR), micronutrients, and smart preschool stimulation
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: Poshan Tracker Portal (https://poshantracker.in)
+--------------------------------------------------------------------------------
+[55] Mission Vatsalya (Child Protection Services)
+     Hindi Title: मिशन वात्सल्य (बाल संरक्षण सेवाएँ)
+     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development
+     Maximum Benefit: ₹4,00,000/month sponsorship per child for foster care, institutional shelter, and CARA legal adoption
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: CARA & Mission Vatsalya Portal (https://cara.wcd.gov.in)
+--------------------------------------------------------------------------------
+[56] One Stop Centre Scheme (Sakhi Centre / 181)
+     Hindi Title: वन स्टॉप सेंटर योजना (सखी केंद्र)
+     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development
+     Maximum Benefit: 100% free integrated emergency hospital care, FIR registration, video-conferencing court aid & temporary shelter
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open (24x7 Emergency)
+     Official Portal: National Portal for One Stop Centres (https://wcd.nic.in)
+--------------------------------------------------------------------------------
+[57] Palna (National Crèche Scheme under Mission Shakti)
+     Hindi Title: पालना योजना (राष्ट्रीय पालना गृह योजना)
+     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development
+     Maximum Benefit: Quality day-care (7.5 hours/day, 26 days/month), supplementary nutrition, immunization monitoring, and preschool play
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: Ministry of Women & Child Development (https://wcd.nic.in)
+--------------------------------------------------------------------------------
+[58] Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)
+     Hindi Title: मुख्यमंत्री माझी लाड़की बहिन योजना (महाराष्ट्र)
+     Category: WOMEN_CHILD | Ministry: Women and Child Development Department, Government of Maharashtra
+     Maximum Benefit: ₹18,000 / Year (₹1,500 per month direct bank transfer)
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Continuous
+     Official Portal: Ladki Bahin Maharashtra Portal / Nari Shakti Doot (https://ladkibahin.maharashtra.gov.in)
+--------------------------------------------------------------------------------
+[59] Mukhyamantri Kanya Sumangala Yojana (Uttar Pradesh)
+     Hindi Title: मुख्यमंत्री कन्या सुमंगला योजना (उत्तर प्रदेश)
+     Category: WOMEN_CHILD | Ministry: Department of Women and Child Development, Government of Uttar Pradesh
+     Maximum Benefit: ₹25,000 Total Grant (From Birth, Immunization, Class 1, 6, 9 up to Degree/Diploma Admission)
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Continuous 365 Days
+     Official Portal: MKSY UP Official Portal (https://mksy.up.gov.in)
+--------------------------------------------------------------------------------
+[60] Pradhan Mantri MUDRA Yojana (PMMY)
+     Hindi Title: प्रधानमंत्री मुद्रा योजना
+     Category: BUSINESS | Ministry: Ministry of Finance / DFS
+     Maximum Benefit: Collateral-free loans up to ₹20,00,000 (Tarun Plus)
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: UdyamiMitra & JanSamarth Portal (https://www.mudra.org.in)
+--------------------------------------------------------------------------------
+[61] PM Vishwakarma Yojana
+     Hindi Title: पीएम विश्वकर्मा योजना
+     Category: BUSINESS | Ministry: Ministry of Micro, Small and Medium Enterprises
+     Maximum Benefit: ₹15,000 Modern Toolkit + ₹3,00,000 Loan @ 5% interest
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Year-round Open
+     Official Portal: PM Vishwakarma Portal (https://pmvishwakarma.gov.in)
+--------------------------------------------------------------------------------
+[62] Prime Minister’s Employment Generation Programme (PMEGP)
+     Hindi Title: प्रधानमंत्री रोजगार सृजन कार्यक्रम (PMEGP)
+     Category: BUSINESS | Ministry: Ministry of MSME / KVIC
+     Maximum Benefit: Up to ₹17.5 Lakh Subsidy on ₹50 Lakh Project
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: PMEGP e-Portal & KVIC (https://www.kviconline.gov.in/pmegpeportal)
+--------------------------------------------------------------------------------
+[63] PM VIKAS (Pradhan Mantri Virasat Ka Samvardhan)
+     Hindi Title: प्रधानमंत्री विरासत का संवर्धन (पीएम विकास)
+     Category: BUSINESS | Ministry: Ministry of Minority Affairs
+     Maximum Benefit: Free NSQF Certified Skill Training + ₹1,500/month Stipend + MUDRA / KMDC Credit Linkage
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: Skill India Digital & MoMA (https://minorityaffairs.gov.in)
+--------------------------------------------------------------------------------
+[64] Credit Guarantee Scheme for Micro & Small Enterprises (CGTMSE)
+     Hindi Title: सूक्ष्म एवं लघु उद्यम क्रेडिट गारंटी योजना
+     Category: BUSINESS | Ministry: Ministry of Micro, Small and Medium Enterprises
+     Maximum Benefit: 100% collateral-free bank loans up to ₹5 Crore with up to 85% credit guarantee coverage
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: CGTMSE Portal (https://www.cgtmse.in)
+--------------------------------------------------------------------------------
+[65] Stand-Up India Scheme
+     Hindi Title: स्टैंड-अप इंडिया योजना
+     Category: BUSINESS | Ministry: Ministry of Finance
+     Maximum Benefit: ₹10 Lakhs to ₹1 Crore composite loan per bank branch for SC/ST and Women entrepreneurs
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: Stand-Up Mitra Portal (SIDBI) (https://www.standupmitra.in)
+--------------------------------------------------------------------------------
+[66] Startup India Initiative (DPIIT Recognition)
+     Hindi Title: स्टार्टअप इंडिया पहल (डीपीआईआईटी मान्यता)
+     Category: BUSINESS | Ministry: Ministry of Commerce and Industry
+     Maximum Benefit: 3-year complete income tax holiday (80-IAC), ₹50 Lakh seed fund, and 80% patent fee rebate
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: Startup India Hub (https://www.startupindia.gov.in)
+--------------------------------------------------------------------------------
+[67] Udyam MSME Registration Portal
+     Hindi Title: उद्यम एमएसएमई पंजीकरण पोर्टल
+     Category: BUSINESS | Ministry: Ministry of Micro, Small and Medium Enterprises
+     Maximum Benefit: Zero cost instant registration, 1% interest exemption on overdraft, and delayed payment legal protection
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: Udyam Registration Portal (https://udyamregistration.gov.in)
+--------------------------------------------------------------------------------
+[68] PM Surya Ghar: Muft Bijli Yojana
+     Hindi Title: पीएम सूर्य घर: मुफ्त बिजली योजना
+     Category: HOUSING | Ministry: Ministry of New and Renewable Energy
+     Maximum Benefit: Up to ₹78,000 Direct Subsidy + 300 Units Free Electricity/mo
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Year-round Open
+     Official Portal: National Rooftop Solar Portal (https://pmsuryaghar.gov.in)
+--------------------------------------------------------------------------------
+[69] Pradhan Mantri Awas Yojana - Gramin (PMAY-G)
+     Hindi Title: प्रधानमंत्री आवास योजना - ग्रामीण
+     Category: HOUSING | Ministry: Ministry of Rural Development
+     Maximum Benefit: ₹1,20,000 (Plains) / ₹1,30,000 (Hilly) + MGNREGA wages + Toilet aid
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Continuous Registration
+     Official Portal: PMAY-G Official Portal (https://pmayg.nic.in)
+--------------------------------------------------------------------------------
+[70] Pradhan Mantri Ujjwala Yojana 2.0 (PMUY)
+     Hindi Title: प्रधानमंत्री उज्ज्वला योजना 2.0
+     Category: HOUSING | Ministry: Ministry of Petroleum and Natural Gas
+     Maximum Benefit: Free LPG Connection + First Refill + Stove + ₹300 Subsidy/cylinder
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: PMUY 2.0 Portal (https://www.pmuy.gov.in)
+--------------------------------------------------------------------------------
+[71] Pradhan Mantri Awas Yojana – Urban (PMAY-U 2.0)
+     Hindi Title: प्रधानमंत्री आवास योजना – शहरी 2.0
+     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs
+     Maximum Benefit: ₹1.5 Lakh to ₹2.67 Lakhs central assistance (or 4% interest subsidy up to ₹1.80 Lakh) for urban pucca house
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Continuous 365 Days
+     Official Portal: PMAY-Urban National Portal (https://pmay-urban.gov.in)
+--------------------------------------------------------------------------------
+[72] PM SVANidhi (PM Street Vendor's AtmaNirbhar Nidhi)
+     Hindi Title: पीएम स्वनिधि (पीएम स्ट्रीट वेंडर्स आत्मनिर्भर निधि)
+     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs
+     Maximum Benefit: Collateral-free working capital loan of ₹10,000 (1st tranche), ₹20,000 (2nd), and ₹50,000 (3rd) + ₹1,200/yr digital cashback
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: PM SVANidhi Portal (https://pmsvanidhi.mohua.gov.in)
+--------------------------------------------------------------------------------
+[73] AMRUT 2.0 (Atal Mission for Rejuvenation and Urban Transformation)
+     Hindi Title: अमृत 2.0 (अटल नवीनीकरण और शहरी परिवर्तन मिशन)
+     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs
+     Maximum Benefit: 100% piped household water connection, municipal sewerage networking, and green urban park spaces
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: AMRUT Portal (https://amrut.gov.in)
+--------------------------------------------------------------------------------
+[74] Smart Cities Mission (SCM)
+     Hindi Title: स्मार्ट सिटी मिशन
+     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs
+     Maximum Benefit: Integrated Command and Control Centres (ICCC), smart mobility, digital municipal kiosks, and public safety
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: Smart Cities Mission Portal (https://smartcities.gov.in)
+--------------------------------------------------------------------------------
+[75] Swachh Bharat Mission – Urban 2.0 (SBM-U 2.0)
+     Hindi Title: स्वच्छ भारत मिशन – शहरी 2.0
+     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs
+     Maximum Benefit: Up to ₹12,000 subsidy for Individual Household Latrines (IHHL) + 100% scientific solid & liquid waste management
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: Swachh Bharat Urban Portal (https://sbmurban.org)
+--------------------------------------------------------------------------------
+[76] Indira Gandhi National Old Age Pension Scheme (IGNOAPS)
+     Hindi Title: इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना
+     Category: SOCIAL_SECURITY | Ministry: Ministry of Rural Development
+     Maximum Benefit: Monthly Pension up to ₹1,000 - ₹3,000 (Central + State Top-up)
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: NSAP National Portal & State Social Welfare (https://nsap.nic.in)
+--------------------------------------------------------------------------------
+[77] Pradhan Mantri Jan Dhan Yojana (PMJDY)
+     Hindi Title: प्रधानमंत्री जन धन योजना
+     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance
+     Maximum Benefit: Zero balance BSBD account, free RuPay debit card with ₹2 Lakh accidental insurance, and ₹10,000 overdraft
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: PMJDY National Portal (https://pmjdy.gov.in)
+--------------------------------------------------------------------------------
+[78] Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)
+     Hindi Title: प्रधानमंत्री जीवन ज्योति बीमा योजना
+     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance
+     Maximum Benefit: ₹2,00,000 term life insurance payout on death due to any reason for an annual premium of just ₹436
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Continuous 365 Days
+     Official Portal: Jan Suraksha Portal (https://jansuraksha.gov.in)
+--------------------------------------------------------------------------------
+[79] Pradhan Mantri Suraksha Bima Yojana (PMSBY)
+     Hindi Title: प्रधानमंत्री सुरक्षा बीमा योजना
+     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance
+     Maximum Benefit: ₹2,00,000 on accidental death or permanent total disability (₹1,00,000 on partial disability) for just ₹20/year
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Continuous 365 Days
+     Official Portal: Jan Suraksha Portal (https://jansuraksha.gov.in)
+--------------------------------------------------------------------------------
+[80] Atal Pension Yojana (APY)
+     Hindi Title: अटल पेंशन योजना
+     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance (PFRDA)
+     Maximum Benefit: Guaranteed lifetime pension after age 60, continuing to spouse for life, with return of 100% corpus to nominee
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: PFRDA / Protean APY Portal (https://www.npscra.nsdl.co.in)
+--------------------------------------------------------------------------------
+[81] Pradhan Mantri Shram Yogi Maandhan (PM-SYM)
+     Hindi Title: प्रधानमंत्री श्रम योगी मान-धन योजना
+     Category: SOCIAL_SECURITY | Ministry: Ministry of Labour and Employment
+     Maximum Benefit: Assured monthly pension of ₹3,000 after age 60 with 50:50 matching contribution by Central Government
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Always Open
+     Official Portal: Maandhan National Portal (https://maandhan.in)
+--------------------------------------------------------------------------------
+[82] National Family Benefit Scheme (NFBS under NSAP)
+     Hindi Title: राष्ट्रीय पारिवारिक लाभ योजना
+     Category: SOCIAL_SECURITY | Ministry: Ministry of Rural Development
+     Maximum Benefit: Lump-sum cash assistance of ₹20,000 transferred via DBT to bereaved BPL family upon death of primary breadwinner
+     Academic Eligibility: Minimum Passing marks / None (Open / Universal)
+     Age & Gender Eligibility: Age Open | Gender: All Genders
+     Application Deadline: Within 6 months of death
+     Official Portal: National Social Assistance Programme (NSAP) (https://nsap.nic.in)
 
 ================================================================================
 4. PARTNER BANKS & LOCAL GRAMIN BANKS (11 Banks)
@@ -1251,43 +1251,52 @@ experience without requiring user registration or storing personal data on exter
 ================================================================================
 10. SOURCE CODE FILE STRUCTURE & LINE COUNTS
 ================================================================================
-src/App.jsx                                        |  1057 lines |   38.7 KB
-src/components/BankLoanFinder.jsx                  |  1820 lines |   79.2 KB
-src/components/ChatbotAssistant.jsx                |  2498 lines |  117.1 KB
+src/App.jsx                                        |  1101 lines |   39.3 KB
+src/components/BankLoanFinder.jsx                  |  2013 lines |   89.3 KB
+src/components/ChatbotAssistant.jsx                |  2524 lines |  118.7 KB
 src/components/CurrencyLanguageModal.jsx           |   282 lines |   11.1 KB
 src/components/DbtGuideModal.jsx                   |   262 lines |   14.1 KB
 src/components/DocReadinessTool.jsx                |   292 lines |   11.3 KB
-src/components/EligibilityWizard.jsx               |   665 lines |   30.2 KB
+src/components/EligibilityWizard.jsx               |   667 lines |   30.3 KB
 src/components/Footer.jsx                          |   208 lines |    8.8 KB
 src/components/HelplineDirectoryModal.jsx          |   134 lines |    4.9 KB
-src/components/HeroBanner.jsx                      |   611 lines |   23.2 KB
-src/components/Navbar.jsx                          |   705 lines |   30.2 KB
+src/components/HeroBanner.jsx                      |   837 lines |   31.5 KB
+src/components/Navbar.jsx                          |   696 lines |   29.8 KB
 src/components/NspHub.jsx                          |  1017 lines |   46.6 KB
-src/components/pages/AllSchemesPage.jsx            |  1205 lines |   50.4 KB
+src/components/pages/AllSchemesPage.jsx            |  1464 lines |   62.5 KB
 src/components/pages/BankPage.jsx                  |   240 lines |   10.1 KB
-src/components/pages/CategoryDedicatedPage.jsx     |  1029 lines |   42.2 KB
-src/components/pages/MatchedSchemesPage.jsx        |  1002 lines |   44.1 KB
-src/components/pages/ReligionsPage.jsx             |  1463 lines |   61.6 KB
-src/components/SavedSchemesModal.jsx               |   390 lines |   16.7 KB
-src/components/SchemeCard.jsx                      |   441 lines |   17.7 KB
+src/components/pages/CategoryDedicatedPage.jsx     |  1038 lines |   43.7 KB
+src/components/pages/MatchedSchemesPage.jsx        |  1051 lines |   46.2 KB
+src/components/pages/ReligionsPage.jsx             |  1526 lines |   66.5 KB
+src/components/SavedSchemesModal.jsx               |   525 lines |   22.3 KB
+src/components/SchemeCard.jsx                      |   446 lines |   17.9 KB
 src/components/SchemeCompareModal.jsx              |   239 lines |   10.8 KB
-src/components/SchemeDetailModal.jsx               |   523 lines |   22.5 KB
+src/components/SchemeDetailModal.jsx               |   697 lines |   29.7 KB
 src/components/ScholarshipClassificationModal.jsx  |   675 lines |   37.2 KB
 src/data/banksData.js                              |   958 lines |   34.0 KB
 src/data/categoryPageConfigs.js                    |   195 lines |   10.6 KB
-src/data/religionsData.js                          |   399 lines |   23.6 KB
-src/data/schemesData.js                            |  4631 lines |  223.4 KB
-src/i18n/translations.js                           |  2565 lines |  101.8 KB
-src/index.css                                      |  2463 lines |   68.9 KB
+src/data/religionsData.js                          |   399 lines |   23.7 KB
+src/data/schemes/agriculture.js                    |   528 lines |   23.8 KB
+src/data/schemes/business.js                       |   507 lines |   22.3 KB
+src/data/schemes/health.js                         |   402 lines |   18.4 KB
+src/data/schemes/housing.js                        |   458 lines |   20.5 KB
+src/data/schemes/scholarships.js                   |  1964 lines |   86.7 KB
+src/data/schemes/socialSecurity.js                 |   429 lines |   19.1 KB
+src/data/schemes/womenChild.js                     |   696 lines |   30.7 KB
+src/data/schemesData.js                            |   177 lines |    9.1 KB
+src/i18n/translations.js                           |  2618 lines |  104.8 KB
+src/index.css                                      |  2581 lines |   71.6 KB
 src/main.jsx                                       |    11 lines |    0.2 KB
-src/utils/chatbotEngine.js                         |  1879 lines |  106.3 KB
-src/utils/deadlineUtils.js                         |   199 lines |    6.5 KB
+src/utils/chatbotEngine.js                         |  1881 lines |  106.4 KB
+src/utils/deadlineUtils.js                         |   202 lines |    6.5 KB
 src/utils/eligibilityEngine.js                     |   128 lines |    4.9 KB
 src/utils/geoUtils.js                              |   420 lines |   19.3 KB
-src/utils/liveAiService.js                         |   161 lines |    5.3 KB
+src/utils/liveAiService.js                         |   184 lines |    6.1 KB
 src/utils/qualificationSearch.js                   |  1049 lines |   49.5 KB
-src/utils/schemesSyncService.js                    |   425 lines |   19.0 KB
+src/utils/schemesSyncService.js                    |   457 lines |   19.8 KB
+src/utils/security.js                              |   222 lines |    7.5 KB
+src/utils/userFriendlyHelpers.js                   |   299 lines |    9.3 KB
 
-Total: 36 files, 32,241 total lines of code.
+Total: 45 files, 34,699 total lines of code.
 ================================================================================
 End of Project Documentation Registry.

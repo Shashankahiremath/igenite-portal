@@ -21,6 +21,7 @@ import { DEFAULT_WIZARD_FORM_DATA, calculateEligibleSchemes } from '../utils/eli
 export function EligibilityWizard({ 
   onClose, 
   onApplyMatchedFilter,
+  allSchemes = SCHEMES_DATA,
   language = 'en'
 }) {
   const [step, setStep] = useState(1);
@@ -49,7 +50,8 @@ export function EligibilityWizard({
     return () => window.removeEventListener('keydown', handler);
   }, [onClose]);
 
-  const matchedSchemes = calculateEligibleSchemes(formData, SCHEMES_DATA);
+  const activeCatalog = Array.isArray(allSchemes) && allSchemes.length > 0 ? allSchemes : SCHEMES_DATA;
+  const matchedSchemes = calculateEligibleSchemes(formData, activeCatalog);
   const matchedScholarships = matchedSchemes.filter(s => s.category === 'scholarships');
   const matchedWelfareSchemes = matchedSchemes.filter(s => s.category !== 'scholarships');
   const totalPotentialBenefit = matchedSchemes.reduce((acc, curr) => acc + (curr.amountValue || 0), 0);

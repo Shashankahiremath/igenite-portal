@@ -435,7 +435,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                       className="btn btn-sm btn-primary" 
                       style={{ fontSize: '0.76rem', width: '100%' }}
                     >
-                      <span>View in Shrie Catalog</span>
+                      <span>View in IGENITE Catalog</span>
                     </button>
                     <a href="https://ssp.postmatric.karnataka.gov.in" target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-outline" style={{ fontSize: '0.76rem', width: '100%' }}>
                       <span>Visit SSP Portal</span>
@@ -473,7 +473,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                       className="btn btn-sm btn-primary" 
                       style={{ fontSize: '0.76rem', width: '100%' }}
                     >
-                      <span>View in Shrie Catalog</span>
+                      <span>View in IGENITE Catalog</span>
                     </button>
                     <a href="https://ssp.postmatric.karnataka.gov.in" target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-outline" style={{ fontSize: '0.76rem', width: '100%' }}>
                       <span>Apply via SSP ePASS</span>
@@ -511,7 +511,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                       className="btn btn-sm btn-primary" 
                       style={{ fontSize: '0.76rem', width: '100%' }}
                     >
-                      <span>View in Shrie Catalog</span>
+                      <span>View in IGENITE Catalog</span>
                     </button>
                     <a href="https://kmdc.karnataka.gov.in" target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-outline" style={{ fontSize: '0.76rem', width: '100%' }}>
                       <span>Visit KMDC Portal</span>
@@ -549,7 +549,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                       className="btn btn-sm btn-primary" 
                       style={{ fontSize: '0.76rem', width: '100%' }}
                     >
-                      <span>View in Shrie Catalog</span>
+                      <span>View in IGENITE Catalog</span>
                     </button>
                     <a href="https://dom.karnataka.gov.in" target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-outline" style={{ fontSize: '0.76rem', width: '100%' }}>
                       <span>dom.karnataka.gov.in</span>

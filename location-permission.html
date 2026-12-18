@@ -269,6 +269,10 @@
       gap: 2rem;
       margin-bottom: 3rem;
     }
+    .command-center-grid.simulator-dismissed {
+      grid-template-columns: minmax(0, 620px);
+      justify-content: center;
+    }
     @media (max-width: 960px) {
       .command-center-grid {
         grid-template-columns: 1fr;
@@ -288,6 +292,12 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .prompt-simulator-card.is-dismissed {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.96);
+      pointer-events: none;
     }
     .prompt-simulator-card::before {
       content: '';
@@ -332,6 +342,43 @@
     .browser-dialog-frame.state-block {
       border-color: #ef4444;
       box-shadow: 0 0 30px rgba(239, 68, 68, 0.4);
+    }
+    .browser-dialog-frame.is-dismissed {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      pointer-events: none;
+    }
+    .dialog-reopen-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px dashed rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      margin: 1rem 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .dialog-reopen-bar.visible {
+      display: flex;
+    }
+    .btn-reopen-dialog {
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #60a5fa;
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .btn-reopen-dialog:hover {
+      background: rgba(59, 130, 246, 0.28);
+      color: #ffffff;
     }
 
     .dialog-header {
@@ -482,101 +529,438 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6);
+      background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6, #10b981);
+      background-size: 200% 100%;
+      animation: hudTopFlow 4s linear infinite;
+    }
+    @keyframes hudTopFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
     }
 
     /* Interactive Animated Radar Disk */
     .radar-viewport {
-      width: 220px;
-      height: 220px;
+      width: 244px;
+      height: 244px;
       position: relative;
-      margin: 1rem auto;
+      margin: 1.1rem auto 0.75rem auto;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(7, 26, 46, 0.6) 70%, #030814 100%);
-      border: 2px solid rgba(16, 185, 129, 0.35);
-      box-shadow: 0 0 35px rgba(16, 185, 129, 0.25), inset 0 0 30px rgba(16, 185, 129, 0.2);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.14) 0%, rgba(6, 182, 212, 0.08) 38%, rgba(7, 20, 38, 0.88) 72%, #020617 100%);
+      border: 1.5px solid rgba(34, 211, 238, 0.35);
+      box-shadow:
+        0 0 40px rgba(6, 182, 212, 0.22),
+        0 0 80px rgba(16, 185, 129, 0.12),
+        inset 0 0 36px rgba(6, 182, 212, 0.2);
       overflow: hidden;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
     }
     .radar-viewport:hover {
-      border-color: #10b981;
-      box-shadow: 0 0 45px rgba(16, 185, 129, 0.5), inset 0 0 40px rgba(16, 185, 129, 0.3);
+      border-color: rgba(34, 211, 238, 0.8);
+      box-shadow:
+        0 0 55px rgba(34, 211, 238, 0.42),
+        inset 0 0 44px rgba(16, 185, 129, 0.28);
       transform: scale(1.03);
     }
-    /* Concentric Distance Rings */
+    .radar-viewport.is-scanning {
+      border-color: #22d3ee;
+      box-shadow:
+        0 0 65px rgba(34, 211, 238, 0.55),
+        inset 0 0 48px rgba(6, 182, 212, 0.35);
+    }
+    .radar-viewport.is-locked {
+      border-color: #10b981;
+      box-shadow:
+        0 0 60px rgba(16, 185, 129, 0.5),
+        inset 0 0 42px rgba(16, 185, 129, 0.32);
+    }
+    /* Precision SVG Compass & Degree Dial */
+    .radar-dial-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    /* Concentric Distance & Orbital Telemetry Rings */
     .radar-ring {
       position: absolute;
       border-radius: 50%;
-      border: 1px dashed rgba(16, 185, 129, 0.25);
+      border: 1px dashed rgba(34, 211, 238, 0.24);
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
       pointer-events: none;
     }
-    .ring-1 { width: 60px; height: 60px; }
-    .ring-2 { width: 120px; height: 120px; }
-    .ring-3 { width: 180px; height: 180px; }
+    .ring-1 { width: 88px; height: 88px; }
+    .ring-2 {
+      width: 146px;
+      height: 146px;
+      border: 1.5px dashed rgba(34, 211, 238, 0.28);
+      border-top-color: rgba(34, 211, 238, 0.9);
+      border-bottom-color: rgba(16, 185, 129, 0.85);
+      animation: orbitCounterSpin 8s linear infinite;
+    }
+    .ring-3 {
+      width: 204px;
+      height: 204px;
+      border: 1.5px solid transparent;
+      border-top-color: rgba(16, 185, 129, 0.85);
+      border-right-color: rgba(56, 189, 248, 0.45);
+      animation: orbitForwardSpin 5.5s linear infinite;
+    }
+    .radar-viewport.is-scanning .ring-2 { animation-duration: 2.1s; }
+    .radar-viewport.is-scanning .ring-3 { animation-duration: 1.4s; }
+    /* Orbiting Satellite Node */
+    .radar-sat-orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 176px;
+      height: 176px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: orbitForwardSpin 6.5s linear infinite;
+    }
+    .radar-viewport.is-scanning .radar-sat-orbit {
+      animation-duration: 1.9s;
+    }
+    .radar-sat-dot {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      margin-left: -4px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      box-shadow: 0 0 10px #22d3ee, 0 0 22px #10b981, -8px 2px 12px rgba(34, 211, 238, 0.55);
+    }
     /* Crosshairs */
     .radar-cross-h {
       position: absolute;
       top: 50%;
-      left: 0;
-      right: 0;
+      left: 10px;
+      right: 10px;
       height: 1px;
-      background: rgba(16, 185, 129, 0.25);
+      background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.35), transparent);
+      pointer-events: none;
     }
     .radar-cross-v {
       position: absolute;
       left: 50%;
-      top: 0;
-      bottom: 0;
+      top: 10px;
+      bottom: 10px;
       width: 1px;
-      background: rgba(16, 185, 129, 0.25);
+      background: linear-gradient(180deg, transparent, rgba(34, 211, 238, 0.35), transparent);
+      pointer-events: none;
     }
-    /* Rotating Sweep Arm */
+    /* Full-Circle Rotating Radar Sweep + Crisp Laser Edge */
     .radar-sweep {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(165, 243, 252, 0.95) 0deg,
+        rgba(34, 211, 238, 0.55) 2.5deg,
+        rgba(16, 185, 129, 0.28) 24deg,
+        rgba(16, 185, 129, 0.06) 62deg,
+        rgba(16, 185, 129, 0) 92deg,
+        transparent 360deg
+      );
+      animation: sweepRadar 3.2s linear infinite;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .radar-viewport.is-scanning .radar-sweep {
+      animation: sweepRadar 0.95s linear infinite;
+      background: conic-gradient(
+        from 0deg at 50% 50%,
+        #ecfeff 0deg,
+        rgba(34, 211, 238, 0.78) 4deg,
+        rgba(16, 185, 129, 0.36) 38deg,
+        rgba(16, 185, 129, 0) 115deg,
+        transparent 360deg
+      );
+    }
+    /* Pulsing Target Blips with Mini Echo Ring */
+    .radar-blip {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #67e8f9;
+      box-shadow: 0 0 10px #22d3ee, 0 0 18px rgba(16, 185, 129, 0.9);
+      pointer-events: none;
+      animation: radarBlipPulse 3.2s ease-in-out infinite;
+    }
+    .radar-blip::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px solid rgba(103, 232, 249, 0.65);
+      animation: radarBlipEcho 3.2s ease-out infinite;
+      animation-delay: inherit;
+    }
+    .radar-blip.blip-1 { top: 23%; left: 67%; animation-delay: 0.4s; }
+    .radar-blip.blip-2 { top: 69%; left: 26%; animation-delay: 1.5s; background: #34d399; }
+    .radar-blip.blip-3 { top: 73%; left: 73%; animation-delay: 2.2s; }
+    .radar-blip.blip-4 { top: 29%; left: 28%; animation-delay: 2.7s; background: #38bdf8; }
+    .radar-viewport.is-scanning .radar-blip,
+    .radar-viewport.is-scanning .radar-blip::after { animation-duration: 0.95s; }
+    /* Triple Staggered Sonar Waves */
+    .radar-sonar-wave {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 110px;
-      height: 110px;
-      transform-origin: 0 0;
-      background: conic-gradient(from 0deg at 0 0, rgba(16, 185, 129, 0.6) 0deg, rgba(16, 185, 129, 0) 55deg);
-      border-radius: 100% 0 0 0;
-      animation: sweepRadar 3.2s linear infinite;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(16, 185, 129, 0.85);
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
       pointer-events: none;
+      animation: radarSonarExpand 2.7s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    .radar-sonar-wave.wave-2 {
+      border-color: rgba(34, 211, 238, 0.78);
+      animation-delay: 0.9s;
+    }
+    .radar-sonar-wave.wave-3 {
+      border-color: rgba(56, 189, 248, 0.65);
+      animation-delay: 1.8s;
+    }
+    .radar-viewport.is-scanning .radar-sonar-wave {
+      animation-duration: 1.2s;
+    }
+    .radar-viewport.is-scanning .radar-sonar-wave.wave-2 { animation-delay: 0.4s; }
+    .radar-viewport.is-scanning .radar-sonar-wave.wave-3 { animation-delay: 0.8s; }
+    @keyframes radarSonarExpand {
+      0% {
+        transform: translate(-50%, -50%) scale(0.95);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(3.55);
+        opacity: 0;
+      }
+    }
+    @keyframes radarBlipPulse {
+      0%, 100% { transform: scale(0.55); opacity: 0.2; }
+      30% { transform: scale(1.3); opacity: 1; }
+      65% { transform: scale(0.85); opacity: 0.45; }
+    }
+    @keyframes radarBlipEcho {
+      0% { transform: scale(0.6); opacity: 0; }
+      25% { transform: scale(1); opacity: 0.85; }
+      85%, 100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes orbitForwardSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes orbitCounterSpin {
+      from { transform: translate(-50%, -50%) rotate(360deg); }
+      to { transform: translate(-50%, -50%) rotate(0deg); }
     }
     @keyframes sweepRadar {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    /* Radar Center Pulse Button */
+    @keyframes coreRingRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes coreBreathe {
+      0%, 100% { box-shadow: 0 0 18px rgba(16, 185, 129, 0.55), inset 0 0 14px rgba(34, 211, 238, 0.35); }
+      50% { box-shadow: 0 0 30px rgba(34, 211, 238, 0.78), inset 0 0 20px rgba(16, 185, 129, 0.55); }
+    }
+    /* Glassmorphic Radar Center Core Button */
     .radar-core-btn {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 64px;
-      height: 64px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-      border: 3px solid #ffffff;
-      color: #fff;
+      background: radial-gradient(circle at 30% 25%, rgba(16, 185, 129, 0.92) 0%, rgba(5, 150, 105, 0.95) 55%, rgba(6, 78, 59, 0.98) 100%);
+      border: 1.5px solid rgba(165, 243, 252, 0.85);
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.68rem;
+      gap: 2px;
+      font-size: 0.66rem;
       font-weight: 800;
-      box-shadow: 0 0 20px #10b981;
+      letter-spacing: 0.08em;
       cursor: pointer;
       z-index: 5;
       text-transform: uppercase;
+      animation: coreBreathe 2.8s ease-in-out infinite;
+      transition: transform 0.22s ease, background 0.3s ease;
+    }
+    .radar-core-btn::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #22d3ee, transparent 110deg, #10b981 200deg, transparent 310deg, #22d3ee);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+      animation: coreRingRotate 3.4s linear infinite;
+      pointer-events: none;
+    }
+    .radar-viewport.is-scanning .radar-core-btn {
+      background: radial-gradient(circle at 30% 25%, rgba(6, 182, 212, 0.95) 0%, rgba(13, 148, 136, 0.98) 60%, rgba(15, 23, 42, 0.98) 100%);
+    }
+    .radar-viewport.is-scanning .radar-core-btn::before {
+      animation-duration: 0.9s;
     }
     .radar-core-btn:hover {
-      box-shadow: 0 0 30px #10b981;
-      transform: translate(-50%, -50%) scale(1.08);
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+    /* Micro Status Telemetry Pill under Radar */
+    .radar-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: #67e8f9;
+      margin-bottom: 0.25rem;
+    }
+    .radar-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: radarBlipPulse 1.6s ease-in-out infinite;
+    }
+    .radar-status-pill.is-scanning {
+      border-color: rgba(34, 211, 238, 0.75);
+      color: #a5f3fc;
+      background: rgba(6, 182, 212, 0.14);
+    }
+    .radar-status-pill.is-scanning .radar-status-dot {
+      background: #22d3ee;
+      box-shadow: 0 0 10px #22d3ee;
+      animation-duration: 0.6s;
+    }
+    .radar-status-pill.is-locked {
+      border-color: rgba(16, 185, 129, 0.75);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.15);
+    }
+    /* Animated 5-Bar Live Signal Waveform */
+    .radar-wave-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .radar-wave-bars i {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: currentColor;
+      animation: signalWaveBar 1.15s ease-in-out infinite;
+    }
+    .radar-wave-bars i:nth-child(2) { animation-delay: 0.15s; }
+    .radar-wave-bars i:nth-child(3) { animation-delay: 0.3s; }
+    .radar-wave-bars i:nth-child(4) { animation-delay: 0.45s; }
+    .radar-wave-bars i:nth-child(5) { animation-delay: 0.6s; }
+    .radar-status-pill.is-scanning .radar-wave-bars i {
+      animation-duration: 0.55s;
+    }
+    @keyframes signalWaveBar {
+      0%, 100% { height: 3px; opacity: 0.45; }
+      50% { height: 12px; opacity: 1; }
+    }
+
+    /* Target Lock Corner Brackets inside Radar */
+    .radar-lock-reticle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 112px;
+      height: 112px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 4;
+      animation: reticleBreathe 3.2s ease-in-out infinite;
+      transition: width 0.35s ease, height 0.35s ease;
+    }
+    .radar-viewport.is-scanning .radar-lock-reticle {
+      width: 98px;
+      height: 98px;
+      animation: reticleSpinSearch 2.4s linear infinite;
+    }
+    .radar-viewport.is-locked .radar-lock-reticle {
+      width: 88px;
+      height: 88px;
+      animation: none;
+    }
+    .reticle-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(103, 232, 249, 0.85);
+      filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.7));
+    }
+    .reticle-corner.tl { top: 0; left: 0; border-right: none; border-bottom: none; border-radius: 3px 0 0 0; }
+    .reticle-corner.tr { top: 0; right: 0; border-left: none; border-bottom: none; border-radius: 0 3px 0 0; }
+    .reticle-corner.bl { bottom: 0; left: 0; border-right: none; border-top: none; border-radius: 0 0 0 3px; }
+    .reticle-corner.br { bottom: 0; right: 0; border-left: none; border-top: none; border-radius: 0 0 3px 0; }
+    .radar-viewport.is-locked .reticle-corner {
+      border-color: #34d399;
+      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.9));
+    }
+    @keyframes reticleBreathe {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.72; }
+      50% { transform: translate(-50%, -50%) scale(1.07); opacity: 1; }
+    }
+    @keyframes reticleSpinSearch {
+      0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+      50% { transform: translate(-50%, -50%) rotate(180deg) scale(0.94); }
+      100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+    }
+
+    /* Click Shockwave Burst */
+    .radar-burst {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2.5px solid #a5f3fc;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.85);
+      transform: translate(-50%, -50%) scale(0.8);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .radar-burst.animate-burst {
+      animation: radarBurstShock 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes radarBurstShock {
+      0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(3.6); opacity: 0; }
     }
 
     /* Real-Time Telemetry Grid */
@@ -589,15 +973,40 @@
       text-align: left;
     }
     .telem-box {
+      position: relative;
+      overflow: hidden;
       background: rgba(15, 23, 42, 0.6);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 10px;
       padding: 0.85rem 1rem;
-      transition: all 0.2s ease;
+      transition: all 0.25s ease;
     }
     .telem-box:hover {
-      border-color: rgba(59, 130, 246, 0.4);
-      background: rgba(15, 23, 42, 0.8);
+      border-color: rgba(59, 130, 246, 0.45);
+      background: rgba(15, 23, 42, 0.82);
+      transform: translateY(-2px);
+    }
+    .radar-hud-card.is-scanning .telem-box::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -60%;
+      width: 55%;
+      background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.16), transparent);
+      animation: telemShimmer 1.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .telem-box.telem-locked-flash {
+      animation: telemLockFlash 0.9s ease-out;
+    }
+    @keyframes telemShimmer {
+      0% { left: -60%; }
+      100% { left: 130%; }
+    }
+    @keyframes telemLockFlash {
+      0% { border-color: #10b981; box-shadow: 0 0 18px rgba(16, 185, 129, 0.45); }
+      100% { border-color: rgba(255, 255, 255, 0.08); box-shadow: none; }
     }
     .telem-label {
       font-size: 0.7rem;
@@ -679,17 +1088,151 @@
       color: var(--text-muted);
     }
     #map-wrapper {
-      height: 380px;
+      height: 430px;
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
       position: relative;
     }
     #map {
       height: 100%;
       width: 100%;
       background: #080f24;
+      cursor: crosshair;
+    }
+    .map-theme-dark .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(180deg) brightness(93%) contrast(92%) saturate(85%);
+    }
+    body.embed-map-mode {
+      padding: 0 !important;
+      margin: 0 !important;
+      background: #080f24 !important;
+    }
+    body.embed-map-mode .aurora-orb,
+    body.embed-map-mode .tricolor-stripe,
+    body.embed-map-mode .header,
+    body.embed-map-mode .hero,
+    body.embed-map-mode .command-center-grid,
+    body.embed-map-mode .banks-radar-section,
+    body.embed-map-mode .guides-section,
+    body.embed-map-mode .quick-cities-bar,
+    body.embed-map-mode .map-header,
+    body.embed-map-mode .map-toolbar {
+      display: none !important;
+    }
+    body.embed-map-mode .container,
+    body.embed-map-mode .map-section {
+      max-width: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+    body.embed-map-mode #map-wrapper {
+      height: 100vh !important;
+      border-radius: 0 !important;
+      border: none !important;
+    }
+    .map-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    .map-search-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex: 1;
+      min-width: 240px;
+      max-width: 440px;
+    }
+    .map-search-input {
+      flex: 1;
+      padding: 0.48rem 0.85rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .map-search-input:focus {
+      border-color: #22d3ee;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.25);
+    }
+    .map-layer-group {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .map-hint-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 500;
+      background: rgba(2, 6, 23, 0.82);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: #a5f3fc;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+    /* Custom Leaflet DivIcons */
+    .shrie-user-pin {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 16px #10b981, 0 0 28px rgba(34, 211, 238, 0.8);
+    }
+    .shrie-bank-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      border: 2px solid #e0f2fe;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.65);
+    }
+    .shrie-csc-pin {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+      border: 2px solid #fef3c7;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.55);
+    }
+    .dist-tooltip {
+      background: rgba(2, 6, 23, 0.88) !important;
+      border: 1px solid rgba(34, 211, 238, 0.5) !important;
+      color: #a5f3fc !important;
+      font-weight: 700 !important;
+      font-size: 0.7rem !important;
+      border-radius: 999px !important;
+      padding: 1px 7px !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4) !important;
     }
 
     /* Quick City Locks (No-Permission Needed) */
@@ -956,10 +1499,10 @@
     </div>
 
     <!-- THE DUAL-COLUMN COMMAND CENTER -->
-    <div class="command-center-grid">
+    <div class="command-center-grid" id="command-center-grid">
 
       <!-- LEFT: Authentic Browser Prompt Simulator & Interactive Choice Explainer -->
-      <div class="prompt-simulator-card">
+      <div class="prompt-simulator-card" id="prompt-simulator-card">
         <div>
           <div class="card-label">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
@@ -992,6 +1535,11 @@
               </button>
             </div>
           </div>
+
+          <div id="dialog-reopen-bar" class="dialog-reopen-bar">
+            <span id="dialog-reopen-summary">Permission choice applied and prompt closed.</span>
+            <button type="button" class="btn-reopen-dialog" onclick="reopenChoiceDialog()">Re-open Prompt</button>
+          </div>
         </div>
 
         <!-- Dynamic Explainer Box -->
@@ -1006,7 +1554,7 @@
       </div>
 
       <!-- RIGHT: Futuristic High-Tech Radar HUD & Real-Time Telemetry -->
-      <div class="radar-hud-card">
+      <div class="radar-hud-card" id="radar-hud-card">
         <div class="card-label">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           Live Satellite Radar & Sensor Telemetry
@@ -1015,17 +1563,59 @@
         <p style="font-size: 0.85rem; color: var(--text-muted);">Click the pulsing radar core to request hardware GPS scan:</p>
 
         <!-- Circular Radar Viewport -->
-        <div class="radar-viewport" onclick="triggerHardwareGps()">
+        <div class="radar-viewport" id="radar-viewport" onclick="triggerHardwareGps()">
+          <svg class="radar-dial-svg" viewBox="0 0 244 244" aria-hidden="true">
+            <circle cx="122" cy="122" r="114" fill="none" stroke="rgba(34,211,238,0.22)" stroke-width="1" stroke-dasharray="2 6"/>
+            <g stroke="rgba(165,243,252,0.45)" stroke-width="1.2">
+              <line x1="122" y1="6" x2="122" y2="14"/>
+              <line x1="122" y1="230" x2="122" y2="238"/>
+              <line x1="6" y1="122" x2="14" y2="122"/>
+              <line x1="230" y1="122" x2="238" y2="122"/>
+              <line x1="39" y1="39" x2="45" y2="45"/>
+              <line x1="205" y1="39" x2="199" y2="45"/>
+              <line x1="39" y1="205" x2="45" y2="199"/>
+              <line x1="205" y1="205" x2="199" y2="199"/>
+            </g>
+            <g fill="rgba(165,243,252,0.7)" font-size="8" font-weight="800" text-anchor="middle" font-family="monospace">
+              <text x="122" y="23">N</text>
+              <text x="224" y="125">E</text>
+              <text x="122" y="226">S</text>
+              <text x="20" y="125">W</text>
+            </g>
+          </svg>
           <div class="radar-ring ring-1"></div>
           <div class="radar-ring ring-2"></div>
           <div class="radar-ring ring-3"></div>
+          <div class="radar-sat-orbit"><span class="radar-sat-dot"></span></div>
+          <div class="radar-sonar-wave"></div>
+          <div class="radar-sonar-wave wave-2"></div>
+          <div class="radar-sonar-wave wave-3"></div>
           <div class="radar-cross-h"></div>
           <div class="radar-cross-v"></div>
           <div class="radar-sweep"></div>
+          <div class="radar-blip blip-1"></div>
+          <div class="radar-blip blip-2"></div>
+          <div class="radar-blip blip-3"></div>
+          <div class="radar-blip blip-4"></div>
+          <div class="radar-lock-reticle" aria-hidden="true">
+            <span class="reticle-corner tl"></span>
+            <span class="reticle-corner tr"></span>
+            <span class="reticle-corner bl"></span>
+            <span class="reticle-corner br"></span>
+          </div>
+          <div class="radar-burst" id="radar-burst"></div>
           <div class="radar-core-btn">
-            <span id="radar-core-icon">🛰️</span>
+            <span id="radar-core-icon" style="display:inline-flex;align-items:center;justify-content:center;margin-bottom:1px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+            </span>
             <span id="radar-core-text">Scan</span>
           </div>
+        </div>
+
+        <div id="radar-status-pill" class="radar-status-pill">
+          <span class="radar-status-dot"></span>
+          <span class="radar-wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="radar-status-text">Standby • Tap Core to Scan</span>
         </div>
 
         <!-- Telemetry Matrix -->
@@ -1082,20 +1672,46 @@
       <div class="map-header">
         <div class="map-title">
           <h3>Live Geolocation Map & Nearest Bank Radar</h3>
-          <p id="map-status-sub">Visualizing your coordinates, accuracy radius, and nearest bank branches with 100% interest subsidy loans.</p>
+          <p id="map-status-sub">Click anywhere on the map or drag your pin to test any area, view nearby banks, and get turn-by-turn directions.</p>
         </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
           <button class="city-chip" onclick="triggerHardwareGps()" style="background:rgba(16,185,129,0.2); border-color:#10b981; color:#6ee7b7;">
-            📍 Auto-Detect Live GPS
+            📍 Auto-Detect GPS
           </button>
           <button class="city-chip" onclick="recenterMap()">
-            🎯 Recenter Map
+            🎯 Recenter
+          </button>
+          <button class="city-chip" onclick="fitAllOnMap()">
+            🔍 Fit All Pins
+          </button>
+          <button id="btn-toggle-csc" class="city-chip" onclick="toggleCscLayer()">
+            🏛️ CSC Hubs: OFF
           </button>
         </div>
       </div>
 
-      <div id="map-wrapper">
+      <div class="map-toolbar">
+        <div class="map-search-group">
+          <input
+            id="map-search-input"
+            class="map-search-input"
+            type="text"
+            placeholder="Search city or 6-digit pincode (e.g. Belagavi, 590001, Pune)..."
+            onkeydown="if (event.key === 'Enter') searchMapPlace()"
+          />
+          <button type="button" class="city-chip active" onclick="searchMapPlace()">Search</button>
+        </div>
+
+        <div class="map-layer-group" aria-label="Map style switcher">
+          <button id="layer-btn-dark" class="city-chip active" onclick="setMapTheme('dark')">🌙 Dark Radar</button>
+          <button id="layer-btn-street" class="city-chip" onclick="setMapTheme('street')">🗺️ Street</button>
+          <button id="layer-btn-satellite" class="city-chip" onclick="setMapTheme('satellite')">🛰️ Satellite</button>
+        </div>
+      </div>
+
+      <div id="map-wrapper" class="map-theme-dark">
         <div id="map"></div>
+        <div class="map-hint-badge">💡 Tip: Click map or drag the green pin to relocate</div>
       </div>
 
       <!-- Quick 1-Click City Locks (Zero-Permission Needed!) -->
@@ -1374,7 +1990,7 @@
       showToast(soundEnabled ? '🔊 Sonar sound effects enabled' : '🔇 Sonar sound muted');
     });
 
-    // Preset Bank Branches Data
+    // Preset Pan-India Bank Branches Data (offline/instant fallback)
     const SAMPLE_BANKS = [
       {
         id: 'sbi-cp',
@@ -1413,29 +2029,166 @@
         loans: ['Baroda Scholar Abroad', 'Digital MSME Loan in 59 Mins', 'Stand-Up India']
       },
       {
-        id: 'canara-cp',
-        name: 'Canara Bank',
-        branch: 'Janpath Branch',
-        district: 'New Delhi',
-        state: 'Delhi (UT)',
-        lat: 28.6230,
-        lng: 77.2180,
+        id: 'sbi-belagavi',
+        name: 'State Bank of India (SBI)',
+        branch: 'Belagavi Main Branch (Camp)',
+        district: 'Belagavi',
+        state: 'Karnataka',
+        lat: 15.8626,
+        lng: 74.5069,
         type: 'Public Sector',
-        rate: '8.35%',
-        loans: ['Canara Vidya Turan', 'Mudra Tarun (Up to 10L)', 'PM SVANidhi Micro']
+        rate: '8.15%',
+        loans: ['Vidya Lakshmi CSIS (100% Subsidy)', 'PM Mudra Loan', 'Kisan Credit Card']
       },
       {
-        id: 'hdfc-cp',
-        name: 'HDFC Bank',
-        branch: 'Connaught Circus',
-        district: 'New Delhi',
-        state: 'Delhi (UT)',
-        lat: 28.6335,
-        lng: 77.2190,
-        type: 'Private Sector',
-        rate: '9.25%',
-        loans: ['HDFC Credila Higher Ed', 'SmartBiz Mudra Loan', 'Agri Gold Loan']
+        id: 'canara-belagavi',
+        name: 'Canara Bank',
+        branch: 'Khade Bazar Branch, Belagavi',
+        district: 'Belagavi',
+        state: 'Karnataka',
+        lat: 15.8579,
+        lng: 74.5130,
+        type: 'Public Sector',
+        rate: '8.35%',
+        loans: ['Canara Vidya Turan', 'CSIS Education Subsidy', 'PM SVANidhi']
+      },
+      {
+        id: 'bob-belagavi',
+        name: 'Bank of Baroda (BOB)',
+        branch: 'Tilakwadi Branch, Belagavi',
+        district: 'Belagavi',
+        state: 'Karnataka',
+        lat: 15.8390,
+        lng: 74.5015,
+        type: 'Public Sector',
+        rate: '8.25%',
+        loans: ['Baroda Vidya / Scholar', 'PMEGP Artisan Loan']
+      },
+      {
+        id: 'sbi-bengaluru',
+        name: 'State Bank of India (SBI)',
+        branch: 'Bengaluru City Main Branch',
+        district: 'Bengaluru',
+        state: 'Karnataka',
+        lat: 12.9716,
+        lng: 77.5946,
+        type: 'Public Sector',
+        rate: '8.15%',
+        loans: ['SBI Student / Scholar Loan', 'PM Mudra Tarun']
+      },
+      {
+        id: 'canara-bengaluru',
+        name: 'Canara Bank',
+        branch: 'Head Office Circle, Bengaluru',
+        district: 'Bengaluru',
+        state: 'Karnataka',
+        lat: 12.9632,
+        lng: 77.5855,
+        type: 'Public Sector',
+        rate: '8.35%',
+        loans: ['Canara Vidya Turan', 'MSME Credit Guarantee']
+      },
+      {
+        id: 'sbi-mumbai',
+        name: 'State Bank of India (SBI)',
+        branch: 'Mumbai Samachar Marg Fort Branch',
+        district: 'Mumbai',
+        state: 'Maharashtra',
+        lat: 18.9281,
+        lng: 72.8325,
+        type: 'Public Sector',
+        rate: '8.15%',
+        loans: ['Vidya Lakshmi CSIS', 'Stand-Up India']
+      },
+      {
+        id: 'sbi-hyderabad',
+        name: 'State Bank of India (SBI)',
+        branch: 'Bank Street Koti Branch, Hyderabad',
+        district: 'Hyderabad',
+        state: 'Telangana',
+        lat: 17.3861,
+        lng: 78.4810,
+        type: 'Public Sector',
+        rate: '8.15%',
+        loans: ['SBI Student Loan', 'PM Mudra']
+      },
+      {
+        id: 'sbi-chennai',
+        name: 'State Bank of India (SBI)',
+        branch: 'Rajaji Salai Main Branch, Chennai',
+        district: 'Chennai',
+        state: 'Tamil Nadu',
+        lat: 13.0912,
+        lng: 80.2882,
+        type: 'Public Sector',
+        rate: '8.15%',
+        loans: ['SBI Student Loan', 'PM Vishwakarma']
+      },
+      {
+        id: 'sbi-kolkata',
+        name: 'State Bank of India (SBI)',
+        branch: 'Samriddhi Bhavan, Strand Road',
+        district: 'Kolkata',
+        state: 'West Bengal',
+        lat: 22.5701,
+        lng: 88.3485,
+        type: 'Public Sector',
+        rate: '8.15%',
+        loans: ['SBI Student Loan', 'PMEGP MSME']
+      },
+      {
+        id: 'pnb-lucknow',
+        name: 'Punjab National Bank (PNB)',
+        branch: 'Hazratganj Circle, Lucknow',
+        district: 'Lucknow',
+        state: 'Uttar Pradesh',
+        lat: 26.8489,
+        lng: 80.9462,
+        type: 'Public Sector',
+        rate: '8.30%',
+        loans: ['PNB Saraswati', 'Kisan Credit Card']
+      },
+      {
+        id: 'bob-ahmedabad',
+        name: 'Bank of Baroda (BOB)',
+        branch: 'Ashram Road Main Branch, Ahmedabad',
+        district: 'Ahmedabad',
+        state: 'Gujarat',
+        lat: 23.0338,
+        lng: 72.5701,
+        type: 'Public Sector',
+        rate: '8.25%',
+        loans: ['Baroda Scholar', 'Mudra Loan']
       }
+    ];
+
+    const MAP_TILE_LAYERS = {
+      dark: {
+        url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        attribution: '© OpenStreetMap contributors'
+      },
+      street: {
+        url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        attribution: '© OpenStreetMap contributors'
+      },
+      satellite: {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        attribution: 'Tiles © Esri & World Imagery contributors'
+      }
+    };
+
+    const CITY_SEARCH_PRESETS = [
+      { name: 'New Delhi', state: 'Delhi (UT)', lat: 28.6139, lng: 77.2090, aliases: ['delhi', 'new delhi', '110001'] },
+      { name: 'Belagavi (Belgaum)', state: 'Karnataka', lat: 15.8497, lng: 74.4977, aliases: ['belagavi', 'belgaum', '590001', 'kudachi'] },
+      { name: 'Bengaluru', state: 'Karnataka', lat: 12.9716, lng: 77.5946, aliases: ['bengaluru', 'bangalore', '560001'] },
+      { name: 'Mumbai', state: 'Maharashtra', lat: 18.9220, lng: 72.8347, aliases: ['mumbai', 'bombay', '400001'] },
+      { name: 'Pune', state: 'Maharashtra', lat: 18.5204, lng: 73.8567, aliases: ['pune', '411001'] },
+      { name: 'Hyderabad', state: 'Telangana', lat: 17.3850, lng: 78.4867, aliases: ['hyderabad', '500001'] },
+      { name: 'Chennai', state: 'Tamil Nadu', lat: 13.0827, lng: 80.2707, aliases: ['chennai', 'madras', '600001'] },
+      { name: 'Kolkata', state: 'West Bengal', lat: 22.5726, lng: 88.3639, aliases: ['kolkata', 'calcutta', '700001'] },
+      { name: 'Lucknow', state: 'Uttar Pradesh', lat: 26.8467, lng: 80.9462, aliases: ['lucknow', '226001'] },
+      { name: 'Ahmedabad', state: 'Gujarat', lat: 23.0225, lng: 72.5714, aliases: ['ahmedabad', '380001'] },
+      { name: 'Jaipur', state: 'Rajasthan', lat: 26.9124, lng: 75.7873, aliases: ['jaipur', '302001'] }
     ];
 
     // Current State
@@ -1444,9 +2197,16 @@
     let currentResolvedName = 'New Delhi / Central Delhi';
     let currentDistrictId = 'delhi';
     let mapInstance = null;
+    let tileLayerInstance = null;
+    let currentMapTheme = 'dark';
     let markerInstance = null;
     let circleInstance = null;
     let bankMarkers = [];
+    let bankPolylines = [];
+    let cscMarkers = [];
+    let showCscLayer = false;
+    let lastOverpassKey = '';
+    let liveNearbyBanksCache = [];
 
     // Haversine Distance Helper
     function calcDistance(lat1, lon1, lat2, lon2) {
@@ -1461,13 +2221,45 @@
       return Math.round((R * c) * 10) / 10;
     }
 
+    function dismissChoiceDialog(summaryText) {
+      const mockFrame = document.getElementById('browser-dialog-mock');
+      const simCard = document.getElementById('prompt-simulator-card');
+      const grid = document.getElementById('command-center-grid');
+
+      try {
+        sessionStorage.setItem('shrie_mock_choice_dismissed', summaryText || 'closed');
+      } catch {}
+
+      if (mockFrame) mockFrame.classList.add('is-dismissed');
+      if (simCard) {
+        simCard.classList.add('is-dismissed');
+        setTimeout(() => {
+          if (mockFrame) mockFrame.style.display = 'none';
+          simCard.style.display = 'none';
+          if (grid) grid.classList.add('simulator-dismissed');
+        }, 280);
+      }
+    }
+
+    // Restore dismissed state if user already selected an option in this session
+    try {
+      const prevSummary = sessionStorage.getItem('shrie_mock_choice_dismissed');
+      if (prevSummary) {
+        const mockFrame = document.getElementById('browser-dialog-mock');
+        const simCard = document.getElementById('prompt-simulator-card');
+        const grid = document.getElementById('command-center-grid');
+        if (mockFrame) mockFrame.style.display = 'none';
+        if (simCard) simCard.style.display = 'none';
+        if (grid) grid.classList.add('simulator-dismissed');
+      }
+    } catch {}
+
     // Interactive Prompt Mockup Simulation
     function simulateChoice(choice) {
       const mockFrame = document.getElementById('browser-dialog-mock');
       const btnBlock = document.getElementById('btn-mock-block');
       const btnOnce = document.getElementById('btn-mock-once');
       const btnAllow = document.getElementById('btn-mock-allow');
-      const feedbackBox = document.getElementById('choice-feedback-box');
       const choiceTitle = document.getElementById('choice-title');
       const choiceDesc = document.getElementById('choice-desc');
 
@@ -1486,6 +2278,7 @@
         playSonarChime();
         triggerHardwareGps();
         showToast('🟢 "Allow" selected: Live GPS scan triggered!');
+        dismissChoiceDialog('Option selected: "Allow" — prompt closed.');
       } else if (choice === 'once') {
         mockFrame.classList.add('state-just-time');
         btnOnce.classList.add('active');
@@ -1495,6 +2288,7 @@
         playBeep(660, 'sine', 0.2);
         triggerHardwareGps();
         showToast('🔵 "Just this time" selected: Session location activated!');
+        dismissChoiceDialog('Option selected: "Just this time" — prompt closed.');
       } else if (choice === 'block') {
         mockFrame.classList.add('state-block');
         btnBlock.classList.add('active');
@@ -1505,25 +2299,65 @@
         showToast('🔴 "Block" simulated: Falling back to IP & City chips');
         // Switch to the user\'s detected browser guide
         autoSelectBrowserTab();
+        dismissChoiceDialog('Option selected: "Block" — prompt closed.');
       } else if (choice === 'close') {
         showToast('Dialog dismissed without permanent decision');
+        dismissChoiceDialog('Prompt dismissed.');
       }
+    }
+
+    const RADAR_ICONS = {
+      scan: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>',
+      syncing: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>',
+      locked: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+      retry: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>'
+    };
+
+    function setRadarUiState(state, label, statusText) {
+      const hudCard = document.getElementById('radar-hud-card');
+      const viewport = document.getElementById('radar-viewport');
+      const coreText = document.getElementById('radar-core-text');
+      const coreIcon = document.getElementById('radar-core-icon');
+      const pill = document.getElementById('radar-status-pill');
+      const pillText = document.getElementById('radar-status-text');
+
+      if (hudCard) {
+        hudCard.classList.remove('is-scanning', 'is-locked');
+        if (state === 'scanning') hudCard.classList.add('is-scanning');
+        if (state === 'locked') hudCard.classList.add('is-locked');
+      }
+      if (viewport) {
+        viewport.classList.remove('is-scanning', 'is-locked');
+        if (state === 'scanning') viewport.classList.add('is-scanning');
+        if (state === 'locked') viewport.classList.add('is-locked');
+      }
+      if (pill) {
+        pill.classList.remove('is-scanning', 'is-locked');
+        if (state === 'scanning') pill.classList.add('is-scanning');
+        if (state === 'locked') pill.classList.add('is-locked');
+      }
+      if (coreText && label) coreText.innerText = label;
+      if (coreIcon) coreIcon.innerHTML = RADAR_ICONS[state === 'scanning' ? 'syncing' : state === 'locked' ? 'locked' : state === 'retry' ? 'retry' : 'scan'];
+      if (pillText && statusText) pillText.innerText = statusText;
+    }
+
+    function triggerRadarShockwave() {
+      const burst = document.getElementById('radar-burst');
+      if (!burst) return;
+      burst.classList.remove('animate-burst');
+      void burst.offsetWidth;
+      burst.classList.add('animate-burst');
     }
 
     // Trigger Real Hardware GPS
     function triggerHardwareGps() {
-      const coreBtn = document.querySelector('.radar-core-btn');
-      const coreText = document.getElementById('radar-core-text');
-      const coreIcon = document.getElementById('radar-core-icon');
-
-      coreText.innerText = 'Syncing';
-      coreIcon.innerText = '📡';
+      triggerRadarShockwave();
+      setRadarUiState('scanning', 'Syncing', 'Triangulating GPS & Wi-Fi Nodes...');
       playBeep(600, 'triangle', 0.15);
 
       if (!navigator.geolocation) {
+        setRadarUiState('scan', 'Scan', 'Geolocation Not Supported • Use City Chips');
         showToast('⚠️ Geolocation API not supported in this browser');
-        coreText.innerText = 'Scan';
-        coreIcon.innerText = '🛰️';
         return;
       }
 
@@ -1535,8 +2369,7 @@
 
           currentCoords = { lat, lng };
           currentAccuracy = Math.round(acc);
-          coreText.innerText = 'Locked';
-          coreIcon.innerText = '🎯';
+          setRadarUiState('locked', 'Locked', `Signal Locked • ±${currentAccuracy}m Precision`);
 
           updatePermissionBadge('granted');
           updateTelemetry(lat, lng, currentAccuracy, 'Live Satellite GPS');
@@ -1549,8 +2382,7 @@
         async (err) => {
           console.warn('GPS prompt dismissed or blocked:', err);
           updatePermissionBadge('denied');
-          coreText.innerText = 'Retry';
-          coreIcon.innerText = '⚠️';
+          setRadarUiState('retry', 'Retry', 'GPS Blocked • Using IP Triangulation');
 
           // Automatic IP Triangulation Fallback
           const ipData = await fetchIpData();
@@ -1559,6 +2391,7 @@
             const lng = parseFloat(ipData.longitude);
             currentCoords = { lat, lng };
             currentAccuracy = 3500;
+            setRadarUiState('locked', 'IP Lock', `Located via IP • ${ipData.city || 'India'}`);
             updateTelemetry(lat, lng, 3500, `${ipData.city || 'Detected'}, ${ipData.region || 'India'} (IP Triangulation)`);
             renderCoordinatesOnMap(lat, lng, 3500);
             recalculateBanks(lat, lng);
@@ -1579,6 +2412,11 @@
         document.getElementById('telem-area').innerText = areaName;
         document.getElementById('active-location-pill').innerText = `📍 Active Hub: ${areaName} (${lat.toFixed(2)}°N, ${lng.toFixed(2)}°E)`;
       }
+      document.querySelectorAll('.telem-box').forEach((box) => {
+        box.classList.remove('telem-locked-flash');
+        void box.offsetWidth;
+        box.classList.add('telem-locked-flash');
+      });
     }
 
     // Reverse Geocoding via OpenStreetMap Nominatim
@@ -1633,7 +2471,7 @@
       // Update chips UI
       const chips = document.querySelectorAll('.cities-chips .city-chip');
       chips.forEach(c => c.classList.remove('active'));
-      if (event && event.currentTarget) {
+      if (typeof event !== 'undefined' && event?.currentTarget?.classList?.contains('city-chip') && event.currentTarget.closest('.cities-chips')) {
         event.currentTarget.classList.add('active');
       }
 
@@ -1644,32 +2482,78 @@
       showToast(`📍 Locked to ${name}, ${state} (Zero Permission Needed)!`);
     }
 
-    // Render Map Coordinates and Markers
+    // Render Map Coordinates and Markers (supports click-to-drop & draggable user pin)
     function renderCoordinatesOnMap(lat, lng, accuracy) {
+      const userPinIcon = L.divIcon({
+        className: 'shrie-user-pin-wrapper',
+        html: '<div class="shrie-user-pin"></div>',
+        iconSize: [20, 20],
+        iconAnchor: [10, 10]
+      });
+
       if (!mapInstance) {
         mapInstance = L.map('map').setView([lat, lng], 13);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        const cfg = MAP_TILE_LAYERS[currentMapTheme] || MAP_TILE_LAYERS.dark;
+        tileLayerInstance = L.tileLayer(cfg.url, {
           maxZoom: 19,
-          attribution: '© OpenStreetMap contributors'
+          attribution: cfg.attribution
         }).addTo(mapInstance);
 
-        markerInstance = L.marker([lat, lng]).addTo(mapInstance);
+        markerInstance = L.marker([lat, lng], { icon: userPinIcon, draggable: true }).addTo(mapInstance);
         markerInstance.bindPopup(`<b>Your Active Location</b><br>${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E<br>Accuracy: ±${accuracy}m`).openPopup();
+
+        markerInstance.on('dragend', () => {
+          const pos = markerInstance.getLatLng();
+          relocateManualPin(pos.lat, pos.lng);
+        });
+
+        mapInstance.on('click', (e) => {
+          relocateManualPin(e.latlng.lat, e.latlng.lng);
+        });
 
         circleInstance = L.circle([lat, lng], {
           radius: Math.max(accuracy, 250),
           color: '#10b981',
           fillColor: '#10b981',
-          fillOpacity: 0.18,
+          fillOpacity: 0.16,
           weight: 2
         }).addTo(mapInstance);
       } else {
-        mapInstance.setView([lat, lng], 13);
+        mapInstance.setView([lat, lng], Math.max(mapInstance.getZoom(), 12));
         markerInstance.setLatLng([lat, lng]);
         markerInstance.getPopup().setContent(`<b>Your Active Location</b><br>${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E<br>Accuracy: ±${accuracy}m`);
         circleInstance.setLatLng([lat, lng]);
         circleInstance.setRadius(Math.max(accuracy, 250));
         mapInstance.invalidateSize();
+      }
+      renderCscMarkers(lat, lng);
+    }
+
+    function relocateManualPin(lat, lng) {
+      currentCoords = { lat, lng };
+      currentAccuracy = 100;
+      currentResolvedName = `Custom Pin (${lat.toFixed(3)}°N, ${lng.toFixed(3)}°E)`;
+      setRadarUiState('locked', 'Pin Set', 'Custom Map Pin Active');
+      updateTelemetry(lat, lng, 100, currentResolvedName);
+      renderCoordinatesOnMap(lat, lng, 100);
+      reverseGeocode(lat, lng);
+      recalculateBanks(lat, lng);
+      showToast('📍 Custom pin set! Recalculating nearest banks...');
+    }
+
+    function setMapTheme(theme) {
+      currentMapTheme = theme;
+      ['dark', 'street', 'satellite'].forEach((id) => {
+        const btn = document.getElementById('layer-btn-' + id);
+        if (btn) btn.classList.toggle('active', id === theme);
+      });
+      const wrapper = document.getElementById('map-wrapper');
+      if (wrapper) wrapper.classList.toggle('map-theme-dark', theme === 'dark');
+      if (mapInstance && MAP_TILE_LAYERS[theme]) {
+        if (tileLayerInstance) mapInstance.removeLayer(tileLayerInstance);
+        const cfg = MAP_TILE_LAYERS[theme];
+        tileLayerInstance = L.tileLayer(cfg.url, { maxZoom: 19, attribution: cfg.attribution }).addTo(mapInstance);
+        showToast(`🗺️ Switched map view to ${theme.charAt(0).toUpperCase() + theme.slice(1)}`);
       }
     }
 
@@ -1680,21 +2564,176 @@
       }
     }
 
-    // Recalculate Nearby Banks
-    function recalculateBanks(userLat, userLng) {
+    function fitAllOnMap() {
+      if (!mapInstance) return;
+      const pts = [[currentCoords.lat, currentCoords.lng]];
+      bankMarkers.forEach(m => pts.push([m.getLatLng().lat, m.getLatLng().lng]));
+      if (showCscLayer) {
+        cscMarkers.forEach(m => pts.push([m.getLatLng().lat, m.getLatLng().lng]));
+      }
+      if (pts.length > 1) {
+        mapInstance.fitBounds(pts, { padding: [45, 45], maxZoom: 15 });
+        showToast('🔍 Map fitted to show your location & nearest branches');
+      } else {
+        recenterMap();
+      }
+    }
+
+    function toggleCscLayer() {
+      showCscLayer = !showCscLayer;
+      const btn = document.getElementById('btn-toggle-csc');
+      if (btn) {
+        btn.classList.toggle('active', showCscLayer);
+        btn.innerText = showCscLayer ? '🏛️ CSC Hubs: ON' : '🏛️ CSC Hubs: OFF';
+      }
+      renderCscMarkers(currentCoords.lat, currentCoords.lng);
+      showToast(showCscLayer ? '🏛️ Showing nearby CSC / Jan Seva Kendras on map' : '🏛️ CSC layer hidden');
+    }
+
+    function renderCscMarkers(lat, lng) {
+      cscMarkers.forEach(m => mapInstance && mapInstance.removeLayer(m));
+      cscMarkers = [];
+      if (!showCscLayer || !mapInstance) return;
+
+      const cscOffsets = [
+        { name: 'CSC Digital Seva Kendra (NSP/DBT Hub)', dLat: 0.008, dLng: 0.006, desc: 'NSP OTR, PM-KISAN e-KYC, Ayushman Card' },
+        { name: 'State e-District / Jan Seva Kendra', dLat: -0.009, dLng: 0.007, desc: 'Income, Caste & Domicile Certificates' },
+        { name: 'UIDAI Aadhaar Seva & IPPB Post Office', dLat: 0.005, dLng: -0.011, desc: 'Mobile Link & Instant NPCI DBT Account' }
+      ];
+
+      const cscIcon = L.divIcon({
+        className: 'shrie-csc-pin-wrapper',
+        html: '<div class="shrie-csc-pin">🏛️</div>',
+        iconSize: [26, 26],
+        iconAnchor: [13, 13]
+      });
+
+      cscOffsets.forEach((hub) => {
+        const hLat = lat + hub.dLat;
+        const hLng = lng + hub.dLng;
+        const dist = calcDistance(lat, lng, hLat, hLng);
+        const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${lat},${lng}&destination=${hLat},${hLng}`;
+        const m = L.marker([hLat, hLng], { icon: cscIcon }).addTo(mapInstance);
+        m.bindPopup(`<b>${hub.name}</b><br>${hub.desc}<br><strong>~${dist} km away</strong><br><a href="${dirUrl}" target="_blank" rel="noopener noreferrer">Directions ↗</a>`);
+        cscMarkers.push(m);
+      });
+    }
+
+    async function searchMapPlace() {
+      const input = document.getElementById('map-search-input');
+      if (!input) return;
+      const q = input.value.trim();
+      if (!q) return;
+
+      const lower = q.toLowerCase();
+      const preset = CITY_SEARCH_PRESETS.find(c =>
+        c.name.toLowerCase().includes(lower) || c.aliases.some(a => lower.includes(a))
+      );
+      if (preset) {
+        lockCity(preset.aliases[0], preset.lat, preset.lng, preset.name, preset.state);
+        return;
+      }
+
+      try {
+        const isPincode = /^\d{6}$/.test(q);
+        const url = isPincode
+          ? `https://nominatim.openstreetmap.org/search?format=json&countrycodes=in&postalcode=${q}&limit=1`
+          : `https://nominatim.openstreetmap.org/search?format=json&countrycodes=in&limit=1&q=${encodeURIComponent(q)}`;
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.length > 0) {
+            const lat = parseFloat(data[0].lat);
+            const lng = parseFloat(data[0].lon);
+            const label = data[0].display_name ? data[0].display_name.split(',').slice(0, 2).join(', ') : q;
+            currentCoords = { lat, lng };
+            currentAccuracy = 250;
+            currentResolvedName = label;
+            updateTelemetry(lat, lng, 250, label);
+            renderCoordinatesOnMap(lat, lng, 250);
+            recalculateBanks(lat, lng);
+            showToast(`📍 Map jumped to ${label}`);
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Map place search error:', err);
+      }
+      showToast('⚠️ Place not found — try a city name or 6-digit pincode');
+    }
+
+    async function fetchNearbyLiveBanks(userLat, userLng) {
+      if (typeof navigator !== 'undefined' && !navigator.onLine) return [];
+      const key = `${userLat.toFixed(2)},${userLng.toFixed(2)}`;
+      if (key === lastOverpassKey && liveNearbyBanksCache.length > 0) {
+        return liveNearbyBanksCache;
+      }
+      try {
+        const query = `[out:json][timeout:5];(node["amenity"="bank"](around:4500,${userLat},${userLng});way["amenity"="bank"](around:4500,${userLat},${userLng}););out center 12;`;
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 5000);
+        const res = await fetch('https://overpass-api.de/api/interpreter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: 'data=' + encodeURIComponent(query),
+          signal: controller.signal
+        });
+        clearTimeout(tid);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const elements = Array.isArray(data.elements) ? data.elements : [];
+        const parsed = elements
+          .map((el, i) => {
+            const bLat = el.lat ?? el.center?.lat;
+            const bLng = el.lon ?? el.center?.lon;
+            const bName = el.tags?.name || el.tags?.brand || el.tags?.operator;
+            if (!bLat || !bLng || !bName) return null;
+            return {
+              id: `osm-bank-${el.id || i}`,
+              name: bName,
+              branch: el.tags?.['addr:street'] || el.tags?.['addr:suburb'] || el.tags?.branch || 'Local Bank Branch (Live Map)',
+              district: el.tags?.['addr:city'] || currentResolvedName.split(',')[0] || 'Nearby',
+              state: el.tags?.['addr:state'] || 'India',
+              lat: bLat,
+              lng: bLng,
+              type: /sbi|state bank|canara|pnb|punjab national|baroda|union|indian bank|bank of india|central bank/i.test(bName) ? 'Public Sector' : 'Scheduled Bank',
+              rate: '8.15%',
+              loans: ['Vidya Lakshmi Education Loan', 'PM Mudra / MSME Credit', 'DBT & Aadhaar Seeding'],
+              isLiveOsm: true
+            };
+          })
+          .filter(Boolean);
+        lastOverpassKey = key;
+        liveNearbyBanksCache = parsed;
+        return parsed;
+      } catch {
+        return [];
+      }
+    }
+
+    function renderBanksListAndMarkers(userLat, userLng, bankPool) {
       const container = document.getElementById('banks-grid');
       container.innerHTML = '';
 
-      // Clear previous bank markers on map
       bankMarkers.forEach(m => mapInstance && mapInstance.removeLayer(m));
       bankMarkers = [];
+      bankPolylines.forEach(l => mapInstance && mapInstance.removeLayer(l));
+      bankPolylines = [];
 
-      const sorted = SAMPLE_BANKS.map(b => {
+      const sorted = bankPool.map(b => {
         const dist = calcDistance(userLat, userLng, b.lat, b.lng);
         return { ...b, distanceKm: dist };
       }).sort((a, b) => a.distanceKm - b.distanceKm);
 
-      sorted.slice(0, 3).forEach((bank, idx) => {
+      const bankIcon = L.divIcon({
+        className: 'shrie-bank-pin-wrapper',
+        html: '<div class="shrie-bank-pin">🏦</div>',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+
+      sorted.slice(0, 3).forEach((bank) => {
+        const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${userLat},${userLng}&destination=${bank.lat},${bank.lng}`;
         const card = document.createElement('div');
         card.className = 'bank-card';
         card.innerHTML = `
@@ -1707,7 +2746,7 @@
               <span class="bank-dist-badge">📍 ${bank.distanceKm} km away</span>
             </div>
             <div style="font-size:0.78rem; color:#60a5fa; margin-bottom:0.65rem; font-weight:700;">
-              ⚡ Rate from ${bank.rate} p.a. • ${bank.type}
+              ⚡ Rate from ${bank.rate} p.a. • ${bank.type}${bank.isLiveOsm ? ' • Live Local Pin' : ''}
             </div>
             <div style="display:flex; flex-direction:column; gap:0.35rem; margin-bottom:1rem;">
               ${bank.loans.map(l => `
@@ -1717,19 +2756,47 @@
               `).join('')}
             </div>
           </div>
-          <button onclick="saveLocationAndReturn()" style="background:rgba(59,130,246,0.18); border:1px solid #3b82f6; color:#93c5fd; padding:0.45rem 0.85rem; border-radius:8px; font-weight:700; font-size:0.78rem; cursor:pointer; width:100%; transition:all 0.2s ease;">
-            Select Branch in Shrie Portal ↗
-          </button>
+          <div style="display:flex; gap:0.5rem;">
+            <button onclick="focusBankOnMap(${bank.lat}, ${bank.lng})" style="background:rgba(16,185,129,0.16); border:1px solid #10b981; color:#6ee7b7; padding:0.45rem 0.7rem; border-radius:8px; font-weight:700; font-size:0.76rem; cursor:pointer; flex:1;">
+              🎯 Show on Map
+            </button>
+            <a href="${dirUrl}" target="_blank" rel="noopener noreferrer" style="background:rgba(59,130,246,0.18); border:1px solid #3b82f6; color:#93c5fd; padding:0.45rem 0.7rem; border-radius:8px; font-weight:700; font-size:0.76rem; text-decoration:none; text-align:center; flex:1;">
+              🧭 Directions ↗
+            </a>
+          </div>
         `;
         container.appendChild(card);
 
-        // Add marker to map
         if (mapInstance) {
-          const bMarker = L.marker([bank.lat, bank.lng]).addTo(mapInstance);
-          bMarker.bindPopup(`<b>${bank.name}</b><br>${bank.branch}<br><strong>${bank.distanceKm} km</strong> from you`);
+          const bMarker = L.marker([bank.lat, bank.lng], { icon: bankIcon }).addTo(mapInstance);
+          bMarker.bindPopup(`<b>${bank.name}</b><br>${bank.branch}<br><strong>${bank.distanceKm} km</strong> from you<br><a href="${dirUrl}" target="_blank" rel="noopener noreferrer">Get Directions ↗</a>`);
           bankMarkers.push(bMarker);
+
+          const line = L.polyline([[userLat, userLng], [bank.lat, bank.lng]], {
+            color: '#22d3ee',
+            weight: 2,
+            opacity: 0.72,
+            dashArray: '6 6'
+          }).addTo(mapInstance);
+          line.bindTooltip(`${bank.distanceKm} km`, { permanent: true, direction: 'center', className: 'dist-tooltip' });
+          bankPolylines.push(line);
         }
       });
+    }
+
+    function focusBankOnMap(lat, lng) {
+      if (!mapInstance) return;
+      mapInstance.fitBounds([[currentCoords.lat, currentCoords.lng], [lat, lng]], { padding: [50, 50], maxZoom: 15 });
+      document.getElementById('map-wrapper')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Recalculate Nearby Banks (instant Pan-India presets + async live Overpass local banks)
+    async function recalculateBanks(userLat, userLng) {
+      renderBanksListAndMarkers(userLat, userLng, SAMPLE_BANKS);
+      const liveBanks = await fetchNearbyLiveBanks(userLat, userLng);
+      if (liveBanks.length > 0) {
+        renderBanksListAndMarkers(userLat, userLng, [...liveBanks, ...SAMPLE_BANKS]);
+      }
     }
 
     // Save Location to LocalStorage & Navigate back to Main Portal
@@ -1739,7 +2806,7 @@
         localStorage.setItem('shrie_bank_resolved_name', currentResolvedName);
         localStorage.setItem('shrie_bank_location_query', currentResolvedName.split(',')[0]);
         localStorage.setItem('shrie_bank_district_id', currentDistrictId);
-        localStorage.setItem('shrie_bank_active_tab', 'banks');
+        localStorage.setItem('shrie_bank_active_tab', 'nearest');
       } catch (e) {
         console.warn('LocalStorage save error:', e);
       }
@@ -1747,7 +2814,7 @@
       playSonarChime();
       showToast('🚀 Saved! Redirecting to Shrie Nearest Banks Finder...');
       setTimeout(() => {
-        window.location.href = 'index.html#bank-finder';
+        window.location.href = 'index.html#/bank';
       }, 900);
     }
 
@@ -1826,6 +2893,42 @@
 
     // Window Init
     window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('embed') === 'map') {
+        document.body.classList.add('embed-map-mode');
+        const pLat = parseFloat(params.get('lat'));
+        const pLng = parseFloat(params.get('lng'));
+        if (!isNaN(pLat) && !isNaN(pLng)) {
+          currentCoords = { lat: pLat, lng: pLng };
+        }
+        renderCoordinatesOnMap(currentCoords.lat, currentCoords.lng, 150);
+        const bLat = parseFloat(params.get('bLat'));
+        const bLng = parseFloat(params.get('bLng'));
+        const bName = params.get('bName') || 'Selected Bank Branch';
+        if (!isNaN(bLat) && !isNaN(bLng) && mapInstance) {
+          const bankIcon = L.divIcon({
+            className: 'shrie-bank-pin-wrapper',
+            html: '<div class="shrie-bank-pin">🏦</div>',
+            iconSize: [28, 28],
+            iconAnchor: [14, 14]
+          });
+          const dist = calcDistance(currentCoords.lat, currentCoords.lng, bLat, bLng);
+          const bMarker = L.marker([bLat, bLng], { icon: bankIcon }).addTo(mapInstance);
+          bMarker.bindPopup(`<b>${bName}</b><br><strong>${dist} km</strong> from your location`).openPopup();
+          bankMarkers.push(bMarker);
+          const line = L.polyline([[currentCoords.lat, currentCoords.lng], [bLat, bLng]], {
+            color: '#22d3ee',
+            weight: 2.5,
+            opacity: 0.8,
+            dashArray: '6 6'
+          }).addTo(mapInstance);
+          line.bindTooltip(`${dist} km`, { permanent: true, direction: 'center', className: 'dist-tooltip' });
+          bankPolylines.push(line);
+          mapInstance.fitBounds([[currentCoords.lat, currentCoords.lng], [bLat, bLng]], { padding: [55, 55], maxZoom: 15 });
+        }
+        return;
+      }
+
       checkPermissionState();
       fetchIpData();
       renderCoordinatesOnMap(currentCoords.lat, currentCoords.lng, currentAccuracy);

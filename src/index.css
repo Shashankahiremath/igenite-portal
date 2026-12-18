@@ -897,8 +897,6 @@ html.galaxy ::-webkit-scrollbar-thumb:hover {
   background: rgba(168, 85, 247, 0.65);
 }
 
-
-
 * {
   margin: 0;
   padding: 0;
@@ -2459,4 +2457,124 @@ html, body {
     padding: 0.4rem 0.3rem !important;
     font-size: 0.72rem !important;
   }
+}
+
+/* =========================================================
+   GPS & Location Radar Scanning Animations
+   ========================================================= */
+@keyframes locOrbitSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes locSonarWave {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes locBeamSlide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+@keyframes locBtnShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.loc-btn-scanning {
+  background: linear-gradient(110deg, #0f766e 0%, #10b981 45%, #06b6d4 70%, #0f766e 100%) !important;
+  background-size: 220% 220% !important;
+  animation: locBtnShimmer 1.8s ease infinite !important;
+  border-color: rgba(16, 185, 129, 0.75) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.45) !important;
+}
+
+.loc-radar-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.loc-radar-ring-spin {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffffff;
+  border-right-color: #67e8f9;
+  animation: locOrbitSpin 0.85s linear infinite;
+}
+
+.loc-scan-banner {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.14) 0%, rgba(16, 185, 129, 0.18) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #10b981;
+  font-size: 0.74rem;
+  font-weight: 700;
+  box-shadow: 0 2px 12px rgba(16, 185, 129, 0.15);
+}
+
+.loc-scan-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.28), transparent);
+  animation: locBeamSlide 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+.loc-sonar-beacon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.loc-sonar-beacon::before,
+.loc-sonar-beacon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid #10b981;
+  animation: locSonarWave 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.loc-sonar-beacon::after {
+  border-color: #06b6d4;
+  animation-delay: 0.8s;
+}
+
+.loc-sonar-core {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
 }

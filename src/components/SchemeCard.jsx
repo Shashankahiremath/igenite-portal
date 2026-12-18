@@ -18,6 +18,8 @@ import {
 import { t } from '../i18n/translations';
 import { evaluateSchemeAcademicEligibility } from '../utils/qualificationSearch';
 import { getDeadlineInfo } from '../utils/deadlineUtils';
+import { getSchemeShareUrl } from '../utils/userFriendlyHelpers';
+import { sanitizeExternalUrl } from '../utils/security';
 
 export function SchemeCard({ 
   scheme, 
@@ -31,9 +33,12 @@ export function SchemeCard({
 }) {
   const deadlineInfo = getDeadlineInfo(scheme);
 
+  const safeOfficialUrl = sanitizeExternalUrl(scheme.officialUrl);
+
   const handleWhatsAppShare = (e) => {
     e.stopPropagation();
-    const shareText = `🇮🇳 *${scheme.name}* (${scheme.level})\n💰 *Benefit:* ${scheme.maxBenefit}\n📅 *Deadline:* ${scheme.deadline}\n🔗 *Official Portal:* ${scheme.officialUrl}\n\nDiscovered via Shrie (श्री) — National Schemes & Scholarships Portal`;
+    const deepLink = getSchemeShareUrl(scheme.id);
+    const shareText = `🇮🇳 *${scheme.name}* (${scheme.level})\n💰 *Benefit:* ${scheme.maxBenefit}\n📅 *Deadline:* ${scheme.deadline}\n🔗 *Details:* ${deepLink}\n🏛️ *Official Portal:* ${safeOfficialUrl}\n\nDiscovered via IGENITE — National Schemes & Scholarships Portal`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(shareText).catch(() => {});
     }
@@ -362,7 +367,7 @@ export function SchemeCard({
 
           {/* Direct Apply Button to Official Portal */}
           <a
-            href={scheme.officialUrl}
+            href={safeOfficialUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}

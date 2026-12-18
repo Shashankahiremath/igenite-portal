@@ -2,10 +2,10 @@
   "project": {
     "name": "Shrie - National Schemes, Scholarships & Nearest Bank Loans Discovery Portal",
     "version": "0.0.0",
-    "lastUpdated": "Sunday, 6 December 2026 at 4:37:22 pm IST",
+    "lastUpdated": "Friday, 18 December 2026 at 7:05:56 pm IST",
     "framework": "React 19 + Vite 8",
-    "totalSourceFiles": 36,
-    "totalSourceLines": 32241
+    "totalSourceFiles": 45,
+    "totalSourceLines": 34699
   },
   "metrics": {
     "totalSchemesCount": 82,
@@ -162,268 +162,6 @@
       }
     },
     {
-      "id": "pm-kisan-samman-nidhi",
-      "name": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
-      "hindiName": "प्रधानमंत्री किसान सम्मान निधि योजना",
-      "category": "agriculture",
-      "ministry": "Ministry of Agriculture and Farmers Welfare",
-      "level": "Central Sector Scheme",
-      "benefitType": "Direct Benefit Transfer (DBT)",
-      "maxBenefit": "₹6,000 per year in 3 equal installments of ₹2,000",
-      "deadline": "Continuous (Next Installment Dec 2026)",
-      "portalName": "PM-Kisan Official Portal",
-      "officialUrl": "https://pmkisan.gov.in",
-      "eligibilityCriteria": [
-        "Small and marginal farmer families having cultivable landholding in their name.",
-        "Land records (Khasra/Khatauni/7-12) must be in the applicant’s name.",
-        "Must have Aadhaar number linked and active e-KYC completed.",
-        "Bank account must be NPCI Aadhaar seeded.",
-        "Exclusions: Institutional landholders, serving/retired government officers, income tax payers, doctors, engineers, lawyers, constitutional post holders."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "pm-fasal-bima-yojana",
-      "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
-      "hindiName": "प्रधानमंत्री फसल बीमा योजना",
-      "category": "agriculture",
-      "ministry": "Ministry of Agriculture and Farmers Welfare",
-      "level": "Centrally Sponsored",
-      "benefitType": "Crop Insurance & Disaster Compensation",
-      "maxBenefit": "Full Claim against Non-Preventable Natural Calamities",
-      "deadline": "31 December 2026 (Rabi)",
-      "portalName": "PMFBY National Portal",
-      "officialUrl": "https://pmfby.gov.in",
-      "eligibilityCriteria": [
-        "All farmers including sharecroppers and tenant farmers growing notified crops in notified areas.",
-        "Both loanee farmers (with KCC loans) and non-loanee farmers are eligible.",
-        "Must enroll before the cut-off date of sowing season."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "kisan-credit-card",
-      "name": "Kisan Credit Card (KCC) Scheme",
-      "hindiName": "किसान क्रेडिट कार्ड योजना",
-      "category": "agriculture",
-      "ministry": "Ministry of Agriculture / RBI / NABARD",
-      "level": "Central Scheme",
-      "benefitType": "Concessional Agricultural Credit",
-      "maxBenefit": "Up to ₹3,00,000 Loan at effective 4% interest rate",
-      "deadline": "Always Open",
-      "portalName": "JanSamarth Portal & Banks",
-      "officialUrl": "https://jansamarth.in",
-      "eligibilityCriteria": [
-        "Individual farmers, joint borrowers, tenant farmers, oral lessees, and sharecroppers.",
-        "Self Help Groups (SHGs) or Joint Liability Groups (JLGs) of farmers.",
-        "Animal husbandry, dairy, poultry, and fish farmers are also covered.",
-        "Age between 18 and 75 years."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "ayushman-bharat-pmjay",
-      "name": "Ayushman Bharat - PM-JAY",
-      "hindiName": "आयुष्मान भारत - प्रधानमंत्री जन आरोग्य योजना",
-      "category": "health",
-      "ministry": "Ministry of Health and Family Welfare / NHA",
-      "level": "Centrally Sponsored",
-      "benefitType": "Cashless Health Insurance Cover",
-      "maxBenefit": "₹5,00,000 Cashless Hospitalization per family per year",
-      "deadline": "Year-round Open",
-      "portalName": "Beneficiary NHA Portal",
-      "officialUrl": "https://beneficiary.nha.gov.in",
-      "eligibilityCriteria": [
-        "Families identified in SECC 2011 database or NFSA Ration Card list.",
-        "Universal Coverage for ALL Senior Citizens aged 70 years and above (Ayushman Vay Vandana Card) regardless of income.",
-        "No restriction on family size, age, or gender.",
-        "No premium required from beneficiary."
-      ],
-      "academicCutoff": {
-        "minMarks": 0,
-        "minRank": 0,
-        "maxRank": 10,
-        "acceptedLevels": [
-          "all"
-        ],
-        "minEduLabel": "Any / No Education Barrier",
-        "allowedGenders": [
-          "all"
-        ],
-        "minAge": 0,
-        "maxAge": 120
-      }
-    },
-    {
-      "id": "pm-matru-vandana-yojana",
-      "name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
-      "hindiName": "प्रधानमंत्री मातृ वंदना योजना",
-      "category": "women_child",
-      "ministry": "Ministry of Women and Child Development",
-      "level": "Centrally Sponsored",
-      "benefitType": "Direct Benefit Transfer (DBT)",
-      "maxBenefit": "₹5,000 (First Child) & ₹6,000 (Second Girl Child)",
-      "deadline": "Within 270 days of pregnancy / childbirth",
-      "portalName": "PMMVY Official Portal",
-      "officialUrl": "https://pmmvy.wcd.gov.in",
-      "eligibilityCriteria": [
-        "Pregnant Women and Lactating Mothers (PW&LM) who are not regular employees of Central/State Government or PSUs.",
-        "For First Child: ₹5,000 in two installments (on ANC registration & child birth + vaccination).",
-        "For Second Child: ₹6,000 lump sum if the newborn child is a girl.",
-        "Belongs to economically weaker section, BPL, MGNREGA job card holder, or income < ₹8 Lakh."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "pm-mudra-yojana",
-      "name": "Pradhan Mantri MUDRA Yojana (PMMY)",
-      "hindiName": "प्रधानमंत्री मुद्रा योजना",
-      "category": "business",
-      "ministry": "Ministry of Finance / DFS",
-      "level": "Central Scheme",
-      "benefitType": "Collateral-Free Business Loan",
-      "maxBenefit": "Collateral-free loans up to ₹20,00,000 (Tarun Plus)",
-      "deadline": "Always Open",
-      "portalName": "UdyamiMitra & JanSamarth Portal",
-      "officialUrl": "https://www.mudra.org.in",
-      "eligibilityCriteria": [
-        "Any Indian citizen having a business plan for non-farm income generating activity (trading, manufacturing, services, allied agriculture).",
-        "No collateral security or third-party guarantee required.",
-        "Borrower should not be a defaulter to any financial institution."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "pm-vishwakarma-yojana",
-      "name": "PM Vishwakarma Yojana",
-      "hindiName": "पीएम विश्वकर्मा योजना",
-      "category": "business",
-      "ministry": "Ministry of Micro, Small and Medium Enterprises",
-      "level": "Central Sector Scheme",
-      "benefitType": "Free Toolkit + Concessional 5% Loan + Stipend",
-      "maxBenefit": "₹15,000 Modern Toolkit + ₹3,00,000 Loan @ 5% interest",
-      "deadline": "Year-round Open",
-      "portalName": "PM Vishwakarma Portal",
-      "officialUrl": "https://pmvishwakarma.gov.in",
-      "eligibilityCriteria": [
-        "Artisan or craftsperson working with hands and tools in one of the 18 traditional trades.",
-        "Minimum age 18 years on date of registration.",
-        "Engaged in relevant trade on self-employment basis.",
-        "Registration is restricted to one member per family.",
-        "Beneficiary should not have availed loans under PMEGP or PM SVANidhi within last 5 years."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "pm-surya-ghar-muft-bijli",
-      "name": "PM Surya Ghar: Muft Bijli Yojana",
-      "hindiName": "पीएम सूर्य घर: मुफ्त बिजली योजना",
-      "category": "housing",
-      "ministry": "Ministry of New and Renewable Energy",
-      "level": "Central Sector Scheme",
-      "benefitType": "Rooftop Solar Subsidy & Free Power",
-      "maxBenefit": "Up to ₹78,000 Direct Subsidy + 300 Units Free Electricity/mo",
-      "deadline": "Year-round Open",
-      "portalName": "National Rooftop Solar Portal",
-      "officialUrl": "https://pmsuryaghar.gov.in",
-      "eligibilityCriteria": [
-        "The applicant household must possess a residential electricity connection in their name.",
-        "Must have adequate roof space for installation of solar panels (approx 100 sq ft per 1 kW).",
-        "Must have an existing active DISCOM electricity meter.",
-        "Should not have availed central financial assistance for solar on the same roof previously."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "pm-awas-yojana-gramin",
-      "name": "Pradhan Mantri Awas Yojana - Gramin (PMAY-G)",
-      "hindiName": "प्रधानमंत्री आवास योजना - ग्रामीण",
-      "category": "housing",
-      "ministry": "Ministry of Rural Development",
-      "level": "Centrally Sponsored",
-      "benefitType": "Direct Financial Housing Grant",
-      "maxBenefit": "₹1,20,000 (Plains) / ₹1,30,000 (Hilly) + MGNREGA wages + Toilet aid",
-      "deadline": "Continuous Registration",
-      "portalName": "PMAY-G Official Portal",
-      "officialUrl": "https://pmayg.nic.in",
-      "eligibilityCriteria": [
-        "Families residing in rural areas without a pucca house or living in zero/one/two room kutcha houses.",
-        "Selection based on SECC 2011 housing deprivation parameters and validated Awaas+ list.",
-        "Priority to SC/ST, widows, disabled persons, and primitive tribal groups."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "sukanya-samriddhi-yojana",
-      "name": "Sukanya Samriddhi Yojana (SSY)",
-      "hindiName": "सुकन्या समृद्धि योजना",
-      "category": "women_child",
-      "ministry": "Ministry of Finance / India Post",
-      "level": "Central Scheme",
-      "benefitType": "High Interest & Tax-Free Savings",
-      "maxBenefit": "8.2% Guaranteed Sovereign Interest + 100% Tax Free (EEE)",
-      "deadline": "Anytime before girl turns 10",
-      "portalName": "India Post & Participating Banks",
-      "officialUrl": "https://www.indiapost.gov.in",
-      "eligibilityCriteria": [
-        "Girl child must be an Indian resident.",
-        "Age of girl child must be 10 years or younger at the time of opening the account.",
-        "Only one account per girl child, and maximum two accounts per family (three in case of twin/triplet girls)."
-      ],
-      "academicCutoff": {
-        "minMarks": 0,
-        "minRank": 0,
-        "maxRank": 10,
-        "acceptedLevels": [
-          "all"
-        ],
-        "minEduLabel": "Girl Child Account",
-        "allowedGenders": [
-          "female"
-        ],
-        "minAge": 0,
-        "maxAge": 10
-      }
-    },
-    {
-      "id": "lakhpati-didi-scheme",
-      "name": "Lakhpati Didi Initiative",
-      "hindiName": "लखपति दीदी योजना",
-      "category": "women_child",
-      "ministry": "Ministry of Rural Development / DAY-NRLM",
-      "level": "Central Scheme",
-      "benefitType": "Livelihood Training, Community Funds & Bank Credit",
-      "maxBenefit": "Target sustainable income > ₹1,00,000/yr per woman SHG member",
-      "deadline": "Always Open",
-      "portalName": "DAY-NRLM Official Portal",
-      "officialUrl": "https://nrlm.gov.in",
-      "eligibilityCriteria": [
-        "Must be an active member of a registered Women Self Help Group (SHG) under Deendayal Antyodaya Yojana - NRLM.",
-        "Resident of rural area.",
-        "Willing to undertake skill training in agri-processing, dairy, handloom, retail, or drone piloting."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "nsap-old-age-pension",
-      "name": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)",
-      "hindiName": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना",
-      "category": "social_security",
-      "ministry": "Ministry of Rural Development",
-      "level": "Centrally Sponsored",
-      "benefitType": "Monthly Direct Pension",
-      "maxBenefit": "Monthly Pension up to ₹1,000 - ₹3,000 (Central + State Top-up)",
-      "deadline": "Always Open",
-      "portalName": "NSAP National Portal & State Social Welfare",
-      "officialUrl": "https://nsap.nic.in",
-      "eligibilityCriteria": [
-        "Age must be 60 years or above.",
-        "Applicant must belong to a household living Below Poverty Line (BPL) as per central/state norms.",
-        "Must have valid age proof and Aadhaar-seeded bank or postal account."
-      ],
-      "academicCutoff": null
-    },
-    {
       "id": "saksham-scholarship-divyangjan",
       "name": "AICTE Saksham Scholarship for Divyangjan Students",
       "hindiName": "एआईसीटीई सक्षम छात्रवृत्ति (दिव्यांगजन छात्रों हेतु)",
@@ -458,25 +196,6 @@
       }
     },
     {
-      "id": "pm-ujjwala-yojana",
-      "name": "Pradhan Mantri Ujjwala Yojana 2.0 (PMUY)",
-      "hindiName": "प्रधानमंत्री उज्ज्वला योजना 2.0",
-      "category": "housing",
-      "ministry": "Ministry of Petroleum and Natural Gas",
-      "level": "Central Scheme",
-      "benefitType": "Free LPG Connection & Targeted Subsidy",
-      "maxBenefit": "Free LPG Connection + First Refill + Stove + ₹300 Subsidy/cylinder",
-      "deadline": "Always Open",
-      "portalName": "PMUY 2.0 Portal",
-      "officialUrl": "https://www.pmuy.gov.in",
-      "eligibilityCriteria": [
-        "Applicant must be an adult woman (aged 18 or above).",
-        "No other LPG connection must exist in the same household.",
-        "Belongs to SC/ST, PMAY beneficiary, Antyodaya, Forest Dwellers, Most Backward Classes, or eligible under 14-point declaration."
-      ],
-      "academicCutoff": null
-    },
-    {
       "id": "national-means-cum-merit-scholarship",
       "name": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
       "hindiName": "राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति योजना",
@@ -509,26 +228,6 @@
         "minAge": 12,
         "maxAge": 16
       }
-    },
-    {
-      "id": "pm-employment-generation-programme",
-      "name": "Prime Minister’s Employment Generation Programme (PMEGP)",
-      "hindiName": "प्रधानमंत्री रोजगार सृजन कार्यक्रम (PMEGP)",
-      "category": "business",
-      "ministry": "Ministry of MSME / KVIC",
-      "level": "Central Sector Scheme",
-      "benefitType": "Margin Money Capital Subsidy (15% to 35%)",
-      "maxBenefit": "Up to ₹17.5 Lakh Subsidy on ₹50 Lakh Project",
-      "deadline": "Always Open",
-      "portalName": "PMEGP e-Portal & KVIC",
-      "officialUrl": "https://www.kviconline.gov.in/pmegpeportal",
-      "eligibilityCriteria": [
-        "Any individual above 18 years of age.",
-        "At least Class 8 pass for projects costing above ₹10 Lakh in manufacturing and ₹5 Lakh in services.",
-        "Subsidy: 25% (General Urban), 35% (Special Categories: SC, ST, OBC, Women, Ex-Servicemen, Divyang, NER in Rural areas).",
-        "Existing units or units that have already availed government subsidy are not eligible."
-      ],
-      "academicCutoff": null
     },
     {
       "id": "central-sector-scholarship-csss",
@@ -822,26 +521,6 @@
       }
     },
     {
-      "id": "subhadra-yojana-phase1",
-      "name": "Subhadra Yojana - Phase 1 Direct Financial Aid",
-      "hindiName": "सुभद्रा योजना - प्रथम चरण प्रत्यक्ष सहायता (सत्र समाप्त)",
-      "category": "women_child",
-      "ministry": "Women & Child Development Department",
-      "level": "State Specific (Odisha)",
-      "benefitType": "Direct Benefit Transfer (DBT)",
-      "maxBenefit": "₹10,000 per year (₹50,000 over 5 years)",
-      "deadline": "15 September 2026",
-      "portalName": "Subhadra Portal (subhadra.odisha.gov.in)",
-      "officialUrl": "https://subhadra.odisha.gov.in",
-      "eligibilityCriteria": [
-        "Resident of Odisha aged 21 to 60 years.",
-        "Belong to NFSA / SFSS ration card holding family.",
-        "Family income not exceeding ₹2,50,000 per annum.",
-        "Bank account must be Aadhaar enabled & NPCI DBT linked."
-      ],
-      "academicCutoff": null
-    },
-    {
       "id": "maulana-azad-fellowship",
       "name": "Maulana Azad National Fellowship (MANF - Archived Session)",
       "hindiName": "मौलाना आज़ाद राष्ट्रीय अध्येतावृत्ति (अभिलेखागार सत्र)",
@@ -929,25 +608,6 @@
         ],
         "minEduLabel": "Minimum 50% marks in previous standard"
       }
-    },
-    {
-      "id": "pm-vikas-scheme",
-      "name": "PM VIKAS (Pradhan Mantri Virasat Ka Samvardhan)",
-      "hindiName": "प्रधानमंत्री विरासत का संवर्धन (पीएम विकास)",
-      "category": "business",
-      "ministry": "Ministry of Minority Affairs",
-      "level": "Central Sector Scheme",
-      "benefitType": "Skill Grant + Monthly Stipend + Credit Linkage",
-      "maxBenefit": "Free NSQF Certified Skill Training + ₹1,500/month Stipend + MUDRA / KMDC Credit Linkage",
-      "deadline": "Always Open",
-      "portalName": "Skill India Digital & MoMA",
-      "officialUrl": "https://minorityaffairs.gov.in",
-      "eligibilityCriteria": [
-        "Belong to one of the six nationally notified minority communities (Muslim, Christian, Sikh, Buddhist, Jain, Parsi).",
-        "Age between 18 and 45 years.",
-        "Artisan, craftsperson, school dropout, or unemployed youth aiming for vocational self-reliance."
-      ],
-      "academicCutoff": null
     },
     {
       "id": "karnataka-ssp-post-matric",
@@ -1100,624 +760,6 @@
       }
     },
     {
-      "id": "pmksy-irrigation-scheme",
-      "name": "Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)",
-      "hindiName": "प्रधानमंत्री कृषि सिंचाई योजना (पीएमकेएसवाई)",
-      "category": "agriculture",
-      "ministry": "Ministry of Agriculture & Farmers Welfare / Ministry of Jal Shakti",
-      "level": "Centrally Sponsored",
-      "benefitType": "Direct Capital Subsidy & Micro-Irrigation",
-      "maxBenefit": "Up to 55% subsidy for Small & Marginal Farmers (45% for others) on Drip & Sprinkler Systems",
-      "deadline": "Continuous 365 Days",
-      "portalName": "PMKSY National Portal",
-      "officialUrl": "https://pmksy.gov.in",
-      "eligibilityCriteria": [
-        "All farmers cultivating agricultural land (owner-cultivators, tenant farmers, and members of water user groups).",
-        "Subsidy up to 55% of benchmark cost for Small & Marginal Farmers (landholding <= 2 hectares).",
-        "Subsidy up to 45% of benchmark cost for Other Farmers.",
-        "Must possess verified land ownership records (Pahani / RTC / 7/12 extract)."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "soil-health-card-scheme",
-      "name": "Soil Health Card Scheme",
-      "hindiName": "मृदा स्वास्थ्य कार्ड योजना",
-      "category": "agriculture",
-      "ministry": "Ministry of Agriculture and Farmers Welfare",
-      "level": "Central Sector Scheme",
-      "benefitType": "100% Free Soil Nutrient Testing & Advisory",
-      "maxBenefit": "Free 12-parameter soil lab testing + customized crop-wise fertilizer dosage card every 2 years",
-      "deadline": "Continuous 365 Days",
-      "portalName": "Soil Health Management Portal",
-      "officialUrl": "https://soilhealth.dac.gov.in",
-      "eligibilityCriteria": [
-        "All farmers cultivating agricultural land in India.",
-        "Soil samples are collected by agriculture extension staff or Village Level Entrepreneurs (VLEs).",
-        "Completely free of cost to the farmer."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "enam-national-agriculture-market",
-      "name": "e-NAM (National Agriculture Market)",
-      "hindiName": "राष्ट्रीय कृषि बाजार (ई-नाम)",
-      "category": "agriculture",
-      "ministry": "Ministry of Agriculture and Farmers Welfare",
-      "level": "Central Sector Scheme",
-      "benefitType": "Digital Trading Platform & Transparent Price Discovery",
-      "maxBenefit": "Access to 1,361+ wholesale APMC mandis across 27 States/UTs with unified national trading licence",
-      "deadline": "Always Open",
-      "portalName": "National Agriculture Market Portal",
-      "officialUrl": "https://enam.gov.in",
-      "eligibilityCriteria": [
-        "All farmers, Farmer Producer Organisations (FPOs), traders, and buyers operating in notified APMC mandis.",
-        "Commodity must be brought to an e-NAM integrated mandi for automated assaying, weighing, and electronic auctioning."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "pm-kusum-solar-scheme",
-      "name": "PM-KUSUM (Kisan Urja Suraksha evam Utthaan Mahabhiyan)",
-      "hindiName": "पीएम-कुसुम (किसान ऊर्जा सुरक्षा एवं उत्थान महाभियान)",
-      "category": "agriculture",
-      "ministry": "Ministry of New and Renewable Energy",
-      "level": "Central Sector Scheme",
-      "benefitType": "Up to 60% Solar Pump Capital Subsidy + Grid Income",
-      "maxBenefit": "60% subsidy on Standalone Solar Pumps (Component B) & Feeder Solarisation + power sale revenue",
-      "deadline": "31 December 2026",
-      "portalName": "PM-KUSUM National Portal",
-      "officialUrl": "https://pmkusum.mnre.gov.in",
-      "eligibilityCriteria": [
-        "Individual farmers, groups of farmers, FPOs, and water user associations.",
-        "Farmer contributes only 10% of total cost; Central Government provides 30% and State Government provides 30% subsidy (remaining 30% via bank loan).",
-        "Applicable for 3 HP, 5 HP, 7.5 HP, and 10 HP solar submersible/surface pumps."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "agriculture-infrastructure-fund",
-      "name": "Agriculture Infrastructure Fund (AIF)",
-      "hindiName": "कृषि अवसंरचना कोष (एआईएफ)",
-      "category": "agriculture",
-      "ministry": "Ministry of Agriculture and Farmers Welfare",
-      "level": "Central Sector Scheme",
-      "benefitType": "3% Interest Subvention + CGTMSE Credit Guarantee",
-      "maxBenefit": "Medium-to-long term debt financing up to ₹2 Crore with 3% interest subvention for up to 7 years",
-      "deadline": "Continuous 365 Days",
-      "portalName": "Agriculture Infrastructure Fund Portal",
-      "officialUrl": "https://agriinfra.dac.gov.in",
-      "eligibilityCriteria": [
-        "Primary Agricultural Credit Societies (PACS), Marketing Cooperative Societies, FPOs, SHGs, Joint Liability Groups, and Agri-entrepreneurs.",
-        "Loans up to ₹2 Crore qualify for 3% per annum interest subvention for a maximum period of 7 years.",
-        "Credit guarantee coverage available under CGTMSE for loans up to ₹2 Crore."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "rkvy-agriculture-development",
-      "name": "Rashtriya Krishi Vikas Yojana (RKVY-RAFTAAR)",
-      "hindiName": "राष्ट्रीय कृषि विकास योजना (रफ्तार)",
-      "category": "agriculture",
-      "ministry": "Ministry of Agriculture and Farmers Welfare",
-      "level": "Centrally Sponsored",
-      "benefitType": "Grant-in-aid & Agri-Startup Incubation",
-      "maxBenefit": "₹5 Lakhs (Idea Stage) & up to ₹25 Lakhs (Seed Stage) grant for agri-startups, plus farm mechanization subsidies",
-      "deadline": "30 November 2026",
-      "portalName": "RKVY Knowledge Network",
-      "officialUrl": "https://rkvy.nic.in",
-      "eligibilityCriteria": [
-        "Progressive farmers, youth entrepreneurs, agri-graduates, and startups in agriculture and allied domains.",
-        "Agri-entrepreneurs selected through designated Knowledge Partners (IARI, MANAGE, state agricultural universities).",
-        "Idea/Pre-seed stage: up to ₹5 Lakhs grant; Seed stage: up to ₹25 Lakhs grant (85% grant, 15% founder contribution)."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "ayushman-arogya-mandir",
-      "name": "Ayushman Bharat - Ayushman Arogya Mandirs (Health & Wellness Centres)",
-      "hindiName": "आयुष्मान भारत - आयुष्मान आरोग्य मंदिर (स्वास्थ्य एवं कल्याण केंद्र)",
-      "category": "health",
-      "ministry": "Ministry of Health and Family Welfare",
-      "level": "National Health Mission",
-      "benefitType": "100% Free Primary Healthcare, Diagnostics & Medicine",
-      "maxBenefit": "Free CPHC care, 172+ essential medicines, 63+ diagnostic tests & e-Sanjeevani tele-consultation",
-      "deadline": "Continuous 365 Days",
-      "portalName": "Ayushman Arogya Mandir Portal",
-      "officialUrl": "https://ab-hwc.nhp.gov.in",
-      "eligibilityCriteria": [
-        "Universal entitlement for every resident Indian citizen regardless of income or age.",
-        "No registration fees, consultation charges, or charges for diagnostic tests and prescribed generic medicines.",
-        "Comprehensive annual screening for all citizens aged 30+ for hypertension, diabetes, and oral/breast/cervical cancers."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "pm-abhim-health-infrastructure",
-      "name": "PM Ayushman Bharat Health Infrastructure Mission (PM-ABHIM)",
-      "hindiName": "पीएम आयुष्मान भारत स्वास्थ्य अवसंरचना मिशन",
-      "category": "health",
-      "ministry": "Ministry of Health and Family Welfare",
-      "level": "Centrally Sponsored & Central Sector",
-      "benefitType": "Integrated Public Health Labs & Critical Care Hospital Blocks",
-      "maxBenefit": "State-of-the-art critical care hospital beds, district surveillance units, and pandemic preparedness",
-      "deadline": "Always Open",
-      "portalName": "Ministry of Health & Family Welfare",
-      "officialUrl": "https://pmabhim.mohfw.gov.in",
-      "eligibilityCriteria": [
-        "All Indian citizens needing critical care, emergency trauma support, and advanced laboratory diagnosis at government healthcare facilities.",
-        "Universal public infrastructure available to all patients without out-of-pocket commercial rates."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "pm-janaushadhi-pariyojana",
-      "name": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP)",
-      "hindiName": "प्रधानमंत्री भारतीय जनऔषधि परियोजना",
-      "category": "health",
-      "ministry": "Ministry of Chemicals and Fertilizers",
-      "level": "Central Sector Scheme",
-      "benefitType": "50% to 90% Subsidized Generic Medicines & Surgical Items",
-      "maxBenefit": "WHO-GMP quality generic medicines at 50-90% lower prices than branded equivalents across 10,000+ Kendras",
-      "deadline": "Always Open",
-      "portalName": "Pharmaceuticals & Medical Devices Bureau of India (PMBI)",
-      "officialUrl": "https://janaushadhi.gov.in",
-      "eligibilityCriteria": [
-        "Open to all citizens across India without any income, caste, or category restriction.",
-        "Purchase requires only a valid doctor prescription for scheduled pharmaceutical drugs."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "national-health-mission-nhm",
-      "name": "National Health Mission (NHM - NRHM & NUHM)",
-      "hindiName": "राष्ट्रीय स्वास्थ्य मिशन (एनएचएम)",
-      "category": "health",
-      "ministry": "Ministry of Health and Family Welfare",
-      "level": "Centrally Sponsored",
-      "benefitType": "Free Maternal, Child & Emergency Health Services (JSSK & JSY)",
-      "maxBenefit": "100% cashless hospital deliveries, free C-sections, 108/102 free ambulance, and newborn sick-care",
-      "deadline": "Always Open",
-      "portalName": "National Health Mission Portal",
-      "officialUrl": "https://nhm.gov.in",
-      "eligibilityCriteria": [
-        "All pregnant women delivering in public health institutions (PHCs, CHCs, District Hospitals).",
-        "Sick infants up to 1 year of age receiving care at Special Newborn Care Units (SNCUs).",
-        "All citizens requiring emergency medical transport (toll-free 108 emergency / 102 maternal ambulance)."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "mission-indradhanush-immunisation",
-      "name": "Mission Indradhanush (Intensified Mission Indradhanush / U-WIN)",
-      "hindiName": "मिशन इंद्रधनुष (सघन टीकाकरण अभियान)",
-      "category": "health",
-      "ministry": "Ministry of Health and Family Welfare",
-      "level": "National Mission",
-      "benefitType": "100% Free Complete Immunisation for Children & Pregnant Women",
-      "maxBenefit": "Free vaccination against 12 life-threatening diseases with digital U-WIN vaccination certificate",
-      "deadline": "Always Open",
-      "portalName": "U-WIN Digital Immunisation Platform",
-      "officialUrl": "https://uwin.mohfw.gov.in",
-      "eligibilityCriteria": [
-        "All children from birth up to 5 years of age who have missed routine vaccine doses.",
-        "All pregnant women requiring Tetanus and adult Diphtheria (Td) immunization.",
-        "Available completely free at all government hospitals, PHCs, Sub-Centres, and Anganwadis."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "pm-national-dialysis-programme",
-      "name": "Pradhan Mantri National Dialysis Programme (PMNDP)",
-      "hindiName": "प्रधानमंत्री राष्ट्रीय डायलिसिस कार्यक्रम",
-      "category": "health",
-      "ministry": "Ministry of Health and Family Welfare",
-      "level": "Centrally Sponsored (under NHM)",
-      "benefitType": "100% Free Haemodialysis & Peritoneal Dialysis",
-      "maxBenefit": "Complete cashless dialysis sessions at District Hospitals for all BPL renal failure patients",
-      "deadline": "Always Open",
-      "portalName": "National Dialysis Portal",
-      "officialUrl": "https://dialysis.nhp.gov.in",
-      "eligibilityCriteria": [
-        "Patients diagnosed with End Stage Renal Disease (ESRD) requiring regular renal replacement therapy.",
-        "100% free of cost for all Below Poverty Line (BPL) cardholders, NFSA ration cardholders, and Ayushman Bharat PM-JAY beneficiaries.",
-        "Available to non-BPL patients at concessional government-fixed rates."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "cgtmse-credit-guarantee",
-      "name": "Credit Guarantee Scheme for Micro & Small Enterprises (CGTMSE)",
-      "hindiName": "सूक्ष्म एवं लघु उद्यम क्रेडिट गारंटी योजना",
-      "category": "business",
-      "ministry": "Ministry of Micro, Small and Medium Enterprises",
-      "level": "Central Sector",
-      "benefitType": "Collateral-Free Credit Guarantee",
-      "maxBenefit": "100% collateral-free bank loans up to ₹5 Crore with up to 85% credit guarantee coverage",
-      "deadline": "Always Open",
-      "portalName": "CGTMSE Portal",
-      "officialUrl": "https://www.cgtmse.in",
-      "eligibilityCriteria": [
-        "New and existing Micro and Small Enterprises engaged in manufacturing or service activities.",
-        "Maximum credit facility eligible for guarantee cover is ₹500 Lakhs (₹5 Crore).",
-        "No collateral security or third-party guarantee required from the borrower."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "stand-up-india-scheme",
-      "name": "Stand-Up India Scheme",
-      "hindiName": "स्टैंड-अप इंडिया योजना",
-      "category": "business",
-      "ministry": "Ministry of Finance",
-      "level": "Central Sector Scheme",
-      "benefitType": "Bank Loans for Greenfield Enterprises",
-      "maxBenefit": "₹10 Lakhs to ₹1 Crore composite loan per bank branch for SC/ST and Women entrepreneurs",
-      "deadline": "Always Open",
-      "portalName": "Stand-Up Mitra Portal (SIDBI)",
-      "officialUrl": "https://www.standupmitra.in",
-      "eligibilityCriteria": [
-        "Applicant must belong to Scheduled Caste (SC), Scheduled Tribe (ST), or be a Woman entrepreneur.",
-        "Age must be 18 years or above.",
-        "Loan is sanctioned for greenfield enterprises (first-time venture of the beneficiary in manufacturing, services, or trading).",
-        "In non-individual enterprises, 51% shareholding and controlling stake must be held by SC/ST or Woman."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "startup-india-initiative",
-      "name": "Startup India Initiative (DPIIT Recognition)",
-      "hindiName": "स्टार्टअप इंडिया पहल (डीपीआईआईटी मान्यता)",
-      "category": "business",
-      "ministry": "Ministry of Commerce and Industry",
-      "level": "Central Sector Initiative",
-      "benefitType": "Tax Holidays, Seed Grants & Regulatory Relaxations",
-      "maxBenefit": "3-year complete income tax holiday (80-IAC), ₹50 Lakh seed fund, and 80% patent fee rebate",
-      "deadline": "Always Open",
-      "portalName": "Startup India Hub",
-      "officialUrl": "https://www.startupindia.gov.in",
-      "eligibilityCriteria": [
-        "Entity incorporated as Private Limited Company, Registered Partnership, or Limited Liability Partnership (LLP).",
-        "Incorporated within past 10 years with annual turnover not exceeding ₹100 Crore in any financial year.",
-        "Working towards innovation, development, or improvement of products/services with scalable business model."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "udyam-msme-registration",
-      "name": "Udyam MSME Registration Portal",
-      "hindiName": "उद्यम एमएसएमई पंजीकरण पोर्टल",
-      "category": "business",
-      "ministry": "Ministry of Micro, Small and Medium Enterprises",
-      "level": "Central Sector Scheme",
-      "benefitType": "Official MSME Certificate & Priority Lending Benefits",
-      "maxBenefit": "Zero cost instant registration, 1% interest exemption on overdraft, and delayed payment legal protection",
-      "deadline": "Always Open",
-      "portalName": "Udyam Registration Portal",
-      "officialUrl": "https://udyamregistration.gov.in",
-      "eligibilityCriteria": [
-        "Any individual or enterprise operating or planning a business in manufacturing or services.",
-        "Aadhaar number of proprietor, managing partner, or authorized director is mandatory.",
-        "Completely free of charge — no fees are charged by Ministry of MSME."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "pmay-urban-housing",
-      "name": "Pradhan Mantri Awas Yojana – Urban (PMAY-U 2.0)",
-      "hindiName": "प्रधानमंत्री आवास योजना – शहरी 2.0",
-      "category": "housing",
-      "ministry": "Ministry of Housing and Urban Affairs",
-      "level": "Centrally Sponsored",
-      "benefitType": "Direct Capital Grant & Home Loan Interest Subsidy",
-      "maxBenefit": "₹1.5 Lakh to ₹2.67 Lakhs central assistance (or 4% interest subsidy up to ₹1.80 Lakh) for urban pucca house",
-      "deadline": "Continuous 365 Days",
-      "portalName": "PMAY-Urban National Portal",
-      "officialUrl": "https://pmay-urban.gov.in",
-      "eligibilityCriteria": [
-        "Beneficiary family must not own a pucca house in their name anywhere in India.",
-        "Economically Weaker Section (EWS): Annual family income up to ₹3,00,000.",
-        "Low Income Group (LIG): Annual family income from ₹3,00,001 to ₹6,00,000.",
-        "House title must include the female head of the family as owner or co-owner."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "pm-svanidhi-scheme",
-      "name": "PM SVANidhi (PM Street Vendor's AtmaNirbhar Nidhi)",
-      "hindiName": "पीएम स्वनिधि (पीएम स्ट्रीट वेंडर्स आत्मनिर्भर निधि)",
-      "category": "housing",
-      "ministry": "Ministry of Housing and Urban Affairs",
-      "level": "Central Sector Scheme",
-      "benefitType": "Micro Working Capital Loan + 7% Interest Subsidy",
-      "maxBenefit": "Collateral-free working capital loan of ₹10,000 (1st tranche), ₹20,000 (2nd), and ₹50,000 (3rd) + ₹1,200/yr digital cashback",
-      "deadline": "Always Open",
-      "portalName": "PM SVANidhi Portal",
-      "officialUrl": "https://pmsvanidhi.mohua.gov.in",
-      "eligibilityCriteria": [
-        "Street vendors engaged in vending in urban areas on or before the cut-off date.",
-        "Possess Certificate of Vending / Identity Card issued by Urban Local Body (ULB) / Town Vending Committee (TVC), or Letter of Recommendation (LoR).",
-        "No collateral or third-party guarantee needed."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "amrut-urban-transformation",
-      "name": "AMRUT 2.0 (Atal Mission for Rejuvenation and Urban Transformation)",
-      "hindiName": "अमृत 2.0 (अटल नवीनीकरण और शहरी परिवर्तन मिशन)",
-      "category": "housing",
-      "ministry": "Ministry of Housing and Urban Affairs",
-      "level": "Centrally Sponsored",
-      "benefitType": "Universal Functional Tap Water & Sewage Infrastructure",
-      "maxBenefit": "100% piped household water connection, municipal sewerage networking, and green urban park spaces",
-      "deadline": "Always Open",
-      "portalName": "AMRUT Portal",
-      "officialUrl": "https://amrut.gov.in",
-      "eligibilityCriteria": [
-        "Universal civic infrastructure initiative benefiting all urban households and city residents across statutory cities and towns."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "smart-cities-mission",
-      "name": "Smart Cities Mission (SCM)",
-      "hindiName": "स्मार्ट सिटी मिशन",
-      "category": "housing",
-      "ministry": "Ministry of Housing and Urban Affairs",
-      "level": "Centrally Sponsored",
-      "benefitType": "Urban Infrastructure & Digital Citizen Services",
-      "maxBenefit": "Integrated Command and Control Centres (ICCC), smart mobility, digital municipal kiosks, and public safety",
-      "deadline": "Always Open",
-      "portalName": "Smart Cities Mission Portal",
-      "officialUrl": "https://smartcities.gov.in",
-      "eligibilityCriteria": [
-        "Citizens residing in the 100 designated Smart Cities across India."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "swachh-bharat-mission-urban",
-      "name": "Swachh Bharat Mission – Urban 2.0 (SBM-U 2.0)",
-      "hindiName": "स्वच्छ भारत मिशन – शहरी 2.0",
-      "category": "housing",
-      "ministry": "Ministry of Housing and Urban Affairs",
-      "level": "Centrally Sponsored",
-      "benefitType": "Individual Household Latrine Subsidy & Clean City Services",
-      "maxBenefit": "Up to ₹12,000 subsidy for Individual Household Latrines (IHHL) + 100% scientific solid & liquid waste management",
-      "deadline": "Always Open",
-      "portalName": "Swachh Bharat Urban Portal",
-      "officialUrl": "https://sbmurban.org",
-      "eligibilityCriteria": [
-        "Urban households without access to an individual sanitary toilet.",
-        "Residing in unauthorized or authorized urban colonies / slums across all ULBs."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "beti-bachao-beti-padhao",
-      "name": "Beti Bachao Beti Padhao (BBBP)",
-      "hindiName": "बेटी बचाओ बेटी पढ़ाओ योजना",
-      "category": "women_child",
-      "ministry": "Ministry of Women and Child Development",
-      "level": "National Initiative",
-      "benefitType": "Girl Child Welfare, Anti-Discrimination & School Retention",
-      "maxBenefit": "Free school education assistance, institutional monitoring of Sex Ratio at Birth, and Sukanya Samriddhi linkage",
-      "deadline": "Always Open",
-      "portalName": "BBBP National Portal",
-      "officialUrl": "https://wcd.nic.in/bbbp-schemes",
-      "eligibilityCriteria": [
-        "All girl children born in India.",
-        "Covers pre-natal care, birth registration, secondary school retention, and skill training for adolescent girls."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "mission-shakti-scheme",
-      "name": "Mission Shakti (Sambal & Samarthya)",
-      "hindiName": "मिशन शक्ति (संबल एवं समर्थ्य)",
-      "category": "women_child",
-      "ministry": "Ministry of Women and Child Development",
-      "level": "Centrally Sponsored Umbrella Scheme",
-      "benefitType": "Safety, Protection, Crèches & Economic Empowerment",
-      "maxBenefit": "Integrated safety via 181/One Stop Centres, Sakhi Niwas working women hostels, and livelihood grants",
-      "deadline": "Always Open",
-      "portalName": "Ministry of Women & Child Development",
-      "officialUrl": "https://wcd.nic.in",
-      "eligibilityCriteria": [
-        "All Indian women across urban and rural areas.",
-        "Covers women facing distress, violence, single working women needing urban accommodation, and mothers needing childcare crèches."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "poshan-2-anganwadi",
-      "name": "Saksham Anganwadi and Poshan 2.0",
-      "hindiName": "सक्षम आंगनवाड़ी एवं पोषण 2.0",
-      "category": "women_child",
-      "ministry": "Ministry of Women and Child Development",
-      "level": "Centrally Sponsored",
-      "benefitType": "Supplementary Nutrition, Fortified Food & Early Child Care",
-      "maxBenefit": "Free hot cooked meals, fortified Take-Home Rations (THR), micronutrients, and smart preschool stimulation",
-      "deadline": "Always Open",
-      "portalName": "Poshan Tracker Portal",
-      "officialUrl": "https://poshantracker.in",
-      "eligibilityCriteria": [
-        "Children aged 6 months to 6 years.",
-        "Pregnant women and lactating mothers.",
-        "Adolescent girls aged 14 to 18 years in notified districts."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "mission-vatsalya-child-welfare",
-      "name": "Mission Vatsalya (Child Protection Services)",
-      "hindiName": "मिशन वात्सल्य (बाल संरक्षण सेवाएँ)",
-      "category": "women_child",
-      "ministry": "Ministry of Women and Child Development",
-      "level": "Centrally Sponsored",
-      "benefitType": "Child Protection, Foster Sponsorship & Rehabilitation",
-      "maxBenefit": "₹4,00,000/month sponsorship per child for foster care, institutional shelter, and CARA legal adoption",
-      "deadline": "Always Open",
-      "portalName": "CARA & Mission Vatsalya Portal",
-      "officialUrl": "https://cara.wcd.gov.in",
-      "eligibilityCriteria": [
-        "Orphan children, children who lost both parents, children of single or terminally ill parents, and children in conflict with law or needing urgent protection.",
-        "Family income of foster parents / guardian must not exceed ₹72,000/year in rural areas and ₹96,000/year in urban areas."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "one-stop-centre-sakhi",
-      "name": "One Stop Centre Scheme (Sakhi Centre / 181)",
-      "hindiName": "वन स्टॉप सेंटर योजना (सखी केंद्र)",
-      "category": "women_child",
-      "ministry": "Ministry of Women and Child Development",
-      "level": "Central Sector Scheme",
-      "benefitType": "24x7 Emergency Medical, Legal, Police & Shelter Aid",
-      "maxBenefit": "100% free integrated emergency hospital care, FIR registration, video-conferencing court aid & temporary shelter",
-      "deadline": "Always Open (24x7 Emergency)",
-      "portalName": "National Portal for One Stop Centres",
-      "officialUrl": "https://wcd.nic.in",
-      "eligibilityCriteria": [
-        "Any woman or girl facing violence, abuse, sexual harassment, dowry harassment, or domestic distress regardless of age, caste, or religion."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "palna-national-creche-scheme",
-      "name": "Palna (National Crèche Scheme under Mission Shakti)",
-      "hindiName": "पालना योजना (राष्ट्रीय पालना गृह योजना)",
-      "category": "women_child",
-      "ministry": "Ministry of Women and Child Development",
-      "level": "Centrally Sponsored",
-      "benefitType": "Safe Day-Care, Meals & Early Cognitive Development",
-      "maxBenefit": "Quality day-care (7.5 hours/day, 26 days/month), supplementary nutrition, immunization monitoring, and preschool play",
-      "deadline": "Always Open",
-      "portalName": "Ministry of Women & Child Development",
-      "officialUrl": "https://wcd.nic.in",
-      "eligibilityCriteria": [
-        "Children aged 6 months to 6 years of working mothers in rural or urban areas (unorganized sector, daily wage earners, office workers).",
-        "Priority given to low-income families and single working mothers."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "pm-jan-dhan-yojana",
-      "name": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
-      "hindiName": "प्रधानमंत्री जन धन योजना",
-      "category": "social_security",
-      "ministry": "Ministry of Finance",
-      "level": "National Financial Inclusion Mission",
-      "benefitType": "Zero-Balance Account + ₹2 Lakh Insurance + ₹10,000 OD",
-      "maxBenefit": "Zero balance BSBD account, free RuPay debit card with ₹2 Lakh accidental insurance, and ₹10,000 overdraft",
-      "deadline": "Always Open",
-      "portalName": "PMJDY National Portal",
-      "officialUrl": "https://pmjdy.gov.in",
-      "eligibilityCriteria": [
-        "Any Indian citizen aged 10 years and above who does not have an existing bank account.",
-        "No minimum balance requirement (zero balance account).",
-        "Overdraft facility of up to ₹10,000 available to one member per household (preferably the female head)."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "pm-jeevan-jyoti-bima-pmjjby",
-      "name": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
-      "hindiName": "प्रधानमंत्री जीवन ज्योति बीमा योजना",
-      "category": "social_security",
-      "ministry": "Ministry of Finance",
-      "level": "Central Sector Scheme",
-      "benefitType": "₹2,00,000 Life Insurance Cover",
-      "maxBenefit": "₹2,00,000 term life insurance payout on death due to any reason for an annual premium of just ₹436",
-      "deadline": "Continuous 365 Days",
-      "portalName": "Jan Suraksha Portal",
-      "officialUrl": "https://jansuraksha.gov.in",
-      "eligibilityCriteria": [
-        "All individual bank or post office savings account holders aged between 18 and 50 years.",
-        "Aadhaar-linked bank account with auto-debit consent.",
-        "Cover terminates when subscriber reaches age 55."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "pm-suraksha-bima-pmsby",
-      "name": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
-      "hindiName": "प्रधानमंत्री सुरक्षा बीमा योजना",
-      "category": "social_security",
-      "ministry": "Ministry of Finance",
-      "level": "Central Sector Scheme",
-      "benefitType": "₹2,00,000 Accident & Disability Insurance",
-      "maxBenefit": "₹2,00,000 on accidental death or permanent total disability (₹1,00,000 on partial disability) for just ₹20/year",
-      "deadline": "Continuous 365 Days",
-      "portalName": "Jan Suraksha Portal",
-      "officialUrl": "https://jansuraksha.gov.in",
-      "eligibilityCriteria": [
-        "All individual bank or post office account holders aged between 18 and 70 years.",
-        "Aadhaar-linked bank account with auto-debit consent.",
-        "Cover terminates when subscriber attains age 70."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "atal-pension-yojana-apy",
-      "name": "Atal Pension Yojana (APY)",
-      "hindiName": "अटल पेंशन योजना",
-      "category": "social_security",
-      "ministry": "Ministry of Finance (PFRDA)",
-      "level": "Central Sector Scheme",
-      "benefitType": "Guaranteed Monthly Pension of ₹1,00,0 to ₹5,000",
-      "maxBenefit": "Guaranteed lifetime pension after age 60, continuing to spouse for life, with return of 100% corpus to nominee",
-      "deadline": "Always Open",
-      "portalName": "PFRDA / Protean APY Portal",
-      "officialUrl": "https://www.npscra.nsdl.co.in",
-      "eligibilityCriteria": [
-        "Any Indian citizen aged between 18 and 40 years holding a savings bank or post office account.",
-        "Must make monthly, quarterly, or half-yearly contributions based on entry age until age 60 (e.g., ₹210/month at age 18 for ₹5,000 pension).",
-        "Citizens who are income tax payers are not eligible to open new APY accounts."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "pm-shram-yogi-maandhan",
-      "name": "Pradhan Mantri Shram Yogi Maandhan (PM-SYM)",
-      "hindiName": "प्रधानमंत्री श्रम योगी मान-धन योजना",
-      "category": "social_security",
-      "ministry": "Ministry of Labour and Employment",
-      "level": "Central Sector Scheme",
-      "benefitType": "Guaranteed ₹3,000/Month Old Age Pension",
-      "maxBenefit": "Assured monthly pension of ₹3,000 after age 60 with 50:50 matching contribution by Central Government",
-      "deadline": "Always Open",
-      "portalName": "Maandhan National Portal",
-      "officialUrl": "https://maandhan.in",
-      "eligibilityCriteria": [
-        "Unorganized workers aged between 18 and 40 years.",
-        "Monthly income must not exceed ₹15,000 per month.",
-        "Must NOT be engaged in organized sector or covered under EPFO / ESIC / NPS.",
-        "Must not be an income tax payer."
-      ],
-      "academicCutoff": null
-    },
-    {
-      "id": "national-family-benefit-scheme",
-      "name": "National Family Benefit Scheme (NFBS under NSAP)",
-      "hindiName": "राष्ट्रीय पारिवारिक लाभ योजना",
-      "category": "social_security",
-      "ministry": "Ministry of Rural Development",
-      "level": "Centrally Sponsored (under NSAP)",
-      "benefitType": "One-Time Immediate Bereavement Financial Grant",
-      "maxBenefit": "Lump-sum cash assistance of ₹20,000 transferred via DBT to bereaved BPL family upon death of primary breadwinner",
-      "deadline": "Within 6 months of death",
-      "portalName": "National Social Assistance Programme (NSAP)",
-      "officialUrl": "https://nsap.nic.in",
-      "eligibilityCriteria": [
-        "The deceased person must have been the primary breadwinner of the family (whose earnings contributed the largest proportion to household income).",
-        "Age of the deceased primary breadwinner must have been between 18 and 59 years at the time of death.",
-        "The bereaved household must belong to the Below Poverty Line (BPL) category or satisfy state BPL income ceiling.",
-        "Application should be submitted within 6 months of the death."
-      ],
-      "academicCutoff": null
-    },
-    {
       "id": "mahadbt-post-matric-maharashtra",
       "name": "MahaDBT Post-Matric Scholarship & Rajarshi Chhatrapati Shahu Maharaj Fee Reimbursement (Maharashtra)",
       "hindiName": "महाडीबीटी पोस्ट-मैट्रिक छात्रवृत्ति एवं राजर्षि शाहू महाराज शुल्क प्रतिपूर्ति (महाराष्ट्र)",
@@ -1746,26 +788,6 @@
         ],
         "minEduLabel": "Minimum 40% marks in previous standard"
       }
-    },
-    {
-      "id": "majhi-ladki-bahin-maharashtra",
-      "name": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
-      "hindiName": "मुख्यमंत्री माझी लाड़की बहिन योजना (महाराष्ट्र)",
-      "category": "women_child",
-      "ministry": "Women and Child Development Department, Government of Maharashtra",
-      "level": "State Scheme (Maharashtra)",
-      "benefitType": "Monthly Direct Cash Transfer (DBT)",
-      "maxBenefit": "₹18,000 / Year (₹1,500 per month direct bank transfer)",
-      "deadline": "Continuous",
-      "portalName": "Ladki Bahin Maharashtra Portal / Nari Shakti Doot",
-      "officialUrl": "https://ladkibahin.maharashtra.gov.in",
-      "eligibilityCriteria": [
-        "Woman must be a permanent resident of Maharashtra aged between 21 and 65 years.",
-        "Annual family income must not exceed ₹2,50,000 (or holder of Yellow/Orange Ration Card).",
-        "Applicable to married, widowed, divorced, abandoned women, and 1 unmarried woman in the family.",
-        "Must have an Aadhaar-seeded bank account."
-      ],
-      "academicCutoff": null
     },
     {
       "id": "tn-pudhumai-penn-tamizh-pudhalvan",
@@ -1825,25 +847,6 @@
         ],
         "minEduLabel": "Minimum 40% marks in previous standard"
       }
-    },
-    {
-      "id": "up-kanya-sumangala-yojana",
-      "name": "Mukhyamantri Kanya Sumangala Yojana (Uttar Pradesh)",
-      "hindiName": "मुख्यमंत्री कन्या सुमंगला योजना (उत्तर प्रदेश)",
-      "category": "women_child",
-      "ministry": "Department of Women and Child Development, Government of Uttar Pradesh",
-      "level": "State Scheme (Uttar Pradesh)",
-      "benefitType": "6-Stage Milestone Financial Grant (DBT)",
-      "maxBenefit": "₹25,000 Total Grant (From Birth, Immunization, Class 1, 6, 9 up to Degree/Diploma Admission)",
-      "deadline": "Continuous 365 Days",
-      "portalName": "MKSY UP Official Portal",
-      "officialUrl": "https://mksy.up.gov.in",
-      "eligibilityCriteria": [
-        "Family must be a permanent resident of Uttar Pradesh.",
-        "Annual family income must not exceed ₹3,00,000.",
-        "Maximum of 2 girls per family are eligible (3 girls if twin girls are born in the second delivery)."
-      ],
-      "academicCutoff": null
     },
     {
       "id": "telangana-ap-epass-scholarship",
@@ -1990,6 +993,1003 @@
         ],
         "minEduLabel": "Minimum 60% marks in previous standard"
       }
+    },
+    {
+      "id": "pm-kisan-samman-nidhi",
+      "name": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+      "hindiName": "प्रधानमंत्री किसान सम्मान निधि योजना",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "level": "Central Sector Scheme",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹6,000 per year in 3 equal installments of ₹2,000",
+      "deadline": "Continuous (Next Installment Dec 2026)",
+      "portalName": "PM-Kisan Official Portal",
+      "officialUrl": "https://pmkisan.gov.in",
+      "eligibilityCriteria": [
+        "Small and marginal farmer families having cultivable landholding in their name.",
+        "Land records (Khasra/Khatauni/7-12) must be in the applicant’s name.",
+        "Must have Aadhaar number linked and active e-KYC completed.",
+        "Bank account must be NPCI Aadhaar seeded.",
+        "Exclusions: Institutional landholders, serving/retired government officers, income tax payers, doctors, engineers, lawyers, constitutional post holders."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-fasal-bima-yojana",
+      "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      "hindiName": "प्रधानमंत्री फसल बीमा योजना",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "level": "Centrally Sponsored",
+      "benefitType": "Crop Insurance & Disaster Compensation",
+      "maxBenefit": "Full Claim against Non-Preventable Natural Calamities",
+      "deadline": "31 December 2026 (Rabi)",
+      "portalName": "PMFBY National Portal",
+      "officialUrl": "https://pmfby.gov.in",
+      "eligibilityCriteria": [
+        "All farmers including sharecroppers and tenant farmers growing notified crops in notified areas.",
+        "Both loanee farmers (with KCC loans) and non-loanee farmers are eligible.",
+        "Must enroll before the cut-off date of sowing season."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "kisan-credit-card",
+      "name": "Kisan Credit Card (KCC) Scheme",
+      "hindiName": "किसान क्रेडिट कार्ड योजना",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture / RBI / NABARD",
+      "level": "Central Scheme",
+      "benefitType": "Concessional Agricultural Credit",
+      "maxBenefit": "Up to ₹3,00,000 Loan at effective 4% interest rate",
+      "deadline": "Always Open",
+      "portalName": "JanSamarth Portal & Banks",
+      "officialUrl": "https://jansamarth.in",
+      "eligibilityCriteria": [
+        "Individual farmers, joint borrowers, tenant farmers, oral lessees, and sharecroppers.",
+        "Self Help Groups (SHGs) or Joint Liability Groups (JLGs) of farmers.",
+        "Animal husbandry, dairy, poultry, and fish farmers are also covered.",
+        "Age between 18 and 75 years."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pmksy-irrigation-scheme",
+      "name": "Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)",
+      "hindiName": "प्रधानमंत्री कृषि सिंचाई योजना (पीएमकेएसवाई)",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture & Farmers Welfare / Ministry of Jal Shakti",
+      "level": "Centrally Sponsored",
+      "benefitType": "Direct Capital Subsidy & Micro-Irrigation",
+      "maxBenefit": "Up to 55% subsidy for Small & Marginal Farmers (45% for others) on Drip & Sprinkler Systems",
+      "deadline": "Continuous 365 Days",
+      "portalName": "PMKSY National Portal",
+      "officialUrl": "https://pmksy.gov.in",
+      "eligibilityCriteria": [
+        "All farmers cultivating agricultural land (owner-cultivators, tenant farmers, and members of water user groups).",
+        "Subsidy up to 55% of benchmark cost for Small & Marginal Farmers (landholding <= 2 hectares).",
+        "Subsidy up to 45% of benchmark cost for Other Farmers.",
+        "Must possess verified land ownership records (Pahani / RTC / 7/12 extract)."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "soil-health-card-scheme",
+      "name": "Soil Health Card Scheme",
+      "hindiName": "मृदा स्वास्थ्य कार्ड योजना",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "level": "Central Sector Scheme",
+      "benefitType": "100% Free Soil Nutrient Testing & Advisory",
+      "maxBenefit": "Free 12-parameter soil lab testing + customized crop-wise fertilizer dosage card every 2 years",
+      "deadline": "Continuous 365 Days",
+      "portalName": "Soil Health Management Portal",
+      "officialUrl": "https://soilhealth.dac.gov.in",
+      "eligibilityCriteria": [
+        "All farmers cultivating agricultural land in India.",
+        "Soil samples are collected by agriculture extension staff or Village Level Entrepreneurs (VLEs).",
+        "Completely free of cost to the farmer."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "enam-national-agriculture-market",
+      "name": "e-NAM (National Agriculture Market)",
+      "hindiName": "राष्ट्रीय कृषि बाजार (ई-नाम)",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "level": "Central Sector Scheme",
+      "benefitType": "Digital Trading Platform & Transparent Price Discovery",
+      "maxBenefit": "Access to 1,361+ wholesale APMC mandis across 27 States/UTs with unified national trading licence",
+      "deadline": "Always Open",
+      "portalName": "National Agriculture Market Portal",
+      "officialUrl": "https://enam.gov.in",
+      "eligibilityCriteria": [
+        "All farmers, Farmer Producer Organisations (FPOs), traders, and buyers operating in notified APMC mandis.",
+        "Commodity must be brought to an e-NAM integrated mandi for automated assaying, weighing, and electronic auctioning."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-kusum-solar-scheme",
+      "name": "PM-KUSUM (Kisan Urja Suraksha evam Utthaan Mahabhiyan)",
+      "hindiName": "पीएम-कुसुम (किसान ऊर्जा सुरक्षा एवं उत्थान महाभियान)",
+      "category": "agriculture",
+      "ministry": "Ministry of New and Renewable Energy",
+      "level": "Central Sector Scheme",
+      "benefitType": "Up to 60% Solar Pump Capital Subsidy + Grid Income",
+      "maxBenefit": "60% subsidy on Standalone Solar Pumps (Component B) & Feeder Solarisation + power sale revenue",
+      "deadline": "31 December 2026",
+      "portalName": "PM-KUSUM National Portal",
+      "officialUrl": "https://pmkusum.mnre.gov.in",
+      "eligibilityCriteria": [
+        "Individual farmers, groups of farmers, FPOs, and water user associations.",
+        "Farmer contributes only 10% of total cost; Central Government provides 30% and State Government provides 30% subsidy (remaining 30% via bank loan).",
+        "Applicable for 3 HP, 5 HP, 7.5 HP, and 10 HP solar submersible/surface pumps."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "agriculture-infrastructure-fund",
+      "name": "Agriculture Infrastructure Fund (AIF)",
+      "hindiName": "कृषि अवसंरचना कोष (एआईएफ)",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "level": "Central Sector Scheme",
+      "benefitType": "3% Interest Subvention + CGTMSE Credit Guarantee",
+      "maxBenefit": "Medium-to-long term debt financing up to ₹2 Crore with 3% interest subvention for up to 7 years",
+      "deadline": "Continuous 365 Days",
+      "portalName": "Agriculture Infrastructure Fund Portal",
+      "officialUrl": "https://agriinfra.dac.gov.in",
+      "eligibilityCriteria": [
+        "Primary Agricultural Credit Societies (PACS), Marketing Cooperative Societies, FPOs, SHGs, Joint Liability Groups, and Agri-entrepreneurs.",
+        "Loans up to ₹2 Crore qualify for 3% per annum interest subvention for a maximum period of 7 years.",
+        "Credit guarantee coverage available under CGTMSE for loans up to ₹2 Crore."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "rkvy-agriculture-development",
+      "name": "Rashtriya Krishi Vikas Yojana (RKVY-RAFTAAR)",
+      "hindiName": "राष्ट्रीय कृषि विकास योजना (रफ्तार)",
+      "category": "agriculture",
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "level": "Centrally Sponsored",
+      "benefitType": "Grant-in-aid & Agri-Startup Incubation",
+      "maxBenefit": "₹5 Lakhs (Idea Stage) & up to ₹25 Lakhs (Seed Stage) grant for agri-startups, plus farm mechanization subsidies",
+      "deadline": "30 November 2026",
+      "portalName": "RKVY Knowledge Network",
+      "officialUrl": "https://rkvy.nic.in",
+      "eligibilityCriteria": [
+        "Progressive farmers, youth entrepreneurs, agri-graduates, and startups in agriculture and allied domains.",
+        "Agri-entrepreneurs selected through designated Knowledge Partners (IARI, MANAGE, state agricultural universities).",
+        "Idea/Pre-seed stage: up to ₹5 Lakhs grant; Seed stage: up to ₹25 Lakhs grant (85% grant, 15% founder contribution)."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "ayushman-bharat-pmjay",
+      "name": "Ayushman Bharat - PM-JAY",
+      "hindiName": "आयुष्मान भारत - प्रधानमंत्री जन आरोग्य योजना",
+      "category": "health",
+      "ministry": "Ministry of Health and Family Welfare / NHA",
+      "level": "Centrally Sponsored",
+      "benefitType": "Cashless Health Insurance Cover",
+      "maxBenefit": "₹5,00,000 Cashless Hospitalization per family per year",
+      "deadline": "Year-round Open",
+      "portalName": "Beneficiary NHA Portal",
+      "officialUrl": "https://beneficiary.nha.gov.in",
+      "eligibilityCriteria": [
+        "Families identified in SECC 2011 database or NFSA Ration Card list.",
+        "Universal Coverage for ALL Senior Citizens aged 70 years and above (Ayushman Vay Vandana Card) regardless of income.",
+        "No restriction on family size, age, or gender.",
+        "No premium required from beneficiary."
+      ],
+      "academicCutoff": {
+        "minMarks": 0,
+        "minRank": 0,
+        "maxRank": 10,
+        "acceptedLevels": [
+          "all"
+        ],
+        "minEduLabel": "Any / No Education Barrier",
+        "allowedGenders": [
+          "all"
+        ],
+        "minAge": 0,
+        "maxAge": 120
+      }
+    },
+    {
+      "id": "ayushman-arogya-mandir",
+      "name": "Ayushman Bharat - Ayushman Arogya Mandirs (Health & Wellness Centres)",
+      "hindiName": "आयुष्मान भारत - आयुष्मान आरोग्य मंदिर (स्वास्थ्य एवं कल्याण केंद्र)",
+      "category": "health",
+      "ministry": "Ministry of Health and Family Welfare",
+      "level": "National Health Mission",
+      "benefitType": "100% Free Primary Healthcare, Diagnostics & Medicine",
+      "maxBenefit": "Free CPHC care, 172+ essential medicines, 63+ diagnostic tests & e-Sanjeevani tele-consultation",
+      "deadline": "Continuous 365 Days",
+      "portalName": "Ayushman Arogya Mandir Portal",
+      "officialUrl": "https://ab-hwc.nhp.gov.in",
+      "eligibilityCriteria": [
+        "Universal entitlement for every resident Indian citizen regardless of income or age.",
+        "No registration fees, consultation charges, or charges for diagnostic tests and prescribed generic medicines.",
+        "Comprehensive annual screening for all citizens aged 30+ for hypertension, diabetes, and oral/breast/cervical cancers."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-abhim-health-infrastructure",
+      "name": "PM Ayushman Bharat Health Infrastructure Mission (PM-ABHIM)",
+      "hindiName": "पीएम आयुष्मान भारत स्वास्थ्य अवसंरचना मिशन",
+      "category": "health",
+      "ministry": "Ministry of Health and Family Welfare",
+      "level": "Centrally Sponsored & Central Sector",
+      "benefitType": "Integrated Public Health Labs & Critical Care Hospital Blocks",
+      "maxBenefit": "State-of-the-art critical care hospital beds, district surveillance units, and pandemic preparedness",
+      "deadline": "Always Open",
+      "portalName": "Ministry of Health & Family Welfare",
+      "officialUrl": "https://pmabhim.mohfw.gov.in",
+      "eligibilityCriteria": [
+        "All Indian citizens needing critical care, emergency trauma support, and advanced laboratory diagnosis at government healthcare facilities.",
+        "Universal public infrastructure available to all patients without out-of-pocket commercial rates."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-janaushadhi-pariyojana",
+      "name": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP)",
+      "hindiName": "प्रधानमंत्री भारतीय जनऔषधि परियोजना",
+      "category": "health",
+      "ministry": "Ministry of Chemicals and Fertilizers",
+      "level": "Central Sector Scheme",
+      "benefitType": "50% to 90% Subsidized Generic Medicines & Surgical Items",
+      "maxBenefit": "WHO-GMP quality generic medicines at 50-90% lower prices than branded equivalents across 10,000+ Kendras",
+      "deadline": "Always Open",
+      "portalName": "Pharmaceuticals & Medical Devices Bureau of India (PMBI)",
+      "officialUrl": "https://janaushadhi.gov.in",
+      "eligibilityCriteria": [
+        "Open to all citizens across India without any income, caste, or category restriction.",
+        "Purchase requires only a valid doctor prescription for scheduled pharmaceutical drugs."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "national-health-mission-nhm",
+      "name": "National Health Mission (NHM - NRHM & NUHM)",
+      "hindiName": "राष्ट्रीय स्वास्थ्य मिशन (एनएचएम)",
+      "category": "health",
+      "ministry": "Ministry of Health and Family Welfare",
+      "level": "Centrally Sponsored",
+      "benefitType": "Free Maternal, Child & Emergency Health Services (JSSK & JSY)",
+      "maxBenefit": "100% cashless hospital deliveries, free C-sections, 108/102 free ambulance, and newborn sick-care",
+      "deadline": "Always Open",
+      "portalName": "National Health Mission Portal",
+      "officialUrl": "https://nhm.gov.in",
+      "eligibilityCriteria": [
+        "All pregnant women delivering in public health institutions (PHCs, CHCs, District Hospitals).",
+        "Sick infants up to 1 year of age receiving care at Special Newborn Care Units (SNCUs).",
+        "All citizens requiring emergency medical transport (toll-free 108 emergency / 102 maternal ambulance)."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "mission-indradhanush-immunisation",
+      "name": "Mission Indradhanush (Intensified Mission Indradhanush / U-WIN)",
+      "hindiName": "मिशन इंद्रधनुष (सघन टीकाकरण अभियान)",
+      "category": "health",
+      "ministry": "Ministry of Health and Family Welfare",
+      "level": "National Mission",
+      "benefitType": "100% Free Complete Immunisation for Children & Pregnant Women",
+      "maxBenefit": "Free vaccination against 12 life-threatening diseases with digital U-WIN vaccination certificate",
+      "deadline": "Always Open",
+      "portalName": "U-WIN Digital Immunisation Platform",
+      "officialUrl": "https://uwin.mohfw.gov.in",
+      "eligibilityCriteria": [
+        "All children from birth up to 5 years of age who have missed routine vaccine doses.",
+        "All pregnant women requiring Tetanus and adult Diphtheria (Td) immunization.",
+        "Available completely free at all government hospitals, PHCs, Sub-Centres, and Anganwadis."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-national-dialysis-programme",
+      "name": "Pradhan Mantri National Dialysis Programme (PMNDP)",
+      "hindiName": "प्रधानमंत्री राष्ट्रीय डायलिसिस कार्यक्रम",
+      "category": "health",
+      "ministry": "Ministry of Health and Family Welfare",
+      "level": "Centrally Sponsored (under NHM)",
+      "benefitType": "100% Free Haemodialysis & Peritoneal Dialysis",
+      "maxBenefit": "Complete cashless dialysis sessions at District Hospitals for all BPL renal failure patients",
+      "deadline": "Always Open",
+      "portalName": "National Dialysis Portal",
+      "officialUrl": "https://dialysis.nhp.gov.in",
+      "eligibilityCriteria": [
+        "Patients diagnosed with End Stage Renal Disease (ESRD) requiring regular renal replacement therapy.",
+        "100% free of cost for all Below Poverty Line (BPL) cardholders, NFSA ration cardholders, and Ayushman Bharat PM-JAY beneficiaries.",
+        "Available to non-BPL patients at concessional government-fixed rates."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-matru-vandana-yojana",
+      "name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+      "hindiName": "प्रधानमंत्री मातृ वंदना योजना",
+      "category": "women_child",
+      "ministry": "Ministry of Women and Child Development",
+      "level": "Centrally Sponsored",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹5,000 (First Child) & ₹6,000 (Second Girl Child)",
+      "deadline": "Within 270 days of pregnancy / childbirth",
+      "portalName": "PMMVY Official Portal",
+      "officialUrl": "https://pmmvy.wcd.gov.in",
+      "eligibilityCriteria": [
+        "Pregnant Women and Lactating Mothers (PW&LM) who are not regular employees of Central/State Government or PSUs.",
+        "For First Child: ₹5,000 in two installments (on ANC registration & child birth + vaccination).",
+        "For Second Child: ₹6,000 lump sum if the newborn child is a girl.",
+        "Belongs to economically weaker section, BPL, MGNREGA job card holder, or income < ₹8 Lakh."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "sukanya-samriddhi-yojana",
+      "name": "Sukanya Samriddhi Yojana (SSY)",
+      "hindiName": "सुकन्या समृद्धि योजना",
+      "category": "women_child",
+      "ministry": "Ministry of Finance / India Post",
+      "level": "Central Scheme",
+      "benefitType": "High Interest & Tax-Free Savings",
+      "maxBenefit": "8.2% Guaranteed Sovereign Interest + 100% Tax Free (EEE)",
+      "deadline": "Anytime before girl turns 10",
+      "portalName": "India Post & Participating Banks",
+      "officialUrl": "https://www.indiapost.gov.in",
+      "eligibilityCriteria": [
+        "Girl child must be an Indian resident.",
+        "Age of girl child must be 10 years or younger at the time of opening the account.",
+        "Only one account per girl child, and maximum two accounts per family (three in case of twin/triplet girls)."
+      ],
+      "academicCutoff": {
+        "minMarks": 0,
+        "minRank": 0,
+        "maxRank": 10,
+        "acceptedLevels": [
+          "all"
+        ],
+        "minEduLabel": "Girl Child Account",
+        "allowedGenders": [
+          "female"
+        ],
+        "minAge": 0,
+        "maxAge": 10
+      }
+    },
+    {
+      "id": "lakhpati-didi-scheme",
+      "name": "Lakhpati Didi Initiative",
+      "hindiName": "लखपति दीदी योजना",
+      "category": "women_child",
+      "ministry": "Ministry of Rural Development / DAY-NRLM",
+      "level": "Central Scheme",
+      "benefitType": "Livelihood Training, Community Funds & Bank Credit",
+      "maxBenefit": "Target sustainable income > ₹1,00,000/yr per woman SHG member",
+      "deadline": "Always Open",
+      "portalName": "DAY-NRLM Official Portal",
+      "officialUrl": "https://nrlm.gov.in",
+      "eligibilityCriteria": [
+        "Must be an active member of a registered Women Self Help Group (SHG) under Deendayal Antyodaya Yojana - NRLM.",
+        "Resident of rural area.",
+        "Willing to undertake skill training in agri-processing, dairy, handloom, retail, or drone piloting."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "subhadra-yojana-phase1",
+      "name": "Subhadra Yojana - Phase 1 Direct Financial Aid",
+      "hindiName": "सुभद्रा योजना - प्रथम चरण प्रत्यक्ष सहायता (सत्र समाप्त)",
+      "category": "women_child",
+      "ministry": "Women & Child Development Department",
+      "level": "State Specific (Odisha)",
+      "benefitType": "Direct Benefit Transfer (DBT)",
+      "maxBenefit": "₹10,000 per year (₹50,000 over 5 years)",
+      "deadline": "15 September 2026",
+      "portalName": "Subhadra Portal (subhadra.odisha.gov.in)",
+      "officialUrl": "https://subhadra.odisha.gov.in",
+      "eligibilityCriteria": [
+        "Resident of Odisha aged 21 to 60 years.",
+        "Belong to NFSA / SFSS ration card holding family.",
+        "Family income not exceeding ₹2,50,000 per annum.",
+        "Bank account must be Aadhaar enabled & NPCI DBT linked."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "beti-bachao-beti-padhao",
+      "name": "Beti Bachao Beti Padhao (BBBP)",
+      "hindiName": "बेटी बचाओ बेटी पढ़ाओ योजना",
+      "category": "women_child",
+      "ministry": "Ministry of Women and Child Development",
+      "level": "National Initiative",
+      "benefitType": "Girl Child Welfare, Anti-Discrimination & School Retention",
+      "maxBenefit": "Free school education assistance, institutional monitoring of Sex Ratio at Birth, and Sukanya Samriddhi linkage",
+      "deadline": "Always Open",
+      "portalName": "BBBP National Portal",
+      "officialUrl": "https://wcd.nic.in/bbbp-schemes",
+      "eligibilityCriteria": [
+        "All girl children born in India.",
+        "Covers pre-natal care, birth registration, secondary school retention, and skill training for adolescent girls."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "mission-shakti-scheme",
+      "name": "Mission Shakti (Sambal & Samarthya)",
+      "hindiName": "मिशन शक्ति (संबल एवं समर्थ्य)",
+      "category": "women_child",
+      "ministry": "Ministry of Women and Child Development",
+      "level": "Centrally Sponsored Umbrella Scheme",
+      "benefitType": "Safety, Protection, Crèches & Economic Empowerment",
+      "maxBenefit": "Integrated safety via 181/One Stop Centres, Sakhi Niwas working women hostels, and livelihood grants",
+      "deadline": "Always Open",
+      "portalName": "Ministry of Women & Child Development",
+      "officialUrl": "https://wcd.nic.in",
+      "eligibilityCriteria": [
+        "All Indian women across urban and rural areas.",
+        "Covers women facing distress, violence, single working women needing urban accommodation, and mothers needing childcare crèches."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "poshan-2-anganwadi",
+      "name": "Saksham Anganwadi and Poshan 2.0",
+      "hindiName": "सक्षम आंगनवाड़ी एवं पोषण 2.0",
+      "category": "women_child",
+      "ministry": "Ministry of Women and Child Development",
+      "level": "Centrally Sponsored",
+      "benefitType": "Supplementary Nutrition, Fortified Food & Early Child Care",
+      "maxBenefit": "Free hot cooked meals, fortified Take-Home Rations (THR), micronutrients, and smart preschool stimulation",
+      "deadline": "Always Open",
+      "portalName": "Poshan Tracker Portal",
+      "officialUrl": "https://poshantracker.in",
+      "eligibilityCriteria": [
+        "Children aged 6 months to 6 years.",
+        "Pregnant women and lactating mothers.",
+        "Adolescent girls aged 14 to 18 years in notified districts."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "mission-vatsalya-child-welfare",
+      "name": "Mission Vatsalya (Child Protection Services)",
+      "hindiName": "मिशन वात्सल्य (बाल संरक्षण सेवाएँ)",
+      "category": "women_child",
+      "ministry": "Ministry of Women and Child Development",
+      "level": "Centrally Sponsored",
+      "benefitType": "Child Protection, Foster Sponsorship & Rehabilitation",
+      "maxBenefit": "₹4,00,000/month sponsorship per child for foster care, institutional shelter, and CARA legal adoption",
+      "deadline": "Always Open",
+      "portalName": "CARA & Mission Vatsalya Portal",
+      "officialUrl": "https://cara.wcd.gov.in",
+      "eligibilityCriteria": [
+        "Orphan children, children who lost both parents, children of single or terminally ill parents, and children in conflict with law or needing urgent protection.",
+        "Family income of foster parents / guardian must not exceed ₹72,000/year in rural areas and ₹96,000/year in urban areas."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "one-stop-centre-sakhi",
+      "name": "One Stop Centre Scheme (Sakhi Centre / 181)",
+      "hindiName": "वन स्टॉप सेंटर योजना (सखी केंद्र)",
+      "category": "women_child",
+      "ministry": "Ministry of Women and Child Development",
+      "level": "Central Sector Scheme",
+      "benefitType": "24x7 Emergency Medical, Legal, Police & Shelter Aid",
+      "maxBenefit": "100% free integrated emergency hospital care, FIR registration, video-conferencing court aid & temporary shelter",
+      "deadline": "Always Open (24x7 Emergency)",
+      "portalName": "National Portal for One Stop Centres",
+      "officialUrl": "https://wcd.nic.in",
+      "eligibilityCriteria": [
+        "Any woman or girl facing violence, abuse, sexual harassment, dowry harassment, or domestic distress regardless of age, caste, or religion."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "palna-national-creche-scheme",
+      "name": "Palna (National Crèche Scheme under Mission Shakti)",
+      "hindiName": "पालना योजना (राष्ट्रीय पालना गृह योजना)",
+      "category": "women_child",
+      "ministry": "Ministry of Women and Child Development",
+      "level": "Centrally Sponsored",
+      "benefitType": "Safe Day-Care, Meals & Early Cognitive Development",
+      "maxBenefit": "Quality day-care (7.5 hours/day, 26 days/month), supplementary nutrition, immunization monitoring, and preschool play",
+      "deadline": "Always Open",
+      "portalName": "Ministry of Women & Child Development",
+      "officialUrl": "https://wcd.nic.in",
+      "eligibilityCriteria": [
+        "Children aged 6 months to 6 years of working mothers in rural or urban areas (unorganized sector, daily wage earners, office workers).",
+        "Priority given to low-income families and single working mothers."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "majhi-ladki-bahin-maharashtra",
+      "name": "Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)",
+      "hindiName": "मुख्यमंत्री माझी लाड़की बहिन योजना (महाराष्ट्र)",
+      "category": "women_child",
+      "ministry": "Women and Child Development Department, Government of Maharashtra",
+      "level": "State Scheme (Maharashtra)",
+      "benefitType": "Monthly Direct Cash Transfer (DBT)",
+      "maxBenefit": "₹18,000 / Year (₹1,500 per month direct bank transfer)",
+      "deadline": "Continuous",
+      "portalName": "Ladki Bahin Maharashtra Portal / Nari Shakti Doot",
+      "officialUrl": "https://ladkibahin.maharashtra.gov.in",
+      "eligibilityCriteria": [
+        "Woman must be a permanent resident of Maharashtra aged between 21 and 65 years.",
+        "Annual family income must not exceed ₹2,50,000 (or holder of Yellow/Orange Ration Card).",
+        "Applicable to married, widowed, divorced, abandoned women, and 1 unmarried woman in the family.",
+        "Must have an Aadhaar-seeded bank account."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "up-kanya-sumangala-yojana",
+      "name": "Mukhyamantri Kanya Sumangala Yojana (Uttar Pradesh)",
+      "hindiName": "मुख्यमंत्री कन्या सुमंगला योजना (उत्तर प्रदेश)",
+      "category": "women_child",
+      "ministry": "Department of Women and Child Development, Government of Uttar Pradesh",
+      "level": "State Scheme (Uttar Pradesh)",
+      "benefitType": "6-Stage Milestone Financial Grant (DBT)",
+      "maxBenefit": "₹25,000 Total Grant (From Birth, Immunization, Class 1, 6, 9 up to Degree/Diploma Admission)",
+      "deadline": "Continuous 365 Days",
+      "portalName": "MKSY UP Official Portal",
+      "officialUrl": "https://mksy.up.gov.in",
+      "eligibilityCriteria": [
+        "Family must be a permanent resident of Uttar Pradesh.",
+        "Annual family income must not exceed ₹3,00,000.",
+        "Maximum of 2 girls per family are eligible (3 girls if twin girls are born in the second delivery)."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-mudra-yojana",
+      "name": "Pradhan Mantri MUDRA Yojana (PMMY)",
+      "hindiName": "प्रधानमंत्री मुद्रा योजना",
+      "category": "business",
+      "ministry": "Ministry of Finance / DFS",
+      "level": "Central Scheme",
+      "benefitType": "Collateral-Free Business Loan",
+      "maxBenefit": "Collateral-free loans up to ₹20,00,000 (Tarun Plus)",
+      "deadline": "Always Open",
+      "portalName": "UdyamiMitra & JanSamarth Portal",
+      "officialUrl": "https://www.mudra.org.in",
+      "eligibilityCriteria": [
+        "Any Indian citizen having a business plan for non-farm income generating activity (trading, manufacturing, services, allied agriculture).",
+        "No collateral security or third-party guarantee required.",
+        "Borrower should not be a defaulter to any financial institution."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-vishwakarma-yojana",
+      "name": "PM Vishwakarma Yojana",
+      "hindiName": "पीएम विश्वकर्मा योजना",
+      "category": "business",
+      "ministry": "Ministry of Micro, Small and Medium Enterprises",
+      "level": "Central Sector Scheme",
+      "benefitType": "Free Toolkit + Concessional 5% Loan + Stipend",
+      "maxBenefit": "₹15,000 Modern Toolkit + ₹3,00,000 Loan @ 5% interest",
+      "deadline": "Year-round Open",
+      "portalName": "PM Vishwakarma Portal",
+      "officialUrl": "https://pmvishwakarma.gov.in",
+      "eligibilityCriteria": [
+        "Artisan or craftsperson working with hands and tools in one of the 18 traditional trades.",
+        "Minimum age 18 years on date of registration.",
+        "Engaged in relevant trade on self-employment basis.",
+        "Registration is restricted to one member per family.",
+        "Beneficiary should not have availed loans under PMEGP or PM SVANidhi within last 5 years."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-employment-generation-programme",
+      "name": "Prime Minister’s Employment Generation Programme (PMEGP)",
+      "hindiName": "प्रधानमंत्री रोजगार सृजन कार्यक्रम (PMEGP)",
+      "category": "business",
+      "ministry": "Ministry of MSME / KVIC",
+      "level": "Central Sector Scheme",
+      "benefitType": "Margin Money Capital Subsidy (15% to 35%)",
+      "maxBenefit": "Up to ₹17.5 Lakh Subsidy on ₹50 Lakh Project",
+      "deadline": "Always Open",
+      "portalName": "PMEGP e-Portal & KVIC",
+      "officialUrl": "https://www.kviconline.gov.in/pmegpeportal",
+      "eligibilityCriteria": [
+        "Any individual above 18 years of age.",
+        "At least Class 8 pass for projects costing above ₹10 Lakh in manufacturing and ₹5 Lakh in services.",
+        "Subsidy: 25% (General Urban), 35% (Special Categories: SC, ST, OBC, Women, Ex-Servicemen, Divyang, NER in Rural areas).",
+        "Existing units or units that have already availed government subsidy are not eligible."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-vikas-scheme",
+      "name": "PM VIKAS (Pradhan Mantri Virasat Ka Samvardhan)",
+      "hindiName": "प्रधानमंत्री विरासत का संवर्धन (पीएम विकास)",
+      "category": "business",
+      "ministry": "Ministry of Minority Affairs",
+      "level": "Central Sector Scheme",
+      "benefitType": "Skill Grant + Monthly Stipend + Credit Linkage",
+      "maxBenefit": "Free NSQF Certified Skill Training + ₹1,500/month Stipend + MUDRA / KMDC Credit Linkage",
+      "deadline": "Always Open",
+      "portalName": "Skill India Digital & MoMA",
+      "officialUrl": "https://minorityaffairs.gov.in",
+      "eligibilityCriteria": [
+        "Belong to one of the six nationally notified minority communities (Muslim, Christian, Sikh, Buddhist, Jain, Parsi).",
+        "Age between 18 and 45 years.",
+        "Artisan, craftsperson, school dropout, or unemployed youth aiming for vocational self-reliance."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "cgtmse-credit-guarantee",
+      "name": "Credit Guarantee Scheme for Micro & Small Enterprises (CGTMSE)",
+      "hindiName": "सूक्ष्म एवं लघु उद्यम क्रेडिट गारंटी योजना",
+      "category": "business",
+      "ministry": "Ministry of Micro, Small and Medium Enterprises",
+      "level": "Central Sector",
+      "benefitType": "Collateral-Free Credit Guarantee",
+      "maxBenefit": "100% collateral-free bank loans up to ₹5 Crore with up to 85% credit guarantee coverage",
+      "deadline": "Always Open",
+      "portalName": "CGTMSE Portal",
+      "officialUrl": "https://www.cgtmse.in",
+      "eligibilityCriteria": [
+        "New and existing Micro and Small Enterprises engaged in manufacturing or service activities.",
+        "Maximum credit facility eligible for guarantee cover is ₹500 Lakhs (₹5 Crore).",
+        "No collateral security or third-party guarantee required from the borrower."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "stand-up-india-scheme",
+      "name": "Stand-Up India Scheme",
+      "hindiName": "स्टैंड-अप इंडिया योजना",
+      "category": "business",
+      "ministry": "Ministry of Finance",
+      "level": "Central Sector Scheme",
+      "benefitType": "Bank Loans for Greenfield Enterprises",
+      "maxBenefit": "₹10 Lakhs to ₹1 Crore composite loan per bank branch for SC/ST and Women entrepreneurs",
+      "deadline": "Always Open",
+      "portalName": "Stand-Up Mitra Portal (SIDBI)",
+      "officialUrl": "https://www.standupmitra.in",
+      "eligibilityCriteria": [
+        "Applicant must belong to Scheduled Caste (SC), Scheduled Tribe (ST), or be a Woman entrepreneur.",
+        "Age must be 18 years or above.",
+        "Loan is sanctioned for greenfield enterprises (first-time venture of the beneficiary in manufacturing, services, or trading).",
+        "In non-individual enterprises, 51% shareholding and controlling stake must be held by SC/ST or Woman."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "startup-india-initiative",
+      "name": "Startup India Initiative (DPIIT Recognition)",
+      "hindiName": "स्टार्टअप इंडिया पहल (डीपीआईआईटी मान्यता)",
+      "category": "business",
+      "ministry": "Ministry of Commerce and Industry",
+      "level": "Central Sector Initiative",
+      "benefitType": "Tax Holidays, Seed Grants & Regulatory Relaxations",
+      "maxBenefit": "3-year complete income tax holiday (80-IAC), ₹50 Lakh seed fund, and 80% patent fee rebate",
+      "deadline": "Always Open",
+      "portalName": "Startup India Hub",
+      "officialUrl": "https://www.startupindia.gov.in",
+      "eligibilityCriteria": [
+        "Entity incorporated as Private Limited Company, Registered Partnership, or Limited Liability Partnership (LLP).",
+        "Incorporated within past 10 years with annual turnover not exceeding ₹100 Crore in any financial year.",
+        "Working towards innovation, development, or improvement of products/services with scalable business model."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "udyam-msme-registration",
+      "name": "Udyam MSME Registration Portal",
+      "hindiName": "उद्यम एमएसएमई पंजीकरण पोर्टल",
+      "category": "business",
+      "ministry": "Ministry of Micro, Small and Medium Enterprises",
+      "level": "Central Sector Scheme",
+      "benefitType": "Official MSME Certificate & Priority Lending Benefits",
+      "maxBenefit": "Zero cost instant registration, 1% interest exemption on overdraft, and delayed payment legal protection",
+      "deadline": "Always Open",
+      "portalName": "Udyam Registration Portal",
+      "officialUrl": "https://udyamregistration.gov.in",
+      "eligibilityCriteria": [
+        "Any individual or enterprise operating or planning a business in manufacturing or services.",
+        "Aadhaar number of proprietor, managing partner, or authorized director is mandatory.",
+        "Completely free of charge — no fees are charged by Ministry of MSME."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-surya-ghar-muft-bijli",
+      "name": "PM Surya Ghar: Muft Bijli Yojana",
+      "hindiName": "पीएम सूर्य घर: मुफ्त बिजली योजना",
+      "category": "housing",
+      "ministry": "Ministry of New and Renewable Energy",
+      "level": "Central Sector Scheme",
+      "benefitType": "Rooftop Solar Subsidy & Free Power",
+      "maxBenefit": "Up to ₹78,000 Direct Subsidy + 300 Units Free Electricity/mo",
+      "deadline": "Year-round Open",
+      "portalName": "National Rooftop Solar Portal",
+      "officialUrl": "https://pmsuryaghar.gov.in",
+      "eligibilityCriteria": [
+        "The applicant household must possess a residential electricity connection in their name.",
+        "Must have adequate roof space for installation of solar panels (approx 100 sq ft per 1 kW).",
+        "Must have an existing active DISCOM electricity meter.",
+        "Should not have availed central financial assistance for solar on the same roof previously."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-awas-yojana-gramin",
+      "name": "Pradhan Mantri Awas Yojana - Gramin (PMAY-G)",
+      "hindiName": "प्रधानमंत्री आवास योजना - ग्रामीण",
+      "category": "housing",
+      "ministry": "Ministry of Rural Development",
+      "level": "Centrally Sponsored",
+      "benefitType": "Direct Financial Housing Grant",
+      "maxBenefit": "₹1,20,000 (Plains) / ₹1,30,000 (Hilly) + MGNREGA wages + Toilet aid",
+      "deadline": "Continuous Registration",
+      "portalName": "PMAY-G Official Portal",
+      "officialUrl": "https://pmayg.nic.in",
+      "eligibilityCriteria": [
+        "Families residing in rural areas without a pucca house or living in zero/one/two room kutcha houses.",
+        "Selection based on SECC 2011 housing deprivation parameters and validated Awaas+ list.",
+        "Priority to SC/ST, widows, disabled persons, and primitive tribal groups."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-ujjwala-yojana",
+      "name": "Pradhan Mantri Ujjwala Yojana 2.0 (PMUY)",
+      "hindiName": "प्रधानमंत्री उज्ज्वला योजना 2.0",
+      "category": "housing",
+      "ministry": "Ministry of Petroleum and Natural Gas",
+      "level": "Central Scheme",
+      "benefitType": "Free LPG Connection & Targeted Subsidy",
+      "maxBenefit": "Free LPG Connection + First Refill + Stove + ₹300 Subsidy/cylinder",
+      "deadline": "Always Open",
+      "portalName": "PMUY 2.0 Portal",
+      "officialUrl": "https://www.pmuy.gov.in",
+      "eligibilityCriteria": [
+        "Applicant must be an adult woman (aged 18 or above).",
+        "No other LPG connection must exist in the same household.",
+        "Belongs to SC/ST, PMAY beneficiary, Antyodaya, Forest Dwellers, Most Backward Classes, or eligible under 14-point declaration."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pmay-urban-housing",
+      "name": "Pradhan Mantri Awas Yojana – Urban (PMAY-U 2.0)",
+      "hindiName": "प्रधानमंत्री आवास योजना – शहरी 2.0",
+      "category": "housing",
+      "ministry": "Ministry of Housing and Urban Affairs",
+      "level": "Centrally Sponsored",
+      "benefitType": "Direct Capital Grant & Home Loan Interest Subsidy",
+      "maxBenefit": "₹1.5 Lakh to ₹2.67 Lakhs central assistance (or 4% interest subsidy up to ₹1.80 Lakh) for urban pucca house",
+      "deadline": "Continuous 365 Days",
+      "portalName": "PMAY-Urban National Portal",
+      "officialUrl": "https://pmay-urban.gov.in",
+      "eligibilityCriteria": [
+        "Beneficiary family must not own a pucca house in their name anywhere in India.",
+        "Economically Weaker Section (EWS): Annual family income up to ₹3,00,000.",
+        "Low Income Group (LIG): Annual family income from ₹3,00,001 to ₹6,00,000.",
+        "House title must include the female head of the family as owner or co-owner."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-svanidhi-scheme",
+      "name": "PM SVANidhi (PM Street Vendor's AtmaNirbhar Nidhi)",
+      "hindiName": "पीएम स्वनिधि (पीएम स्ट्रीट वेंडर्स आत्मनिर्भर निधि)",
+      "category": "housing",
+      "ministry": "Ministry of Housing and Urban Affairs",
+      "level": "Central Sector Scheme",
+      "benefitType": "Micro Working Capital Loan + 7% Interest Subsidy",
+      "maxBenefit": "Collateral-free working capital loan of ₹10,000 (1st tranche), ₹20,000 (2nd), and ₹50,000 (3rd) + ₹1,200/yr digital cashback",
+      "deadline": "Always Open",
+      "portalName": "PM SVANidhi Portal",
+      "officialUrl": "https://pmsvanidhi.mohua.gov.in",
+      "eligibilityCriteria": [
+        "Street vendors engaged in vending in urban areas on or before the cut-off date.",
+        "Possess Certificate of Vending / Identity Card issued by Urban Local Body (ULB) / Town Vending Committee (TVC), or Letter of Recommendation (LoR).",
+        "No collateral or third-party guarantee needed."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "amrut-urban-transformation",
+      "name": "AMRUT 2.0 (Atal Mission for Rejuvenation and Urban Transformation)",
+      "hindiName": "अमृत 2.0 (अटल नवीनीकरण और शहरी परिवर्तन मिशन)",
+      "category": "housing",
+      "ministry": "Ministry of Housing and Urban Affairs",
+      "level": "Centrally Sponsored",
+      "benefitType": "Universal Functional Tap Water & Sewage Infrastructure",
+      "maxBenefit": "100% piped household water connection, municipal sewerage networking, and green urban park spaces",
+      "deadline": "Always Open",
+      "portalName": "AMRUT Portal",
+      "officialUrl": "https://amrut.gov.in",
+      "eligibilityCriteria": [
+        "Universal civic infrastructure initiative benefiting all urban households and city residents across statutory cities and towns."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "smart-cities-mission",
+      "name": "Smart Cities Mission (SCM)",
+      "hindiName": "स्मार्ट सिटी मिशन",
+      "category": "housing",
+      "ministry": "Ministry of Housing and Urban Affairs",
+      "level": "Centrally Sponsored",
+      "benefitType": "Urban Infrastructure & Digital Citizen Services",
+      "maxBenefit": "Integrated Command and Control Centres (ICCC), smart mobility, digital municipal kiosks, and public safety",
+      "deadline": "Always Open",
+      "portalName": "Smart Cities Mission Portal",
+      "officialUrl": "https://smartcities.gov.in",
+      "eligibilityCriteria": [
+        "Citizens residing in the 100 designated Smart Cities across India."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "swachh-bharat-mission-urban",
+      "name": "Swachh Bharat Mission – Urban 2.0 (SBM-U 2.0)",
+      "hindiName": "स्वच्छ भारत मिशन – शहरी 2.0",
+      "category": "housing",
+      "ministry": "Ministry of Housing and Urban Affairs",
+      "level": "Centrally Sponsored",
+      "benefitType": "Individual Household Latrine Subsidy & Clean City Services",
+      "maxBenefit": "Up to ₹12,000 subsidy for Individual Household Latrines (IHHL) + 100% scientific solid & liquid waste management",
+      "deadline": "Always Open",
+      "portalName": "Swachh Bharat Urban Portal",
+      "officialUrl": "https://sbmurban.org",
+      "eligibilityCriteria": [
+        "Urban households without access to an individual sanitary toilet.",
+        "Residing in unauthorized or authorized urban colonies / slums across all ULBs."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "nsap-old-age-pension",
+      "name": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)",
+      "hindiName": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना",
+      "category": "social_security",
+      "ministry": "Ministry of Rural Development",
+      "level": "Centrally Sponsored",
+      "benefitType": "Monthly Direct Pension",
+      "maxBenefit": "Monthly Pension up to ₹1,000 - ₹3,000 (Central + State Top-up)",
+      "deadline": "Always Open",
+      "portalName": "NSAP National Portal & State Social Welfare",
+      "officialUrl": "https://nsap.nic.in",
+      "eligibilityCriteria": [
+        "Age must be 60 years or above.",
+        "Applicant must belong to a household living Below Poverty Line (BPL) as per central/state norms.",
+        "Must have valid age proof and Aadhaar-seeded bank or postal account."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-jan-dhan-yojana",
+      "name": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+      "hindiName": "प्रधानमंत्री जन धन योजना",
+      "category": "social_security",
+      "ministry": "Ministry of Finance",
+      "level": "National Financial Inclusion Mission",
+      "benefitType": "Zero-Balance Account + ₹2 Lakh Insurance + ₹10,000 OD",
+      "maxBenefit": "Zero balance BSBD account, free RuPay debit card with ₹2 Lakh accidental insurance, and ₹10,000 overdraft",
+      "deadline": "Always Open",
+      "portalName": "PMJDY National Portal",
+      "officialUrl": "https://pmjdy.gov.in",
+      "eligibilityCriteria": [
+        "Any Indian citizen aged 10 years and above who does not have an existing bank account.",
+        "No minimum balance requirement (zero balance account).",
+        "Overdraft facility of up to ₹10,000 available to one member per household (preferably the female head)."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-jeevan-jyoti-bima-pmjjby",
+      "name": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+      "hindiName": "प्रधानमंत्री जीवन ज्योति बीमा योजना",
+      "category": "social_security",
+      "ministry": "Ministry of Finance",
+      "level": "Central Sector Scheme",
+      "benefitType": "₹2,00,000 Life Insurance Cover",
+      "maxBenefit": "₹2,00,000 term life insurance payout on death due to any reason for an annual premium of just ₹436",
+      "deadline": "Continuous 365 Days",
+      "portalName": "Jan Suraksha Portal",
+      "officialUrl": "https://jansuraksha.gov.in",
+      "eligibilityCriteria": [
+        "All individual bank or post office savings account holders aged between 18 and 50 years.",
+        "Aadhaar-linked bank account with auto-debit consent.",
+        "Cover terminates when subscriber reaches age 55."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-suraksha-bima-pmsby",
+      "name": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+      "hindiName": "प्रधानमंत्री सुरक्षा बीमा योजना",
+      "category": "social_security",
+      "ministry": "Ministry of Finance",
+      "level": "Central Sector Scheme",
+      "benefitType": "₹2,00,000 Accident & Disability Insurance",
+      "maxBenefit": "₹2,00,000 on accidental death or permanent total disability (₹1,00,000 on partial disability) for just ₹20/year",
+      "deadline": "Continuous 365 Days",
+      "portalName": "Jan Suraksha Portal",
+      "officialUrl": "https://jansuraksha.gov.in",
+      "eligibilityCriteria": [
+        "All individual bank or post office account holders aged between 18 and 70 years.",
+        "Aadhaar-linked bank account with auto-debit consent.",
+        "Cover terminates when subscriber attains age 70."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "atal-pension-yojana-apy",
+      "name": "Atal Pension Yojana (APY)",
+      "hindiName": "अटल पेंशन योजना",
+      "category": "social_security",
+      "ministry": "Ministry of Finance (PFRDA)",
+      "level": "Central Sector Scheme",
+      "benefitType": "Guaranteed Monthly Pension of ₹1,00,0 to ₹5,000",
+      "maxBenefit": "Guaranteed lifetime pension after age 60, continuing to spouse for life, with return of 100% corpus to nominee",
+      "deadline": "Always Open",
+      "portalName": "PFRDA / Protean APY Portal",
+      "officialUrl": "https://www.npscra.nsdl.co.in",
+      "eligibilityCriteria": [
+        "Any Indian citizen aged between 18 and 40 years holding a savings bank or post office account.",
+        "Must make monthly, quarterly, or half-yearly contributions based on entry age until age 60 (e.g., ₹210/month at age 18 for ₹5,000 pension).",
+        "Citizens who are income tax payers are not eligible to open new APY accounts."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "pm-shram-yogi-maandhan",
+      "name": "Pradhan Mantri Shram Yogi Maandhan (PM-SYM)",
+      "hindiName": "प्रधानमंत्री श्रम योगी मान-धन योजना",
+      "category": "social_security",
+      "ministry": "Ministry of Labour and Employment",
+      "level": "Central Sector Scheme",
+      "benefitType": "Guaranteed ₹3,000/Month Old Age Pension",
+      "maxBenefit": "Assured monthly pension of ₹3,000 after age 60 with 50:50 matching contribution by Central Government",
+      "deadline": "Always Open",
+      "portalName": "Maandhan National Portal",
+      "officialUrl": "https://maandhan.in",
+      "eligibilityCriteria": [
+        "Unorganized workers aged between 18 and 40 years.",
+        "Monthly income must not exceed ₹15,000 per month.",
+        "Must NOT be engaged in organized sector or covered under EPFO / ESIC / NPS.",
+        "Must not be an income tax payer."
+      ],
+      "academicCutoff": null
+    },
+    {
+      "id": "national-family-benefit-scheme",
+      "name": "National Family Benefit Scheme (NFBS under NSAP)",
+      "hindiName": "राष्ट्रीय पारिवारिक लाभ योजना",
+      "category": "social_security",
+      "ministry": "Ministry of Rural Development",
+      "level": "Centrally Sponsored (under NSAP)",
+      "benefitType": "One-Time Immediate Bereavement Financial Grant",
+      "maxBenefit": "Lump-sum cash assistance of ₹20,000 transferred via DBT to bereaved BPL family upon death of primary breadwinner",
+      "deadline": "Within 6 months of death",
+      "portalName": "National Social Assistance Programme (NSAP)",
+      "officialUrl": "https://nsap.nic.in",
+      "eligibilityCriteria": [
+        "The deceased person must have been the primary breadwinner of the family (whose earnings contributed the largest proportion to household income).",
+        "Age of the deceased primary breadwinner must have been between 18 and 59 years at the time of death.",
+        "The bereaved household must belong to the Below Poverty Line (BPL) category or satisfy state BPL income ceiling.",
+        "Application should be submitted within 6 months of the death."
+      ],
+      "academicCutoff": null
     }
   ],
   "banks": [
@@ -4154,18 +4154,18 @@
   "sourceFiles": [
     {
       "path": "src/App.jsx",
-      "sizeBytes": 39614,
-      "lines": 1057
+      "sizeBytes": 40242,
+      "lines": 1101
     },
     {
       "path": "src/components/BankLoanFinder.jsx",
-      "sizeBytes": 81121,
-      "lines": 1820
+      "sizeBytes": 91487,
+      "lines": 2013
     },
     {
       "path": "src/components/ChatbotAssistant.jsx",
-      "sizeBytes": 119955,
-      "lines": 2498
+      "sizeBytes": 121560,
+      "lines": 2524
     },
     {
       "path": "src/components/CurrencyLanguageModal.jsx",
@@ -4184,12 +4184,12 @@
     },
     {
       "path": "src/components/EligibilityWizard.jsx",
-      "sizeBytes": 30882,
-      "lines": 665
+      "sizeBytes": 31016,
+      "lines": 667
     },
     {
       "path": "src/components/Footer.jsx",
-      "sizeBytes": 9030,
+      "sizeBytes": 9022,
       "lines": 208
     },
     {
@@ -4199,13 +4199,13 @@
     },
     {
       "path": "src/components/HeroBanner.jsx",
-      "sizeBytes": 23749,
-      "lines": 611
+      "sizeBytes": 32210,
+      "lines": 837
     },
     {
       "path": "src/components/Navbar.jsx",
-      "sizeBytes": 30971,
-      "lines": 705
+      "sizeBytes": 30483,
+      "lines": 696
     },
     {
       "path": "src/components/NspHub.jsx",
@@ -4214,8 +4214,8 @@
     },
     {
       "path": "src/components/pages/AllSchemesPage.jsx",
-      "sizeBytes": 51630,
-      "lines": 1205
+      "sizeBytes": 64039,
+      "lines": 1464
     },
     {
       "path": "src/components/pages/BankPage.jsx",
@@ -4224,28 +4224,28 @@
     },
     {
       "path": "src/components/pages/CategoryDedicatedPage.jsx",
-      "sizeBytes": 43259,
-      "lines": 1029
+      "sizeBytes": 44791,
+      "lines": 1038
     },
     {
       "path": "src/components/pages/MatchedSchemesPage.jsx",
-      "sizeBytes": 45116,
-      "lines": 1002
+      "sizeBytes": 47292,
+      "lines": 1051
     },
     {
       "path": "src/components/pages/ReligionsPage.jsx",
-      "sizeBytes": 63126,
-      "lines": 1463
+      "sizeBytes": 68081,
+      "lines": 1526
     },
     {
       "path": "src/components/SavedSchemesModal.jsx",
-      "sizeBytes": 17119,
-      "lines": 390
+      "sizeBytes": 22829,
+      "lines": 525
     },
     {
       "path": "src/components/SchemeCard.jsx",
-      "sizeBytes": 18077,
-      "lines": 441
+      "sizeBytes": 18336,
+      "lines": 446
     },
     {
       "path": "src/components/SchemeCompareModal.jsx",
@@ -4254,12 +4254,12 @@
     },
     {
       "path": "src/components/SchemeDetailModal.jsx",
-      "sizeBytes": 23076,
-      "lines": 523
+      "sizeBytes": 30408,
+      "lines": 697
     },
     {
       "path": "src/components/ScholarshipClassificationModal.jsx",
-      "sizeBytes": 38043,
+      "sizeBytes": 38051,
       "lines": 675
     },
     {
@@ -4274,23 +4274,58 @@
     },
     {
       "path": "src/data/religionsData.js",
-      "sizeBytes": 24204,
+      "sizeBytes": 24218,
       "lines": 399
     },
     {
+      "path": "src/data/schemes/agriculture.js",
+      "sizeBytes": 24359,
+      "lines": 528
+    },
+    {
+      "path": "src/data/schemes/business.js",
+      "sizeBytes": 22786,
+      "lines": 507
+    },
+    {
+      "path": "src/data/schemes/health.js",
+      "sizeBytes": 18798,
+      "lines": 402
+    },
+    {
+      "path": "src/data/schemes/housing.js",
+      "sizeBytes": 20944,
+      "lines": 458
+    },
+    {
+      "path": "src/data/schemes/scholarships.js",
+      "sizeBytes": 88783,
+      "lines": 1964
+    },
+    {
+      "path": "src/data/schemes/socialSecurity.js",
+      "sizeBytes": 19550,
+      "lines": 429
+    },
+    {
+      "path": "src/data/schemes/womenChild.js",
+      "sizeBytes": 31412,
+      "lines": 696
+    },
+    {
       "path": "src/data/schemesData.js",
-      "sizeBytes": 228764,
-      "lines": 4631
+      "sizeBytes": 9368,
+      "lines": 177
     },
     {
       "path": "src/i18n/translations.js",
-      "sizeBytes": 104270,
-      "lines": 2565
+      "sizeBytes": 107268,
+      "lines": 2618
     },
     {
       "path": "src/index.css",
-      "sizeBytes": 70526,
-      "lines": 2463
+      "sizeBytes": 73321,
+      "lines": 2581
     },
     {
       "path": "src/main.jsx",
@@ -4299,17 +4334,17 @@
     },
     {
       "path": "src/utils/chatbotEngine.js",
-      "sizeBytes": 108857,
-      "lines": 1879
+      "sizeBytes": 108912,
+      "lines": 1881
     },
     {
       "path": "src/utils/deadlineUtils.js",
-      "sizeBytes": 6636,
-      "lines": 199
+      "sizeBytes": 6657,
+      "lines": 202
     },
     {
       "path": "src/utils/eligibilityEngine.js",
-      "sizeBytes": 4977,
+      "sizeBytes": 5033,
       "lines": 128
     },
     {
@@ -4319,8 +4354,8 @@
     },
     {
       "path": "src/utils/liveAiService.js",
-      "sizeBytes": 5451,
-      "lines": 161
+      "sizeBytes": 6221,
+      "lines": 184
     },
     {
       "path": "src/utils/qualificationSearch.js",
@@ -4329,8 +4364,18 @@
     },
     {
       "path": "src/utils/schemesSyncService.js",
-      "sizeBytes": 19452,
-      "lines": 425
+      "sizeBytes": 20295,
+      "lines": 457
+    },
+    {
+      "path": "src/utils/security.js",
+      "sizeBytes": 7672,
+      "lines": 222
+    },
+    {
+      "path": "src/utils/userFriendlyHelpers.js",
+      "sizeBytes": 9535,
+      "lines": 299
     }
   ]
 }

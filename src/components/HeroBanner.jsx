@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Search, 
   Sparkles, 
@@ -14,9 +14,13 @@ import {
   Globe,
   Zap,
   Layers,
-  Bot
+  Bot,
+  Mic,
+  MicOff,
+  History
 } from 'lucide-react';
 import { t } from '../i18n/translations';
+import { getSpeechLocale } from '../utils/userFriendlyHelpers';
 
 // Smooth number counter hook
 function useCountUp(end, duration = 1200) {
@@ -61,6 +65,114 @@ export function HeroBanner({
   const animatedSchemes = useCountUp(totalSchemesCount, 1000);
   const animatedLanguages = useCountUp(22, 1200);
   const animatedDirect = useCountUp(100, 1400);
+
+  const searchInputRef = useRef(null);
+  const recognitionRef = useRef(null);
+  const [isListening, setIsListening] = useState(false);
+  const [voiceNotice, setVoiceNotice] = useState('');
+  const [recentSearches, setRecentSearches] = useState(() => {
+    try {
+      const saved = localStorage.getItem('shrie_recent_searches');
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed.slice(0, 5) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const recordRecentSearch = (term) => {
+    const clean = (term || '').trim();
+    if (clean.length < 2) return;
+    setRecentSearches((prev) => {
+      const updated = [clean, ...prev.filter(item => item.toLowerCase() !== clean.toLowerCase())].slice(0, 5);
+      try {
+        localStorage.setItem('shrie_recent_searches', JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+  };
+
+  // Global keyboard shortcut: '/' or 'Ctrl+K' / 'Cmd+K' focuses main search input
+  useEffect(() => {
+    const handleGlobalKey = (e) => {
+      const tag = document.activeElement?.tagName;
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      } else if (!isTyping && e.key === '/') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKey);
+    return () => window.removeEventListener('keydown', handleGlobalKey);
+  }, []);
+
+  // Cleanup active voice recognition on unmount
+  useEffect(() => {
+    return () => {
+      try {
+        recognitionRef.current?.stop();
+      } catch {}
+    };
+  }, []);
+
+  const handleToggleVoiceSearch = () => {
+    if (isListening) {
+      try {
+        recognitionRef.current?.stop();
+      } catch {}
+      setIsListening(false);
+      return;
+    }
+
+    const SpeechRecognition = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
+    if (!SpeechRecognition) {
+      setVoiceNotice('Voice search is not supported in this browser. Try Chrome or Edge.');
+      setTimeout(() => setVoiceNotice(''), 4000);
+      return;
+    }
+
+    try {
+      const recognition = new SpeechRecognition();
+      recognition.lang = getSpeechLocale(language);
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recognitionRef.current = recognition;
+
+      recognition.onstart = () => {
+        setIsListening(true);
+        setVoiceNotice('');
+      };
+      recognition.onresult = (event) => {
+        const transcript = event.results?.[0]?.[0]?.transcript || '';
+        if (transcript.trim()) {
+          setSearchQuery(transcript.trim());
+          recordRecentSearch(transcript.trim());
+          window.scrollTo({ top: 480, behavior: 'smooth' });
+        }
+      };
+      recognition.onerror = (event) => {
+        setIsListening(false);
+        if (event.error === 'not-allowed') {
+          setVoiceNotice('Microphone access blocked. Allow mic permission in browser settings.');
+        } else if (event.error !== 'aborted') {
+          setVoiceNotice('Could not hear clearly. Please try speaking again.');
+        }
+        setTimeout(() => setVoiceNotice(''), 4000);
+      };
+      recognition.onend = () => {
+        setIsListening(false);
+      };
+
+      recognition.start();
+    } catch {
+      setIsListening(false);
+      setVoiceNotice('Unable to start voice search right now.');
+      setTimeout(() => setVoiceNotice(''), 3500);
+    }
+  };
 
   const quickSearchTags = [
     'Post Matric SC/ST',
@@ -347,15 +459,18 @@ export function HeroBanner({
               >
                 <Search size={20} style={{ color: 'var(--primary)', flexShrink: 0 }} />
                 <input 
+                  ref={searchInputRef}
                   type="text"
                   placeholder={t('searchPlaceholder', language)}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && searchQuery.trim()) {
+                      recordRecentSearch(searchQuery);
                       window.scrollTo({ top: 480, behavior: 'smooth' });
                     }
                   }}
+                  aria-label="Search schemes and scholarships"
                   style={{
                     flex: 1,
                     border: 'none',
@@ -364,9 +479,28 @@ export function HeroBanner({
                     backgroundColor: 'transparent',
                     color: 'var(--text-main)',
                     fontFamily: 'inherit',
-                    fontWeight: 500
+                    fontWeight: 500,
+                    minWidth: 0
                   }}
                 />
+                {!searchQuery && (
+                  <span
+                    className="btn-label-desktop"
+                    style={{
+                      fontSize: '0.68rem',
+                      fontWeight: 700,
+                      color: 'var(--text-muted)',
+                      border: '1px solid var(--border-color)',
+                      borderRadius: '4px',
+                      padding: '0.12rem 0.4rem',
+                      flexShrink: 0,
+                      opacity: 0.8
+                    }}
+                    title="Press / or Ctrl+K anytime to focus search"
+                  >
+                    Ctrl+K
+                  </span>
+                )}
                 {searchQuery && (
                   <button 
                     onClick={() => setSearchQuery('')}
@@ -381,13 +515,35 @@ export function HeroBanner({
                       justifyContent: 'center'
                     }}
                     title={t('resetSearch', language)}
+                    aria-label="Clear search"
                   >
                     <X size={18} />
                   </button>
                 )}
+                <button
+                  type="button"
+                  onClick={handleToggleVoiceSearch}
+                  title={isListening ? 'Stop listening' : 'Search by voice (regional languages supported)'}
+                  aria-label={isListening ? 'Stop voice search' : 'Start voice search'}
+                  style={{
+                    background: isListening ? 'rgba(239, 68, 68, 0.16)' : 'var(--bg-muted)',
+                    border: isListening ? '1px solid #ef4444' : '1px solid var(--border-color)',
+                    color: isListening ? '#ef4444' : 'var(--text-main)',
+                    borderRadius: 'var(--radius-md)',
+                    padding: '0.45rem',
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0
+                  }}
+                >
+                  {isListening ? <MicOff size={16} className="animate-pulse" /> : <Mic size={16} />}
+                </button>
                 <button 
                   onClick={() => {
                     if (searchQuery.trim()) {
+                      recordRecentSearch(searchQuery);
                       window.scrollTo({ top: 480, behavior: 'smooth' });
                     }
                   }}
@@ -407,6 +563,19 @@ export function HeroBanner({
                   <span>{t('search', language)}</span>
                 </button>
               </div>
+
+              {(isListening || voiceNotice) && (
+                <div style={{
+                  fontSize: '0.76rem',
+                  fontWeight: 600,
+                  color: isListening ? '#ef4444' : '#f59e0b',
+                  marginTop: '-0.6rem',
+                  marginBottom: '0.75rem',
+                  paddingLeft: '0.35rem'
+                }}>
+                  {isListening ? 'Listening... speak scheme name, state, or marks (e.g. "PM Kisan" or "85% B.Tech")' : voiceNotice}
+                </div>
+              )}
 
               {/* 2. Symmetrical Dual Action Cards (Flagship Discovery Tools) */}
               <div 
@@ -580,7 +749,10 @@ export function HeroBanner({
                 {quickSearchTags.map((tag) => (
                   <button
                     key={tag}
-                    onClick={() => setSearchQuery(tag)}
+                    onClick={() => {
+                      setSearchQuery(tag);
+                      recordRecentSearch(tag);
+                    }}
                     style={{
                       backgroundColor: 'var(--chip-bg)',
                       border: '1px solid var(--border-color)',
@@ -598,6 +770,60 @@ export function HeroBanner({
                   </button>
                 ))}
               </div>
+
+              {recentSearches.length > 0 && (
+                <div
+                  style={{
+                    marginTop: '0.6rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: '0.4rem',
+                    fontSize: '0.76rem'
+                  }}
+                >
+                  <span style={{ color: 'var(--text-muted)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                    <History size={12} /> Recent:
+                  </span>
+                  {recentSearches.map((item) => (
+                    <button
+                      key={item}
+                      onClick={() => setSearchQuery(item)}
+                      style={{
+                        backgroundColor: 'var(--bg-muted)',
+                        border: '1px dashed var(--border-color)',
+                        color: 'var(--text-main)',
+                        borderRadius: '9999px',
+                        padding: '0.16rem 0.55rem',
+                        fontSize: '0.72rem',
+                        cursor: 'pointer',
+                        fontWeight: 600
+                      }}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                  <button
+                    onClick={() => {
+                      setRecentSearches([]);
+                      try {
+                        localStorage.removeItem('shrie_recent_searches');
+                      } catch {}
+                    }}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: 'var(--text-muted)',
+                      fontSize: '0.7rem',
+                      cursor: 'pointer',
+                      textDecoration: 'underline',
+                      marginLeft: '0.2rem'
+                    }}
+                  >
+                    Clear
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 

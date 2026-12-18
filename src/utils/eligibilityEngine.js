@@ -117,8 +117,8 @@ export function calculateEligibleSchemes(formData = DEFAULT_WIZARD_FORM_DATA, sc
       return false;
     }
 
-    // 10. Single Girl Child specific
-    if (scheme.id === 'aicte-pragati-scholarship-girls' && !formData.isSingleGirlChild && formData.gender !== 'female') {
+    // 10. Single Girl Child / Female specific
+    if ((scheme.id === 'pragati-scholarship-girls' || scheme.id === 'aicte-pragati-scholarship-girls') && !formData.isSingleGirlChild && formData.gender !== 'female') {
       return false;
     }
 

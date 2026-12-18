@@ -8,8 +8,8 @@ export const RELIGIONS_FAITHS_DATA = [
     title: 'Hinduism',
     nativeTitle: 'सनातन धर्म (Hinduism)',
     category: 'indic',
-    symbol: 'ॐ',
-    symbolName: 'Om / Aum',
+    symbol: '🪷',
+    symbolName: 'Sacred Lotus (Padma)',
     themeColor: '#ea580c',
     secondaryColor: '#f97316',
     gradient: 'linear-gradient(180deg, #ea580c 0%, #c2410c 100%)',
@@ -39,7 +39,7 @@ export const RELIGIONS_FAITHS_DATA = [
       {
         name: 'Rashtriya Sanskrit Sansthan Grants',
         desc: 'Direct merit scholarships & stipends for students of Vedic studies, Sanskrit literature & philosophy',
-        portal: 'http://www.sanskrit.nic.in/'
+        portal: 'https://www.sanskrit.nic.in/'
       },
       {
         name: 'State Senior Citizen Teerth Darshan',
@@ -284,7 +284,7 @@ export const RELIGIONS_FAITHS_DATA = [
     nativeTitle: 'पारसी धर्म (Zoroastrianism)',
     category: 'zoroastrian',
     symbol: '🔥',
-    symbolName: 'Faravahar & Sacred Fire (Atash)',
+    symbolName: 'Atashdan (Sacred Eternal Fire)',
     themeColor: '#b45309',
     secondaryColor: '#d97706',
     gradient: 'linear-gradient(180deg, #b45309 0%, #78350f 100%)',
@@ -329,7 +329,7 @@ export const RELIGIONS_FAITHS_DATA = [
     nativeTitle: 'मराठा अस्मिता व स्वराज्य वारसा (Maratha Spirit)',
     category: 'heritage',
     symbol: '🚩',
-    symbolName: 'Rajmudra & Bhagwa Flag',
+    symbolName: 'Bhagwa Dhwaj & Rajmudra',
     themeColor: '#c2410c',
     secondaryColor: '#ea580c',
     gradient: 'linear-gradient(180deg, #c2410c 0%, #9a3412 100%)',

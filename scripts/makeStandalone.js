@@ -16,22 +16,30 @@ if (!fs.existsSync(distHtmlPath)) {
 
 let html = fs.readFileSync(distHtmlPath, 'utf8');
 
-// Extract CSS style tag
-const styleMatch = html.match(/<style[\s\S]*?<\/style>/i);
-const styleTag = styleMatch ? styleMatch[0] : '';
+// Extract all CSS style tags and normalize to clean <style> tags for file:/// compatibility
+const styleMatches = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)];
+const styleTag = styleMatches.map(m => `<style>${m[1]}</style>`).join('\n    ');
 
-// Extract JS script content
-const scriptMatch = html.match(/<script[^>]*>([\s\S]*?)<\/script>/i);
+// Extract JS module bundle content (prefer Vite module script, fallback to any script)
+const scriptMatch =
+  html.match(/<script[^>]*type=["']module["'][^>]*>([\s\S]*?)<\/script>/i) ||
+  html.match(/<script[^>]*>([\s\S]*?)<\/script>/i);
 const scriptContent = scriptMatch ? scriptMatch[1] : '';
 
+if (!scriptContent.trim()) {
+  console.error('Failed to extract bundled script from dist/index.html.');
+  process.exit(1);
+}
+
 // Extract favicon and fonts and meta from head
-const title = 'Shrie | National Schemes & Scholarships Portal of India (श्री)';
+const title = 'IGENITE | National Schemes & Scholarships Portal of India';
 const desc = 'Discover, check eligibility, and apply for Central and State Government Schemes, National Scholarship Portal (NSP) grants, PM-KISAN, Ayushman Bharat, and Direct Benefit Transfers (DBT) across India.';
 
 const standaloneHtml = `<!doctype html>
 <html lang="en" class="dark galaxy">
   <head>
     <meta charset="UTF-8" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%231e3a8a'/><circle cx='50' cy='50' r='38' fill='none' stroke='%23f97316' stroke-width='4'/><path d='M50 20 L50 80 M20 50 L80 50 M29 29 L71 71 M29 71 L71 29' stroke='%23ffffff' stroke-width='3'/></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${title}</title>

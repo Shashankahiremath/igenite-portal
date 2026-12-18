@@ -48,7 +48,141 @@ const FAITH_ARCHITECTURE_SNIPPETS = {
   maratha: 'Sahyadri Mountain Forts'
 };
 
-export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
+/**
+ * Renders a distinct, font-independent custom SVG emblem for each of the 8 faiths
+ * so every card shares the same crisp geometric line/fill quality.
+ */
+function FaithSymbolGlyph({ faith, size = 24, color = 'currentColor' }) {
+  if (!faith) return null;
+
+  const svgProps = {
+    width: size,
+    height: size,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: color,
+    strokeWidth: '1.75',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    'aria-hidden': 'true',
+    style: { display: 'block', flexShrink: 0 }
+  };
+
+  switch (faith.id) {
+    case 'hinduism':
+      // Sacred Lotus (Padma) with glowing center
+      return (
+        <svg {...svgProps}>
+          <path d="M12 3.5c2 2.8 2.6 5.5 2.2 8.2-.7.4-1.5.6-2.2.6s-1.5-.2-2.2-.6C9.4 9 10 6.3 12 3.5Z" fill={color} fillOpacity="0.22" />
+          <path d="M9.6 11.4C7 9.6 5.5 7.4 5.2 5.2c2.4.7 4 2.3 4.8 4.6" />
+          <path d="M14.4 11.4c2.6-1.8 4.1-4 4.4-6.2-2.4.7-4 2.3-4.8 4.6" />
+          <path d="M8.5 13.8c-3-.3-5-1.5-6-3.3 2.5-.5 4.8.1 6.7 1.7" />
+          <path d="M15.5 13.8c3-.3 5-1.5 6-3.3-2.5-.5-4.8.1-6.7 1.7" />
+          <path d="M6.5 16.5c3.5 1.8 7.5 1.8 11 0" />
+          <path d="M8.5 19.3h7" />
+        </svg>
+      );
+
+    case 'islam':
+      // Hilal Crescent Moon & 5-Pointed Star
+      return (
+        <svg {...svgProps}>
+          <path
+            d="M15.6 18.2A6.8 6.8 0 0 1 11 5.6a7.2 7.2 0 1 0 7.7 11.2 6.8 6.8 0 0 1-3.1 1.4Z"
+            fill={color}
+            fillOpacity="0.25"
+          />
+          <path
+            d="M16.5 6.8l.7 1.6 1.7.2-1.3 1.1.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.1 1.7-.2.7-1.6Z"
+            fill={color}
+            strokeWidth="1.2"
+          />
+        </svg>
+      );
+
+    case 'christianity':
+      // Radiant Latin Cross with subtle corner rays
+      return (
+        <svg {...svgProps}>
+          <path d="M10.3 3.2h3.4v5.3h5v3.4h-5v8.9h-3.4v-8.9h-5V8.5h5V3.2Z" fill={color} fillOpacity="0.24" />
+          <path d="M7.2 5.2L8.4 6.4M16.8 5.2L15.6 6.4M7.2 15.2l1.2-1.2M16.8 15.2l-1.2-1.2" strokeWidth="1.35" />
+        </svg>
+      );
+
+    case 'sikhism':
+      // Khanda (Double-edged sword, Chakkar circle, crossed Kirpans)
+      return (
+        <svg {...svgProps}>
+          <path d="M12 2.8v16.5" strokeWidth="2.1" />
+          <path d="M10.4 5.5L12 2.6l1.6 2.9" />
+          <circle cx="12" cy="11.2" r="4.1" />
+          <path d="M5.2 18.8C4.4 15.6 5.6 11.4 8 8.6" />
+          <path d="M18.8 18.8c.8-3.2-.4-7.4-2.8-10.2" />
+          <path d="M4.5 18.5l2.5 1.3M19.5 18.5L17 19.8" />
+        </svg>
+      );
+
+    case 'buddhism':
+      // Dharmachakra (8-Spoked Wheel of Dharma)
+      return (
+        <svg {...svgProps}>
+          <circle cx="12" cy="12" r="7.2" />
+          <circle cx="12" cy="12" r="2.1" fill={color} fillOpacity="0.25" />
+          <path d="M12 2.8v7.1M12 14.1v7.1M2.8 12h7.1M14.1 12h7.1" strokeWidth="1.5" />
+          <path d="M5.5 5.5l5 5M13.5 13.5l5 5M18.5 5.5l-5 5M10.5 13.5l-5 5" strokeWidth="1.5" />
+        </svg>
+      );
+
+    case 'jainism':
+      // Ahimsa Hand with Dharmachakra on the palm
+      return (
+        <svg {...svgProps}>
+          <path d="M7.5 12.5V6.2a1 1 0 0 1 2 0V11" />
+          <path d="M9.5 11V4.8a1 1 0 0 1 2 0V11" />
+          <path d="M11.5 11V5.3a1 1 0 0 1 2 0V11.2" />
+          <path d="M13.5 11.2V7a1 1 0 0 1 2 0v6.2" />
+          <path d="M7.5 12.5l-1.3-1.4a1.05 1.05 0 0 0-1.5 1.45L7.6 17.6A4.5 4.5 0 0 0 11.6 20h1.6a4.3 4.3 0 0 0 4.3-4.3V13.2" />
+          <circle cx="11.5" cy="15.2" r="2.2" fill={color} fillOpacity="0.2" />
+          <path d="M11.5 13v4.4M9.3 15.2h4.4" strokeWidth="1.2" />
+        </svg>
+      );
+
+    case 'zoroastrianism':
+      // Atashdan (Sacred Fire Chalice with triple flame)
+      return (
+        <svg {...svgProps}>
+          <path d="M12 3.2c1.8 2 2.4 3.8 1.6 5.6-.3.7-.9 1.1-1.6 1.1s-1.3-.4-1.6-1.1c-.8-1.8-.2-3.6 1.6-5.6Z" fill={color} fillOpacity="0.3" />
+          <path d="M8.6 9.9c-.8-1.3-.4-2.8.8-3.8M15.4 9.9c.8-1.3.4-2.8-.8-3.8" strokeWidth="1.4" />
+          <path d="M6.8 11.8h10.4l-1.8 3.2H8.6l-1.8-3.2Z" fill={color} fillOpacity="0.22" />
+          <path d="M10.4 15v2.7M13.6 15v2.7" />
+          <path d="M7.5 20.2h9l-1.2-2.5H8.7l-1.2 2.5Z" fill={color} fillOpacity="0.2" />
+        </svg>
+      );
+
+    case 'maratha':
+      // Bhagwa Dhwaj (Swallow-tail banner flag on spear staff)
+      return (
+        <svg {...svgProps}>
+          <path d="M6 21V3.5" />
+          <path d="M4.7 5L6 2.5 7.3 5" />
+          <path d="M6 5.5h13l-3.4 3.7 3.4 3.8H6Z" fill={color} fillOpacity="0.26" />
+          <circle cx="10.4" cy="9.2" r="1.15" />
+        </svg>
+      );
+
+    default:
+      return (
+        <span style={{ fontSize: size, lineHeight: 1, color, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+          {faith.symbol}
+        </span>
+      );
+  }
+}
+
+export function ReligionsPage({ onNavigatePage, onOpenClassification, theme = 'galaxy' }) {
+  const isGalaxy = theme === 'galaxy';
+  const isCyber = theme === 'cyber';
+  const isLight = theme === 'light';
   const [selectedFaithId, setSelectedFaithId] = useState(null);
   const [activeCategoryFilter, setActiveCategoryFilter] = useState('all');
   const [hoveredHotspot, setHoveredHotspot] = useState(null);
@@ -80,57 +214,15 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
     .map(id => RELIGIONS_FAITHS_DATA.find(f => f.id === id))
     .filter(Boolean);
 
-  // 3D-styled custom icons and emblems matching the user's poster
+  // Unified monochrome 3D emblems across all 8 faiths
   const renderFaithEmblem = (faith, size = 'md') => {
     const sizeMap = {
-      sm: { box: 36, font: '1.25rem' },
-      md: { box: 54, font: '1.85rem' },
-      lg: { box: 74, font: '2.4rem' },
-      xl: { box: 92, font: '3rem' }
+      sm: { box: 36, glyph: 19 },
+      md: { box: 54, glyph: 28 },
+      lg: { box: 74, glyph: 38 },
+      xl: { box: 92, glyph: 46 }
     };
     const s = sizeMap[size] || sizeMap.md;
-
-    if (faith.id === 'zoroastrianism') {
-      return (
-        <div 
-          style={{
-            width: s.box,
-            height: s.box,
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, #fef08a 0%, #b45309 85%, #78350f 100%)',
-            border: '2px solid #fde047',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 4px 14px rgba(180, 83, 9, 0.45)'
-          }}
-          title={faith.symbolName}
-        >
-          <span style={{ fontSize: s.font, filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))' }}>🔥</span>
-        </div>
-      );
-    }
-
-    if (faith.id === 'maratha') {
-      return (
-        <div 
-          style={{
-            width: s.box,
-            height: s.box,
-            borderRadius: '16%',
-            background: 'linear-gradient(135deg, #ea580c 0%, #9a3412 100%)',
-            border: '2px solid #fdba74',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 4px 14px rgba(194, 65, 12, 0.45)'
-          }}
-          title="॥ जय भवानी जय शिवाजी ॥ (Rajmudra Seal)"
-        >
-          <span style={{ fontSize: s.font, filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))' }}>🚩</span>
-        </div>
-      );
-    }
 
     return (
       <div 
@@ -138,65 +230,43 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
           width: s.box,
           height: s.box,
           borderRadius: '50%',
-          background: `radial-gradient(circle, #ffffff 0%, ${faith.themeColor} 75%, #0f172a 100%)`,
-          border: '2px solid rgba(255, 255, 255, 0.65)',
+          background: `radial-gradient(circle at 35% 30%, ${faith.secondaryColor || faith.themeColor} 0%, ${faith.themeColor} 72%, #0f172a 100%)`,
+          border: '2px solid rgba(255, 255, 255, 0.72)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           boxShadow: `0 4px 16px ${faith.themeColor}66`,
           color: '#ffffff',
-          fontSize: s.font,
-          textShadow: '0 2px 8px rgba(0, 0, 0, 0.7)'
+          filter: 'drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45))'
         }}
-        title={faith.symbolName}
+        title={faith.id === 'maratha' ? '॥ जय भवानी जय शिवाजी ॥ (Rajmudra & Bhagwa Dhwaj)' : faith.symbolName}
       >
-        {faith.symbol}
+        <FaithSymbolGlyph faith={faith} size={s.glyph} color="#ffffff" />
       </div>
     );
   };
 
   return (
-    <div style={{ backgroundColor: '#090d16', color: '#f8fafc', minHeight: '100vh', paddingBottom: '4rem' }}>
+    <div style={{ backgroundColor: 'var(--bg-page)', color: 'var(--text-main)', minHeight: '100vh', paddingBottom: '4rem', transition: 'background-color 0.25s ease, color 0.25s ease' }}>
       
       {/* 1. Ornate Grand Hero Banner */}
       <section 
         className="religions-page-hero"
         style={{
-          background: 'linear-gradient(180deg, #050811 0%, #0d1527 50%, #090d16 100%)',
-          color: '#ffffff',
-          borderBottom: '1px solid rgba(217, 119, 6, 0.35)',
+          background: isGalaxy
+            ? 'linear-gradient(135deg, #190930 0%, #290f4d 50%, #0e041e 100%)'
+            : isCyber
+            ? 'linear-gradient(135deg, #041226 0%, #092244 50%, #020c1a 100%)'
+            : 'linear-gradient(135deg, #eff6ff 0%, #fff7ed 55%, #f0fdf4 100%)',
+          color: isLight ? '#0f172a' : '#ffffff',
+          borderBottom: isGalaxy ? '1px solid rgba(168, 85, 247, 0.4)' : isCyber ? '1px solid rgba(0, 242, 254, 0.4)' : '1px solid var(--border-color)',
           padding: '2.5rem 1.25rem 2.25rem 1.25rem',
           position: 'relative',
           overflow: 'hidden',
           textAlign: 'center'
         }}
       >
-        {/* Top Left Indian Tricolour Ribbon Accent */}
-        <div style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: 'clamp(140px, 18vw, 240px)',
-          height: 'clamp(35px, 5vw, 60px)',
-          background: 'linear-gradient(135deg, #ff9933 33.3%, #ffffff 33.3%, #ffffff 66.6%, #138808 66.6%)',
-          opacity: 0.85,
-          clipPath: 'polygon(0 0, 100% 0, 75% 100%, 0% 100%)',
-          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.4)'
-        }} />
-
-        {/* Top Right Indian Tricolour Ribbon Accent */}
-        <div style={{
-          position: 'absolute',
-          top: 0,
-          right: 0,
-          width: 'clamp(140px, 18vw, 240px)',
-          height: 'clamp(35px, 5vw, 60px)',
-          background: 'linear-gradient(-135deg, #ff9933 33.3%, #ffffff 33.3%, #ffffff 66.6%, #138808 66.6%)',
-          opacity: 0.85,
-          clipPath: 'polygon(0 0, 100% 0, 100% 100%, 25% 100%)',
-          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.4)'
-        }} />
-
+        <div className="hero-starfield-overlay" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 0 }} />
         <div className="container" style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: '1240px', margin: '0 auto' }}>
           
           {/* Top Breadcrumb & Controls */}
@@ -204,9 +274,9 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
             <button
               onClick={() => onNavigatePage && onNavigatePage('all')}
               style={{
-                background: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid rgba(255, 255, 255, 0.2)',
-                color: '#ffffff',
+                background: isLight ? '#ffffff' : 'rgba(255, 255, 255, 0.08)',
+                border: isGalaxy ? '1px solid rgba(168, 85, 247, 0.45)' : isCyber ? '1px solid rgba(0, 242, 254, 0.45)' : isLight ? '1px solid var(--border-color)' : '1px solid rgba(255, 255, 255, 0.2)',
+                color: isLight ? 'var(--text-main)' : '#ffffff',
                 padding: '0.4rem 0.95rem',
                 borderRadius: 'var(--radius-full)',
                 display: 'inline-flex',
@@ -216,7 +286,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                 fontWeight: 600,
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
-                backdropFilter: 'blur(8px)'
+                boxShadow: 'var(--shadow-sm)'
               }}
               className="card-interactive"
             >
@@ -242,8 +312,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
               fontSize: '0.82rem', 
               fontWeight: 800, 
               textTransform: 'uppercase', 
-              color: '#f59e0b',
-              textShadow: '0 2px 10px rgba(245, 158, 11, 0.4)'
+              color: isGalaxy ? '#d8b4fe' : isCyber ? '#00f2fe' : isLight ? '#c2410c' : '#f59e0b'
             }}>
               National Heritage & Communal Harmony of Bharat
             </span>
@@ -256,10 +325,17 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
             lineHeight: 1.1,
             margin: '0 auto 0.35rem auto',
             fontFamily: 'serif, Georgia, "Times New Roman"',
-            background: 'linear-gradient(180deg, #ffffff 0%, #fef08a 45%, #f59e0b 80%, #b45309 100%)',
+            backgroundImage: isGalaxy
+              ? 'linear-gradient(120deg, #c084fc 0%, #f472b6 35%, #38bdf8 70%, #e9d5ff 100%)'
+              : isCyber
+              ? 'linear-gradient(90deg, #00f2fe 0%, #38bdf8 50%, #00ff87 100%)'
+              : isLight
+              ? 'linear-gradient(135deg, #1e3a8a 0%, #ea580c 55%, #15803d 100%)'
+              : 'linear-gradient(180deg, #ffffff 0%, #fef08a 45%, #f59e0b 80%, #b45309 100%)',
+            backgroundClip: 'text',
             WebkitBackgroundClip: 'text',
+            color: 'transparent',
             WebkitTextFillColor: 'transparent',
-            textShadow: '0 4px 24px rgba(217, 119, 6, 0.45)',
             textTransform: 'uppercase'
           }}>
             8 RELIGIONS / FAITHS IN INDIA
@@ -267,14 +343,14 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
 
           {/* Golden Filigree Swirl Divider */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
-            <div style={{ width: 80, height: 2, background: 'linear-gradient(90deg, transparent, #f59e0b)' }} />
-            <span style={{ color: '#f59e0b', fontSize: '1.2rem', textShadow: '0 0 10px #f59e0b' }}>❦ ✦ ❦</span>
-            <div style={{ width: 80, height: 2, background: 'linear-gradient(-90deg, transparent, #f59e0b)' }} />
+            <div style={{ width: 80, height: 2, background: isGalaxy ? 'linear-gradient(90deg, transparent, #c084fc)' : isCyber ? 'linear-gradient(90deg, transparent, #00f2fe)' : 'linear-gradient(90deg, transparent, #f59e0b)' }} />
+            <span style={{ color: isGalaxy ? '#f472b6' : isCyber ? '#00f2fe' : '#f59e0b', fontSize: '1.2rem' }}>❦ ✦ ❦</span>
+            <div style={{ width: 80, height: 2, background: isGalaxy ? 'linear-gradient(-90deg, transparent, #38bdf8)' : isCyber ? 'linear-gradient(-90deg, transparent, #00f2fe)' : 'linear-gradient(-90deg, transparent, #f59e0b)' }} />
           </div>
 
           <p style={{
             fontSize: '1rem',
-            color: '#cbd5e1',
+            color: isLight ? '#475569' : '#cbd5e1',
             maxWidth: '860px',
             margin: '0 auto 1.5rem auto',
             lineHeight: 1.6,
@@ -286,21 +362,20 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
 
           {/* National Unity Vasudhaiva Kutumbakam Banner */}
           <div style={{
-            backgroundColor: 'rgba(15, 23, 42, 0.75)',
-            border: '1.5px solid rgba(245, 158, 11, 0.45)',
+            backgroundColor: isGalaxy ? 'rgba(12, 11, 36, 0.85)' : isCyber ? 'rgba(8, 17, 32, 0.85)' : isLight ? '#ffffff' : 'rgba(15, 23, 42, 0.75)',
+            border: isGalaxy ? '1px solid rgba(168, 85, 247, 0.4)' : isCyber ? '1px solid rgba(0, 242, 254, 0.5)' : isLight ? '1.5px solid #cbd5e1' : '1.5px solid rgba(245, 158, 11, 0.45)',
             borderRadius: 'var(--radius-lg)',
             padding: '0.75rem 1.25rem',
             maxWidth: '920px',
             margin: '0 auto',
-            backdropFilter: 'blur(12px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             gap: '0.85rem',
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4)'
+            boxShadow: isGalaxy ? '0 10px 30px rgba(0, 0, 0, 0.65), 0 0 20px rgba(168, 85, 247, 0.2)' : isCyber ? '0 0 18px rgba(0, 242, 254, 0.2)' : 'var(--shadow-md)'
           }}>
-            <Sparkles size={20} style={{ color: '#f59e0b', flexShrink: 0 }} />
-            <div style={{ fontSize: '0.92rem', color: '#f8fafc', fontWeight: 600, fontStyle: 'italic' }}>
+            <Sparkles size={20} style={{ color: isGalaxy ? '#c084fc' : isCyber ? '#00f2fe' : '#f59e0b', flexShrink: 0 }} />
+            <div style={{ fontSize: '0.92rem', color: isLight ? '#0f172a' : '#f8fafc', fontWeight: 600, fontStyle: 'italic' }}>
               "{NATIONAL_UNITY_STATEMENT.quote}"
             </div>
           </div>
@@ -314,10 +389,10 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
           
           {/* Main Exhibition Pavilion Frame */}
           <div style={{
-            backgroundColor: '#070b14',
-            border: '2px solid rgba(217, 119, 6, 0.65)',
+            backgroundColor: 'var(--bg-card)',
+            border: isGalaxy ? '1px solid rgba(168, 85, 247, 0.35)' : isCyber ? '1px solid rgba(0, 242, 254, 0.45)' : '1.5px solid var(--border-color)',
             borderRadius: '20px',
-            boxShadow: '0 25px 70px rgba(0, 0, 0, 0.9), 0 0 45px rgba(217, 119, 6, 0.28)',
+            boxShadow: isGalaxy ? '0 20px 55px rgba(0, 0, 0, 0.85), 0 0 32px rgba(168, 85, 247, 0.22)' : isCyber ? '0 20px 50px rgba(0, 0, 0, 0.85), 0 0 28px rgba(0, 242, 254, 0.18)' : 'var(--shadow-xl)',
             overflow: 'hidden',
             position: 'relative'
           }}>
@@ -325,29 +400,31 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
             {/* Pavilion Crown: Integrated Luxury Gilded Header Plaque */}
             <div style={{
               padding: '1.15rem 1.5rem',
-              background: 'linear-gradient(90deg, #060913 0%, #151f32 30%, #1e293b 50%, #151f32 70%, #060913 100%)',
-              borderBottom: '2px solid rgba(245, 158, 11, 0.45)',
+              background: isGalaxy
+                ? 'linear-gradient(90deg, #120926 0%, #241046 50%, #120926 100%)'
+                : isCyber
+                ? 'linear-gradient(90deg, #040c1a 0%, #0b2242 50%, #040c1a 100%)'
+                : 'linear-gradient(90deg, #eff6ff 0%, #fff7ed 50%, #f0fdf4 100%)',
+              borderBottom: isGalaxy ? '1px solid rgba(168, 85, 247, 0.35)' : isCyber ? '1px solid rgba(0, 242, 254, 0.4)' : '1.5px solid var(--border-color)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               flexWrap: 'wrap',
-              gap: '0.85rem',
-              boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.15)'
+              gap: '0.85rem'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <span style={{ fontSize: '1.5rem', filter: 'drop-shadow(0 0 10px #f59e0b)' }}>🏛️</span>
+                <span style={{ fontSize: '1.5rem' }}>🏛️</span>
                 <div>
                   <div style={{
                     fontSize: '1.05rem',
                     fontWeight: 900,
                     letterSpacing: '0.08em',
                     textTransform: 'uppercase',
-                    color: '#fef08a',
-                    textShadow: '0 2px 8px rgba(245, 158, 11, 0.5)'
+                    color: isGalaxy ? '#e9d5ff' : isCyber ? '#00f2fe' : '#1e3a8a'
                   }}>
                     The Grand Bharat Heritage Pavilion
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: '#cbd5e1', fontWeight: 600 }}>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                     8 Sacred Arches of Spiritual Heritage, Humanitarian Ideals & Constitutional Welfare
                   </div>
                 </div>
@@ -365,21 +442,20 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
             {/* Stage Controls: Segmented Exhibition Switcher & HD Zoom */}
             <div style={{
               padding: '0.85rem 1.25rem',
-              backgroundColor: 'rgba(15, 23, 42, 0.9)',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+              backgroundColor: 'var(--bg-muted)',
+              borderBottom: '1px solid var(--border-color)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               flexWrap: 'wrap',
-              gap: '0.85rem',
-              backdropFilter: 'blur(10px)'
+              gap: '0.85rem'
             }}>
               {/* Exhibition Title & Instructions */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.86rem', fontWeight: 900, color: '#fef08a', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                <span style={{ fontSize: '0.86rem', fontWeight: 900, color: isGalaxy ? '#c084fc' : isCyber ? '#00f2fe' : '#b45309', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                   🌟 8 Sacred Pillars of Bharat
                 </span>
-                <span style={{ fontSize: '0.74rem', color: '#94a3b8', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                   • Click any arch or 3D pedestal to discover verified welfare schemes, history & teachings
                 </span>
               </div>
@@ -388,11 +464,8 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <button
                   onClick={handleOpenLightbox}
-                  className="btn btn-sm"
+                  className="btn btn-sm btn-primary"
                   style={{
-                    backgroundColor: 'rgba(217, 119, 6, 0.2)',
-                    border: '1px solid #d97706',
-                    color: '#fef08a',
                     fontWeight: 700,
                     fontSize: '0.78rem',
                     gap: '0.35rem'
@@ -408,8 +481,6 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                   download="8-Religions-Master-Panorama.png"
                   className="btn btn-sm btn-outline"
                   style={{
-                    borderColor: 'rgba(255, 255, 255, 0.25)',
-                    color: '#ffffff',
                     fontWeight: 700,
                     fontSize: '0.78rem',
                     gap: '0.35rem'
@@ -422,15 +493,15 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
             </div>
 
             {/* The Artwork Arena */}
-            <div style={{ padding: '1.25rem 1.25rem 0.5rem 1.25rem', backgroundColor: '#05070e' }}>
+            <div style={{ padding: '1.25rem 1.25rem 0.5rem 1.25rem', backgroundColor: 'var(--bg-page)' }}>
               
               {/* 8-Pillar Master Panoramic Artwork */}
               <div style={{
                 position: 'relative',
                 borderRadius: '14px',
                 overflow: 'hidden',
-                border: '2px solid rgba(245, 158, 11, 0.65)',
-                boxShadow: '0 18px 50px rgba(0, 0, 0, 0.9), 0 0 35px rgba(245, 158, 11, 0.25)'
+                border: isGalaxy ? '1.5px solid rgba(168, 85, 247, 0.5)' : isCyber ? '1.5px solid rgba(0, 242, 254, 0.55)' : '2px solid rgba(217, 119, 6, 0.55)',
+                boxShadow: isGalaxy ? '0 14px 40px rgba(0, 0, 0, 0.8), 0 0 28px rgba(168, 85, 247, 0.25)' : 'var(--shadow-lg)'
               }}>
                 <img 
                   src={religionsMasterPanoramaImg} 
@@ -493,17 +564,23 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                       onMouseLeave={() => setHoveredHotspot(null)}
                       style={{
                         position: 'relative',
-                        backgroundColor: '#0c1322',
-                        background: isSelected
-                          ? 'linear-gradient(180deg, #1e293b 0%, #151f32 30%, #0d1526 70%, #060913 100%)'
-                          : isHovered
-                            ? 'linear-gradient(180deg, #192336 0%, #111a2a 45%, #080d17 100%)'
-                            : 'linear-gradient(180deg, #131b29 0%, #0d1421 50%, #070a12 100%)',
+                        backgroundColor: 'var(--bg-card)',
+                        background: isLight
+                          ? (isSelected ? `${faith.themeColor}14` : isHovered ? '#f8fafc' : '#ffffff')
+                          : isGalaxy
+                          ? (isSelected
+                              ? 'linear-gradient(180deg, #1b194d 0%, #0c0b24 100%)'
+                              : 'linear-gradient(180deg, #14133b 0%, #0c0b24 100%)')
+                          : (isSelected
+                              ? 'linear-gradient(180deg, #0d223d 0%, #081529 100%)'
+                              : 'linear-gradient(180deg, #0b162a 0%, #060e1c 100%)'),
                         border: isSelected
-                          ? `1.5px solid ${faith.themeColor}`
-                          : isHovered
-                            ? `1.5px solid ${faith.themeColor}99`
-                            : '1px solid rgba(255, 255, 255, 0.12)',
+                          ? `2px solid ${faith.themeColor}`
+                          : isGalaxy
+                            ? '1px solid rgba(168, 85, 247, 0.35)'
+                            : isHovered
+                              ? `1.5px solid ${faith.themeColor}99`
+                              : '1px solid var(--border-color)',
                         borderRadius: '12px',
                         padding: '0.85rem 0.6rem 0.75rem',
                         cursor: 'pointer',
@@ -512,13 +589,13 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                         flexDirection: 'column',
                         alignItems: 'center',
                         gap: '0.3rem',
-                        transform: isSelected ? 'translateY(-3px)' : isHovered ? 'translateY(-3px)' : 'translateY(0)',
+                        transform: isSelected || isHovered ? 'translateY(-3px)' : 'translateY(0)',
                         transition: 'all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)',
-                        boxShadow: isSelected
-                          ? `inset 0 1px 1px rgba(255, 255, 255, 0.4), inset 0 -3px 5px rgba(0, 0, 0, 0.85), 0 14px 30px -4px rgba(0, 0, 0, 0.85), 0 0 24px ${faith.themeColor}45, 0 0 0 1px ${faith.themeColor}88`
-                          : isHovered
-                            ? `inset 0 1px 1px rgba(255, 255, 255, 0.22), inset 0 -3px 4px rgba(0, 0, 0, 0.75), 0 10px 22px rgba(0, 0, 0, 0.75), 0 0 16px ${faith.themeColor}30`
-                            : 'inset 0 1px 1px rgba(255, 255, 255, 0.12), inset 0 -3px 4px rgba(0, 0, 0, 0.65), 0 6px 16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04)'
+                        boxShadow: isGalaxy
+                          ? (isSelected ? `0 12px 28px rgba(0, 0, 0, 0.75), 0 0 20px ${faith.themeColor}44` : '0 4px 16px rgba(0, 0, 0, 0.5)')
+                          : isSelected
+                            ? `0 10px 24px -4px ${faith.themeColor}44`
+                            : 'var(--shadow-sm)'
                       }}
                     >
                       {/* Top Metallic Coping Strip */}
@@ -578,26 +655,25 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                         transition: 'all 0.25s ease'
                       }}>
                         <span style={{
-                          fontSize: '1.25rem',
                           filter: 'drop-shadow(0 2px 3px rgba(0, 0, 0, 0.9))',
                           transform: isSelected ? 'scale(1.08)' : 'scale(1)',
                           transition: 'transform 0.2s ease',
-                          lineHeight: 1
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          color: '#ffffff'
                         }}>
-                          {faith.symbol}
+                          <FaithSymbolGlyph faith={faith} size={20} color="#ffffff" />
                         </span>
                       </div>
 
                       {/* 3D Chiseled Titanium Title */}
                       <div style={{
-                        fontSize: '0.86rem',
+                        fontSize: '0.8rem',
                         fontWeight: 900,
-                        color: isSelected ? '#ffffff' : '#f1f5f9',
-                        letterSpacing: '0.07em',
-                        textTransform: 'uppercase',
-                        textShadow: isSelected
-                          ? `0 1px 2px rgba(0, 0, 0, 0.95), 0 0 14px ${faith.themeColor}77`
-                          : '0 1px 2px rgba(0, 0, 0, 0.9)'
+                        color: 'var(--text-main)',
+                        letterSpacing: '0.04em',
+                        textTransform: 'uppercase'
                       }}>
                         {faith.id === 'zoroastrianism' ? 'Parsi' : faith.id === 'maratha' ? 'Maratha' : faith.title}
                       </div>
@@ -606,19 +682,17 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                       <div style={{
                         fontSize: '0.62rem',
                         fontWeight: 800,
-                        color: isSelected ? '#ffffff' : faith.secondaryColor,
+                        color: isLight ? faith.themeColor : (isSelected ? '#ffffff' : faith.secondaryColor),
                         backgroundColor: isSelected
-                          ? `${faith.themeColor}33`
-                          : 'rgba(255, 255, 255, 0.04)',
+                          ? `${faith.themeColor}28`
+                          : 'var(--bg-muted)',
                         border: isSelected
                           ? `1px solid ${faith.themeColor}aa`
                           : `1px solid ${faith.secondaryColor}44`,
-                        boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.5)',
                         padding: '0.15rem 0.55rem',
                         borderRadius: '4px',
                         letterSpacing: '0.08em',
-                        textTransform: 'uppercase',
-                        textShadow: '0 1px 2px rgba(0, 0, 0, 0.9)'
+                        textTransform: 'uppercase'
                       }}>
                         {faith.tag}
                       </div>
@@ -626,7 +700,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                       {/* Architectural Marvel Heritage Foundation Hint */}
                       <div style={{
                         fontSize: '0.65rem',
-                        color: isSelected ? '#e2e8f0' : '#94a3b8',
+                        color: 'var(--text-muted)',
                         fontWeight: 600,
                         fontStyle: 'italic',
                         lineHeight: 1.2,
@@ -640,33 +714,32 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                       {/* 3D Luminous Schemes Counter Jewel */}
                       <div style={{
                         marginTop: '0.2rem',
-                        fontSize: '0.67rem',
-                        backgroundColor: isSelected
-                          ? 'rgba(0, 0, 0, 0.5)'
-                          : 'rgba(0, 0, 0, 0.35)',
-                        color: isSelected ? '#fef08a' : '#cbd5e1',
-                        padding: '0.2rem 0.65rem',
+                        fontSize: '0.64rem',
+                        backgroundColor: isLight ? 'var(--bg-muted)' : (isSelected ? 'rgba(0, 0, 0, 0.5)' : 'rgba(0, 0, 0, 0.35)'),
+                        color: isLight ? (isSelected ? faith.themeColor : 'var(--text-main)') : (isSelected ? '#fef08a' : '#cbd5e1'),
+                        padding: '0.18rem 0.5rem',
                         borderRadius: 'var(--radius-full)',
                         fontWeight: 800,
                         border: isSelected
                           ? `1px solid ${faith.themeColor}bb`
-                          : '1px solid rgba(255, 255, 255, 0.1)',
-                        boxShadow: isSelected
-                          ? `inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 0 12px ${faith.themeColor}44`
-                          : 'inset 0 1px 1px rgba(255, 255, 255, 0.08)',
+                          : '1px solid var(--border-color)',
                         display: 'inline-flex',
                         alignItems: 'center',
-                        gap: '0.35rem'
+                        justifyContent: 'center',
+                        gap: '0.3rem',
+                        maxWidth: '100%',
+                        whiteSpace: 'nowrap'
                       }}>
                         <span style={{
                           width: '6px',
                           height: '6px',
                           borderRadius: '50%',
-                          backgroundColor: isSelected ? '#fef08a' : faith.themeColor,
-                          boxShadow: `0 0 6px ${isSelected ? '#fef08a' : faith.themeColor}`,
-                          display: 'inline-block'
+                          backgroundColor: isSelected ? (isLight ? faith.themeColor : '#fef08a') : faith.themeColor,
+                          boxShadow: `0 0 6px ${faith.themeColor}`,
+                          display: 'inline-block',
+                          flexShrink: 0
                         }} />
-                        <span>{faith.schemesAndWelfare.length} Schemes Available</span>
+                        <span>{faith.schemesAndWelfare.length} Schemes</span>
                       </div>
                     </button>
                   );
@@ -678,26 +751,26 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
             {/* Connected Spotlight Drawer: Real-time Schemes & Teaching */}
             <div style={{
               margin: '1.25rem',
-              backgroundColor: '#0d1526',
-              border: `1.5px solid ${spotlightFaith.borderTint}`,
+              backgroundColor: 'var(--bg-elevated)',
+              border: isGalaxy ? '1px solid rgba(168, 85, 247, 0.35)' : isCyber ? '1px solid rgba(0, 242, 254, 0.45)' : `1.5px solid ${spotlightFaith.borderTint}`,
               borderRadius: '14px',
               padding: '1.5rem',
-              boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5)',
+              boxShadow: isGalaxy ? '0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(168, 85, 247, 0.16)' : 'var(--shadow-md)',
               position: 'relative'
             }}>
               
               {/* Spotlight Header */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem', paddingBottom: '0.85rem', borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem', paddingBottom: '0.85rem', borderBottom: '1px solid var(--border-color)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
                   {renderFaithEmblem(spotlightFaith, 'md')}
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <span style={{ fontSize: '0.72rem', fontWeight: 900, color: spotlightFaith.secondaryColor, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                      <span style={{ fontSize: '0.72rem', fontWeight: 900, color: spotlightFaith.themeColor, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                         {spotlightFaith.tag}
                       </span>
-                      <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>• {spotlightFaith.populationNote}</span>
+                      <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>• {spotlightFaith.populationNote}</span>
                     </div>
-                    <h3 style={{ margin: '0.15rem 0 0 0', fontSize: '1.4rem', fontWeight: 900, color: '#ffffff', textTransform: 'uppercase' }}>
+                    <h3 style={{ margin: '0.15rem 0 0 0', fontSize: '1.4rem', fontWeight: 900, color: 'var(--text-main)', textTransform: 'uppercase' }}>
                       {spotlightFaith.title} ({spotlightFaith.nativeTitle})
                     </h3>
                   </div>
@@ -705,11 +778,8 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
 
                 <button
                   onClick={() => handleOpenFaithModal(spotlightFaith.id)}
-                  className="btn btn-sm"
+                  className="btn btn-sm btn-outline"
                   style={{
-                    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    color: '#f8fafc',
                     fontWeight: 700,
                     gap: '0.4rem',
                     fontSize: '0.8rem'
@@ -722,19 +792,19 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
 
               {/* Core Teaching Quote */}
               <div style={{
-                backgroundColor: 'rgba(15, 23, 42, 0.85)',
+                backgroundColor: 'var(--bg-muted)',
                 borderLeft: `4px solid ${spotlightFaith.themeColor}`,
                 padding: '0.85rem 1.15rem',
                 borderRadius: '0 8px 8px 0',
                 marginBottom: '1.25rem'
               }}>
-                <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: spotlightFaith.secondaryColor, marginBottom: '0.25rem' }}>
+                <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: spotlightFaith.themeColor, marginBottom: '0.25rem' }}>
                   Core Teaching from Sacred Artwork:
                 </div>
-                <div style={{ fontSize: '0.92rem', color: '#e2e8f0', fontStyle: 'italic', lineHeight: 1.5 }}>
+                <div style={{ fontSize: '0.92rem', color: 'var(--text-main)', fontStyle: 'italic', lineHeight: 1.5 }}>
                   "{spotlightFaith.coreTeaching}"
                 </div>
-                <div style={{ fontSize: '0.76rem', color: '#94a3b8', marginTop: '0.35rem' }}>
+                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}>
                   🏛️ <strong>Sacred Architecture:</strong> {spotlightFaith.architecture}
                 </div>
               </div>
@@ -742,10 +812,10 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
               {/* Verified Government Schemes for this Faith */}
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#fef08a' }}>
+                  <div style={{ fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: isGalaxy ? '#c084fc' : isCyber ? '#00f2fe' : '#b45309' }}>
                     ✦ Verified Government Welfare & Development Schemes ({spotlightFaith.schemesAndWelfare.length}):
                   </div>
-                  <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+                  <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                     Direct official portal links
                   </span>
                 </div>
@@ -759,28 +829,28 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                     <div
                       key={sIdx}
                       style={{
-                        backgroundColor: '#111827',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        backgroundColor: 'var(--bg-card)',
+                        border: isGalaxy ? '1px solid rgba(168, 85, 247, 0.28)' : '1px solid var(--border-color)',
                         borderRadius: '10px',
                         padding: '0.85rem 1rem',
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'space-between',
                         gap: '0.65rem',
-                        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.25)'
+                        boxShadow: 'var(--shadow-sm)'
                       }}
                     >
                       <div>
-                        <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#ffffff', lineHeight: 1.3 }}>
+                        <div style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.3 }}>
                           {scheme.name}
                         </div>
-                        <div style={{ fontSize: '0.76rem', color: '#cbd5e1', lineHeight: 1.45, marginTop: '0.35rem' }}>
+                        <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', lineHeight: 1.45, marginTop: '0.35rem' }}>
                           {scheme.desc}
                         </div>
                       </div>
 
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.45rem', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                        <span style={{ fontSize: '0.7rem', color: '#94a3b8' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.45rem', borderTop: '1px solid var(--border-color)' }}>
+                        <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                           {scheme.portal.replace('https://', '').split('/')[0]}
                         </span>
                         <a
@@ -788,7 +858,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                           target="_blank"
                           rel="noopener noreferrer"
                           style={{
-                            color: spotlightFaith.secondaryColor,
+                            color: spotlightFaith.themeColor,
                             fontWeight: 800,
                             fontSize: '0.76rem',
                             display: 'inline-flex',
@@ -809,8 +879,8 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
 
             {/* Authentic Footer Plaque: Symbols at a Glance & Unity */}
             <div style={{
-              borderTop: '2px solid rgba(217, 119, 6, 0.5)',
-              background: '#04060b',
+              borderTop: isGalaxy ? '1px solid rgba(168, 85, 247, 0.35)' : '2px solid var(--border-color)',
+              background: isLight ? 'var(--bg-muted)' : '#04060b',
               position: 'relative'
             }}>
               <img 
@@ -835,27 +905,27 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
         <div className="container" style={{ width: '100%', maxWidth: '1060px', margin: '0 auto' }}>
           
           <div style={{
-            backgroundColor: '#0a101d',
-            border: '1px solid rgba(255, 255, 255, 0.12)',
+            backgroundColor: 'var(--bg-card)',
+            border: isGalaxy ? '1px solid rgba(168, 85, 247, 0.32)' : '1px solid var(--border-color)',
             borderRadius: '16px',
             padding: '1.75rem',
-            boxShadow: '0 12px 35px rgba(0, 0, 0, 0.45)'
+            boxShadow: 'var(--card-glow)'
           }}>
             
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
               <div>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#f59e0b', fontSize: '0.74rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.25rem' }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--primary)', fontSize: '0.74rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.25rem' }}>
                   <GraduationCap size={14} />
                   <span>Verified National Directory</span>
                 </div>
-                <h3 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 900, color: '#ffffff' }}>
+                <h3 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 900, color: 'var(--text-main)' }}>
                   All 8 Traditions Government Schemes Finder
                 </h3>
               </div>
             </div>
 
             {/* Filter Pills */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
               {[
                 { id: 'all', label: 'All Traditions' },
                 { id: 'indic', label: '🕉️ Indic (4)' },
@@ -866,17 +936,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                 <button
                   key={tab.id}
                   onClick={() => setActiveCategoryFilter(tab.id)}
-                  style={{
-                    backgroundColor: activeCategoryFilter === tab.id ? '#d97706' : 'rgba(255, 255, 255, 0.05)',
-                    color: activeCategoryFilter === tab.id ? '#ffffff' : '#94a3b8',
-                    border: activeCategoryFilter === tab.id ? '1px solid #f59e0b' : '1px solid rgba(255, 255, 255, 0.1)',
-                    borderRadius: 'var(--radius-full)',
-                    padding: '0.3rem 0.75rem',
-                    fontSize: '0.75rem',
-                    fontWeight: activeCategoryFilter === tab.id ? 800 : 600,
-                    cursor: 'pointer',
-                    transition: 'all 0.2s ease'
-                  }}
+                  className={`status-pill-btn ${activeCategoryFilter === tab.id ? 'active' : ''}`}
                 >
                   {tab.label}
                 </button>
@@ -899,41 +959,43 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                   <div
                     key={item.key}
                     style={{
-                      backgroundColor: '#111827',
-                      border: '1px solid rgba(255, 255, 255, 0.08)',
-                      borderLeft: `3px solid ${item.faith.themeColor}`,
-                      borderRadius: '8px',
+                      backgroundColor: 'var(--bg-muted)',
+                      border: isGalaxy ? '1px solid rgba(168, 85, 247, 0.28)' : '1px solid var(--border-color)',
+                      borderLeft: `4px solid ${item.faith.themeColor}`,
+                      borderRadius: '10px',
                       padding: '0.85rem 1rem',
                       display: 'flex',
                       flexDirection: 'column',
                       justifyContent: 'space-between',
-                      gap: '0.5rem'
+                      gap: '0.5rem',
+                      boxShadow: 'var(--shadow-sm)'
                     }}
                   >
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.25rem' }}>
-                        <span style={{ fontSize: '0.7rem', fontWeight: 800, color: item.faith.secondaryColor, textTransform: 'uppercase' }}>
-                          {item.faith.symbol} {item.faith.title}
+                        <span style={{ fontSize: '0.7rem', fontWeight: 800, color: item.faith.themeColor, textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                          <FaithSymbolGlyph faith={item.faith} size={13} color={item.faith.themeColor} />
+                          <span>{item.faith.title}</span>
                         </span>
-                        <span style={{ fontSize: '0.66rem', color: '#94a3b8' }}>
+                        <span style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>
                           {item.faith.tag}
                         </span>
                       </div>
-                      <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#f8fafc', lineHeight: 1.3 }}>
+                      <div style={{ fontSize: '0.86rem', fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.3 }}>
                         {item.name}
                       </div>
-                      <div style={{ fontSize: '0.76rem', color: '#94a3b8', lineHeight: 1.4, marginTop: '0.35rem' }}>
+                      <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', lineHeight: 1.4, marginTop: '0.35rem' }}>
                         {item.desc}
                       </div>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.45rem', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.45rem', borderTop: '1px solid var(--border-color)' }}>
                       <button
                         onClick={() => handleOpenFaithModal(item.faith.id)}
                         style={{
                           background: 'none',
                           border: 'none',
-                          color: '#cbd5e1',
+                          color: 'var(--text-main)',
                           fontSize: '0.72rem',
                           fontWeight: 700,
                           cursor: 'pointer',
@@ -948,7 +1010,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         style={{
-                          color: item.faith.secondaryColor,
+                          color: item.faith.themeColor,
                           fontWeight: 800,
                           fontSize: '0.74rem',
                           display: 'inline-flex',
@@ -974,11 +1036,11 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
         <div className="container" style={{ width: '100%', maxWidth: '1240px', margin: '0 auto' }}>
           
           <div style={{
-            backgroundColor: '#0f172a',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
+            backgroundColor: 'var(--bg-card)',
+            border: isGalaxy ? '1px solid rgba(168, 85, 247, 0.32)' : '1px solid var(--border-color)',
             borderRadius: '14px',
             padding: '2rem 1.75rem',
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4)'
+            boxShadow: 'var(--card-glow)'
           }}>
             
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.25rem' }}>
@@ -986,21 +1048,21 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                 width: 44,
                 height: 44,
                 borderRadius: '50%',
-                backgroundColor: '#1e3a8a',
-                color: '#ffffff',
+                backgroundColor: isGalaxy ? '#241046' : isCyber ? '#0d1a33' : '#1e3a8a',
+                color: isGalaxy ? '#d8b4fe' : isCyber ? '#00f2fe' : '#ffffff',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0,
-                border: '1px solid #3b82f6'
+                border: '1px solid var(--primary)'
               }}>
                 <ShieldCheck size={24} />
               </div>
               <div>
-                <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
+                <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
                   Constitutional Freedom & Minority Rights in India
                 </h3>
-                <span style={{ fontSize: '0.85rem', color: '#94a3b8' }}>
+                <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
                   Sovereign guarantees enshrined in the Constitution of India for all citizens
                 </span>
               </div>
@@ -1016,21 +1078,21 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                 <div 
                   key={idx}
                   style={{
-                    backgroundColor: '#1e293b',
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    backgroundColor: 'var(--bg-muted)',
+                    border: '1px solid var(--border-color)',
                     borderRadius: 'var(--radius-md)',
                     padding: '1.15rem'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                    <span className="badge badge-blue" style={{ fontWeight: 800, backgroundColor: '#2563eb', color: '#ffffff' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem', flexWrap: 'wrap' }}>
+                    <span className="badge badge-blue" style={{ fontWeight: 800, whiteSpace: 'nowrap', flexShrink: 0 }}>
                       {item.article}
                     </span>
-                    <span style={{ fontWeight: 800, fontSize: '0.92rem', color: '#ffffff' }}>
+                    <span style={{ fontWeight: 800, fontSize: '0.92rem', color: 'var(--text-main)' }}>
                       {item.title}
                     </span>
                   </div>
-                  <p style={{ fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.5, margin: 0 }}>
+                  <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.5, margin: 0 }}>
                     {item.desc}
                   </p>
                 </div>
@@ -1051,7 +1113,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
               <button
                 onClick={() => onNavigatePage && onNavigatePage('scholarships')}
                 className="btn btn-outline"
-                style={{ gap: '0.5rem', borderColor: 'rgba(255, 255, 255, 0.3)', color: '#ffffff' }}
+                style={{ gap: '0.5rem' }}
               >
                 <GraduationCap size={16} />
                 <span>Explore All Minority Scholarships</span>
@@ -1080,15 +1142,16 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
           onClick={handleCloseModal}
         >
           <div 
+            className="modal-content"
             style={{
-              backgroundColor: '#0f172a',
-              border: `2px solid ${activeFaith.borderTint}`,
+              backgroundColor: 'var(--bg-card)',
+              border: isGalaxy ? '1px solid rgba(168, 85, 247, 0.4)' : `2px solid ${activeFaith.borderTint}`,
               borderRadius: '16px',
               maxWidth: '740px',
               width: '100%',
               maxHeight: '90vh',
               overflowY: 'auto',
-              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.75)',
+              boxShadow: 'var(--shadow-xl)',
               position: 'relative'
             }}
             onClick={(e) => e.stopPropagation()}
@@ -1151,8 +1214,8 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
             {/* Modal Navigation Tabs */}
             <div style={{
               display: 'flex',
-              backgroundColor: '#1e293b',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+              backgroundColor: 'var(--bg-muted)',
+              borderBottom: '1px solid var(--border-color)',
               padding: '0.5rem 1rem',
               gap: '0.5rem'
             }}>
@@ -1160,7 +1223,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                 onClick={() => setActiveTabInModal('schemes')}
                 style={{
                   background: activeTabInModal === 'schemes' ? activeFaith.themeColor : 'transparent',
-                  color: '#ffffff',
+                  color: activeTabInModal === 'schemes' ? '#ffffff' : 'var(--text-main)',
                   border: 'none',
                   borderRadius: 'var(--radius-sm)',
                   padding: '0.4rem 0.85rem',
@@ -1175,7 +1238,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                 onClick={() => setActiveTabInModal('philosophy')}
                 style={{
                   background: activeTabInModal === 'philosophy' ? activeFaith.themeColor : 'transparent',
-                  color: '#ffffff',
+                  color: activeTabInModal === 'philosophy' ? '#ffffff' : 'var(--text-main)',
                   border: 'none',
                   borderRadius: 'var(--radius-sm)',
                   padding: '0.4rem 0.85rem',
@@ -1194,7 +1257,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
               {/* Tab 1: Govt Schemes */}
               {activeTabInModal === 'schemes' && (
                 <div>
-                  <div style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: '1rem' }}>
+                  <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
                     Verified schemes, affirmative funding, and concessions under Central Ministries and State Corporations:
                   </div>
 
@@ -1203,7 +1266,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                       <div
                         key={sIdx}
                         style={{
-                          backgroundColor: '#1e293b',
+                          backgroundColor: 'var(--bg-muted)',
                           border: `1px solid ${activeFaith.borderTint}`,
                           borderRadius: '10px',
                           padding: '1rem',
@@ -1213,7 +1276,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem' }}>
-                          <div style={{ fontWeight: 800, fontSize: '0.95rem', color: '#ffffff' }}>
+                          <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--text-main)' }}>
                             {scheme.name}
                           </div>
                           <a
@@ -1233,10 +1296,10 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                             <ExternalLink size={12} />
                           </a>
                         </div>
-                        <div style={{ fontSize: '0.82rem', color: '#cbd5e1', lineHeight: 1.45 }}>
+                        <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
                           {scheme.desc}
                         </div>
-                        <div style={{ fontSize: '0.72rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '0.25rem' }}>
+                        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '0.25rem' }}>
                           <CheckCircle size={12} style={{ color: '#10b981' }} />
                           <span>Official Portal: {scheme.portal}</span>
                         </div>
@@ -1252,38 +1315,38 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                   
                   {/* History & Journey */}
                   <div>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', color: '#94a3b8', marginBottom: '0.35rem' }}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
                       Historical Journey in India:
                     </div>
-                    <div style={{ color: '#e2e8f0', fontSize: '0.88rem', lineHeight: 1.6 }}>
+                    <div style={{ color: 'var(--text-main)', fontSize: '0.88rem', lineHeight: 1.6 }}>
                       {activeFaith.historyOverview}
                     </div>
                   </div>
 
                   {/* Core Teaching Quote */}
                   <div style={{
-                    backgroundColor: '#1e293b',
+                    backgroundColor: 'var(--bg-muted)',
                     borderLeft: `4px solid ${activeFaith.themeColor}`,
                     padding: '1rem',
                     borderRadius: '0 8px 8px 0'
                   }}>
-                    <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: activeFaith.secondaryColor, marginBottom: '0.35rem' }}>
+                    <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: activeFaith.themeColor, marginBottom: '0.35rem' }}>
                       Core Teaching & Moral Foundation:
                     </div>
-                    <div style={{ fontSize: '0.95rem', color: '#ffffff', fontStyle: 'italic', lineHeight: 1.5 }}>
+                    <div style={{ fontSize: '0.95rem', color: 'var(--text-main)', fontStyle: 'italic', lineHeight: 1.5 }}>
                       "{activeFaith.coreTeaching}"
                     </div>
                   </div>
 
                   {/* Prominent Pilgrimages */}
                   <div>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', color: '#94a3b8', marginBottom: '0.45rem' }}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '0.45rem' }}>
                       Prominent Pilgrimage Shrines:
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                       {activeFaith.prominentSites.map((site, sIdx) => (
-                        <div key={sIdx} style={{ fontSize: '0.84rem', color: '#cbd5e1' }}>
-                          <strong style={{ color: '#ffffff' }}>• {site.name}</strong> ({site.location}) — {site.highlight}
+                        <div key={sIdx} style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                          <strong style={{ color: 'var(--text-main)' }}>• {site.name}</strong> ({site.location}) — {site.highlight}
                         </div>
                       ))}
                     </div>
@@ -1291,7 +1354,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
 
                   {/* Sacred Texts */}
                   <div>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', color: '#94a3b8', marginBottom: '0.45rem' }}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '0.45rem' }}>
                       Foundational Scriptures & Texts:
                     </div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
@@ -1299,8 +1362,9 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                         <span 
                           key={idx}
                           style={{
-                            backgroundColor: '#334155',
-                            color: '#ffffff',
+                            backgroundColor: 'var(--bg-muted)',
+                            color: 'var(--text-main)',
+                            border: '1px solid var(--border-color)',
                             padding: '0.25rem 0.65rem',
                             borderRadius: 'var(--radius-sm)',
                             fontSize: '0.78rem',
@@ -1315,7 +1379,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
 
                   {/* Key Festivals */}
                   <div>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', color: '#94a3b8', marginBottom: '0.45rem' }}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '0.45rem' }}>
                       Celebrated Festivals:
                     </div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
@@ -1325,7 +1389,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
                           style={{
                             backgroundColor: activeFaith.bgTint,
                             border: `1px solid ${activeFaith.borderTint}`,
-                            color: activeFaith.secondaryColor,
+                            color: activeFaith.themeColor,
                             padding: '0.25rem 0.65rem',
                             borderRadius: 'var(--radius-full)',
                             fontSize: '0.78rem',
@@ -1346,20 +1410,19 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification }) {
             {/* Modal Footer */}
             <div style={{
               padding: '1rem 1.5rem',
-              backgroundColor: '#0b1120',
-              borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+              backgroundColor: 'var(--bg-muted)',
+              borderTop: '1px solid var(--border-color)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between'
             }}>
-              <span style={{ fontSize: '0.76rem', color: '#94a3b8' }}>
+              <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
                 Demographics: {activeFaith.populationNote}
               </span>
 
               <button
                 onClick={handleCloseModal}
                 className="btn btn-sm btn-outline"
-                style={{ borderColor: 'rgba(255, 255, 255, 0.25)', color: '#ffffff' }}
               >
                 Close
               </button>

@@ -275,11 +275,11 @@ export const TRANSLATIONS = {
     compare: "Compare",
     mySaved: "My Saved",
     officialBadge: "Official Portal",
-    portalTagline: "श्री, National Schemes & Scholarships Hub",
+    portalTagline: "National Schemes & Scholarships Hub",
     heroPill: "Digital India & Direct Benefit Transfer (DBT) Gateway",
-    heroTitle1: "Find Every Government Scheme & Scholarship",
-    heroTitle2: "You Are Eligible For",
-    heroSubtitle: "A transparent, single-window discovery platform for verified central & state welfare schemes, direct cash transfers, education fellowships, and low-interest enterprise loans.",
+    heroTitle1: "IGENITE : Spark Your Future,",
+    heroTitle2: "Fund Your Dreams.",
+    heroSubtitle: "Intelligent Grant & Eligibility Navigation Information Tech Engine",
     searchPlaceholder: "Search scheme name, scholarship, caste category, benefit amount...",
     eligibilityQuiz: "Eligibility Quiz",
     trendingSearches: "Trending Searches:",
@@ -417,7 +417,7 @@ export const TRANSLATIONS = {
     compare: "तुलना करें",
     mySaved: "सहेजी गई योजनाएं",
     officialBadge: "आधिकारिक पोर्टल",
-    portalTagline: "श्री, राष्ट्रीय योजना एवं छात्रवृत्ति हब",
+    portalTagline: "IGENITE • राष्ट्रीय योजना एवं छात्रवृत्ति हब",
     heroPill: "डिजिटल इंडिया एवं प्रत्यक्ष लाभ अंतरण (DBT) गेटवे",
     heroTitle1: "हर सरकारी योजना व छात्रवृत्ति खोजें",
     heroTitle2: "जिसके लिए आप पात्र हैं",
@@ -664,7 +664,14 @@ export const TRANSLATIONS = {
     closingSoon: "শীঘ্রই বন্ধ হচ্ছে",
     allJurisdictions: "সমস্ত বিচারব্যবস্থা (কেন্দ্রীয় ও রাজ্য)",
     centralGovtOnly: "কেবলমাত্র কেন্দ্রীয় সরকার",
-    stateGovtOnly: "কেবলমাত্র রাজ্য সরকার"
+    stateGovtOnly: "কেবলমাত্র রাজ্য সরকার",
+    crossSectorMatchesFound: "অন্যান্য ক্ষেত্রে {count}টি মিল থাকা প্রকল্প পাওয়া গেছে",
+    crossSectorSubtitle: "এই বিভাগে সরাসরি কোনো মিল পাওয়া যায়নি, তবে নিচের যাচাইকৃত প্রকল্পগুলো আপনার অনুসন্ধানের সাথে মিলে যায়:",
+    switchSector: "বিভাগ পরিবর্তন করুন",
+    viewAllInPortal: "পোর্টালে সব দেখুন",
+    alsoFoundInOtherSectors: "অন্যান্য বিভাগেও {count}টি মিল থাকা প্রকল্প পাওয়া গেছে",
+    goToSector: "বিভাগে যান",
+    suggestedSearches: "এই শব্দগুলো দিয়ে খুঁজে দেখুন"
   },
 
   ta: {
@@ -794,7 +801,14 @@ export const TRANSLATIONS = {
     closingSoon: "விரைவில் முடிவடைகிறது",
     allJurisdictions: "அனைத்து அதிகார வரம்புகளும் (மத்திய & மாநிலம்)",
     centralGovtOnly: "மத்திய அரசு மட்டும்",
-    stateGovtOnly: "மாநில அரசு மட்டும்"
+    stateGovtOnly: "மாநில அரசு மட்டும்",
+    crossSectorMatchesFound: "மற்ற துறைகளில் {count} பொருந்தும் திட்டங்கள் கண்டறியப்பட்டன",
+    crossSectorSubtitle: "இந்தத் துறையில் நேரடித் திட்டங்கள் இல்லை, ஆனால் கீழ்க்காணும் சரிபார்க்கப்பட்ட திட்டங்கள் உங்கள் தேடலுக்குப் பொருந்துகின்றன:",
+    switchSector: "துறையை மாற்று",
+    viewAllInPortal: "போர்ட்டலில் அனைத்தையும் பார்க்கவும்",
+    alsoFoundInOtherSectors: "மற்ற துறைகளிலும் {count} பொருந்தும் திட்டங்கள் கிடைத்துள்ளன",
+    goToSector: "துறைக்குச் செல்லவும்",
+    suggestedSearches: "இவற்றைத் தேடிப் பாருங்கள்"
   },
 
   te: {
@@ -924,7 +938,14 @@ export const TRANSLATIONS = {
     closingSoon: "త్వరలో ముగుస్తుంది",
     allJurisdictions: "అన్ని అధికార పరిధులు (కేంద్రం & రాష్ట్రం)",
     centralGovtOnly: "కేంద్ర ప్రభుత్వం మాత్రమే",
-    stateGovtOnly: "రాష్ట్ర ప్రభుత్వం మాత్రమే"
+    stateGovtOnly: "రాష్ట్ర ప్రభుత్వం మాత్రమే",
+    crossSectorMatchesFound: "ఇతర రంగాలలో {count} సరిపోయే పథకాలు కనుగొనబడ్డాయి",
+    crossSectorSubtitle: "ఈ విభాగంలో నేరుగా సరిపోయే పథకాలు లేవు, కానీ ఈ క్రింది ధృవీకరించబడిన పథకాలు మీ శోధనకు సరిపోతాయి:",
+    switchSector: "రంగాన్ని మార్చండి",
+    viewAllInPortal: "పోర్టల్‌లో అన్నీ చూడండి",
+    alsoFoundInOtherSectors: "ఇతర రంగాలలో కూడా {count} సరిపోయే పథకాలు ఉన్నాయి",
+    goToSector: "రంగానికి వెళ్ళండి",
+    suggestedSearches: "వీటిని శోధించి చూడండి"
   },
 
   mr: {
@@ -944,7 +965,7 @@ export const TRANSLATIONS = {
     compare: "तुलना करा",
     mySaved: "जतन केलेल्या योजना",
     officialBadge: "अधिकृत पोर्टल",
-    portalTagline: "श्री, राष्ट्रीय योजना व शिष्यवृत्ती पोर्टल",
+    portalTagline: "IGENITE • राष्ट्रीय योजना व शिष्यवृत्ती पोर्टल",
     heroPill: "डिजिटल इंडिया आणि प्रत्यक्ष लाभ हस्तांतरण (DBT) प्रवेशद्वार",
     heroTitle1: "प्रत्येक सरकारी योजना व शिष्यवृत्ती शोधा",
     heroTitle2: "ज्यासाठी तुम्ही पात्र आहात",
@@ -1054,7 +1075,14 @@ export const TRANSLATIONS = {
     closingSoon: "लवकरच बंद होणार",
     allJurisdictions: "सर्व कार्यक्षेत्र (केंद्रीय व राज्य)",
     centralGovtOnly: "केवळ केंद्र सरकार",
-    stateGovtOnly: "केवळ राज्य सरकार"
+    stateGovtOnly: "केवळ राज्य सरकार",
+    crossSectorMatchesFound: "इतर क्षेत्रांमध्ये {count} जुळणाऱ्या योजना सापडल्या",
+    crossSectorSubtitle: "या विभागाखाली थेट योजना सापडल्या नाहीत, परंतु खालील प्रमाणित योजना तुमच्या शोधाशी जुळतात:",
+    switchSector: "विभाग बदला",
+    viewAllInPortal: "पोर्टलवर सर्व पहा",
+    alsoFoundInOtherSectors: "इतर क्षेत्रांमध्येही {count} जुळणाऱ्या योजना सापडल्या आहेत",
+    goToSector: "विभागावर जा",
+    suggestedSearches: "हे शोधून पहा"
   },
 
   gu: {
@@ -1184,7 +1212,14 @@ export const TRANSLATIONS = {
     closingSoon: "ટૂંક સમયમાં બંધ થાય છે",
     allJurisdictions: "તમામ અધિકારક્ષેત્રો (કેન્દ્ર અને રાજ્ય)",
     centralGovtOnly: "માત્ર કેન્દ્ર સરકાર",
-    stateGovtOnly: "માત્ર રાજ્ય સરકાર"
+    stateGovtOnly: "માત્ર રાજ્ય સરકાર",
+    crossSectorMatchesFound: "અન્ય ક્ષેત્રોમાં {count} મેળ ખાતી યોજનાઓ મળી છે",
+    crossSectorSubtitle: "આ વિભાગ હેઠળ સીધી યોજનાઓ મળી નથી, પરંતુ નીચેની ચકાસાયેલ યોજનાઓ તમારી શોધ સાથે મેળ ખાય છે:",
+    switchSector: "વિભાગ બદલો",
+    viewAllInPortal: "પોર્ટલ પર બધું જુઓ",
+    alsoFoundInOtherSectors: "અન્ય ક્ષેત્રોમાં પણ {count} મેળ ખાતી યોજનાઓ મળી છે",
+    goToSector: "વિભાગ પર જાઓ",
+    suggestedSearches: "આ શોધી જુઓ"
   },
 
   kn: {
@@ -1451,7 +1486,14 @@ export const TRANSLATIONS = {
     closingSoon: "ഉടൻ അവസാനിക്കുന്നു",
     allJurisdictions: "എല്ലാ അധികാരപരിധികളും (കേന്ദ്രവും സംസ്ഥാനവും)",
     centralGovtOnly: "കേന്ദ്ര സർക്കാർ മാത്രം",
-    stateGovtOnly: "സംസ്ഥാന സർക്കാർ മാത്രം"
+    stateGovtOnly: "സംസ്ഥാന സർക്കാർ മാത്രം",
+    crossSectorMatchesFound: "മറ്റ് മേഖലകളിൽ {count} അനുയോജ്യമായ പദ്ധതികൾ കണ്ടെത്തി",
+    crossSectorSubtitle: "ഈ വിഭാഗത്തിൽ നേരിട്ട് പദ്ധതികളില്ല, എന്നാൽ താഴെ പറയുന്ന അംഗീകൃത പദ്ധതികൾ നിങ്ങളുടെ തിരയലുമായി പൊരുത്തപ്പെടുന്നു:",
+    switchSector: "മേഖല മാറ്റുക",
+    viewAllInPortal: "പോർട്ടലിൽ എല്ലാം കാണുക",
+    alsoFoundInOtherSectors: "മറ്റ് മേഖലകളിലും {count} പദ്ധതികൾ കണ്ടെത്തി",
+    goToSector: "മേഖലയിലേക്ക് പോകുക",
+    suggestedSearches: "ഇവ തിരയുക"
   },
 
   or: {
@@ -1795,7 +1837,7 @@ export const TRANSLATIONS = {
     compare: "तुलनां कुरुत",
     mySaved: "संरक्षिताः योजनाः",
     officialBadge: "आधिकारिक-जालपुटम्",
-    portalTagline: "श्री, राष्ट्रिय-कल्याणयोजना-च्छात्रवृत्ति-केन्द्रम्",
+    portalTagline: "IGENITE • राष्ट्रिय-कल्याणयोजना-च्छात्रवृत्ति-केन्द्रम्",
     heroPill: "डिजिटल-भारतम् प्रत्यक्षलाभहस्तान्तरण-प्रवेशद्वारम्",
     heroTitle1: "प्रत्येकां सर्वकारीयां योजनां छात्रवृत्तिं च अन्विष्यतु",
     heroTitle2: "यस्य कृते भवान् योग्यः अस्ति",
@@ -1876,7 +1918,7 @@ export const TRANSLATIONS = {
     compare: "तुलना करात",
     mySaved: "सांभाळिल्ल्यो योजना",
     officialBadge: "अधिकृत पोर्टल",
-    portalTagline: "श्री, राष्ट्रीय योजना आनी शिष्यवृत्ती हब",
+    portalTagline: "IGENITE • राष्ट्रीय योजना आनी शिष्यवृत्ती हब",
     heroPill: "डिजिटल इंडिया आनी थेट लाभ हस्तांतरण (DBT)",
     heroTitle1: "तुमकां लागू जावपी दर एक सरकारी",
     heroTitle2: "योजना आनी स्कॉलरशिप सोदा",
@@ -1952,7 +1994,7 @@ export const TRANSLATIONS = {
     compare: "तुलना गर्नुहोस्",
     mySaved: "सुरक्षित योजनाहरू",
     officialBadge: "आधिकारिक पोर्टल",
-    portalTagline: "श्री, राष्ट्रिय योजना तथा छात्रवृत्ति केन्द्र",
+    portalTagline: "IGENITE • राष्ट्रिय योजना तथा छात्रवृत्ति केन्द्र",
     heroPill: "डिजिटल इन्डिया तथा प्रत्यक्ष लाभ हस्तान्तरण (DBT)",
     heroTitle1: "आफू योग्य भएका सबै सरकारी",
     heroTitle2: "योजना र छात्रवृत्तिहरू खोज्नुहोस्",
@@ -2028,7 +2070,7 @@ export const TRANSLATIONS = {
     compare: "तुलना करू",
     mySaved: "संजोएल योजना",
     officialBadge: "आधिकारिक पोर्टल",
-    portalTagline: "श्री, राष्ट्रीय योजना आ छात्रवृत्ति हब",
+    portalTagline: "IGENITE • राष्ट्रीय योजना आ छात्रवृत्ति हब",
     heroPill: "डिजिटल इंडिया आ प्रत्यक्ष लाभ अंतरण (DBT)",
     heroTitle1: "अपनेक पात्रता योग्य सभ सरकारी योजना",
     heroTitle2: "आ छात्रवृत्ति खोजू",
@@ -2332,7 +2374,7 @@ export const TRANSLATIONS = {
     compare: "तुलना करो",
     mySaved: "संबहाली योजनां",
     officialBadge: "सरकारी पोर्टल",
-    portalTagline: "श्री, राष्ट्रीय योजना ते वजीफा हब",
+    portalTagline: "IGENITE • राष्ट्रीय योजना ते वजीफा हब",
     heroPill: "डिजिटल इंडिया ते प्रत्यक्ष लाभ अंतरण (DBT)",
     heroTitle1: "हर सरकारी योजना ते वजीफा लब्भो",
     heroTitle2: "जिसदे तुस पात्र ओ",
@@ -2408,7 +2450,7 @@ export const TRANSLATIONS = {
     compare: "रुजुनाय",
     mySaved: "दोनथुमनाय आंसनफोर",
     officialBadge: "आधिकारिक पोर्टल",
-    portalTagline: "श्री, हादोरारि आंसन आरो अनसुंथाय हब",
+    portalTagline: "IGENITE • हादोरारि आंसन आरो अनसुंथाय हब",
     heroPill: "डिजिटेल इन्डिया आरो थोंजोंग मुलाम्फा सोलायनाय (DBT)",
     heroTitle1: "नोंथांनि जुजिथाव गासै सरकारी आंसन",
     heroTitle2: "आरो फरायसुं अनसुंथाय नागिरना दिहुन",
@@ -2543,6 +2585,17 @@ export const TRANSLATIONS = {
     clearProfile: "ফিল্তর লৌশিনবা"
   }
 };
+
+// Guarantee 100% key parity across all 22 official languages
+const _enBase = TRANSLATIONS.en;
+for (const lang of Object.keys(TRANSLATIONS)) {
+  if (lang === 'en') continue;
+  for (const key of Object.keys(_enBase)) {
+    if (!(key in TRANSLATIONS[lang])) {
+      TRANSLATIONS[lang][key] = _enBase[key];
+    }
+  }
+}
 
 
 // Fallback helper function to get translated text with optional parameter interpolation

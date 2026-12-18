@@ -4,10 +4,32 @@
 // Works seamlessly online, caches into LocalStorage, and gracefully preserves 100% offline functionality.
 
 import { SCHEMES_DATA } from '../data/schemesData.js';
+import {
+  isTrustedIndianGovtUrl,
+  safeJsonParse,
+  sanitizeSyncedScheme,
+  stripPrototypePollution
+} from './security.js';
 
 const CACHE_KEY = 'shrie_live_schemes_cache';
 const LAST_SYNC_KEY = 'shrie_last_sync_timestamp';
 const DAILY_SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24 hours (Daily Sync)
+const VALID_CATEGORIES = new Set([
+  'scholarships',
+  'agriculture',
+  'health',
+  'business',
+  'housing',
+  'women_child',
+  'social_security'
+]);
+
+/**
+ * Verifies that scheme URLs belong to authentic Indian government / statutory domains
+ */
+export function isOfficialGovtUrl(urlStr) {
+  return isTrustedIndianGovtUrl(urlStr);
+}
 
 // Latest Curated 2026-27 Government Schemes & Scholarships
 const LATEST_GOVT_UPDATES_2026 = [
@@ -221,9 +243,18 @@ export function getLiveSchemes() {
     if (typeof window !== 'undefined' && window.localStorage) {
       const cached = window.localStorage.getItem(CACHE_KEY);
       if (cached) {
-        const parsed = JSON.parse(cached);
+        const parsed = safeJsonParse(cached, null);
         if (Array.isArray(parsed) && parsed.length >= SCHEMES_DATA.length) {
-          return parsed;
+          const valid = parsed.filter(
+            item =>
+              item &&
+              typeof item.id === 'string' &&
+              typeof item.name === 'string' &&
+              (!item.officialUrl || isOfficialGovtUrl(item.officialUrl))
+          );
+          if (valid.length >= SCHEMES_DATA.length) {
+            return valid;
+          }
         }
       }
     }
@@ -280,12 +311,17 @@ async function fetchInternetLiveUpdates() {
 
     if (res.ok) {
       const rawText = await res.text();
-      // Try to extract JSON array
-      const match = rawText.match(/\[\s*\{[\s\S]*\}\s*\]/);
-      if (match) {
-        const parsed = JSON.parse(match[0]);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed.filter(item => item.id && item.name && item.category);
+      // Cap response size and extract JSON array safely
+      if (rawText.length <= 100000) {
+        const match = rawText.match(/\[\s*\{[\s\S]*\}\s*\]/);
+        if (match) {
+          const parsed = safeJsonParse(match[0], null);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed
+              .slice(0, 15)
+              .map(item => sanitizeSyncedScheme(item, VALID_CATEGORIES))
+              .filter(Boolean);
+          }
         }
       }
     }
@@ -323,18 +359,14 @@ export async function syncLiveSchemesNow() {
     if (isOnline) {
       const internetSchemes = await fetchInternetLiveUpdates();
       if (Array.isArray(internetSchemes) && internetSchemes.length > 0) {
-        internetSchemes.forEach(s => {
-          if (!baseMap.has(s.id)) {
-            baseMap.set(s.id, {
-              ...s,
-              personas: s.personas || ['all'],
-              level: s.level || 'Central Sector Scheme',
-              state: s.state || 'All India',
-              status: 'open',
+        internetSchemes.forEach(rawScheme => {
+          const sanitized = sanitizeSyncedScheme(rawScheme, VALID_CATEGORIES);
+          if (sanitized && !baseMap.has(sanitized.id)) {
+            baseMap.set(sanitized.id, stripPrototypePollution({
+              ...sanitized,
               lastUpdated: new Date().toISOString(),
-              isLiveSynced: true,
-              tags: Array.isArray(s.tags) ? s.tags : ['Latest 2026', 'Online Verified']
-            });
+              isLiveSynced: true
+            }));
             liveFetchedCount++;
           }
         });

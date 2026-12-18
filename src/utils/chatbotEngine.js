@@ -2,7 +2,7 @@
 // Multilingual support: English, Kannada (ಕನ್ನಡ), Hindi (हिन्दी)
 // Strictly grounded in authentic Indian Government Schemes & National Scholarship data
 
-import { SCHEMES_DATA } from '../data/schemesData.js';
+import { getLiveSchemes } from './schemesSyncService.js';
 import { BANKS_DATA } from '../data/banksData.js';
 import { getDeadlineInfo } from './deadlineUtils.js';
 import { parseQualificationQuery } from './qualificationSearch.js';
@@ -257,8 +257,9 @@ export function evaluateInteractiveProfile(profile) {
   const { course, state, income, category, gender } = profile;
   
   const parsedCourse = parseQualificationQuery(course || '');
+  const liveSchemes = getLiveSchemes();
 
-  return SCHEMES_DATA.filter((scheme) => {
+  return liveSchemes.filter((scheme) => {
     // 1. Target audience check: Must apply to students if checking for scholarships
     if (scheme.targetAudience && !scheme.targetAudience.includes('student') && scheme.category !== 'scholarships') {
       return false;
@@ -347,6 +348,7 @@ export function evaluateInteractiveProfile(profile) {
  * Generates verified answers with citations
  */
 export function searchSchemesKnowledgeBase(query, language = 'en', sessionContext = {}) {
+  const liveSchemes = getLiveSchemes();
   const queryLower = query.toLowerCase().trim();
   const detectedLang = detectLanguage(query);
   const activeLang = language || detectedLang || 'en';
@@ -459,7 +461,7 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
   if (isIdentity) {
     let answer = '';
     if (activeLang === 'kn') {
-      answer = `ನಾನು **ಶ್ರೀ (Shrie) AI** - ಭಾರತೀಯ ವಿದ್ಯಾರ್ಥಿವೇತನ ಮತ್ತು ರಾಷ್ಟ್ರೀಯ ಯೋಜನೆಗಳ ಡಿಜಿಟಲ್ ಸಹಾಯಕ.\n\n` +
+      answer = `ನಾನು **IGENITE AI** - ಭಾರತೀಯ ವಿದ್ಯಾರ್ಥಿವೇತನ ಮತ್ತು ರಾಷ್ಟ್ರೀಯ ಯೋಜನೆಗಳ ಡಿಜಿಟಲ್ ಸಹಾಯಕ.\n\n` +
         `**ನನ್ನ ಮುಖ್ಯ ಸಾಮರ್ಥ್ಯಗಳು:**\n` +
         `• 100% ದೃಢೀಕೃತ ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್ ಮಾಹಿತಿ (NSP, SSP, myScheme, DBT Bharat).\n` +
         `• 35+ ಅಧಿಕೃತ ಯೋಜನೆಗಳ ಆಧಾರದ ಮೇಲೆ ನಿಖರ ಅರ್ಹತಾ ಪರಿಶೀಲನೆ.\n` +
@@ -467,7 +469,7 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
         `• ಗಡುವು ಮುಕ್ತಾಯವಾಗುವ ಮುನ್ನ ಉಚಿತ WhatsApp/SMS ಜ್ಞಾಪನೆಗಳು.\n` +
         `• ಪರಿಹರಿಸಲಾಗದ ಸಮಸ್ಯೆಗಳಿಗೆ ಮಾನವ ಸಹಾಯವಾಣಿ ಸಂಪರ್ಕ.`;
     } else if (activeLang === 'hi') {
-      answer = `मैं **श्री (Shrie) AI** हूँ - भारतीय विद्यार्थियों और नागरिकों के लिए समर्पित छात्रवृत्ति एवं सरकारी योजना सहायक।\n\n` +
+      answer = `मैं **IGENITE AI** हूँ - भारतीय विद्यार्थियों और नागरिकों के लिए समर्पित छात्रवृत्ति एवं सरकारी योजना सहायक।\n\n` +
         `**मेरी प्रमुख विशेषताएँ:**\n` +
         `• आधिकारिक पोर्टल्स (NSP, SSP, myScheme, DBT Bharat) से 100% सत्यापित जानकारी।\n` +
         `• 35+ सत्यापित योजनाओं पर आधारित 6-चरणीय पात्रता मूल्यांकन।\n` +
@@ -475,7 +477,7 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
         `• WhatsApp व ईमेल पर निःशुल्क अंतिम तिथि रिमाइंडर सुविधा।\n` +
         `• जटिल समस्याओं के लिए मानव हेल्पडेस्क ट्रांसफर।`;
     } else {
-      answer = `I am **Shrie AI**, an authentic Scholarship & Government Scheme Navigator designed specifically for Indian students and citizens.\n\n` +
+      answer = `I am **IGENITE AI**, an authentic Scholarship & Government Scheme Navigator designed specifically for Indian students and citizens.\n\n` +
         `**What I can do for you:**\n` +
         `• **Official Portal Grounding:** Direct RAG retrieval from scholarships.gov.in, ssp.karnataka.gov.in, myscheme.gov.in, and dbtbharat.gov.in.\n` +
         `• **Interactive Eligibility Wizard:** 6-question flow to find your matching schemes out of 35+ programs.\n` +
@@ -591,10 +593,10 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
   const isBroadScholarshipQuery = /^(scholarships?|schemes?|yojana|chhatravritti|tell\s+me\s+about\s+scholarships?|give\s+me\s+scholarships?|list\s+scholarships?|scholarship\s+list)[?!.]*$/i.test(queryLower);
   if (isBroadScholarshipQuery) {
     const flagshipSchemes = [
-      SCHEMES_DATA.find(s => s.id === 'post-matric-sc-st-obc'),
-      SCHEMES_DATA.find(s => s.id === 'central-sector-scholarship-csss'),
-      SCHEMES_DATA.find(s => s.id === 'pragati-scholarship-girls'),
-      SCHEMES_DATA.find(s => s.id === 'karnataka-ssp-post-matric')
+      liveSchemes.find(s => s.id === 'post-matric-sc-st-obc'),
+      liveSchemes.find(s => s.id === 'central-sector-scholarship-csss'),
+      liveSchemes.find(s => s.id === 'pragati-scholarship-girls'),
+      liveSchemes.find(s => s.id === 'karnataka-ssp-post-matric')
     ].filter(Boolean);
 
     let answer = '';
@@ -642,8 +644,8 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
     (queryLower.includes('karnataka') || queryLower.includes('ಕರ್ನಾಟಕ') || sessionContext.state === 'Karnataka') &&
     (queryLower.includes('sc') || queryLower.includes('scheduled caste') || queryLower.includes('dalit') || sessionContext.category === 'SC')
   ) {
-    const karnatakaScheme = SCHEMES_DATA.find(s => s.id === 'karnataka-ssp-post-matric');
-    const centralScheme = SCHEMES_DATA.find(s => s.id === 'post-matric-sc-st-obc');
+    const karnatakaScheme = liveSchemes.find(s => s.id === 'karnataka-ssp-post-matric');
+    const centralScheme = liveSchemes.find(s => s.id === 'post-matric-sc-st-obc');
 
     let answer = '';
     if (activeLang === 'kn') {
@@ -696,10 +698,10 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
     (queryLower.includes('1st year') || queryLower.includes('first year') || queryLower.includes('bsc') || queryLower.includes('degree')) &&
     (queryLower.includes('girl') || queryLower.includes('girls') || queryLower.includes('female') || queryLower.includes('mahila') || queryLower.includes('kanya') || queryLower.includes('ಮಹಿಳಾ'))
   ) {
-    const pragati = SCHEMES_DATA.find(s => s.id === 'pragati-scholarship-girls');
-    const csss = SCHEMES_DATA.find(s => s.id === 'central-sector-scholarship-csss');
-    const inspire = SCHEMES_DATA.find(s => s.id === 'inspire-scholarship-she');
-    const postMatric = SCHEMES_DATA.find(s => s.id === 'post-matric-sc-st-obc');
+    const pragati = liveSchemes.find(s => s.id === 'pragati-scholarship-girls');
+    const csss = liveSchemes.find(s => s.id === 'central-sector-scholarship-csss');
+    const inspire = liveSchemes.find(s => s.id === 'inspire-scholarship-she');
+    const postMatric = liveSchemes.find(s => s.id === 'post-matric-sc-st-obc');
 
     let answer = '';
     if (activeLang === 'kn') {
@@ -741,7 +743,7 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
     (queryLower.includes('document') || queryLower.includes('documents') || queryLower.includes('ದಾಖಲೆ') || queryLower.includes('दस्तावेज')) &&
     (queryLower.includes('nsp') || queryLower.includes('pre-matric') || queryLower.includes('pre matric') || queryLower.includes('scholarship'))
   ) {
-    const preMatricScheme = SCHEMES_DATA.find(s => s.id === 'pre-matric-minority-scholarship') || SCHEMES_DATA.find(s => s.id === 'national-means-cum-merit-scholarship');
+    const preMatricScheme = liveSchemes.find(s => s.id === 'pre-matric-minority-scholarship') || liveSchemes.find(s => s.id === 'national-means-cum-merit-scholarship');
 
     let answer = '';
     if (activeLang === 'kn') {
@@ -795,7 +797,7 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
     queryLower.includes('ಕೊನೆಯ ದಿನಾಂಕ') ||
     queryLower.includes('अंतिम तिथि')
   ) {
-    const closingSoonSchemes = SCHEMES_DATA.filter(s => {
+    const closingSoonSchemes = liveSchemes.filter(s => {
       const info = getDeadlineInfo(s);
       return !info.isExpired && (info.statusType === 'closing_soon' || (info.daysRemaining !== null && info.daysRemaining <= 45));
     });
@@ -859,8 +861,8 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
       confidence: 0.94,
       answer,
       matchedSchemes: [
-        SCHEMES_DATA.find(s => s.id === 'post-matric-sc-st-obc'),
-        SCHEMES_DATA.find(s => s.id === 'pm-yasasvi-scholarship')
+        liveSchemes.find(s => s.id === 'post-matric-sc-st-obc'),
+        liveSchemes.find(s => s.id === 'pm-yasasvi-scholarship')
       ].filter(Boolean),
       sources: [
         { title: 'NSP One-Time Registration (OTR) Manual', url: 'https://scholarships.gov.in', domain: 'scholarships.gov.in' },
@@ -939,7 +941,7 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
       (queryLower.includes('kmdc') && (queryLower.includes('loan') || queryLower.includes('ಸಾಲ') || queryLower.includes('ऋण'))) ||
       ((queryLower.includes('minority') || queryLower.includes('ಅಲ್ಪಸಂಖ್ಯಾತ') || queryLower.includes('अल्पसंख्यक')) && (queryLower.includes('loan') || queryLower.includes('ಸಾಲ') || queryLower.includes('ऋण')))
     ) {
-      const arivuScheme = SCHEMES_DATA.find(s => s.id === 'karnataka-arivu-education-loan');
+      const arivuScheme = liveSchemes.find(s => s.id === 'karnataka-arivu-education-loan');
       const arivuLoanCard = {
         id: 'arivu-kmdc-loan',
         name: 'Arivu Education Loan Scheme (KMDC Karnataka)',
@@ -1603,11 +1605,11 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
     }
   }
 
-  // 8. General Semantic & Keyword RAG search over SCHEMES_DATA
+  // 8. General Semantic & Keyword RAG search over liveSchemes
   const parsedAcademic = parseQualificationQuery(query);
   const words = queryLower.split(/[\s,?.!]+/).filter(w => w.length > 2);
 
-  const scoredSchemes = SCHEMES_DATA.map((scheme) => {
+  const scoredSchemes = liveSchemes.map((scheme) => {
     let score = 0;
     const nameLower = scheme.name.toLowerCase();
     const hindiName = (scheme.hindiName || '').toLowerCase();

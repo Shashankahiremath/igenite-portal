@@ -36,6 +36,7 @@ import {
   matchesSchemeQuery 
 } from './utils/qualificationSearch';
 import { getDeadlineInfo, sortSchemes } from './utils/deadlineUtils';
+import { matchesPersonaFilter } from './utils/userFriendlyHelpers';
 import { Scale, X, CheckCircle2 } from 'lucide-react';
 
 // URL Hash to Page Mapping for instant deep-linking and browser navigation
@@ -103,9 +104,7 @@ function MainApp() {
     try {
       const saved = localStorage.getItem('shrie_theme');
       if (saved === 'light') return 'light';
-      if (saved === 'dark' || saved === 'dark_classic') return 'dark';
       if (saved === 'cyber') return 'cyber';
-      if (saved === 'galaxy') return 'galaxy';
       return 'galaxy';
     } catch {
       return 'galaxy';
@@ -191,7 +190,18 @@ function MainApp() {
   });
 
   // Modals State
-  const [selectedScheme, setSelectedScheme] = useState(null);
+  const [allSchemes, setAllSchemes] = useState(() => getLiveSchemes());
+  const [selectedScheme, setSelectedScheme] = useState(() => {
+    try {
+      const hash = window.location.hash || '';
+      const match = hash.match(/^#\/scheme\/([^/?#]+)/);
+      if (match && match[1]) {
+        const targetId = decodeURIComponent(match[1]);
+        return getLiveSchemes().find(s => s.id === targetId) || null;
+      }
+    } catch {}
+    return null;
+  });
   const [isEligibilityOpen, setIsEligibilityOpen] = useState(false);
   const [isDocToolOpen, setIsDocToolOpen] = useState(false);
   const [isDbtGuideOpen, setIsDbtGuideOpen] = useState(false);
@@ -204,7 +214,6 @@ function MainApp() {
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
 
   // Live Auto-Updated Schemes & Online Synchronization State
-  const [allSchemes, setAllSchemes] = useState(() => getLiveSchemes());
   const [isSyncing, setIsSyncing] = useState(false);
   const [syncStatus, setSyncStatus] = useState(() => getLastSyncTime());
   const [syncToast, setSyncToast] = useState(null);
@@ -252,16 +261,17 @@ function MainApp() {
       const saved = localStorage.getItem('shrie_saved_schemes');
       if (!saved) return [];
       const parsed = JSON.parse(saved);
-      // Clean up legacy pre-populated defaults
+      // Clean up legacy pre-populated defaults & invalid non-string entries
       if (Array.isArray(parsed)) {
-        const isLegacyDefault = parsed.length === 2 &&
-          parsed.includes('post-matric-sc-st-obc') &&
-          parsed.includes('ayushman-bharat-pmjay');
+        const sanitized = parsed.filter(id => typeof id === 'string' && id.trim() !== '');
+        const isLegacyDefault = sanitized.length === 2 &&
+          sanitized.includes('post-matric-sc-st-obc') &&
+          sanitized.includes('ayushman-bharat-pmjay');
         if (isLegacyDefault) {
           localStorage.removeItem('shrie_saved_schemes');
           return [];
         }
-        return parsed;
+        return sanitized;
       }
       return [];
     } catch {
@@ -280,11 +290,19 @@ function MainApp() {
     }
   });
 
-  // Sync hash changes (Browser Back / Forward / Bookmarks)
+  // Sync hash changes (Browser Back / Forward / Bookmarks / Direct Scheme Deep-Links)
   useEffect(() => {
     const handleHashChange = () => {
       try {
         const hash = window.location.hash || '';
+        const schemeMatch = hash.match(/^#\/scheme\/([^/?#]+)/);
+        if (schemeMatch && schemeMatch[1]) {
+          const targetId = decodeURIComponent(schemeMatch[1]);
+          const found = allSchemes.find(s => s.id === targetId) || null;
+          setSelectedScheme(found);
+          return;
+        }
+        setSelectedScheme(null);
         const cleanHash = hash.split('?')[0].replace(/\/+$/, '') || '#/';
         const target = HASH_TO_PAGE[cleanHash] || HASH_TO_PAGE[hash] || 'all';
         setCurrentPage(target);
@@ -296,10 +314,32 @@ function MainApp() {
 
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
+  }, [allSchemes]);
+
+  const handleOpenScheme = (scheme) => {
+    if (!scheme) return;
+    setSelectedScheme(scheme);
+    try {
+      const targetHash = `#/scheme/${encodeURIComponent(scheme.id)}`;
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      }
+    } catch {}
+  };
+
+  const handleCloseScheme = () => {
+    setSelectedScheme(null);
+    try {
+      if (window.location.hash.startsWith('#/scheme/')) {
+        const pageHash = PAGE_TO_HASH[currentPage] || '#/all-schemes';
+        window.location.hash = pageHash;
+      }
+    } catch {}
+  };
 
   // Page Navigator function
   const handleNavigatePage = (pageId) => {
+    setSelectedScheme(null);
     setCurrentPage(pageId);
     const targetHash = PAGE_TO_HASH[pageId] || '#/all-schemes';
     if (window.location.hash !== targetHash) {
@@ -342,13 +382,11 @@ function MainApp() {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.remove('dark', 'cyber', 'light', 'galaxy');
+    root.classList.remove('dark', 'cyber', 'light', 'galaxy', 'supernova', 'superneo', 'neogalaxy');
     if (theme === 'galaxy') {
       root.classList.add('dark', 'galaxy');
     } else if (theme === 'cyber') {
       root.classList.add('dark', 'cyber');
-    } else if (theme === 'dark') {
-      root.classList.add('dark');
     } else {
       root.classList.add('light');
     }
@@ -359,8 +397,11 @@ function MainApp() {
     }
   }, [theme]);
 
-  // Persist language
+  // Persist language & update html lang attribute for accessibility/screen readers
   useEffect(() => {
+    if (typeof document !== 'undefined' && document.documentElement) {
+      document.documentElement.lang = language || 'en';
+    }
     try {
       localStorage.setItem('shrie_language', language);
     } catch (err) {
@@ -377,28 +418,38 @@ function MainApp() {
     }
   }, [savedSchemeIds]);
 
-  // Toggle Save Scheme
-  const handleToggleSave = (scheme) => {
+  // Toggle Save Scheme (accepts either scheme object or string ID)
+  const handleToggleSave = (schemeOrId) => {
+    const schemeId = typeof schemeOrId === 'string' ? schemeOrId : schemeOrId?.id;
+    if (!schemeId) return;
     setSavedSchemeIds((prev) => {
-      if (prev.includes(scheme.id)) {
-        return prev.filter(id => id !== scheme.id);
+      if (prev.includes(schemeId)) {
+        return prev.filter(id => id !== schemeId);
       } else {
-        return [...prev, scheme.id];
+        return [...prev, schemeId];
       }
     });
   };
 
   // Toggle Compare Scheme
   const handleToggleCompare = (scheme) => {
+    const schemeId = typeof scheme === 'string' ? scheme : scheme?.id;
+    if (!schemeId) return;
     setComparedSchemeIds((prev) => {
-      if (prev.includes(scheme.id)) {
-        return prev.filter(id => id !== scheme.id);
+      if (prev.includes(schemeId)) {
+        return prev.filter(id => id !== schemeId);
       } else {
         if (prev.length >= 3) {
-          alert('You can compare a maximum of 3 schemes simultaneously.');
+          setSyncToast({
+            title: 'Comparison Limit Reached',
+            message: 'You can compare a maximum of 3 schemes simultaneously. Remove one from the Compare bar to add another.',
+            time: new Date().toLocaleTimeString(),
+            isWarning: true
+          });
+          setTimeout(() => setSyncToast(null), 4000);
           return prev;
         }
-        return [...prev, scheme.id];
+        return [...prev, schemeId];
       }
     });
   };
@@ -445,7 +496,7 @@ function MainApp() {
   }, [searchQuery]);
 
   // Filter schemes for AllSchemesPage
-  const { activeSchemes, statusCounts } = useMemo(() => {
+  const { activeSchemes, expiredSchemes, statusCounts } = useMemo(() => {
     const baseMatches = allSchemes.filter((scheme) => {
       // 1. Text Search & Academic Qualification Filter
       if (searchQuery.trim() !== '') {
@@ -461,32 +512,8 @@ function MainApp() {
       }
 
       // 2. Persona Filter
-      if (selectedPersona !== 'all') {
-        const audienceList = Array.isArray(scheme.targetAudience) 
-          ? scheme.targetAudience 
-          : (Array.isArray(scheme.targetCitizens) ? scheme.targetCitizens : []);
-        const audienceString = (audienceList.join(' ') + ' ' + (scheme.overview || '') + ' ' + (scheme.shortDesc || '')).toLowerCase();
-
-        let personaMatch = false;
-        if (selectedPersona === 'student') {
-          personaMatch = audienceList.some(p => p.toLowerCase().includes('student') || p.toLowerCase().includes('scholar')) || scheme.category === 'scholarships' || audienceString.includes('student');
-        } else if (selectedPersona === 'farmer') {
-          personaMatch = audienceList.some(p => p.toLowerCase().includes('farmer') || p.toLowerCase().includes('kisan')) || scheme.category === 'agriculture' || audienceString.includes('farmer') || audienceString.includes('kisan');
-        } else if (selectedPersona === 'women') {
-          personaMatch = audienceList.some(p => p.toLowerCase().includes('women') || p.toLowerCase().includes('girl')) || scheme.category === 'women_child' || audienceString.includes('women') || audienceString.includes('girl');
-        } else if (selectedPersona === 'youth') {
-          personaMatch = audienceList.some(p => p.toLowerCase().includes('youth') || p.toLowerCase().includes('job')) || scheme.category === 'business' || audienceString.includes('youth') || audienceString.includes('employment');
-        } else if (selectedPersona === 'senior') {
-          personaMatch = audienceList.some(p => p.toLowerCase().includes('senior') || p.toLowerCase().includes('elder')) || audienceString.includes('senior') || audienceString.includes('pension') || audienceString.includes('60');
-        } else if (selectedPersona === 'divyangjan') {
-          personaMatch = audienceList.some(p => p.toLowerCase().includes('divyang') || p.toLowerCase().includes('disab') || p.toLowerCase().includes('pwd')) || audienceString.includes('divyang') || audienceString.includes('disability');
-        } else if (selectedPersona === 'artisan') {
-          personaMatch = audienceList.some(p => p.toLowerCase().includes('artisan') || p.toLowerCase().includes('craft') || p.toLowerCase().includes('msme')) || audienceString.includes('artisan') || audienceString.includes('vishwakarma');
-        } else {
-          personaMatch = true;
-        }
-
-        if (!personaMatch) return false;
+      if (!matchesPersonaFilter(scheme, selectedPersona)) {
+        return false;
       }
 
       // 3. Central vs State Filter
@@ -650,7 +677,7 @@ function MainApp() {
           onNavigatePage={handleNavigatePage}
           onOpenEligibility={() => setIsEligibilityOpen(true)}
           onResetMatches={() => setMatchedSchemeIds(null)}
-          onViewDetails={(s) => setSelectedScheme(s)}
+          onViewDetails={(s) => handleOpenScheme(s)}
           savedSchemeIds={savedSchemeIds}
           onToggleSave={handleToggleSave}
           comparedSchemeIds={comparedSchemeIds}
@@ -674,6 +701,7 @@ function MainApp() {
         <ReligionsPage 
           onNavigatePage={handleNavigatePage}
           onOpenClassification={() => setIsClassificationOpen(true)}
+          theme={theme}
         />
       ) : currentPage !== 'all' && CATEGORY_PAGE_CONFIGS[currentPage] ? (
         <CategoryDedicatedPage 
@@ -682,7 +710,7 @@ function MainApp() {
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
           onNavigatePage={handleNavigatePage}
-          onViewDetails={(s) => setSelectedScheme(s)}
+          onViewDetails={(s) => handleOpenScheme(s)}
           savedSchemeIds={savedSchemeIds}
           onToggleSave={handleToggleSave}
           comparedSchemeIds={comparedSchemeIds}
@@ -694,6 +722,7 @@ function MainApp() {
           onOpenClassification={() => setIsClassificationOpen(true)}
           onOpenDbtGuide={() => setIsDbtGuideOpen(true)}
           onOpenHelpline={() => setIsHelplineOpen(true)}
+          theme={theme}
         />
       ) : (
         <AllSchemesPage 
@@ -723,11 +752,12 @@ function MainApp() {
           onOpenHelpline={() => setIsHelplineOpen(true)}
           parsedAcademic={parsedAcademic}
           activeSchemes={activeSchemes}
+          expiredSchemes={expiredSchemes}
           selectedLevel={selectedLevel}
           setSelectedLevel={setSelectedLevel}
           sortBy={sortBy}
           setSortBy={setSortBy}
-          onViewDetails={(s) => setSelectedScheme(s)}
+          onViewDetails={(s) => handleOpenScheme(s)}
           savedSchemeIds={savedSchemeIds}
           handleToggleSave={handleToggleSave}
           comparedSchemeIds={comparedSchemeIds}
@@ -779,7 +809,7 @@ function MainApp() {
           </span>
           <span
             style={{
-              backgroundColor: theme === 'cyber' ? '#030712' : 'rgba(255, 255, 255, 0.24)',
+              backgroundColor: theme === 'cyber' ? '#060515' : 'rgba(255, 255, 255, 0.24)',
               color: theme === 'cyber' ? '#00f2fe' : '#ffffff',
               fontSize: '0.7rem',
               fontWeight: 900,
@@ -829,9 +859,11 @@ function MainApp() {
       {selectedScheme && (
         <SchemeDetailModal 
           scheme={selectedScheme}
-          onClose={() => setSelectedScheme(null)}
+          onClose={handleCloseScheme}
           isSaved={savedSchemeIds.includes(selectedScheme.id)}
           onToggleSave={handleToggleSave}
+          isCompared={comparedSchemeIds.includes(selectedScheme.id)}
+          onToggleCompare={handleToggleCompare}
           language={language}
         />
       )}
@@ -839,6 +871,7 @@ function MainApp() {
       {isEligibilityOpen && (
         <EligibilityWizard 
           onClose={() => setIsEligibilityOpen(false)}
+          allSchemes={allSchemes}
           onApplyMatchedFilter={(ids, profileData) => {
             setMatchedSchemeIds(ids);
             if (profileData) {
@@ -847,8 +880,8 @@ function MainApp() {
             handleNavigatePage('matched');
           }}
           onViewSchemeDetails={(scheme) => {
-            setSelectedScheme(scheme);
             setIsEligibilityOpen(false);
+            handleOpenScheme(scheme);
           }}
           language={language}
         />
@@ -873,8 +906,8 @@ function MainApp() {
           onClose={() => setIsCompareOpen(false)}
           onRemoveScheme={handleRemoveComparedScheme}
           onViewDetails={(s) => {
-            setSelectedScheme(s);
             setIsCompareOpen(false);
+            handleOpenScheme(s);
           }}
         />
       )}
@@ -885,8 +918,19 @@ function MainApp() {
           onClose={() => setIsSavedOpen(false)}
           onRemoveScheme={handleToggleSave}
           onViewDetails={(s) => {
-            setSelectedScheme(s);
             setIsSavedOpen(false);
+            handleOpenScheme(s);
+          }}
+          onImportPlan={(importedIds) => {
+            if (Array.isArray(importedIds)) {
+              setSavedSchemeIds(importedIds);
+              setSyncToast({
+                title: 'Planner Backup Restored',
+                message: `Restored ${importedIds.length} saved schemes, statuses, and personal notes.`,
+                time: new Date().toLocaleTimeString()
+              });
+              setTimeout(() => setSyncToast(null), 4000);
+            }
           }}
         />
       )}
@@ -920,8 +964,8 @@ function MainApp() {
         onClose={() => setIsClassificationOpen(false)}
         onSelectScheme={(schemeId) => {
           const found = allSchemes.find(s => s.id === schemeId);
-          if (found) setSelectedScheme(found);
           setIsClassificationOpen(false);
+          if (found) handleOpenScheme(found);
         }}
       />
 
@@ -930,7 +974,7 @@ function MainApp() {
         isOpen={isAssistantOpen}
         onClose={() => setIsAssistantOpen(false)}
         onToggleOpen={() => setIsAssistantOpen(prev => !prev)}
-        onViewSchemeDetails={(scheme) => setSelectedScheme(scheme)}
+        onViewSchemeDetails={(scheme) => handleOpenScheme(scheme)}
         onOpenHelpline={() => setIsHelplineOpen(true)}
         onOpenBankFinder={() => setIsBankFinderOpen(true)}
         savedSchemeIds={savedSchemeIds}
@@ -952,7 +996,7 @@ function MainApp() {
             backgroundColor: 'rgba(15, 23, 42, 0.96)',
             backdropFilter: 'blur(10px)',
             color: '#ffffff',
-            border: '1.5px solid rgba(34, 197, 94, 0.5)',
+            border: syncToast.isWarning ? '1.5px solid rgba(245, 158, 11, 0.55)' : '1.5px solid rgba(34, 197, 94, 0.5)',
             boxShadow: '0 12px 32px rgba(0, 0, 0, 0.4)',
             borderRadius: 'var(--radius-lg)',
             padding: '0.85rem 1.25rem',
@@ -967,18 +1011,18 @@ function MainApp() {
             width: 32,
             height: 32,
             borderRadius: '50%',
-            backgroundColor: '#16a34a',
+            backgroundColor: syncToast.isWarning ? '#d97706' : '#16a34a',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             flexShrink: 0,
-            boxShadow: '0 0 10px rgba(34, 197, 94, 0.5)'
+            boxShadow: syncToast.isWarning ? '0 0 10px rgba(245, 158, 11, 0.5)' : '0 0 10px rgba(34, 197, 94, 0.5)'
           }}>
             <CheckCircle2 size={18} color="#ffffff" />
           </div>
           <div style={{ flex: 1 }}>
-            <div style={{ fontWeight: 800, color: '#4ade80', fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <span>Daily Internet Sync Active</span>
+            <div style={{ fontWeight: 800, color: syncToast.isWarning ? '#fbbf24' : '#4ade80', fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <span>{syncToast.title || 'Daily Internet Sync Active'}</span>
               <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 500 }}>({syncToast.time})</span>
             </div>
             <div style={{ color: '#cbd5e1', fontSize: '0.78rem', marginTop: '0.15rem', lineHeight: 1.35 }}>

@@ -1,21 +1,24 @@
-// Live Internet AI Service for Shrie Portal Chatbot
+// Live Internet AI Service for IGENITE Portal Chatbot
 // Connects to live internet to provide real-time scheme information, latest deadlines,
 // and answers to questions not covered by the static local database.
 // Supports both zero-config free live search and user-supplied Gemini API keys.
+// Hardened: redacts PII before external requests and keeps optional API keys in sessionStorage only.
+
+import { isValidGeminiApiKey, redactSensitivePii, sanitizeText } from './security.js';
 
 export function isDeviceOnline() {
   return typeof navigator !== 'undefined' ? navigator.onLine : true;
 }
 
 const SYSTEM_INSTRUCTIONS = {
-  en: `You are Shrie AI, an authoritative, helpful navigator for Indian Government Schemes, National Scholarship Portal (NSP) grants, and educational bank loans. 
+  en: `You are IGENITE AI, an authoritative, helpful navigator for Indian Government Schemes, National Scholarship Portal (NSP) grants, and educational bank loans. 
 Answer concisely and accurately with verified information for Indian citizens. 
 Format your reply with clean markdown, bullet points, and key details (Benefit amount in ₹, Eligibility criteria, Application portal URL). 
 Always refer users to official government portals like scholarships.gov.in, myscheme.gov.in, or dbtbharat.gov.in. Avoid broken symbols or emojis.`,
-  hi: `आप श्री (Shrie) AI हैं, जो भारतीय सरकारी योजनाओं, राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) और शिक्षा ऋण के लिए आधिकारिक मार्गदर्शक हैं।
+  hi: `आप IGENITE AI हैं, जो भारतीय सरकारी योजनाओं, राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) और शिक्षा ऋण के लिए आधिकारिक मार्गदर्शक हैं।
 भारतीय नागरिकों के लिए सटीक और संक्षिप्त जानकारी हिंदी में दें।
 उत्तर में लाभ राशि (₹ में), पात्रता शर्तें और आधिकारिक पोर्टल लिंक स्पष्ट लिखें। केवल आधिकारिक सरकारी वेबसाइटों (gov.in) का संदर्भ दें।`,
-  kn: `ನೀವು ಶ್ರೀ (Shrie) AI - ಭಾರತ ಸರ್ಕಾರದ ಯೋಜನೆಗಳು, ರಾಷ್ಟ್ರೀಯ ವಿದ್ಯಾರ್ಥಿವೇತನ (NSP) ಮತ್ತು ಶಿಕ್ಷಣ ಸಾಲಗಳ ಅಧಿಕೃತ ಮಾರ್ಗದರ್ಶಕರಾಗಿದ್ದೀರಿ.
+  kn: `ನೀವು IGENITE AI - ಭಾರತ ಸರ್ಕಾರದ ಯೋಜನೆಗಳು, ರಾಷ್ಟ್ರೀಯ ವಿದ್ಯಾರ್ಥಿವೇತನ (NSP) ಮತ್ತು ಶಿಕ್ಷಣ ಸಾಲಗಳ ಅಧಿಕೃತ ಮಾರ್ಗದರ್ಶಕರಾಗಿದ್ದೀರಿ.
 ಕನ್ನಡದಲ್ಲಿ ನಿಖರವಾದ ಮತ್ತು ಸ್ಪಷ್ಟವಾದ ಮಾಹಿತಿ ನೀಡಿ.
 ಲಾಭದ ಮೊತ್ತ (₹ ಗಳಲ್ಲಿ), ಅರ್ಹತಾ ಮಾನದಂಡಗಳು ಮತ್ತು ಅಧಿಕೃತ ಅರ್ಜಿ ಪೋರ್ಟಲ್‌ಗಳನ್ನು (gov.in) ಸ್ಪಷ್ಟವಾಗಿ ತಿಳಿಸಿ.`
 };
@@ -28,12 +31,17 @@ export async function fetchLiveInternetAnswer(query, language = 'en') {
     return null;
   }
 
+  const sanitizedQuery = redactSensitivePii(sanitizeText(query, 1000));
+  if (!sanitizedQuery) {
+    return null;
+  }
+
   const customKey = getCustomApiKey();
 
-  // Option A: Use custom Gemini API key if user configured one
-  if (customKey && customKey.trim().length > 10) {
+  // Option A: Use custom Gemini API key if user configured a valid one
+  if (isValidGeminiApiKey(customKey)) {
     try {
-      const geminiResult = await callGeminiApi(query, language, customKey.trim());
+      const geminiResult = await callGeminiApi(sanitizedQuery, language, customKey.trim());
       if (geminiResult) return geminiResult;
     } catch (err) {
       console.warn('Gemini API call failed, falling back to public live AI engine:', err);
@@ -42,7 +50,7 @@ export async function fetchLiveInternetAnswer(query, language = 'en') {
 
   // Option B: Free zero-config live web AI engine
   try {
-    const liveAiResult = await callPublicLiveAi(query, language);
+    const liveAiResult = await callPublicLiveAi(sanitizedQuery, language);
     if (liveAiResult) return liveAiResult;
   } catch (err) {
     console.warn('Live public AI call failed:', err);
@@ -95,14 +103,17 @@ async function callGeminiApi(query, language = 'en', apiKey) {
   const langKey = language === 'kn' ? 'kn' : language === 'hi' ? 'hi' : 'en';
   const systemPrompt = SYSTEM_INSTRUCTIONS[langKey] || SYSTEM_INSTRUCTIONS.en;
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+  const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 9000);
 
   const response = await fetch(endpoint, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey
+    },
     signal: controller.signal,
     body: JSON.stringify({
       contents: [
@@ -130,7 +141,7 @@ async function callGeminiApi(query, language = 'en', apiKey) {
     return {
       text: candidate.trim(),
       source: 'gemini_api',
-      engine: 'Google Gemini 1.5 Live AI',
+      engine: 'Google Gemini Live AI',
       isLive: true
     };
   }
@@ -140,8 +151,15 @@ async function callGeminiApi(query, language = 'en', apiKey) {
 
 export function getCustomApiKey() {
   try {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      return window.localStorage.getItem('shrie_custom_ai_key') || '';
+    if (typeof window !== 'undefined') {
+      // Purge any legacy persistent localStorage key for security
+      if (window.localStorage) {
+        window.localStorage.removeItem('shrie_custom_ai_key');
+      }
+      if (window.sessionStorage) {
+        const stored = window.sessionStorage.getItem('shrie_custom_ai_key') || '';
+        return isValidGeminiApiKey(stored) ? stored : '';
+      }
     }
   } catch {}
   return '';
@@ -149,11 +167,16 @@ export function getCustomApiKey() {
 
 export function saveCustomApiKey(key) {
   try {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      if (!key) {
+    if (typeof window !== 'undefined') {
+      if (window.localStorage) {
         window.localStorage.removeItem('shrie_custom_ai_key');
-      } else {
-        window.localStorage.setItem('shrie_custom_ai_key', key.trim());
+      }
+      if (window.sessionStorage) {
+        if (!key || !isValidGeminiApiKey(key)) {
+          window.sessionStorage.removeItem('shrie_custom_ai_key');
+        } else {
+          window.sessionStorage.setItem('shrie_custom_ai_key', key.trim());
+        }
       }
     }
   } catch {}
