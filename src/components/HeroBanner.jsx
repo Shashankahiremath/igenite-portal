@@ -442,6 +442,27 @@ export function HeroBanner({
             <div 
               className="hero-discovery-console animate-fade-in-up stagger-2"
             >
+              {/* First-time Browser User 3-Step Quick Onboarding */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: '0.45rem',
+                  fontSize: '0.73rem',
+                  color: 'var(--text-muted)',
+                  marginBottom: '0.65rem',
+                  fontWeight: 600
+                }}
+              >
+                <span style={{ color: 'var(--primary)', fontWeight: 800 }}>Quick Start:</span>
+                <span>1. Type marks or pick who you are</span>
+                <span aria-hidden="true">→</span>
+                <span>2. Check Eligibility</span>
+                <span aria-hidden="true">→</span>
+                <span>3. Apply free on official .gov.in</span>
+              </div>
+
               {/* 1. Main Search Bar */}
               <div 
                 className="search-bar-interactive-wow"

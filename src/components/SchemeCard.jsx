@@ -383,14 +383,16 @@ export function SchemeCard({
               justifyContent: 'center',
               boxShadow: '0 2px 8px rgba(249, 115, 22, 0.35)'
             }}
-            title={`Apply for ${scheme.name} directly on official portal (${scheme.portalName || 'gov.in'})`}
+            title={`Opens official government website (${scheme.portalName || 'gov.in'}) in a new tab`}
+            aria-label={`Apply for ${scheme.name} on official government portal ${scheme.portalName || 'gov.in'} (opens in a new tab)`}
           >
             <span>Apply Now</span>
-            <ExternalLink size={13} />
+            <ExternalLink size={13} aria-hidden="true" />
           </a>
 
           {/* WhatsApp Share button */}
           <button 
+            type="button"
             onClick={handleWhatsAppShare}
             className="btn btn-outline btn-click-pop"
             style={{
@@ -401,12 +403,14 @@ export function SchemeCard({
               transition: 'all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)'
             }}
             title="Share scheme details via WhatsApp & Copy Link"
+            aria-label={`Share ${scheme.name} details via WhatsApp`}
           >
-            <Share2 size={15} />
+            <Share2 size={15} aria-hidden="true" />
           </button>
 
           {/* Compare toggle */}
           <button 
+            type="button"
             onClick={() => onToggleCompare(scheme)}
             className="btn btn-outline btn-click-pop"
             style={{
@@ -417,12 +421,15 @@ export function SchemeCard({
               transition: 'all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)'
             }}
             title={isCompared ? "Remove from comparison" : "Add to comparison"}
+            aria-label={isCompared ? `Remove ${scheme.name} from comparison` : `Add ${scheme.name} to side-by-side comparison`}
+            aria-pressed={isCompared}
           >
-            <Scale size={15} style={{ transform: isCompared ? 'scale(1.15)' : 'scale(1)', transition: 'transform 0.2s ease' }} />
+            <Scale size={15} aria-hidden="true" style={{ transform: isCompared ? 'scale(1.15)' : 'scale(1)', transition: 'transform 0.2s ease' }} />
           </button>
 
           {/* Bookmark toggle */}
           <button 
+            type="button"
             onClick={() => onToggleSave(scheme)}
             className="btn btn-outline btn-click-pop"
             style={{
@@ -432,9 +439,11 @@ export function SchemeCard({
               color: isSaved ? '#f87171' : 'var(--text-main)',
               transition: 'all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)'
             }}
-            title={isSaved ? "Saved in bookmarks" : "Save this scheme"}
+            title={isSaved ? "Saved privately in this browser — click to remove" : "Save scheme privately on this device"}
+            aria-label={isSaved ? `Remove ${scheme.name} from saved list` : `Save ${scheme.name} privately on this device`}
+            aria-pressed={isSaved}
           >
-            <Bookmark size={15} fill={isSaved ? '#ef4444' : 'none'} style={{ transform: isSaved ? 'scale(1.15)' : 'scale(1)', transition: 'transform 0.2s ease' }} />
+            <Bookmark size={15} aria-hidden="true" fill={isSaved ? '#ef4444' : 'none'} style={{ transform: isSaved ? 'scale(1.15)' : 'scale(1)', transition: 'transform 0.2s ease' }} />
           </button>
         </div>
       </div>

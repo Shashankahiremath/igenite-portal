@@ -669,6 +669,7 @@ function MainApp() {
       />
 
       {/* 2. Single Pages Router */}
+      <main id="main-content" tabIndex={-1} style={{ flex: 1, outline: 'none' }}>
       <ErrorBoundary key={currentPage}>
       {currentPage === 'matched' ? (
         <MatchedSchemesPage
@@ -765,10 +766,14 @@ function MainApp() {
         />
       )}
       </ErrorBoundary>
+      </main>
 
       {/* Floating Compare Widget (High-contrast, theme-aware, positioned cleanly above Chatbot Launcher) */}
       {comparedSchemeIds.length > 0 && (
         <div 
+          role="button"
+          tabIndex={0}
+          aria-label={`Open side-by-side comparison for ${comparedSchemeIds.length} selected schemes`}
           className="floating-compare-widget animate-fade-in-up"
           style={{
             position: 'fixed',
@@ -801,6 +806,12 @@ function MainApp() {
             transition: 'all 0.2s ease'
           }}
           onClick={() => setIsCompareOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setIsCompareOpen(true);
+            }
+          }}
           title="Click to compare selected schemes side-by-side"
         >
           <Scale size={18} style={{ flexShrink: 0 }} />

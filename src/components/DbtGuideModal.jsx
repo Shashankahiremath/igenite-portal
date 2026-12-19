@@ -21,6 +21,9 @@ export function DbtGuideModal({ onClose }) {
     <div className="modal-overlay" onClick={onClose}>
       <div 
         className="modal-content" 
+        role="dialog"
+        aria-modal="true"
+        aria-label="Direct Benefit Transfer and NPCI Aadhaar Seeding Guide"
         onClick={(e) => e.stopPropagation()}
         style={{ maxWidth: '820px', maxHeight: '92vh' }}
       >
@@ -50,7 +53,9 @@ export function DbtGuideModal({ onClose }) {
           </div>
 
           <button 
+            type="button"
             onClick={onClose}
+            aria-label="Close DBT and NPCI Seeding Guide"
             style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', padding: '0.25rem' }}
           >
             <X size={22} />
@@ -92,7 +97,7 @@ export function DbtGuideModal({ onClose }) {
               <div style={{ backgroundColor: '#fff7ed', border: '1px solid #fed7aa', borderRadius: 'var(--radius-md)', padding: '1rem', marginBottom: '1.5rem', display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
                 <AlertTriangle size={24} style={{ color: '#ea580c', flexShrink: 0, marginTop: '2px' }} />
                 <div style={{ fontSize: '0.875rem', color: '#9a3412', lineHeight: 1.5 }}>
-                  <strong>Important Notice:</strong> More than 80% of rejected scholarship and PM-KISAN cash disbursements happen because citizens assume that providing an Aadhaar card to the bank is sufficient. <strong>Aadhaar Linking is NOT the same as Aadhaar Seeding!</strong>
+                  <strong>In Simple Words:</strong> <strong>DBT (Direct Benefit Transfer)</strong> sends government scholarship money straight to your bank account, and <strong>NPCI Aadhaar Seeding</strong> marks <em>one main bank account</em> in India&apos;s national banking network to receive it. More than 80% of rejected payouts happen because Aadhaar was only given for KYC linking instead of NPCI seeding.
                 </div>
               </div>
 

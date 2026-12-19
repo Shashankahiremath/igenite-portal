@@ -39,6 +39,9 @@ export function CurrencyLanguageModal({
     <div className="modal-overlay" onClick={onClose} style={{ zIndex: 1200 }}>
       <div 
         className="modal-content animate-fade-in-up" 
+        role="dialog"
+        aria-modal="true"
+        aria-label="22 Official Currency Languages Selector"
         onClick={(e) => e.stopPropagation()}
         style={{ maxWidth: '1140px', width: '92%', maxHeight: '92vh', display: 'flex', flexDirection: 'column' }}
       >
@@ -80,7 +83,9 @@ export function CurrencyLanguageModal({
           </div>
 
           <button 
+            type="button"
             onClick={onClose}
+            aria-label="Close 22 Official Currency Languages Selector"
             className="btn btn-outline btn-sm"
             style={{ borderRadius: '50%', width: 34, height: 34, padding: 0 }}
           >

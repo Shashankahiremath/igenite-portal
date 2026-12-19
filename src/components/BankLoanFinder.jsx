@@ -470,6 +470,9 @@ export function BankLoanFinder({
 
   const finderCard = (
     <div 
+      role={isInline ? undefined : "dialog"}
+      aria-modal={isInline ? undefined : true}
+      aria-label={isInline ? undefined : "Bank Loan and Nearest Branch Locator"}
       className={isInline ? "animate-fade-in-up" : "modal-content animate-scale-up"}
       onClick={isInline ? undefined : (e) => e.stopPropagation()}
       style={{
@@ -559,6 +562,7 @@ export function BankLoanFinder({
               cursor: 'pointer',
               transition: 'all 0.2s ease'
             }}
+            aria-label="Close Bank Loan and Branch Locator"
             className="card-interactive"
           >
             <X size={18} />

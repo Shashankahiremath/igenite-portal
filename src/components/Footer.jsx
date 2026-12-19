@@ -69,9 +69,9 @@ export function Footer({ onOpenHelpline, onOpenDbtGuide, onOpenDocTool, onNaviga
               IGENITE — Unified National Gateway for Central and State Government Welfare Schemes, Direct Benefit Transfers (DBT), and Higher Education Scholarships in India.
             </p>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.78rem', color: '#15803d', fontWeight: 600 }}>
-              <ShieldCheck size={16} />
-              <span>100% Direct Official Government Links</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.78rem', color: 'var(--india-green)', fontWeight: 600 }}>
+              <ShieldCheck size={16} aria-hidden="true" />
+              <span>100% Verified Official .gov.in Links • Private Device Storage</span>
             </div>
           </div>
 

@@ -16,7 +16,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 4204 >>
+<< /Length 4203 >>
 stream
 q
 0.976 0.451 0.086 rg 40 826 40 3 re f
@@ -51,11 +51,11 @@ T*
 T*
 (Platform: Single-Window Government Welfare, Scholarship & Education Loan Discovery) Tj
 T*
-(Last Synchronized: Saturday, 19 December 2026 at 12:03:38 pm IST) Tj
+(Last Synchronized: Saturday, 19 December 2026 at 7:47:13 pm IST) Tj
 T*
 (Framework: React 19 + Vite 8) Tj
 T*
-(Total Source Code: 45 Files | 34,914 Lines of Code) Tj
+(Total Source Code: 45 Files | 35,033 Lines of Code) Tj
 T*
 () Tj
 T*
@@ -3443,27 +3443,27 @@ T*
 T*
 (================================================================================) Tj
 T*
-(src/App.jsx                                        |  1101 lines |   39.3 KB) Tj
+(src/App.jsx                                        |  1112 lines |   39.7 KB) Tj
 T*
-(src/components/BankLoanFinder.jsx                  |  2072 lines |   91.9 KB) Tj
+(src/components/BankLoanFinder.jsx                  |  2076 lines |   92.2 KB) Tj
 T*
 (src/components/ChatbotAssistant.jsx                |  2524 lines |  118.7 KB) Tj
 T*
-(src/components/CurrencyLanguageModal.jsx           |   282 lines |   11.1 KB) Tj
+(src/components/CurrencyLanguageModal.jsx           |   287 lines |   11.3 KB) Tj
 T*
-(src/components/DbtGuideModal.jsx                   |   262 lines |   14.1 KB) Tj
+(src/components/DbtGuideModal.jsx                   |   267 lines |   14.4 KB) Tj
 T*
-(src/components/DocReadinessTool.jsx                |   292 lines |   11.3 KB) Tj
+(src/components/DocReadinessTool.jsx                |   297 lines |   11.5 KB) Tj
 T*
-(src/components/EligibilityWizard.jsx               |   667 lines |   30.3 KB) Tj
+(src/components/EligibilityWizard.jsx               |   675 lines |   30.7 KB) Tj
 T*
-(src/components/Footer.jsx                          |   208 lines |    8.8 KB) Tj
+(src/components/Footer.jsx                          |   208 lines |    8.9 KB) Tj
 T*
-(src/components/HelplineDirectoryModal.jsx          |   134 lines |    4.9 KB) Tj
+(src/components/HelplineDirectoryModal.jsx          |   137 lines |    5.0 KB) Tj
 T*
-(src/components/HeroBanner.jsx                      |   837 lines |   31.5 KB) Tj
+(src/components/HeroBanner.jsx                      |   858 lines |   32.3 KB) Tj
 T*
-(src/components/Navbar.jsx                          |   696 lines |   29.8 KB) Tj
+(src/components/Navbar.jsx                          |   721 lines |   30.8 KB) Tj
 ET
 
 endstream
@@ -3509,15 +3509,15 @@ T*
 T*
 (src/components/pages/ReligionsPage.jsx             |  1526 lines |   66.5 KB) Tj
 T*
-(src/components/SavedSchemesModal.jsx               |   525 lines |   22.3 KB) Tj
+(src/components/SavedSchemesModal.jsx               |   526 lines |   22.4 KB) Tj
 T*
-(src/components/SchemeCard.jsx                      |   446 lines |   17.9 KB) Tj
+(src/components/SchemeCard.jsx                      |   455 lines |   18.6 KB) Tj
 T*
-(src/components/SchemeCompareModal.jsx              |   239 lines |   10.8 KB) Tj
+(src/components/SchemeCompareModal.jsx              |   242 lines |   11.0 KB) Tj
 T*
-(src/components/SchemeDetailModal.jsx               |   697 lines |   29.7 KB) Tj
+(src/components/SchemeDetailModal.jsx               |   698 lines |   29.9 KB) Tj
 T*
-(src/components/ScholarshipClassificationModal.jsx  |   675 lines |   37.2 KB) Tj
+(src/components/ScholarshipClassificationModal.jsx  |   680 lines |   37.4 KB) Tj
 T*
 (src/data/banksData.js                              |   958 lines |   34.0 KB) Tj
 T*
@@ -3543,7 +3543,7 @@ T*
 T*
 (src/i18n/translations.js                           |  2618 lines |  104.8 KB) Tj
 T*
-(src/index.css                                      |  2581 lines |   71.6 KB) Tj
+(src/index.css                                      |  2594 lines |   71.9 KB) Tj
 T*
 (src/main.jsx                                       |    11 lines |    0.2 KB) Tj
 T*
@@ -3567,7 +3567,7 @@ T*
 T*
 () Tj
 T*
-(Total: 45 files, 34,914 total lines of code.) Tj
+(Total: 45 files, 35,033 total lines of code.) Tj
 T*
 (================================================================================) Tj
 T*
@@ -3590,57 +3590,57 @@ xref
 0000000386 00000 n 
 0000000488 00000 n 
 0000000583 00000 n 
-0000004839 00000 n 
-0000004991 00000 n 
-0000009659 00000 n 
-0000009811 00000 n 
-0000014491 00000 n 
-0000014645 00000 n 
-0000019256 00000 n 
-0000019410 00000 n 
-0000023938 00000 n 
-0000024092 00000 n 
-0000028664 00000 n 
-0000028818 00000 n 
-0000033294 00000 n 
-0000033448 00000 n 
-0000037834 00000 n 
-0000037988 00000 n 
-0000042447 00000 n 
-0000042601 00000 n 
-0000047079 00000 n 
-0000047233 00000 n 
-0000051666 00000 n 
-0000051820 00000 n 
-0000056166 00000 n 
-0000056320 00000 n 
-0000060706 00000 n 
-0000060860 00000 n 
-0000065312 00000 n 
-0000065466 00000 n 
-0000069865 00000 n 
-0000070019 00000 n 
-0000074552 00000 n 
-0000074706 00000 n 
-0000079422 00000 n 
-0000079576 00000 n 
-0000083599 00000 n 
-0000083753 00000 n 
-0000087056 00000 n 
-0000087210 00000 n 
-0000090780 00000 n 
-0000090934 00000 n 
-0000094537 00000 n 
-0000094691 00000 n 
-0000097500 00000 n 
-0000097654 00000 n 
-0000100988 00000 n 
-0000101142 00000 n 
-0000105650 00000 n 
-0000105804 00000 n 
-0000109412 00000 n 
+0000004838 00000 n 
+0000004990 00000 n 
+0000009658 00000 n 
+0000009810 00000 n 
+0000014490 00000 n 
+0000014644 00000 n 
+0000019255 00000 n 
+0000019409 00000 n 
+0000023937 00000 n 
+0000024091 00000 n 
+0000028663 00000 n 
+0000028817 00000 n 
+0000033293 00000 n 
+0000033447 00000 n 
+0000037833 00000 n 
+0000037987 00000 n 
+0000042446 00000 n 
+0000042600 00000 n 
+0000047078 00000 n 
+0000047232 00000 n 
+0000051665 00000 n 
+0000051819 00000 n 
+0000056165 00000 n 
+0000056319 00000 n 
+0000060705 00000 n 
+0000060859 00000 n 
+0000065311 00000 n 
+0000065465 00000 n 
+0000069864 00000 n 
+0000070018 00000 n 
+0000074551 00000 n 
+0000074705 00000 n 
+0000079421 00000 n 
+0000079575 00000 n 
+0000083598 00000 n 
+0000083752 00000 n 
+0000087055 00000 n 
+0000087209 00000 n 
+0000090779 00000 n 
+0000090933 00000 n 
+0000094536 00000 n 
+0000094690 00000 n 
+0000097499 00000 n 
+0000097653 00000 n 
+0000100987 00000 n 
+0000101141 00000 n 
+0000105649 00000 n 
+0000105803 00000 n 
+0000109411 00000 n 
 trailer
-<< /Size 56 /Root 1 0 R /Info << /Title (PROJECT_DETAILS) /Creator (IGENITE PDF Converter) /CreationDate (D:20261219063339Z) >> >>
+<< /Size 56 /Root 1 0 R /Info << /Title (PROJECT_DETAILS) /Creator (IGENITE PDF Converter) /CreationDate (D:20261219141718Z) >> >>
 startxref
-109566
+109565
 %%EOF

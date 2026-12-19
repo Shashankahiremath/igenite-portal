@@ -2,10 +2,10 @@
   "project": {
     "name": "IGENITE - National Schemes, Scholarships & Nearest Bank Loans Discovery Portal",
     "version": "0.0.0",
-    "lastUpdated": "Saturday, 19 December 2026 at 12:03:38 pm IST",
+    "lastUpdated": "Saturday, 19 December 2026 at 7:47:13 pm IST",
     "framework": "React 19 + Vite 8",
     "totalSourceFiles": 45,
-    "totalSourceLines": 34914
+    "totalSourceLines": 35033
   },
   "metrics": {
     "totalSchemesCount": 82,
@@ -4154,13 +4154,13 @@
   "sourceFiles": [
     {
       "path": "src/App.jsx",
-      "sizeBytes": 40244,
-      "lines": 1101
+      "sizeBytes": 40673,
+      "lines": 1112
     },
     {
       "path": "src/components/BankLoanFinder.jsx",
-      "sizeBytes": 94132,
-      "lines": 2072
+      "sizeBytes": 94365,
+      "lines": 2076
     },
     {
       "path": "src/components/ChatbotAssistant.jsx",
@@ -4169,43 +4169,43 @@
     },
     {
       "path": "src/components/CurrencyLanguageModal.jsx",
-      "sizeBytes": 11331,
-      "lines": 282
+      "sizeBytes": 11537,
+      "lines": 287
     },
     {
       "path": "src/components/DbtGuideModal.jsx",
-      "sizeBytes": 14417,
-      "lines": 262
+      "sizeBytes": 14757,
+      "lines": 267
     },
     {
       "path": "src/components/DocReadinessTool.jsx",
-      "sizeBytes": 11574,
-      "lines": 292
+      "sizeBytes": 11761,
+      "lines": 297
     },
     {
       "path": "src/components/EligibilityWizard.jsx",
-      "sizeBytes": 31016,
-      "lines": 667
+      "sizeBytes": 31433,
+      "lines": 675
     },
     {
       "path": "src/components/Footer.jsx",
-      "sizeBytes": 9022,
+      "sizeBytes": 9076,
       "lines": 208
     },
     {
       "path": "src/components/HelplineDirectoryModal.jsx",
-      "sizeBytes": 4985,
-      "lines": 134
+      "sizeBytes": 5159,
+      "lines": 137
     },
     {
       "path": "src/components/HeroBanner.jsx",
-      "sizeBytes": 32210,
-      "lines": 837
+      "sizeBytes": 33059,
+      "lines": 858
     },
     {
       "path": "src/components/Navbar.jsx",
-      "sizeBytes": 30483,
-      "lines": 696
+      "sizeBytes": 31572,
+      "lines": 721
     },
     {
       "path": "src/components/NspHub.jsx",
@@ -4239,28 +4239,28 @@
     },
     {
       "path": "src/components/SavedSchemesModal.jsx",
-      "sizeBytes": 22829,
-      "lines": 525
+      "sizeBytes": 22978,
+      "lines": 526
     },
     {
       "path": "src/components/SchemeCard.jsx",
-      "sizeBytes": 18336,
-      "lines": 446
+      "sizeBytes": 19065,
+      "lines": 455
     },
     {
       "path": "src/components/SchemeCompareModal.jsx",
-      "sizeBytes": 11016,
-      "lines": 239
+      "sizeBytes": 11247,
+      "lines": 242
     },
     {
       "path": "src/components/SchemeDetailModal.jsx",
-      "sizeBytes": 30408,
-      "lines": 697
+      "sizeBytes": 30655,
+      "lines": 698
     },
     {
       "path": "src/components/ScholarshipClassificationModal.jsx",
-      "sizeBytes": 38051,
-      "lines": 675
+      "sizeBytes": 38283,
+      "lines": 680
     },
     {
       "path": "src/data/banksData.js",
@@ -4324,8 +4324,8 @@
     },
     {
       "path": "src/index.css",
-      "sizeBytes": 73323,
-      "lines": 2581
+      "sizeBytes": 73641,
+      "lines": 2594
     },
     {
       "path": "src/main.jsx",

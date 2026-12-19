@@ -1,7 +1,7 @@
 # 🇮🇳 IGENITE — National Schemes, Scholarships & Nearest Bank Loans Discovery Portal
 > **Comprehensive Master Project Documentation & Verified Data Registry**  
 > *Auto-generated and synchronized on every code or data modification.*  
-> **Last Synchronized:** `Saturday, 19 December 2026 at 12:03:38 pm IST`
+> **Last Synchronized:** `Saturday, 19 December 2026 at 7:47:13 pm IST`
 
 ---
 
@@ -15,7 +15,7 @@
 | **Eighth Schedule Currency Languages** | **23 Languages** | 100% of official languages on the RBI Banknote Language Panel |
 | **Beneficiary Personas** | **8 Personas** | Students, Farmers, Women, Youth, Seniors (60+), Divyangjan (PWD), Artisans |
 | **District Geolocation Presets** | **77 Districts** | Major city & rural centers across North, South, East, West & Central India |
-| **Source Code Statistics** | **45 Files / 34,914 Lines** | React 19, Vite 8, pure CSS design system with Dark Theme default |
+| **Source Code Statistics** | **45 Files / 35,033 Lines** | React 19, Vite 8, pure CSS design system with Dark Theme default |
 
 ---
 
@@ -271,28 +271,28 @@ The portal features comprehensive **instant auto-saving** across `localStorage` 
 ## 📁 8. Source Code File Structure & Lines of Code
 
 ```text
-src/App.jsx                                   |  1101 lines | 39.3 KB
-src/components/BankLoanFinder.jsx             |  2072 lines | 91.9 KB
+src/App.jsx                                   |  1112 lines | 39.7 KB
+src/components/BankLoanFinder.jsx             |  2076 lines | 92.2 KB
 src/components/ChatbotAssistant.jsx           |  2524 lines | 118.7 KB
-src/components/CurrencyLanguageModal.jsx      |   282 lines | 11.1 KB
-src/components/DbtGuideModal.jsx              |   262 lines | 14.1 KB
-src/components/DocReadinessTool.jsx           |   292 lines | 11.3 KB
-src/components/EligibilityWizard.jsx          |   667 lines | 30.3 KB
-src/components/Footer.jsx                     |   208 lines | 8.8 KB
-src/components/HelplineDirectoryModal.jsx     |   134 lines | 4.9 KB
-src/components/HeroBanner.jsx                 |   837 lines | 31.5 KB
-src/components/Navbar.jsx                     |   696 lines | 29.8 KB
+src/components/CurrencyLanguageModal.jsx      |   287 lines | 11.3 KB
+src/components/DbtGuideModal.jsx              |   267 lines | 14.4 KB
+src/components/DocReadinessTool.jsx           |   297 lines | 11.5 KB
+src/components/EligibilityWizard.jsx          |   675 lines | 30.7 KB
+src/components/Footer.jsx                     |   208 lines | 8.9 KB
+src/components/HelplineDirectoryModal.jsx     |   137 lines | 5.0 KB
+src/components/HeroBanner.jsx                 |   858 lines | 32.3 KB
+src/components/Navbar.jsx                     |   721 lines | 30.8 KB
 src/components/NspHub.jsx                     |  1017 lines | 46.6 KB
 src/components/pages/AllSchemesPage.jsx       |  1464 lines | 62.5 KB
 src/components/pages/BankPage.jsx             |   240 lines | 10.1 KB
 src/components/pages/CategoryDedicatedPage.jsx |  1038 lines | 43.7 KB
 src/components/pages/MatchedSchemesPage.jsx   |  1051 lines | 46.2 KB
 src/components/pages/ReligionsPage.jsx        |  1526 lines | 66.5 KB
-src/components/SavedSchemesModal.jsx          |   525 lines | 22.3 KB
-src/components/SchemeCard.jsx                 |   446 lines | 17.9 KB
-src/components/SchemeCompareModal.jsx         |   239 lines | 10.8 KB
-src/components/SchemeDetailModal.jsx          |   697 lines | 29.7 KB
-src/components/ScholarshipClassificationModal.jsx |   675 lines | 37.2 KB
+src/components/SavedSchemesModal.jsx          |   526 lines | 22.4 KB
+src/components/SchemeCard.jsx                 |   455 lines | 18.6 KB
+src/components/SchemeCompareModal.jsx         |   242 lines | 11.0 KB
+src/components/SchemeDetailModal.jsx          |   698 lines | 29.9 KB
+src/components/ScholarshipClassificationModal.jsx |   680 lines | 37.4 KB
 src/data/banksData.js                         |   958 lines | 34.0 KB
 src/data/categoryPageConfigs.js               |   195 lines | 10.6 KB
 src/data/religionsData.js                     |   399 lines | 23.7 KB
@@ -305,7 +305,7 @@ src/data/schemes/socialSecurity.js            |   429 lines | 19.1 KB
 src/data/schemes/womenChild.js                |   696 lines | 30.7 KB
 src/data/schemesData.js                       |   177 lines | 9.1 KB
 src/i18n/translations.js                      |  2618 lines | 104.8 KB
-src/index.css                                 |  2581 lines | 71.6 KB
+src/index.css                                 |  2594 lines | 71.9 KB
 src/main.jsx                                  |    11 lines | 0.2 KB
 src/utils/chatbotEngine.js                    |  1881 lines | 106.4 KB
 src/utils/deadlineUtils.js                    |   202 lines | 6.5 KB

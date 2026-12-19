@@ -78,6 +78,9 @@ export function DocReadinessTool({ onClose, language = 'en' }) {
     <div className="modal-overlay" onClick={onClose}>
       <div 
         className="modal-content" 
+        role="dialog"
+        aria-modal="true"
+        aria-label="Document Readiness Checker"
         onClick={(e) => e.stopPropagation()}
         style={{ maxWidth: '820px', maxHeight: '92vh' }}
       >
@@ -105,13 +108,15 @@ export function DocReadinessTool({ onClose, language = 'en' }) {
                   : 'Document Readiness Checker'}
               </h3>
               <p style={{ fontSize: '0.78rem', color: '#cbd5e1' }}>
-                Test your paperwork readiness to avoid application rejections and subsidy payment failures
+                Test your paperwork readiness privately on this device (saved locally, no login or upload needed)
               </p>
             </div>
           </div>
 
           <button 
+            type="button"
             onClick={onClose}
+            aria-label="Close Document Readiness Checker"
             style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', padding: '0.25rem' }}
           >
             <X size={22} />

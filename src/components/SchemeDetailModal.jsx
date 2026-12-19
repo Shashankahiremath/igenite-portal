@@ -684,10 +684,11 @@ export function SchemeDetailModal({
               gap: '0.45rem',
               ...(deadlineInfo.isExpired ? { borderColor: 'rgba(239, 68, 68, 0.4)', color: 'var(--text-main)' } : { boxShadow: '0 3px 12px rgba(249, 115, 22, 0.4)' })
             }}
-            title={`Apply for ${scheme.name} on ${scheme.portalName || 'official portal'}`}
+            title={`Leaves IGENITE and opens official government site (${scheme.portalName || 'gov.in'}) safely in a new tab`}
+            aria-label={`${deadlineInfo.isExpired ? 'Visit official archive portal' : 'Apply on official government portal'} ${scheme.portalName || 'gov.in'} (opens safely in a new browser tab)`}
           >
-            <span>{deadlineInfo.isExpired ? 'Visit Official Portal (Archive)' : `Apply on Official Portal (${scheme.portalName || 'gov.in'})`}</span>
-            <ExternalLink size={15} />
+            <span>{deadlineInfo.isExpired ? 'Official Portal (New Tab)' : `Apply on Official Govt Site (${scheme.portalName || 'gov.in'})`}</span>
+            <ExternalLink size={15} aria-hidden="true" />
           </a>
         </div>
       </div>

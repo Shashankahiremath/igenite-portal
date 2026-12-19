@@ -22,6 +22,9 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
     <div className="modal-overlay" onClick={onClose}>
       <div 
         className="modal-content animate-fade-in-up" 
+        role="dialog"
+        aria-modal="true"
+        aria-label="Government Scholarship Classification and Minority Guidelines"
         onClick={(e) => e.stopPropagation()}
         style={{ maxWidth: '960px', maxHeight: '92vh' }}
       >
@@ -54,7 +57,9 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
           </div>
 
           <button 
+            type="button"
             onClick={onClose}
+            aria-label="Close Government Scholarship Classification Guide"
             className="no-print"
             style={{
               background: 'none',

@@ -107,8 +107,8 @@ export function Navbar({
                   fontSize: '0.74rem',
                   gap: '0.35rem',
                   backgroundColor: 'var(--bg-card)',
-                  borderColor: 'rgba(34, 197, 94, 0.4)',
-                  color: '#15803d',
+                  borderColor: 'rgba(34, 197, 94, 0.45)',
+                  color: 'var(--india-green)',
                   fontWeight: 700,
                   cursor: 'pointer'
                 }}
@@ -150,7 +150,13 @@ export function Navbar({
                   ? 'Font Size: Large (A+) — Click to switch to Small (A-)'
                   : 'Font Size: Small (A-) — Click to switch to Normal (A)'
               }
-              aria-label="Toggle Font Size"
+              aria-label={
+                fontSize === 'normal'
+                  ? 'Font Size: Normal (A). Click to increase text size (A+).'
+                  : fontSize === 'lg'
+                  ? 'Font Size: Large (A+). Click to switch to Small (A-).'
+                  : 'Font Size: Small (A-). Click to return to Normal (A).'
+              }
             >
               <span style={{ color: 'var(--primary)', fontWeight: 900 }}>
                 {fontSize === 'sm' ? 'A-' : fontSize === 'lg' ? 'A+' : 'A'}
@@ -162,8 +168,16 @@ export function Navbar({
 
             {/* Theme Toggle Button (1: Galaxy / 2: Cyber / 3: Light) */}
             <button 
+              type="button"
               onClick={toggleTheme} 
               className="btn btn-sm btn-outline"
+              aria-label={
+                theme === 'galaxy'
+                  ? 'Theme: Galaxy. Click to switch to Cyber theme.'
+                  : theme === 'cyber'
+                  ? 'Theme: Cyber. Click to switch to Light theme.'
+                  : 'Theme: Light. Click to switch to Galaxy theme.'
+              }
               style={{ 
                 padding: '0.2rem 0.65rem', 
                 fontSize: '0.76rem', 
@@ -255,9 +269,18 @@ export function Navbar({
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem 1.25rem' }}>
         {/* Brand Logo & Emblem */}
         <div 
+          role="button"
+          tabIndex={0}
           onClick={() => handleNavClick('all')} 
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleNavClick('all');
+            }
+          }}
           style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', cursor: 'pointer' }}
           title="Return to Home / All Schemes Overview"
+          aria-label="IGENITE Home — Return to All Schemes Overview"
         >
           {/* Ashoka Wheel Emblem Badge */}
           <div style={{
@@ -474,9 +497,11 @@ export function Navbar({
 
           {/* Mobile Menu Toggle Button */}
           <button 
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="btn btn-sm btn-outline mobile-hamburger-btn"
-            aria-label="Toggle menu"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>

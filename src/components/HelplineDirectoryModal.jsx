@@ -25,6 +25,9 @@ export function HelplineDirectoryModal({ onClose }) {
     <div className="modal-overlay" onClick={onClose}>
       <div 
         className="modal-content" 
+        role="dialog"
+        aria-modal="true"
+        aria-label="National Emergency Helplines and Grievance Directory"
         onClick={(e) => e.stopPropagation()}
         style={{ maxWidth: '750px', maxHeight: '92vh' }}
       >
@@ -53,7 +56,7 @@ export function HelplineDirectoryModal({ onClose }) {
             </div>
           </div>
 
-          <button onClick={onClose} style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', padding: '0.25rem' }}>
+          <button type="button" onClick={onClose} aria-label="Close Helpline Directory" style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', padding: '0.25rem' }}>
             <X size={22} />
           </button>
         </div>

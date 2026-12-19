@@ -22,7 +22,7 @@ export function SchemeCompareModal({
   if (!comparedSchemes || comparedSchemes.length === 0) {
     return (
       <div className="modal-overlay" onClick={onClose}>
-        <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '500px', textAlign: 'center', padding: '2rem' }}>
+        <div className="modal-content" role="dialog" aria-modal="true" aria-label="No schemes selected for comparison" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '500px', textAlign: 'center', padding: '2rem' }}>
           <Scale size={48} style={{ color: 'var(--text-muted)', margin: '0 auto 1rem auto' }} />
           <h3 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '0.5rem', color: 'var(--text-main)' }}>
             No Schemes Selected for Comparison
@@ -42,6 +42,9 @@ export function SchemeCompareModal({
     <div className="modal-overlay" onClick={onClose}>
       <div 
         className="modal-content" 
+        role="dialog"
+        aria-modal="true"
+        aria-label="Side-by-Side Scheme Comparison"
         onClick={(e) => e.stopPropagation()}
         style={{ maxWidth: '1000px', maxHeight: '92vh' }}
       >
@@ -59,7 +62,7 @@ export function SchemeCompareModal({
             </div>
           </div>
 
-          <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '0.25rem' }}>
+          <button type="button" onClick={onClose} aria-label="Close Scheme Comparison" style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '0.25rem' }}>
             <X size={22} />
           </button>
         </div>

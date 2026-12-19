@@ -69,6 +69,9 @@ export function EligibilityWizard({
     <div className="modal-overlay" onClick={onClose}>
       <div 
         className="modal-content" 
+        role="dialog"
+        aria-modal="true"
+        aria-label="Smart Eligibility Wizard"
         onClick={(e) => e.stopPropagation()}
         style={{ maxWidth: '800px', maxHeight: '92vh' }}
       >
@@ -96,13 +99,15 @@ export function EligibilityWizard({
                   : 'Smart Eligibility Wizard'}
               </h3>
               <p style={{ fontSize: '0.78rem', color: '#cbd5e1' }}>
-                Answer 4 simple questions to discover all schemes tailored for your profile
+                Answer 4 simple questions to find matching schemes — your answers stay privately on this device
               </p>
             </div>
           </div>
 
           <button 
+            type="button"
             onClick={onClose}
+            aria-label="Close Smart Eligibility Wizard"
             style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', padding: '0.25rem' }}
           >
             <X size={22} />
@@ -455,7 +460,7 @@ export function EligibilityWizard({
               {/* 3. Annual Household Income Slider */}
               <div style={{ backgroundColor: 'var(--bg-muted)', padding: '1.15rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                  <label style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-main)' }}>
+                  <label htmlFor="wizard-income-slider" style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-main)' }}>
                     C. Annual Household Income (Gross):
                   </label>
                   <span style={{ fontSize: '1.15rem', fontWeight: 800, color: '#16a34a' }}>
@@ -464,11 +469,14 @@ export function EligibilityWizard({
                 </div>
 
                 <input 
+                  id="wizard-income-slider"
                   type="range" 
                   min="50000" 
                   max="1200000" 
                   step="25000"
                   value={formData.income}
+                  aria-label="Annual Household Income in Rupees"
+                  aria-valuetext={`${formatCurrency(formData.income)} per year`}
                   onChange={(e) => setFormData({ ...formData, income: parseInt(e.target.value) })}
                   style={{ width: '100%', cursor: 'pointer', margin: '0.4rem 0' }}
                 />

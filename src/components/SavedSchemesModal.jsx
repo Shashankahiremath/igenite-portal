@@ -173,7 +173,7 @@ export function SavedSchemesModal({
   if (!savedSchemes || savedSchemes.length === 0) {
     return (
       <div className="modal-overlay" onClick={onClose}>
-        <div className="modal-content" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '500px', textAlign: 'center', padding: '2.5rem' }}>
+        <div className="modal-content" role="dialog" aria-modal="true" aria-label="No saved schemes" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '500px', textAlign: 'center', padding: '2.5rem' }}>
           <Bookmark size={48} style={{ color: 'var(--text-muted)', margin: '0 auto 1rem auto' }} />
           <h3 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '0.5rem', color: 'var(--text-main)' }}>
             No Saved Schemes Yet
@@ -217,6 +217,7 @@ export function SavedSchemesModal({
         className="modal-content" 
         role="dialog"
         aria-modal="true"
+        aria-label="My Saved Schemes Application Tracker"
         onClick={(e) => e.stopPropagation()}
         style={{ maxWidth: '880px', maxHeight: '92vh' }}
       >
@@ -229,12 +230,12 @@ export function SavedSchemesModal({
                 Application Tracker & Multi-Year Benefit Calculator ({savedSchemes.length})
               </h3>
               <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                Track your OTR / Application IDs, verification status, and projected multi-year DBT financial support
+                Private device storage: your saved schemes &amp; notes stay only inside this browser (no login or server upload)
               </p>
             </div>
           </div>
 
-          <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '0.25rem' }}>
+          <button type="button" onClick={onClose} aria-label="Close My Saved Schemes" style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '0.25rem' }}>
             <X size={22} />
           </button>
         </div>
