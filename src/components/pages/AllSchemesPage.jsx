@@ -312,7 +312,7 @@ export function AllSchemesPage({
         language={language}
       />
 
-      <main id="main-content" className="container" style={{ padding: '2.5rem 1.25rem', flex: 1 }}>
+      <div className="container" style={{ padding: '2.5rem 1.25rem', flex: 1 }}>
         {/* Pan-India State / UT Explorer Filter Bar */}
         <div
           style={{
@@ -1427,7 +1427,7 @@ export function AllSchemesPage({
           </>
         )}
 
-      </main>
+      </div>
 
       {showBackToTop && (
         <button

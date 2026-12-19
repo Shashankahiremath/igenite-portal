@@ -2,10 +2,10 @@
   "project": {
     "name": "IGENITE - National Schemes, Scholarships & Nearest Bank Loans Discovery Portal",
     "version": "0.0.0",
-    "lastUpdated": "Saturday, 19 December 2026 at 7:47:13 pm IST",
+    "lastUpdated": "Saturday, 19 December 2026 at 7:53:57 pm IST",
     "framework": "React 19 + Vite 8",
     "totalSourceFiles": 45,
-    "totalSourceLines": 35033
+    "totalSourceLines": 35057
   },
   "metrics": {
     "totalSchemesCount": 82,
@@ -4199,8 +4199,8 @@
     },
     {
       "path": "src/components/HeroBanner.jsx",
-      "sizeBytes": 33059,
-      "lines": 858
+      "sizeBytes": 33138,
+      "lines": 860
     },
     {
       "path": "src/components/Navbar.jsx",
@@ -4214,22 +4214,22 @@
     },
     {
       "path": "src/components/pages/AllSchemesPage.jsx",
-      "sizeBytes": 64039,
+      "sizeBytes": 64019,
       "lines": 1464
     },
     {
       "path": "src/components/pages/BankPage.jsx",
-      "sizeBytes": 10336,
+      "sizeBytes": 10316,
       "lines": 240
     },
     {
       "path": "src/components/pages/CategoryDedicatedPage.jsx",
-      "sizeBytes": 44791,
+      "sizeBytes": 44771,
       "lines": 1038
     },
     {
       "path": "src/components/pages/MatchedSchemesPage.jsx",
-      "sizeBytes": 47292,
+      "sizeBytes": 47272,
       "lines": 1051
     },
     {
@@ -4324,8 +4324,8 @@
     },
     {
       "path": "src/index.css",
-      "sizeBytes": 73641,
-      "lines": 2594
+      "sizeBytes": 74136,
+      "lines": 2616
     },
     {
       "path": "src/main.jsx",

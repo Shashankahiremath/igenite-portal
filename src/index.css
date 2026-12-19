@@ -990,14 +990,18 @@ input[type="checkbox"]:focus-visible {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 2rem;
   align-items: start;
   width: 100%;
 }
+.hero-grid > div {
+  min-width: 0;
+  max-width: 100%;
+}
 @media (max-width: 1080px) {
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
   }
 }
@@ -2419,16 +2423,34 @@ html, body {
   /* Search Bar Touch Optimization */
   .search-bar-interactive-wow {
     padding: 0.4rem 0.5rem !important;
-    gap: 0.4rem !important;
+    gap: 0.35rem !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
   }
 
   .search-bar-interactive-wow input {
-    font-size: 0.9rem !important;
+    font-size: 0.88rem !important;
+    min-width: 0 !important;
   }
 
   .search-bar-interactive-wow button {
-    padding: 0.55rem 0.95rem !important;
-    font-size: 0.82rem !important;
+    padding: 0.48rem 0.72rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  .hero-banner-section {
+    padding: 1.5rem 0.75rem 1.5rem 0.75rem !important;
+  }
+
+  .hero-live-badge {
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+    font-size: 0.74rem !important;
+  }
+
+  .hero-discovery-console {
+    padding: 0.9rem 0.85rem !important;
+    max-width: 100% !important;
   }
 
   /* Scheme Cards Mobile Tuning */

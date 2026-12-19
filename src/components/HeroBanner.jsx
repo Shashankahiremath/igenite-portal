@@ -244,12 +244,14 @@ export function HeroBanner({
             <h1 
               className="animate-fade-in-up stagger-1"
               style={{ 
-                fontSize: 'clamp(2.1rem, 3.8vw, 3.5rem)', 
+                fontSize: 'clamp(1.75rem, 3.8vw, 3.5rem)', 
                 fontWeight: 900, 
                 color: 'var(--text-main)', 
                 letterSpacing: '-0.03em', 
                 lineHeight: 1.18,
-                margin: '0 0 1rem 0'
+                margin: '0 0 1rem 0',
+                overflowWrap: 'break-word',
+                maxWidth: '100%'
               }}
             >
               {t('heroTitle1', language)} <br />

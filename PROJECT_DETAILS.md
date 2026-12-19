@@ -1,7 +1,7 @@
 # 🇮🇳 IGENITE — National Schemes, Scholarships & Nearest Bank Loans Discovery Portal
 > **Comprehensive Master Project Documentation & Verified Data Registry**  
 > *Auto-generated and synchronized on every code or data modification.*  
-> **Last Synchronized:** `Saturday, 19 December 2026 at 7:47:13 pm IST`
+> **Last Synchronized:** `Saturday, 19 December 2026 at 7:53:57 pm IST`
 
 ---
 
@@ -15,7 +15,7 @@
 | **Eighth Schedule Currency Languages** | **23 Languages** | 100% of official languages on the RBI Banknote Language Panel |
 | **Beneficiary Personas** | **8 Personas** | Students, Farmers, Women, Youth, Seniors (60+), Divyangjan (PWD), Artisans |
 | **District Geolocation Presets** | **77 Districts** | Major city & rural centers across North, South, East, West & Central India |
-| **Source Code Statistics** | **45 Files / 35,033 Lines** | React 19, Vite 8, pure CSS design system with Dark Theme default |
+| **Source Code Statistics** | **45 Files / 35,057 Lines** | React 19, Vite 8, pure CSS design system with Dark Theme default |
 
 ---
 
@@ -280,7 +280,7 @@ src/components/DocReadinessTool.jsx           |   297 lines | 11.5 KB
 src/components/EligibilityWizard.jsx          |   675 lines | 30.7 KB
 src/components/Footer.jsx                     |   208 lines | 8.9 KB
 src/components/HelplineDirectoryModal.jsx     |   137 lines | 5.0 KB
-src/components/HeroBanner.jsx                 |   858 lines | 32.3 KB
+src/components/HeroBanner.jsx                 |   860 lines | 32.4 KB
 src/components/Navbar.jsx                     |   721 lines | 30.8 KB
 src/components/NspHub.jsx                     |  1017 lines | 46.6 KB
 src/components/pages/AllSchemesPage.jsx       |  1464 lines | 62.5 KB
@@ -305,7 +305,7 @@ src/data/schemes/socialSecurity.js            |   429 lines | 19.1 KB
 src/data/schemes/womenChild.js                |   696 lines | 30.7 KB
 src/data/schemesData.js                       |   177 lines | 9.1 KB
 src/i18n/translations.js                      |  2618 lines | 104.8 KB
-src/index.css                                 |  2594 lines | 71.9 KB
+src/index.css                                 |  2616 lines | 72.4 KB
 src/main.jsx                                  |    11 lines | 0.2 KB
 src/utils/chatbotEngine.js                    |  1881 lines | 106.4 KB
 src/utils/deadlineUtils.js                    |   202 lines | 6.5 KB

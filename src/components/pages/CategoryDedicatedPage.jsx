@@ -391,7 +391,7 @@ export function CategoryDedicatedPage({
       </section>
 
       {/* 3. Main Page Content */}
-      <main id="main-content" className="container" style={{ marginTop: '2rem' }}>
+      <div className="container" style={{ marginTop: '2rem' }}>
         
         {/* Scholarships NSP 7 Types Spotlight */}
         {categoryId === 'scholarships' && (
@@ -1030,7 +1030,7 @@ export function CategoryDedicatedPage({
           </section>
         )}
 
-      </main>
+      </div>
 
     </div>
   );

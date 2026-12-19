@@ -553,7 +553,7 @@ export function MatchedSchemesPage({
       </section>
 
       {/* 3. Main Content Container */}
-      <main id="main-content" className="container" style={{ marginTop: '2rem' }}>
+      <div className="container" style={{ marginTop: '2rem' }}>
         {/* Primary Category Switcher Tabs (All vs Scholarships vs Schemes) */}
         <div
           style={{
@@ -1042,7 +1042,7 @@ export function MatchedSchemesPage({
             )}
           </section>
         )}
-      </main>
+      </div>
     </div>
   );
 }

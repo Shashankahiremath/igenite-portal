@@ -223,7 +223,7 @@ export function BankPage({
       </section>
 
       {/* 3. Main Bank Component View */}
-      <main id="main-content" className="container" style={{ marginTop: '2rem' }}>
+      <div className="container" style={{ marginTop: '2rem' }}>
         <BankLoanFinder 
           isInline={true}
           isOpen={true}
@@ -232,7 +232,7 @@ export function BankPage({
           initialQualification={userProfile?.qualification?.id || 'class_12'}
           language={language}
         />
-      </main>
+      </div>
 
     </div>
   );

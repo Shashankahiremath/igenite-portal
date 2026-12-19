@@ -51,11 +51,11 @@ T*
 T*
 (Platform: Single-Window Government Welfare, Scholarship & Education Loan Discovery) Tj
 T*
-(Last Synchronized: Saturday, 19 December 2026 at 7:47:13 pm IST) Tj
+(Last Synchronized: Saturday, 19 December 2026 at 7:53:57 pm IST) Tj
 T*
 (Framework: React 19 + Vite 8) Tj
 T*
-(Total Source Code: 45 Files | 35,033 Lines of Code) Tj
+(Total Source Code: 45 Files | 35,057 Lines of Code) Tj
 T*
 () Tj
 T*
@@ -3461,7 +3461,7 @@ T*
 T*
 (src/components/HelplineDirectoryModal.jsx          |   137 lines |    5.0 KB) Tj
 T*
-(src/components/HeroBanner.jsx                      |   858 lines |   32.3 KB) Tj
+(src/components/HeroBanner.jsx                      |   860 lines |   32.4 KB) Tj
 T*
 (src/components/Navbar.jsx                          |   721 lines |   30.8 KB) Tj
 ET
@@ -3543,7 +3543,7 @@ T*
 T*
 (src/i18n/translations.js                           |  2618 lines |  104.8 KB) Tj
 T*
-(src/index.css                                      |  2594 lines |   71.9 KB) Tj
+(src/index.css                                      |  2616 lines |   72.4 KB) Tj
 T*
 (src/main.jsx                                       |    11 lines |    0.2 KB) Tj
 T*
@@ -3567,7 +3567,7 @@ T*
 T*
 () Tj
 T*
-(Total: 45 files, 35,033 total lines of code.) Tj
+(Total: 45 files, 35,057 total lines of code.) Tj
 T*
 (================================================================================) Tj
 T*
@@ -3640,7 +3640,7 @@ xref
 0000105803 00000 n 
 0000109411 00000 n 
 trailer
-<< /Size 56 /Root 1 0 R /Info << /Title (PROJECT_DETAILS) /Creator (IGENITE PDF Converter) /CreationDate (D:20261219141718Z) >> >>
+<< /Size 56 /Root 1 0 R /Info << /Title (PROJECT_DETAILS) /Creator (IGENITE PDF Converter) /CreationDate (D:20261219142359Z) >> >>
 startxref
 109565
 %%EOF
