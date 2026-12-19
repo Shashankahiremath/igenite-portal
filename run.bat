@@ -1,7 +1,7 @@
 @echo off
-title Shrie - National Schemes and Scholarships Portal
+title IGENITE - National Schemes and Scholarships Portal
 echo ========================================================
-echo   Starting Shrie Indian Government Schemes Portal
+echo   Starting IGENITE Indian Government Schemes Portal
 echo ========================================================
 echo.
 cd /d "%~dp0"

@@ -64,7 +64,7 @@ export async function generateProjectDetails() {
     // 4. Build Structured JSON Snapshot
     const jsonSnapshot = {
       project: {
-        name: "Shrie - National Schemes, Scholarships & Nearest Bank Loans Discovery Portal",
+        name: "IGENITE - National Schemes, Scholarships & Nearest Bank Loans Discovery Portal",
         version: pkg.version || "1.0.0",
         lastUpdated: timestamp,
         framework: "React 19 + Vite 8",
@@ -136,7 +136,7 @@ export async function generateProjectDetails() {
     fs.writeFileSync(jsonPath, JSON.stringify(jsonSnapshot, null, 2), 'utf-8');
 
     // 5. Build Comprehensive Markdown File
-    let md = `# 🇮🇳 Shrie — National Schemes, Scholarships & Nearest Bank Loans Discovery Portal
+    let md = `# 🇮🇳 IGENITE — National Schemes, Scholarships & Nearest Bank Loans Discovery Portal
 > **Comprehensive Master Project Documentation & Verified Data Registry**  
 > *Auto-generated and synchronized on every code or data modification.*  
 > **Last Synchronized:** \`${timestamp}\`
@@ -293,7 +293,7 @@ The portal features comprehensive **instant auto-saving** across \`localStorage\
     md += `\`\`\`
 
 ---
-*Auto-update script maintained by Shrie Engineering Team. Automated via Vite HMR & build triggers.*
+*Auto-update script maintained by IGENITE Engineering Team. Automated via Vite HMR & build triggers.*
 `;
 
     // Write Markdown file
@@ -302,7 +302,7 @@ The portal features comprehensive **instant auto-saving** across \`localStorage\
 
     // 6. Build Comprehensive Clean Plain Text File (Normal Text Format)
     let txt = `================================================================================
-          SHRIE (श्री) — NATIONAL SCHEMES, SCHOLARSHIPS & BANK LOANS PORTAL
+          IGENITE — NATIONAL SCHEMES, SCHOLARSHIPS & BANK LOANS PORTAL
                      COMPREHENSIVE MASTER PROJECT DOCUMENTATION
 ================================================================================
 Platform: Single-Window Government Welfare, Scholarship & Education Loan Discovery
@@ -331,16 +331,16 @@ Total Source Code: ${srcFiles.length} Files | ${totalLines.toLocaleString()} Lin
 ================================================================================
 2. PROBLEM STATEMENT & OBJECTIVES
 ================================================================================
-The Shrie Portal solves critical structural barriers that cause Indian citizens
+The IGENITE Portal solves critical structural barriers that cause Indian citizens
 to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding:
 
 1. Severe Portal Fragmentation:
    Citizens previously had to check 50+ separate portals (scholarships.gov.in,
    myscheme.gov.in, Karnataka SSP, MahaDBT, UP SAKSHAM, Vidya Lakshmi, JanSamarth).
-   Shrie brings all of these into a single discovery interface.
+   IGENITE brings all of these into a single discovery interface.
 
 2. Linguistic Exclusion:
-   Most central portals operate primarily in English and Hindi. Shrie provides
+   Most central portals operate primarily in English and Hindi. IGENITE provides
    native access in all 22 official Eighth Schedule languages featured on Indian
    currency notes.
 
@@ -351,7 +351,7 @@ to miss out on over ₹4.2+ Lakh Crore in annual welfare and scholarship funding
 
 4. Friction in Direct Benefit Transfer (DBT) & Aadhaar Seeding:
    Over 30% of scholarship application rejections stem from NPCI bank account
-   mapping issues. Shrie embeds an interactive DBT Readiness Checklist to guide
+   mapping issues. IGENITE embeds an interactive DBT Readiness Checklist to guide
    citizens before applying.
 
 ================================================================================

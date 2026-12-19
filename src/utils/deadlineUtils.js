@@ -1,7 +1,7 @@
 import { scoreSchemeMatch } from './qualificationSearch.js';
 
 /**
- * Shrie National Portal - Deadline & Expiry Management Utility
+ * IGENITE National Portal - Deadline & Expiry Management Utility
  * Accurately parses deadline dates, determines urgency status, and classifies schemes into:
  * - 'expired': Deadline has passed or scheme application window is closed (Always placed at the bottom)
  * - 'closing_soon': Active scheme with deadline <= 30 days away

@@ -1044,7 +1044,7 @@ export function ChatbotAssistant({
                   <div style={{ position: 'relative' }}>
                     <img
                       src={botAvatarImg}
-                      alt="Shrie AI"
+                      alt="IGENITE AI"
                       style={{
                         width: 38,
                         height: 38,

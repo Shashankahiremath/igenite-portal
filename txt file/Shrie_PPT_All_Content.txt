@@ -1,5 +1,5 @@
 ================================================================================
-        SHRIE (श्री) — NATIONAL SCHEMES & SCHOLARSHIPS PORTAL OF INDIA
+        IGENITE — NATIONAL SCHEMES & SCHOLARSHIPS PORTAL OF INDIA
                      COMPLETE PRESENTATION CONTENT (ALL 12 SLIDES)
                           Verified & Updated: November 3, 2026
 ================================================================================
@@ -8,11 +8,11 @@
 SLIDE 1 OF 12
 ================================================================================
 
-Shrie (श्री) • National Schemes & Scholarships Portal of India   |   Slide 1 of 12
+IGENITE • National Schemes & Scholarships Portal of India   |   Slide 1 of 12
 
 🇮🇳  DIGITAL INDIA  •  NATIONAL SCHEMES & SCHOLARSHIPS PORTAL
 
-Shrie (श्री) — National Schemes &
+IGENITE — National Schemes &
 Scholarships Portal of India
 
 A Unified Single-Window Discovery, Smart Eligibility & AI Navigation Platform for All-India Central & State Welfare Schemes, National Scholarships (NSP), and Bank Education Loans.
@@ -23,7 +23,7 @@ A Unified Single-Window Discovery, Smart Eligibility & AI Navigation Platform fo
 22 Official Languages
 •  Full 8th Schedule RBI Currency Note Language Panel Support
 
-Shrie AI + Live Internet + Voice Input
+IGENITE AI + Live Internet + Voice Input
 •  Dual-Engine (Free Web AI + Gemini 1.5 Flash) with Voice in EN, ಕನ್ನಡ & हिन्दी
 
 Banks & CSC Geo-Radar + Auto-Sync
@@ -34,7 +34,7 @@ Banks & CSC Geo-Radar + Auto-Sync
 SLIDE 2 OF 12
 ================================================================================
 
-Shrie (श्री) • National Schemes & Scholarships Portal of India   |   Slide 2 of 12
+IGENITE • National Schemes & Scholarships Portal of India   |   Slide 2 of 12
 
 1. PROBLEM STATEMENT
 
@@ -63,11 +63,11 @@ Despite ₹4.2+ Lakh Crore in annual Direct Benefit Transfers (DBT), discovery a
 SLIDE 3 OF 12
 ================================================================================
 
-Shrie (श्री) • National Schemes & Scholarships Portal of India   |   Slide 3 of 12
+IGENITE • National Schemes & Scholarships Portal of India   |   Slide 3 of 12
 
 2. PROPOSED SOLUTION
 
-Shrie (श्री): Unified All-India Scheme & Scholarship Ecosystem
+IGENITE: Unified All-India Scheme & Scholarship Ecosystem
 
 A transparent, zero-latency, single-window web application engineered for Indian students, farmers, women, and citizens.
 
@@ -81,7 +81,7 @@ Smart Eligibility & Multi-Year Calculator
 •  Generates a theme-adaptive Smart Eligibility Report separating Scholarships and Welfare Schemes.
 •  Multi-Year DBT Benefit Calculator (1 Yr to 5 Yrs B.Tech/MBBS projection) & Persistent OTR Application Tracker.
 
-Shrie AI (Voice + Text) & Citizen Tools
+IGENITE AI (Voice + Text) & Citizen Tools
 •  Dual-Engine Live Internet AI Assistant (Free Web AI + Gemini 1.5 Flash) with Hands-Free Voice Input in English, Kannada (ಕನ್ನಡ) & Hindi (हिन्दी) and verified offline fallback.
 •  Decluttered Navbar with unified 'Citizen Tools' dropdown & single-click A/A+/A- font cycler.
 •  Live Bank Branch Radar + Nearest CSC 2.0 / Jan Seva / Aadhaar Kendra Locator.
@@ -91,7 +91,7 @@ Shrie AI (Voice + Text) & Citizen Tools
 SLIDE 4 OF 12
 ================================================================================
 
-Shrie (श्री) • National Schemes & Scholarships Portal of India   |   Slide 4 of 12
+IGENITE • National Schemes & Scholarships Portal of India   |   Slide 4 of 12
 
 3. PAN-INDIA DATASET
 
@@ -137,7 +137,7 @@ Covers all 28 States & 8 UTs with dedicated portals for KA, MH, TN, UP, TG, AP, 
 SLIDE 5 OF 12
 ================================================================================
 
-Shrie (श्री) • National Schemes & Scholarships Portal of India   |   Slide 5 of 12
+IGENITE • National Schemes & Scholarships Portal of India   |   Slide 5 of 12
 
 4. SMART ELIGIBILITY ENGINE
 
@@ -162,11 +162,11 @@ Smart Eligibility Report Page (MatchedSchemesPage)
 SLIDE 6 OF 12
 ================================================================================
 
-Shrie (श्री) • National Schemes & Scholarships Portal of India   |   Slide 6 of 12
+IGENITE • National Schemes & Scholarships Portal of India   |   Slide 6 of 12
 
 5. CONVERSATIONAL AI + VOICE
 
-Shrie AI — 24/7 Multilingual Assistant with Speech Recognition
+IGENITE AI — 24/7 Multilingual Assistant with Speech Recognition
 
 Grounded strictly in official government portals (NSP, State Portals, myScheme, Vidya Lakshmi) with hands-free voice input.
 
@@ -189,7 +189,7 @@ Escalation & Audit Loop
 SLIDE 7 OF 12
 ================================================================================
 
-Shrie (श्री) • National Schemes & Scholarships Portal of India   |   Slide 7 of 12
+IGENITE • National Schemes & Scholarships Portal of India   |   Slide 7 of 12
 
 6. SMART DISCOVERY, COMPARE & TRACKER
 
@@ -199,7 +199,7 @@ Intelligent parsing of student marks/degrees, side-by-side comparison, and 1-to-
 
 Academic NLP Search & 3-Scheme Compare
 •  Natural Academic Queries: Type 'B.Tech 82% SC', '1st Year BSc Girl', or 'Class 12 85%' to auto-evaluate marks cutoffs.
-•  Side-by-Side Scheme Compare Engine: Select up to 3 schemes via the high-contrast floating Compare Dock positioned cleanly above Shrie AI.
+•  Side-by-Side Scheme Compare Engine: Select up to 3 schemes via the high-contrast floating Compare Dock positioned cleanly above IGENITE AI.
 •  Compares Ministry, Jurisdiction, Financial Benefit, Eligibility, Documents & Deadlines side-by-side.
 •  1-Click WhatsApp Share on every card and detail modal.
 
@@ -214,7 +214,7 @@ Application Tracker & Multi-Year Benefit Calculator
 SLIDE 8 OF 12
 ================================================================================
 
-Shrie (श्री) • National Schemes & Scholarships Portal of India   |   Slide 8 of 12
+IGENITE • National Schemes & Scholarships Portal of India   |   Slide 8 of 12
 
 7. FINANCIAL INCLUSION & CITIZEN KENDRA RADAR
 
@@ -239,7 +239,7 @@ Live GPS Bank Radar + Nearest CSC / Jan Seva Kendras
 SLIDE 9 OF 12
 ================================================================================
 
-Shrie (श्री) • National Schemes & Scholarships Portal of India   |   Slide 9 of 12
+IGENITE • National Schemes & Scholarships Portal of India   |   Slide 9 of 12
 
 8. CONSTITUTIONAL INCLUSIVITY
 
@@ -264,7 +264,7 @@ Designed for pan-India linguistic accessibility and accurate constitutional rese
 SLIDE 10 OF 12
 ================================================================================
 
-Shrie (श्री) • National Schemes & Scholarships Portal of India   |   Slide 10 of 12
+IGENITE • National Schemes & Scholarships Portal of India   |   Slide 10 of 12
 
 9. ZERO-REJECTION CITIZEN TOOLS & UX
 
@@ -292,7 +292,7 @@ NSP 2.0 & OTR Hub
 SLIDE 11 OF 12
 ================================================================================
 
-Shrie (श्री) • National Schemes & Scholarships Portal of India   |   Slide 11 of 12
+IGENITE • National Schemes & Scholarships Portal of India   |   Slide 11 of 12
 
 10. LANGUAGES & TECH STACK
 
@@ -301,7 +301,7 @@ Coding Languages, Frameworks & System Architecture
 Built using modern web standards for zero-latency performance, multi-theme accessibility, and 100% offline capability.
 
 Coding & Markup Languages
-•  JavaScript (ES6+): Core logic, Smart Eligibility Engine, Shrie AI RAG 2.0 NLP, Haversine GPS & Node.js scripts.
+•  JavaScript (ES6+): Core logic, Smart Eligibility Engine, IGENITE AI RAG 2.0 NLP, Haversine GPS & Node.js scripts.
 •  JSX (React XML): 20+ modular UI components & interactive pages.
 •  HTML5: Semantic structure, ARIA accessibility & single-file bundle.
 •  CSS3: Custom Variables (--bg, --accent), Flexbox/Grid, 4 adaptive themes (Galaxy/Cyber/Dark/Light) & print stylesheets.
@@ -325,7 +325,7 @@ Dual-Mode Build Architecture
 SLIDE 12 OF 12
 ================================================================================
 
-Shrie (श्री) • National Schemes & Scholarships Portal of India   |   Slide 12 of 12
+IGENITE • National Schemes & Scholarships Portal of India   |   Slide 12 of 12
 
 11. IMPACT & FUTURE ROADMAP
 
@@ -350,16 +350,16 @@ Future Enhancement Roadmap
 
 
 ================================================================================
-     APPENDIX: SHRIE vs COMPETITORS — COMPREHENSIVE FEATURE COMPARISON
+     APPENDIX: IGENITE vs COMPETITORS — COMPREHENSIVE FEATURE COMPARISON
 ================================================================================
 
 ====================================================================================================
-                        SHRIE (श्री) vs COMPETITORS: COMPREHENSIVE FEATURE MATRIX
+                        IGENITE vs COMPETITORS: COMPREHENSIVE FEATURE MATRIX
       National Welfare Schemes, Scholarships & Nearest Bank Loans Discovery Portal (India)
 ====================================================================================================
 Date of Analysis : October 2026
 Target Market    : Indian Citizens (Students, Farmers, Women, Youth, Seniors, MSMEs, Artisans, Minorities)
-Scope Covered    : Shrie (Our Portal) vs myScheme vs Haqdarshak vs Buddy4Study vs JanSamarth vs NSP
+Scope Covered    : IGENITE (Our Portal) vs myScheme vs Haqdarshak vs Buddy4Study vs JanSamarth vs NSP
 
 ----------------------------------------------------------------------------------------------------
 1. EXECUTIVE SUMMARY & COMPETITIVE POSITIONING
@@ -370,7 +370,7 @@ In India's civic-tech and citizen welfare space, users typically face fragmentat
 - Concessional Bank Loans   -> JanSamarth.in / Vidya Lakshmi (vidyalakshmi.co.in)
 - Local Assisted Filing     -> Haqdarshak (field agent network)
 
-SHRIE (श्री) is designed as a unified single-window platform bringing all three pillars
+IGENITE is designed as a unified single-window platform bringing all three pillars
 (Welfare Schemes + National Scholarships + Nearest Bank/Gramin Bank Loans) into one friction-free,
 100% private, client-side web application without requiring Aadhaar OTPs or personal data storage.
 
@@ -379,7 +379,7 @@ SHRIE (श्री) is designed as a unified single-window platform bringing al
 ====================================================================================================
 
 +-------------------------------------+-----------------+-----------------+-----------------+-----------------+-----------------+-----------------+
-| FEATURE / CAPABILITY                | SHRIE (OURS)    | myScheme        | Haqdarshak      | Buddy4Study     | JanSamarth      | NSP             |
+| FEATURE / CAPABILITY                | IGENITE (OURS)  | myScheme        | Haqdarshak      | Buddy4Study     | JanSamarth      | NSP             |
 +-------------------------------------+-----------------+-----------------+-----------------+-----------------+-----------------+-----------------+
 | 1. Scope: Welfare Schemes           | YES (72 Curated)| YES (1,000+)    | YES (6,000+)    | NO              | NO              | NO              |
 | 2. Scope: National Scholarships     | YES (NSP & State| YES (Limited)   | YES             | YES (Govt & CSR)| NO              | YES (Central &  |
@@ -430,7 +430,7 @@ Key Strengths:
 - Authoritative, official Government of India repository.
 - Over 1,000+ central and state government schemes across dozens of departments.
 - Integrated with DigiLocker and MeriPehchaan (National Single Sign-On).
-Key Limitations compared to Shrie:
+Key Limitations compared to IGENITE:
 - No loan calculator or interest subsidy tools.
 - No branch geolocation or contact information for local Gramin/Regional Rural Banks.
 - Requires phone OTP login for saving progress or tailored tracking.
@@ -445,7 +445,7 @@ Key Strengths:
 - On-ground assisted model: Over 30,000+ trained "Haqdarshaks" (agents) in rural and peri-urban areas.
 - Physical door-to-door documentation pickup and fee-based application filing for marginalized citizens.
 - Robust MSME business entitlement services.
-Key Limitations compared to Shrie:
+Key Limitations compared to IGENITE:
 - Requires user registration, phone numbers, and profile building on their mobile application.
 - Commercial service charges for hands-on application assistance.
 - Lacks education loan interest subsidy calculators, GPS branch locators, and student NSP hubs.
@@ -459,7 +459,7 @@ Key Strengths:
 - Direct application management: Providers host end-to-end scholarship workflows directly on Buddy4Study.
 - SMS and email alert notification engine for application opening and deadlines.
 - Ancillary student offerings: Student discounts, skilling webinars, hackathons, and Olympiads.
-Key Limitations compared to Shrie:
+Key Limitations compared to IGENITE:
 - Restricted to education/scholarships; does not cover farmers, pensions, healthcare, housing, or MSMEs.
 - Heavy commercial advertising and sponsored loan marketing.
 - Mandatory sign-up and lead generation practices (user data shared with private education lenders).
@@ -472,7 +472,7 @@ Key Strengths:
 - Single-window digital lending platform for government-subsidized credit (MUDRA, Stand-Up India, KCC, Education).
 - Direct digital in-principle loan approval and linkage to 100+ public, private, and regional banks.
 - Direct linkage to UIDAI, PAN, GST, Udyam, and CIBIL databases.
-Key Limitations compared to Shrie:
+Key Limitations compared to IGENITE:
 - Strictly loan/credit focused; zero non-credit welfare grants (scholarships, pensions, health covers, subsidies).
 - Requires full KYC, Aadhaar OTP authentication, and credit score checks before viewing terms.
 - No geolocation engine showing physical branch distances, phone numbers, or local Gramin bank desks.
@@ -484,17 +484,17 @@ Operated by : Ministry of Education & National Informatics Centre (NIC).
 Key Strengths:
 - The legal, official disbursal gateway for all Central and State government scholarships in India.
 - Generates One-Time Registration (OTR) numbers and executes Direct Benefit Transfers via PFMS.
-Key Limitations compared to Shrie:
+Key Limitations compared to IGENITE:
 - Not designed as a discovery or advisory engine; rigid, legacy user interface.
 - Cryptic rejection messages without diagnostic tools.
 - Does not provide comparison matrices, eligibility scorecards, or non-educational welfare schemes.
 
 ====================================================================================================
-4. KEY DIFFERENTIATORS OF SHRIE (WHERE WE LEAD)
+4. KEY DIFFERENTIATORS OF IGENITE (WHERE WE LEAD)
 ====================================================================================================
 
 1. TRI-PILLAR CONVERGENCE
-   Citizens do not need to juggle 3 different portals. Shrie integrates Welfare Schemes,
+   Citizens do not need to juggle 3 different portals. IGENITE integrates Welfare Schemes,
    National Scholarships, and Concessional Bank Loans in one cohesive interface.
 
 2. 100% CLIENT-SIDE PRIVACY & ZERO LOGIN
@@ -502,7 +502,7 @@ Key Limitations compared to Shrie:
    Zero Aadhaar harvesting, zero OTP requirements, and zero third-party spam.
 
 3. NATURAL LANGUAGE SEARCH (SMART PARSER)
-   Users can type natural search phrases like "12th 85% girl 18" or "B.Tech 8.5 CGPA OBC" and Shrie
+   Users can type natural search phrases like "12th 85% girl 18" or "B.Tech 8.5 CGPA OBC" and IGENITE
    dynamically calculates marks, converts CGPA to percentage, detects age and gender restrictions,
    and surfaces matching schemes instantly.
 
@@ -524,8 +524,8 @@ Key Limitations compared to Shrie:
 
 Current Gaps:
 - Volume: 72 curated high-impact schemes vs 1,000+ raw entries on myScheme.
-- Corporate CSR: Buddy4Study aggregates private foundation grants (Tata, Reliance), which Shrie does not yet cover.
-- Direct Submission: Shrie redirects to verified .gov.in domains rather than accepting in-portal applications.
+- Corporate CSR: Buddy4Study aggregates private foundation grants (Tata, Reliance), which IGENITE does not yet cover.
+- Direct Submission: IGENITE redirects to verified .gov.in domains rather than accepting in-portal applications.
 
 Recommended Next Steps:
 1. Add a "Corporate & CSR Scholarships" badge to capture private grants alongside government schemes.
@@ -533,7 +533,7 @@ Recommended Next Steps:
 3. Expand Gramin Bank branch mapping from 32 to 100+ branches across Tier-3 rural districts.
 
 ====================================================================================================
-Prepared by Shrie Engineering & Research Team
+Prepared by IGENITE Engineering & Research Team
 Document Name: FEATURE_COMPARISON_MATRIX.txt
 ====================================================================================================
 

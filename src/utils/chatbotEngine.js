@@ -1,4 +1,4 @@
-// Comprehensive Rule-based & RAG Chatbot Engine for Shrie Portal
+// Comprehensive Rule-based & RAG Chatbot Engine for IGENITE Portal
 // Multilingual support: English, Kannada (ಕನ್ನಡ), Hindi (हिन्दी)
 // Strictly grounded in authentic Indian Government Schemes & National Scholarship data
 
@@ -398,7 +398,7 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
 
   // 0a. Conversational & Interactive Intents (Greetings, Small Talk, Identity, Guidance)
   // Ensure casual greetings like "hi" don't dump a list of random schemes!
-  const isGreeting = /^(hi|hello|hey|heyy|heya|hlo|hai|hy|hola|namaste|namaskar|namaskara|vanakkam|pranam|pranaam|adaab|sat\s*sri\s*akal|ram\s*ram|good\s*(morning|afternoon|evening|day)|howdy|sup|yo|ನಮಸ್ಕಾರ|ನಮಸ್ತೆ|ಹಲೋ|नमस्ते|नमस्कार|प्रणाम)(\s+(there|bot|shrie|assistant|friend|all|team))?[!.]*$/i.test(queryLower) ||
+  const isGreeting = /^(hi|hello|hey|heyy|heya|hlo|hai|hy|hola|namaste|namaskar|namaskara|vanakkam|pranam|pranaam|adaab|sat\s*sri\s*akal|ram\s*ram|good\s*(morning|afternoon|evening|day)|howdy|sup|yo|ನಮಸ್ಕಾರ|ನಮಸ್ತೆ|ಹಲೋ|नमस्ते|नमस्कार|प्रणाम)(\s+(there|bot|igenite|assistant|friend|all|team))?[!.]*$/i.test(queryLower) ||
     queryLower === 'hi' || queryLower === 'hello' || queryLower === 'hey' || queryLower === 'hlo' || queryLower === 'hai' ||
     queryLower === 'ನಮಸ್ಕಾರ' || queryLower === 'ನಮಸ್ತೆ' || queryLower === 'ಹಲೋ' ||
     queryLower === 'नमस्ते' || queryLower === 'नमस्कार' || queryLower === 'प्रणाम';

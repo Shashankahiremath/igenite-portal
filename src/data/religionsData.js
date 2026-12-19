@@ -44,7 +44,7 @@ export const RELIGIONS_FAITHS_DATA = [
       {
         name: 'State Senior Citizen Teerth Darshan',
         desc: '100% subsidized rail & accommodation pilgrimages for senior citizens in Karnataka, MP, UP & Gujarat',
-        portal: 'https://shrie.gov.in'
+        portal: 'https://myscheme.gov.in'
       }
     ]
   },

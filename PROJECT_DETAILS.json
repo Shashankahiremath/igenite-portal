@@ -1,8 +1,8 @@
 {
   "project": {
-    "name": "Shrie - National Schemes, Scholarships & Nearest Bank Loans Discovery Portal",
+    "name": "IGENITE - National Schemes, Scholarships & Nearest Bank Loans Discovery Portal",
     "version": "0.0.0",
-    "lastUpdated": "Friday, 18 December 2026 at 7:05:56 pm IST",
+    "lastUpdated": "Saturday, 19 December 2026 at 11:37:05 am IST",
     "framework": "React 19 + Vite 8",
     "totalSourceFiles": 45,
     "totalSourceLines": 34699
@@ -4154,7 +4154,7 @@
   "sourceFiles": [
     {
       "path": "src/App.jsx",
-      "sizeBytes": 40242,
+      "sizeBytes": 40244,
       "lines": 1101
     },
     {
@@ -4164,7 +4164,7 @@
     },
     {
       "path": "src/components/ChatbotAssistant.jsx",
-      "sizeBytes": 121560,
+      "sizeBytes": 121562,
       "lines": 2524
     },
     {
@@ -4274,7 +4274,7 @@
     },
     {
       "path": "src/data/religionsData.js",
-      "sizeBytes": 24218,
+      "sizeBytes": 24221,
       "lines": 399
     },
     {
@@ -4324,7 +4324,7 @@
     },
     {
       "path": "src/index.css",
-      "sizeBytes": 73321,
+      "sizeBytes": 73323,
       "lines": 2581
     },
     {
@@ -4334,12 +4334,12 @@
     },
     {
       "path": "src/utils/chatbotEngine.js",
-      "sizeBytes": 108912,
+      "sizeBytes": 108916,
       "lines": 1881
     },
     {
       "path": "src/utils/deadlineUtils.js",
-      "sizeBytes": 6657,
+      "sizeBytes": 6659,
       "lines": 202
     },
     {

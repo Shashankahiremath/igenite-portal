@@ -1,5 +1,5 @@
 =========================================================
-       POINTS FOR DOCUMENTATION: SHRIE (श्री) PORTAL
+       POINTS FOR DOCUMENTATION: IGENITE PORTAL
    National Schemes, Scholarships & Bank Loans Discovery
              Verified & Updated: November 3, 2026
 =========================================================
@@ -37,7 +37,7 @@ Direct Benefit Transfer (DBT) rejection rates.
     Aadhaar seeding mismatches and lack of pre-application checks.
   * Citizens often pay ₹100–₹500 per application to cyber cafes
     just to discover eligible schemes.
-  * Shrie provides a 100% free, client-side, zero-login discovery
+  * IGENITE provides a 100% free, client-side, zero-login discovery
     portal with built-in Aadhaar readiness and 85+ verified schemes.
 
 - Social & Environmental Impact:

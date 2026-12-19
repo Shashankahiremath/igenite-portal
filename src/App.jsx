@@ -969,7 +969,7 @@ function MainApp() {
         }}
       />
 
-      {/* 24/7 Shrie AI Scholarship & Scheme Assistant Widget */}
+      {/* 24/7 IGENITE AI Scholarship & Scheme Assistant Widget */}
       <ChatbotAssistant 
         isOpen={isAssistantOpen}
         onClose={() => setIsAssistantOpen(false)}

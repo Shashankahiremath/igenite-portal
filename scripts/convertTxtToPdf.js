@@ -18,7 +18,7 @@ function sanitizeForPdf(text) {
     .replace(/…/g, '...')
     .replace(/•/g, '*')
     // Hindi / non-Latin characters: preserve readable ASCII or bracketed representation if needed
-    .replace(/श्री/g, 'Shrie')
+    .replace(/श्री/g, 'IGENITE')
     .replace(/[^\x20-\x7E\t\r\n]/g, (char) => {
       const code = char.charCodeAt(0);
       if (code === 160) return ' '; // non-breaking space
@@ -135,7 +135,7 @@ export function generatePdfFromTxt(txtFilePath, outputPdfPath, docTitle) {
 
     stream += 'BT\n';
     stream += `/F1 7.8 Tf\n0.45 0.45 0.50 rg\n`;
-    stream += `40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj\n`;
+    stream += `40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj\n`;
     const pageStr = `Page ${p + 1} of ${totalPages}`;
     stream += `475 34 Td (${pageStr}) Tj\n`;
     stream += 'ET\n';
@@ -186,7 +186,7 @@ export function generatePdfFromTxt(txtFilePath, outputPdfPath, docTitle) {
   }
 
   pdf += 'trailer\n';
-  pdf += `<< /Size ${objects.length + 1} /Root 1 0 R /Info << /Title (${escapePdfString(titleText)}) /Creator (SHRIE PDF Converter) /CreationDate (D:${creationDate}) >> >>\n`;
+  pdf += `<< /Size ${objects.length + 1} /Root 1 0 R /Info << /Title (${escapePdfString(titleText)}) /Creator (IGENITE PDF Converter) /CreationDate (D:${creationDate}) >> >>\n`;
   pdf += `startxref\n${xrefOffset}\n%%EOF\n`;
 
   fs.writeFileSync(outputPdfPath, Buffer.from(pdf, 'latin1'));

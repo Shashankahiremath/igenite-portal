@@ -1,7 +1,7 @@
-# 🇮🇳 Shrie — National Schemes, Scholarships & Nearest Bank Loans Discovery Portal
+# 🇮🇳 IGENITE — National Schemes, Scholarships & Nearest Bank Loans Discovery Portal
 > **Comprehensive Master Project Documentation & Verified Data Registry**  
 > *Auto-generated and synchronized on every code or data modification.*  
-> **Last Synchronized:** `Friday, 18 December 2026 at 7:05:56 pm IST`
+> **Last Synchronized:** `Saturday, 19 December 2026 at 11:37:05 am IST`
 
 ---
 
@@ -319,4 +319,4 @@ src/utils/userFriendlyHelpers.js              |   299 lines | 9.3 KB
 ```
 
 ---
-*Auto-update script maintained by Shrie Engineering Team. Automated via Vite HMR & build triggers.*
+*Auto-update script maintained by IGENITE Engineering Team. Automated via Vite HMR & build triggers.*

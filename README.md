@@ -1,4 +1,4 @@
-# 🇮🇳 Shrie (श्री)
+# 🇮🇳 IGENITE
 ### National Portal for Central & State Government Schemes and National Scholarships in India
 
 > **Empowering 140 Crore Indian Citizens with Transparent, Single-Window Discovery of Welfare Schemes, Direct Benefit Transfers (DBT), Higher Education Grants, and Concessional Credit.**

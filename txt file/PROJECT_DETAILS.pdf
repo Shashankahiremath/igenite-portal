@@ -16,7 +16,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 4199 >>
+<< /Length 4204 >>
 stream
 q
 0.976 0.451 0.086 rg 40 826 40 3 re f
@@ -33,7 +33,7 @@ q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
 BT
 /F1 7.8 Tf
 0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
 475 34 Td (Page 1 of 25) Tj
 ET
 BT
@@ -43,7 +43,7 @@ BT
 40 788 Td
 (================================================================================) Tj
 T*
-(          SHRIE \(Shrie\) - NATIONAL SCHEMES, SCHOLARSHIPS & BANK LOANS PORTAL) Tj
+(          IGENITE - NATIONAL SCHEMES, SCHOLARSHIPS & BANK LOANS PORTAL) Tj
 T*
 (                     COMPREHENSIVE MASTER PROJECT DOCUMENTATION) Tj
 T*
@@ -51,11 +51,11 @@ T*
 T*
 (Platform: Single-Window Government Welfare, Scholarship & Education Loan Discovery) Tj
 T*
-(Last Synchronized: Tuesday, 3 November 2026 at 7:11:04 pm IST) Tj
+(Last Synchronized: Saturday, 19 December 2026 at 11:37:05 am IST) Tj
 T*
 (Framework: React 19 + Vite 8) Tj
 T*
-(Total Source Code: 36 Files | 31,631 Lines of Code) Tj
+(Total Source Code: 45 Files | 34,699 Lines of Code) Tj
 T*
 () Tj
 T*
@@ -73,7 +73,7 @@ T*
 T*
 (  \(Public Sector Banks, Regional Rural Banks, Small Finance & Private Banks\)) Tj
 T*
-(- Mapped Physical Bank Branches: 32 Branches) Tj
+(- Mapped Physical Bank Branches: 37 Branches) Tj
 T*
 (  \(Includes GPS coordinates, district addresses, IFSC & loan desk contacts\)) Tj
 T*
@@ -85,7 +85,7 @@ T*
 T*
 (  \(Students, Farmers, Women, Youth, Senior Citizens, Divyangjan/PWD, Artisans/MSME\)) Tj
 T*
-(- District Geolocation Presets: 70 Districts) Tj
+(- District Geolocation Presets: 77 Districts) Tj
 T*
 (  \(Major urban and rural centers across all 28 States & 8 Union Territories\)) Tj
 T*
@@ -101,7 +101,7 @@ T*
 T*
 (================================================================================) Tj
 T*
-(The Shrie Portal solves critical structural barriers that cause Indian citizens) Tj
+(The IGENITE Portal solves critical structural barriers that cause Indian citizens) Tj
 T*
 (to miss out on over Rs. 4.2+ Lakh Crore in annual welfare and scholarship funding:) Tj
 T*
@@ -113,13 +113,13 @@ T*
 T*
 (   myscheme.gov.in, Karnataka SSP, MahaDBT, UP SAKSHAM, Vidya Lakshmi, JanSamarth\).) Tj
 T*
-(   Shrie brings all of these into a single discovery interface.) Tj
+(   IGENITE brings all of these into a single discovery interface.) Tj
 T*
 () Tj
 T*
 (2. Linguistic Exclusion:) Tj
 T*
-(   Most central portals operate primarily in English and Hindi. Shrie provides) Tj
+(   Most central portals operate primarily in English and Hindi. IGENITE provides) Tj
 T*
 (   native access in all 22 official Eighth Schedule languages featured on Indian) Tj
 T*
@@ -141,7 +141,7 @@ T*
 T*
 (   Over 30% of scholarship application rejections stem from NPCI bank account) Tj
 T*
-(   mapping issues. Shrie embeds an interactive DBT Readiness Checklist to guide) Tj
+(   mapping issues. IGENITE embeds an interactive DBT Readiness Checklist to guide) Tj
 T*
 (   citizens before applying.) Tj
 T*
@@ -160,7 +160,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 8 0 obj
-<< /Length 4537 >>
+<< /Length 4616 >>
 stream
 q
 0.976 0.451 0.086 rg 40 826 40 3 re f
@@ -177,7 +177,7 @@ q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
 BT
 /F1 7.8 Tf
 0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
 475 34 Td (Page 2 of 25) Tj
 ET
 BT
@@ -259,287 +259,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([05] PM-KISAN \(Pradhan Mantri Kisan Samman Nidhi\)) Tj
-T*
-(     Hindi Title:     ) Tj
-T*
-(     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare) Tj
-T*
-(     Maximum Benefit: Rs. 6,000 per year in 3 equal installments of Rs. 2,000) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Continuous \(Next Installment Dec 2026\)) Tj
-T*
-(     Official Portal: PM-Kisan Official Portal \(https://pmkisan.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([06] Pradhan Mantri Fasal Bima Yojana \(PMFBY\)) Tj
-T*
-(     Hindi Title:    ) Tj
-T*
-(     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare) Tj
-T*
-(     Maximum Benefit: Full Claim against Non-Preventable Natural Calamities) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: 31 December 2026 \(Rabi\)) Tj
-T*
-(     Official Portal: PMFBY National Portal \(https://pmfby.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([07] Kisan Credit Card \(KCC\) Scheme) Tj
-ET
-
-endstream
-endobj
-9 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
-endobj
-10 0 obj
-<< /Length 4383 >>
-stream
-q
-0.976 0.451 0.086 rg 40 826 40 3 re f
-1 1 1 rg 80 826 40 3 re f
-0.086 0.639 0.290 rg 120 826 40 3 re f
-Q
-BT
-/F2 8.5 Tf
-0.25 0.25 0.28 rg
-40 812 Td (PROJECT_DETAILS) Tj
-ET
-q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
-q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
-BT
-/F1 7.8 Tf
-0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 3 of 25) Tj
-ET
-BT
-/F3 8.2 Tf
-12.5 TL
-0.12 0.14 0.18 rg
-40 788 Td
-(     Hindi Title:    ) Tj
-T*
-(     Category: AGRICULTURE | Ministry: Ministry of Agriculture / RBI / NABARD) Tj
-T*
-(     Maximum Benefit: Up to Rs. 3,00,000 Loan at effective 4% interest rate) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: JanSamarth Portal & Banks \(https://jansamarth.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([08] Ayushman Bharat - PM-JAY) Tj
-T*
-(     Hindi Title:   -    ) Tj
-T*
-(     Category: HEALTH | Ministry: Ministry of Health and Family Welfare / NHA) Tj
-T*
-(     Maximum Benefit: Rs. 5,00,000 Cashless Hospitalization per family per year) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Any / No Education Barrier\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Year-round Open) Tj
-T*
-(     Official Portal: Beneficiary NHA Portal \(https://beneficiary.nha.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([09] Pradhan Mantri Matru Vandana Yojana \(PMMVY\)) Tj
-T*
-(     Hindi Title:    ) Tj
-T*
-(     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development) Tj
-T*
-(     Maximum Benefit: Rs. 5,000 \(First Child\) & Rs. 6,000 \(Second Girl Child\)) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Within 270 days of pregnancy / childbirth) Tj
-T*
-(     Official Portal: PMMVY Official Portal \(https://pmmvy.wcd.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([10] Pradhan Mantri MUDRA Yojana \(PMMY\)) Tj
-T*
-(     Hindi Title:   ) Tj
-T*
-(     Category: BUSINESS | Ministry: Ministry of Finance / DFS) Tj
-T*
-(     Maximum Benefit: Collateral-free loans up to Rs. 20,00,000 \(Tarun Plus\)) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: UdyamiMitra & JanSamarth Portal \(https://www.mudra.org.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([11] PM Vishwakarma Yojana) Tj
-T*
-(     Hindi Title:   ) Tj
-T*
-(     Category: BUSINESS | Ministry: Ministry of Micro, Small and Medium Enterprises) Tj
-T*
-(     Maximum Benefit: Rs. 15,000 Modern Toolkit + Rs. 3,00,000 Loan @ 5% interest) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Year-round Open) Tj
-T*
-(     Official Portal: PM Vishwakarma Portal \(https://pmvishwakarma.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([12] PM Surya Ghar: Muft Bijli Yojana) Tj
-T*
-(     Hindi Title:   :   ) Tj
-T*
-(     Category: HOUSING | Ministry: Ministry of New and Renewable Energy) Tj
-T*
-(     Maximum Benefit: Up to Rs. 78,000 Direct Subsidy + 300 Units Free Electricity/mo) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Year-round Open) Tj
-T*
-(     Official Portal: National Rooftop Solar Portal \(https://pmsuryaghar.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([13] Pradhan Mantri Awas Yojana - Gramin \(PMAY-G\)) Tj
-T*
-(     Hindi Title:    - ) Tj
-T*
-(     Category: HOUSING | Ministry: Ministry of Rural Development) Tj
-ET
-
-endstream
-endobj
-11 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 10 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
-endobj
-12 0 obj
-<< /Length 4549 >>
-stream
-q
-0.976 0.451 0.086 rg 40 826 40 3 re f
-1 1 1 rg 80 826 40 3 re f
-0.086 0.639 0.290 rg 120 826 40 3 re f
-Q
-BT
-/F2 8.5 Tf
-0.25 0.25 0.28 rg
-40 812 Td (PROJECT_DETAILS) Tj
-ET
-q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
-q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
-BT
-/F1 7.8 Tf
-0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 4 of 25) Tj
-ET
-BT
-/F3 8.2 Tf
-12.5 TL
-0.12 0.14 0.18 rg
-40 788 Td
-(     Maximum Benefit: Rs. 1,20,000 \(Plains\) / Rs. 1,30,000 \(Hilly\) + MGNREGA wages + Toilet aid) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Continuous Registration) Tj
-T*
-(     Official Portal: PMAY-G Official Portal \(https://pmayg.nic.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([14] Sukanya Samriddhi Yojana \(SSY\)) Tj
-T*
-(     Hindi Title:   ) Tj
-T*
-(     Category: WOMEN_CHILD | Ministry: Ministry of Finance / India Post) Tj
-T*
-(     Maximum Benefit: 8.2% Guaranteed Sovereign Interest + 100% Tax Free \(EEE\)) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Girl Child Account\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: female) Tj
-T*
-(     Application Deadline: Anytime before girl turns 10) Tj
-T*
-(     Official Portal: India Post & Participating Banks \(https://www.indiapost.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([15] Lakhpati Didi Initiative) Tj
-T*
-(     Hindi Title:   ) Tj
-T*
-(     Category: WOMEN_CHILD | Ministry: Ministry of Rural Development / DAY-NRLM) Tj
-T*
-(     Maximum Benefit: Target sustainable income > Rs. 1,00,000/yr per woman SHG member) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: DAY-NRLM Official Portal \(https://nrlm.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([16] Indira Gandhi National Old Age Pension Scheme \(IGNOAPS\)) Tj
-T*
-(     Hindi Title:      ) Tj
-T*
-(     Category: SOCIAL_SECURITY | Ministry: Ministry of Rural Development) Tj
-T*
-(     Maximum Benefit: Monthly Pension up to Rs. 1,000 - Rs. 3,000 \(Central + State Top-up\)) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: NSAP National Portal & State Social Welfare \(https://nsap.nic.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([17] AICTE Saksham Scholarship for Divyangjan Students) Tj
+([05] AICTE Saksham Scholarship for Divyangjan Students) Tj
 T*
 (     Hindi Title:    \(  \)) Tj
 T*
@@ -557,25 +277,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([18] Pradhan Mantri Ujjwala Yojana 2.0 \(PMUY\)) Tj
-T*
-(     Hindi Title:    2.0) Tj
-T*
-(     Category: HOUSING | Ministry: Ministry of Petroleum and Natural Gas) Tj
-T*
-(     Maximum Benefit: Free LPG Connection + First Refill + Stove + Rs. 300 Subsidy/cylinder) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: PMUY 2.0 Portal \(https://www.pmuy.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([19] National Means-cum-Merit Scholarship Scheme \(NMMSS\)) Tj
+([06] National Means-cum-Merit Scholarship Scheme \(NMMSS\)) Tj
 T*
 (     Hindi Title:  --  ) Tj
 T*
@@ -584,15 +286,25 @@ T*
 (     Maximum Benefit: Rs. 12,000 per year \(Rs. 1,000/month\) from Class 9 to 12) Tj
 T*
 (     Academic Eligibility: Minimum 55% \(Class 8 Pass \(Min 55% marks\)\)) Tj
+T*
+(     Age & Gender Eligibility: Age 12 to 16 years | Gender: All Genders) Tj
+T*
+(     Application Deadline: 15 November 2026) Tj
+T*
+(     Official Portal: National Scholarship Portal \(https://scholarships.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([07] Central Sector Scheme of Scholarships for College & University Students \(CSSS\)) Tj
 ET
 
 endstream
 endobj
-13 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 12 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-14 0 obj
-<< /Length 4681 >>
+10 0 obj
+<< /Length 4627 >>
 stream
 q
 0.976 0.451 0.086 rg 40 826 40 3 re f
@@ -609,42 +321,14 @@ q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
 BT
 /F1 7.8 Tf
 0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 5 of 25) Tj
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 3 of 25) Tj
 ET
 BT
 /F3 8.2 Tf
 12.5 TL
 0.12 0.14 0.18 rg
 40 788 Td
-(     Age & Gender Eligibility: Age 12 to 16 years | Gender: All Genders) Tj
-T*
-(     Application Deadline: 15 November 2026) Tj
-T*
-(     Official Portal: National Scholarship Portal \(https://scholarships.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([20] Prime Minister's Employment Generation Programme \(PMEGP\)) Tj
-T*
-(     Hindi Title:     \(PMEGP\)) Tj
-T*
-(     Category: BUSINESS | Ministry: Ministry of MSME / KVIC) Tj
-T*
-(     Maximum Benefit: Up to Rs. 17.5 Lakh Subsidy on Rs. 50 Lakh Project) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: PMEGP e-Portal & KVIC \(https://www.kviconline.gov.in/pmegpeportal\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([21] Central Sector Scheme of Scholarships for College & University Students \(CSSS\)) Tj
-T*
 (     Hindi Title:          ) Tj
 T*
 (     Category: SCHOLARSHIPS | Ministry: Ministry of Education / Department of Higher Education) Tj
@@ -661,7 +345,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([22] Swami Vivekananda Merit-cum-Means Scholarship \(SVMCM\)) Tj
+([08] Swami Vivekananda Merit-cum-Means Scholarship \(SVMCM\)) Tj
 T*
 (     Hindi Title:   --  \( \)) Tj
 T*
@@ -679,7 +363,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([23] INSPIRE Scholarship for Higher Education \(SHE\)) Tj
+([09] INSPIRE Scholarship for Higher Education \(SHE\)) Tj
 T*
 (     Hindi Title:      \(SHE\)) Tj
 T*
@@ -697,7 +381,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([24] Begum Hazrat Mahal National Scholarship) Tj
+([10] Begum Hazrat Mahal National Scholarship) Tj
 T*
 (     Hindi Title:     ) Tj
 T*
@@ -715,7 +399,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([25] Ishan Uday Special Scholarship for North East Region) Tj
+([11] Ishan Uday Special Scholarship for North East Region) Tj
 T*
 (     Hindi Title:      \( \)) Tj
 T*
@@ -728,44 +412,12 @@ T*
 (     Age & Gender Eligibility: Age 17 to 25 years | Gender: All Genders) Tj
 T*
 (     Application Deadline: 31 October 2026) Tj
-ET
-
-endstream
-endobj
-15 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 14 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
-endobj
-16 0 obj
-<< /Length 4569 >>
-stream
-q
-0.976 0.451 0.086 rg 40 826 40 3 re f
-1 1 1 rg 80 826 40 3 re f
-0.086 0.639 0.290 rg 120 826 40 3 re f
-Q
-BT
-/F2 8.5 Tf
-0.25 0.25 0.28 rg
-40 812 Td (PROJECT_DETAILS) Tj
-ET
-q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
-q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
-BT
-/F1 7.8 Tf
-0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 6 of 25) Tj
-ET
-BT
-/F3 8.2 Tf
-12.5 TL
-0.12 0.14 0.18 rg
-40 788 Td
+T*
 (     Official Portal: National Scholarship Portal \(https://scholarships.gov.in\)) Tj
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([26] AICTE Swanath Scholarship Scheme) Tj
+([12] AICTE Swanath Scholarship Scheme) Tj
 T*
 (     Hindi Title:     \( \)) Tj
 T*
@@ -783,12 +435,44 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([27] Pre-Matric Scholarship Scheme for Minorities \(Previous Cycle\)) Tj
+([13] Pre-Matric Scholarship Scheme for Minorities \(Previous Cycle\)) Tj
 T*
 (     Hindi Title:    -  \( \)) Tj
 T*
 (     Category: SCHOLARSHIPS | Ministry: Ministry of Minority Affairs) Tj
-T*
+ET
+
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 10 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+12 0 obj
+<< /Length 4558 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (PROJECT_DETAILS) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 4 of 25) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
 (     Maximum Benefit: Up to Rs. 10,700/year \(Tuition + Maintenance\)) Tj
 T*
 (     Academic Eligibility: Minimum 50% \(Minimum 50% marks in previous standard\)) Tj
@@ -801,7 +485,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([28] National Overseas Scholarship for SC/ST Candidates \(Cycle 1\)) Tj
+([14] National Overseas Scholarship for SC/ST Candidates \(Cycle 1\)) Tj
 T*
 (     Hindi Title:       \(  \)) Tj
 T*
@@ -819,7 +503,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([29] Prime Minister's Scholarship Scheme for CAPFs & Assam Rifles \(WARB\)) Tj
+([15] Prime Minister's Scholarship Scheme for CAPFs & Assam Rifles \(WARB\)) Tj
 T*
 (     Hindi Title:        \( \)) Tj
 T*
@@ -837,25 +521,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([30] Subhadra Yojana - Phase 1 Direct Financial Aid) Tj
-T*
-(     Hindi Title:   -     \( \)) Tj
-T*
-(     Category: WOMEN_CHILD | Ministry: Women & Child Development Department) Tj
-T*
-(     Maximum Benefit: Rs. 10,000 per year \(Rs. 50,000 over 5 years\)) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: 15 September 2026) Tj
-T*
-(     Official Portal: Subhadra Portal \(subhadra.odisha.gov.in\) \(https://subhadra.odisha.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([31] Maulana Azad National Fellowship \(MANF - Archived Session\)) Tj
+([16] Maulana Azad National Fellowship \(MANF - Archived Session\)) Tj
 T*
 (     Hindi Title:     \( \)) Tj
 T*
@@ -872,40 +538,8 @@ T*
 (     Official Portal: UGC Fellowship Portal \(https://ugc.ac.in\)) Tj
 T*
 (--------------------------------------------------------------------------------) Tj
-ET
-
-endstream
-endobj
-17 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 16 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
-endobj
-18 0 obj
-<< /Length 4434 >>
-stream
-q
-0.976 0.451 0.086 rg 40 826 40 3 re f
-1 1 1 rg 80 826 40 3 re f
-0.086 0.639 0.290 rg 120 826 40 3 re f
-Q
-BT
-/F2 8.5 Tf
-0.25 0.25 0.28 rg
-40 812 Td (PROJECT_DETAILS) Tj
-ET
-q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
-q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
-BT
-/F1 7.8 Tf
-0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 7 of 25) Tj
-ET
-BT
-/F3 8.2 Tf
-12.5 TL
-0.12 0.14 0.18 rg
-40 788 Td
-([32] Merit-cum-Means Scholarship for Professional and Technical Courses \(CS\)) Tj
+T*
+([17] Merit-cum-Means Scholarship for Professional and Technical Courses \(CS\)) Tj
 T*
 (     Hindi Title:      -- ) Tj
 T*
@@ -925,7 +559,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([33] Post-Matric Scholarship Scheme for Minorities) Tj
+([18] Post-Matric Scholarship Scheme for Minorities) Tj
 T*
 (     Hindi Title:    -  ) Tj
 T*
@@ -945,32 +579,44 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([34] PM VIKAS \(Pradhan Mantri Virasat Ka Samvardhan\)) Tj
-T*
-(     Hindi Title:     \( \)) Tj
-T*
-(     Category: BUSINESS | Ministry: Ministry of Minority Affairs) Tj
-T*
-(Maximum Benefit: Free NSQF Certified Skill Training + Rs. 1,500/month Stipend + MUDRA / KMDC) Tj
-T*
-(Credit Linkage) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: Skill India Digital & MoMA \(https://minorityaffairs.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([35] Karnataka SSP Post-Matric Scholarship \(SC/ST/OBC/Minorities\)) Tj
+([19] Karnataka SSP Post-Matric Scholarship \(SC/ST/OBC/Minorities\)) Tj
 T*
 (     Hindi Title:     \(\) - ) Tj
 T*
 (Category: SCHOLARSHIPS | Ministry: Social Welfare, BCWD & Directorate of Minorities, Karnataka) Tj
-T*
+ET
+
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 12 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+14 0 obj
+<< /Length 4475 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (PROJECT_DETAILS) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 5 of 25) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
 (Maximum Benefit: 100% Tuition Fee Concession + Maintenance Allowance \(Rs. 1,500 - Rs.) Tj
 T*
 (3,500/month\)) Tj
@@ -987,7 +633,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([36] Vidyasiri - Food & Accommodation Scheme \(Karnataka ePASS\)) Tj
+([20] Vidyasiri - Food & Accommodation Scheme \(Karnataka ePASS\)) Tj
 T*
 (     Hindi Title:  -     \(\)) Tj
 T*
@@ -1005,7 +651,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([37] Arivu Education Loan Scheme \(KMDC Karnataka\)) Tj
+([21] Arivu Education Loan Scheme \(KMDC Karnataka\)) Tj
 T*
 (     Hindi Title:      \( \)) Tj
 T*
@@ -1016,39 +662,7 @@ T*
 (interest) Tj
 T*
 (     Academic Eligibility: Minimum 40% \(Minimum 40% marks in previous standard\)) Tj
-ET
-
-endstream
-endobj
-19 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 18 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
-endobj
-20 0 obj
-<< /Length 4366 >>
-stream
-q
-0.976 0.451 0.086 rg 40 826 40 3 re f
-1 1 1 rg 80 826 40 3 re f
-0.086 0.639 0.290 rg 120 826 40 3 re f
-Q
-BT
-/F2 8.5 Tf
-0.25 0.25 0.28 rg
-40 812 Td (PROJECT_DETAILS) Tj
-ET
-q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
-q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
-BT
-/F1 7.8 Tf
-0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 8 of 25) Tj
-ET
-BT
-/F3 8.2 Tf
-12.5 TL
-0.12 0.14 0.18 rg
-40 788 Td
+T*
 (     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
 T*
 (     Application Deadline: 31 October 2026) Tj
@@ -1057,7 +671,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([38] Karnataka Directorate of Minorities Overseas Education Fellowship) Tj
+([22] Karnataka Directorate of Minorities Overseas Education Fellowship) Tj
 T*
 (     Hindi Title:      ) Tj
 T*
@@ -1077,7 +691,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([39] Karnataka Free Residential Coaching & Stipend Scheme) Tj
+([23] Karnataka Free Residential Coaching & Stipend Scheme) Tj
 T*
 (     Hindi Title:       ) Tj
 T*
@@ -1097,863 +711,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([40] Pradhan Mantri Krishi Sinchayee Yojana \(PMKSY\)) Tj
-T*
-(     Hindi Title:     \(\)) Tj
-T*
-(Category: AGRICULTURE | Ministry: Ministry of Agriculture & Farmers Welfare / Ministry of Jal) Tj
-T*
-(Shakti) Tj
-T*
-(Maximum Benefit: Up to 55% subsidy for Small & Marginal Farmers \(45% for others\) on Drip &) Tj
-T*
-(Sprinkler Systems) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Continuous 365 Days) Tj
-T*
-(     Official Portal: PMKSY National Portal \(https://pmksy.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([41] Soil Health Card Scheme) Tj
-T*
-(     Hindi Title:    ) Tj
-T*
-(     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare) Tj
-T*
-(Maximum Benefit: Free 12-parameter soil lab testing + customized crop-wise fertilizer dosage) Tj
-T*
-(card every 2 years) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Continuous 365 Days) Tj
-T*
-(     Official Portal: Soil Health Management Portal \(https://soilhealth.dac.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([42] e-NAM \(National Agriculture Market\)) Tj
-T*
-(     Hindi Title:    \(-\)) Tj
-T*
-(     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare) Tj
-T*
-(Maximum Benefit: Access to 1,361+ wholesale APMC mandis across 27 States/UTs with unified) Tj
-T*
-(national trading licence) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: National Agriculture Market Portal \(https://enam.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([43] PM-KUSUM \(Kisan Urja Suraksha evam Utthaan Mahabhiyan\)) Tj
-ET
-
-endstream
-endobj
-21 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 20 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
-endobj
-22 0 obj
-<< /Length 4423 >>
-stream
-q
-0.976 0.451 0.086 rg 40 826 40 3 re f
-1 1 1 rg 80 826 40 3 re f
-0.086 0.639 0.290 rg 120 826 40 3 re f
-Q
-BT
-/F2 8.5 Tf
-0.25 0.25 0.28 rg
-40 812 Td (PROJECT_DETAILS) Tj
-ET
-q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
-q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
-BT
-/F1 7.8 Tf
-0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 9 of 25) Tj
-ET
-BT
-/F3 8.2 Tf
-12.5 TL
-0.12 0.14 0.18 rg
-40 788 Td
-(     Hindi Title: - \(     \)) Tj
-T*
-(     Category: AGRICULTURE | Ministry: Ministry of New and Renewable Energy) Tj
-T*
-(Maximum Benefit: 60% subsidy on Standalone Solar Pumps \(Component B\) & Feeder Solarisation +) Tj
-T*
-(power sale revenue) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: 31 December 2026) Tj
-T*
-(     Official Portal: PM-KUSUM National Portal \(https://pmkusum.mnre.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([44] Agriculture Infrastructure Fund \(AIF\)) Tj
-T*
-(     Hindi Title:    \(\)) Tj
-T*
-(     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare) Tj
-T*
-(Maximum Benefit: Medium-to-long term debt financing up to Rs. 2 Crore with 3% interest) Tj
-T*
-(subvention for up to 7 years) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Continuous 365 Days) Tj
-T*
-(     Official Portal: Agriculture Infrastructure Fund Portal \(https://agriinfra.dac.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([45] Rashtriya Krishi Vikas Yojana \(RKVY-RAFTAAR\)) Tj
-T*
-(     Hindi Title:     \(\)) Tj
-T*
-(     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare) Tj
-T*
-(Maximum Benefit: Rs. 5 Lakhs \(Idea Stage\) & up to Rs. 25 Lakhs \(Seed Stage\) grant for) Tj
-T*
-(agri-startups, plus farm mechanization subsidies) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: 30 November 2026) Tj
-T*
-(     Official Portal: RKVY Knowledge Network \(https://rkvy.nic.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([46] Ayushman Bharat - Ayushman Arogya Mandirs \(Health & Wellness Centres\)) Tj
-T*
-(     Hindi Title:   -    \(   \)) Tj
-T*
-(     Category: HEALTH | Ministry: Ministry of Health and Family Welfare) Tj
-T*
-(Maximum Benefit: Free CPHC care, 172+ essential medicines, 63+ diagnostic tests & e-Sanjeevani) Tj
-T*
-(tele-consultation) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Continuous 365 Days) Tj
-T*
-(     Official Portal: Ayushman Arogya Mandir Portal \(https://ab-hwc.nhp.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([47] PM Ayushman Bharat Health Infrastructure Mission \(PM-ABHIM\)) Tj
-T*
-(     Hindi Title:      ) Tj
-T*
-(     Category: HEALTH | Ministry: Ministry of Health and Family Welfare) Tj
-T*
-(Maximum Benefit: State-of-the-art critical care hospital beds, district surveillance units, and) Tj
-T*
-(pandemic preparedness) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: Ministry of Health & Family Welfare \(https://pmabhim.mohfw.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([48] Pradhan Mantri Bhartiya Janaushadhi Pariyojana \(PMBJP\)) Tj
-T*
-(     Hindi Title:    ) Tj
-T*
-(     Category: HEALTH | Ministry: Ministry of Chemicals and Fertilizers) Tj
-T*
-(Maximum Benefit: WHO-GMP quality generic medicines at 50-90% lower prices than branded) Tj
-T*
-(equivalents across 10,000+ Kendras) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-ET
-
-endstream
-endobj
-23 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 22 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
-endobj
-24 0 obj
-<< /Length 4208 >>
-stream
-q
-0.976 0.451 0.086 rg 40 826 40 3 re f
-1 1 1 rg 80 826 40 3 re f
-0.086 0.639 0.290 rg 120 826 40 3 re f
-Q
-BT
-/F2 8.5 Tf
-0.25 0.25 0.28 rg
-40 812 Td (PROJECT_DETAILS) Tj
-ET
-q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
-q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
-BT
-/F1 7.8 Tf
-0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 10 of 25) Tj
-ET
-BT
-/F3 8.2 Tf
-12.5 TL
-0.12 0.14 0.18 rg
-40 788 Td
-(     Application Deadline: Always Open) Tj
-T*
-(Official Portal: Pharmaceuticals & Medical Devices Bureau of India \(PMBI\)) Tj
-T*
-(\(https://janaushadhi.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([49] National Health Mission \(NHM - NRHM & NUHM\)) Tj
-T*
-(     Hindi Title:    \(\)) Tj
-T*
-(     Category: HEALTH | Ministry: Ministry of Health and Family Welfare) Tj
-T*
-(Maximum Benefit: 100% cashless hospital deliveries, free C-sections, 108/102 free ambulance, and) Tj
-T*
-(newborn sick-care) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: National Health Mission Portal \(https://nhm.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([50] Mission Indradhanush \(Intensified Mission Indradhanush / U-WIN\)) Tj
-T*
-(     Hindi Title:   \(  \)) Tj
-T*
-(     Category: HEALTH | Ministry: Ministry of Health and Family Welfare) Tj
-T*
-(Maximum Benefit: Free vaccination against 12 life-threatening diseases with digital U-WIN) Tj
-T*
-(vaccination certificate) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: U-WIN Digital Immunisation Platform \(https://uwin.mohfw.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([51] Pradhan Mantri National Dialysis Programme \(PMNDP\)) Tj
-T*
-(     Hindi Title:    ) Tj
-T*
-(     Category: HEALTH | Ministry: Ministry of Health and Family Welfare) Tj
-T*
-(Maximum Benefit: Complete cashless dialysis sessions at District Hospitals for all BPL renal) Tj
-T*
-(failure patients) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: National Dialysis Portal \(https://dialysis.nhp.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([52] Credit Guarantee Scheme for Micro & Small Enterprises \(CGTMSE\)) Tj
-T*
-(     Hindi Title:       ) Tj
-T*
-(     Category: BUSINESS | Ministry: Ministry of Micro, Small and Medium Enterprises) Tj
-T*
-(Maximum Benefit: 100% collateral-free bank loans up to Rs. 5 Crore with up to 85% credit) Tj
-T*
-(guarantee coverage) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: CGTMSE Portal \(https://www.cgtmse.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([53] Stand-Up India Scheme) Tj
-T*
-(     Hindi Title: -  ) Tj
-T*
-(     Category: BUSINESS | Ministry: Ministry of Finance) Tj
-T*
-(Maximum Benefit: Rs. 10 Lakhs to Rs. 1 Crore composite loan per bank branch for SC/ST and Women) Tj
-T*
-(entrepreneurs) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: Stand-Up Mitra Portal \(SIDBI\) \(https://www.standupmitra.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([54] Startup India Initiative \(DPIIT Recognition\)) Tj
-T*
-(     Hindi Title:    \( \)) Tj
-ET
-
-endstream
-endobj
-25 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 24 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
-endobj
-26 0 obj
-<< /Length 4370 >>
-stream
-q
-0.976 0.451 0.086 rg 40 826 40 3 re f
-1 1 1 rg 80 826 40 3 re f
-0.086 0.639 0.290 rg 120 826 40 3 re f
-Q
-BT
-/F2 8.5 Tf
-0.25 0.25 0.28 rg
-40 812 Td (PROJECT_DETAILS) Tj
-ET
-q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
-q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
-BT
-/F1 7.8 Tf
-0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 11 of 25) Tj
-ET
-BT
-/F3 8.2 Tf
-12.5 TL
-0.12 0.14 0.18 rg
-40 788 Td
-(     Category: BUSINESS | Ministry: Ministry of Commerce and Industry) Tj
-T*
-(Maximum Benefit: 3-year complete income tax holiday \(80-IAC\), Rs. 50 Lakh seed fund, and 80%) Tj
-T*
-(patent fee rebate) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: Startup India Hub \(https://www.startupindia.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([55] Udyam MSME Registration Portal) Tj
-T*
-(     Hindi Title:    ) Tj
-T*
-(     Category: BUSINESS | Ministry: Ministry of Micro, Small and Medium Enterprises) Tj
-T*
-(Maximum Benefit: Zero cost instant registration, 1% interest exemption on overdraft, and delayed) Tj
-T*
-(payment legal protection) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: Udyam Registration Portal \(https://udyamregistration.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([56] Pradhan Mantri Awas Yojana - Urban \(PMAY-U 2.0\)) Tj
-T*
-(     Hindi Title:    -  2.0) Tj
-T*
-(     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs) Tj
-T*
-(Maximum Benefit: Rs. 1.5 Lakh to Rs. 2.67 Lakhs central assistance \(or 4% interest subsidy up to) Tj
-T*
-(Rs. 1.80 Lakh\) for urban pucca house) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Continuous 365 Days) Tj
-T*
-(     Official Portal: PMAY-Urban National Portal \(https://pmay-urban.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([57] PM SVANidhi \(PM Street Vendor's AtmaNirbhar Nidhi\)) Tj
-T*
-(     Hindi Title:   \(    \)) Tj
-T*
-(     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs) Tj
-T*
-(Maximum Benefit: Collateral-free working capital loan of Rs. 10,000 \(1st tranche\), Rs. 20,000) Tj
-T*
-(\(2nd\), and Rs. 50,000 \(3rd\) + Rs. 1,200/yr digital cashback) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: PM SVANidhi Portal \(https://pmsvanidhi.mohua.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([58] AMRUT 2.0 \(Atal Mission for Rejuvenation and Urban Transformation\)) Tj
-T*
-(     Hindi Title:  2.0 \(     \)) Tj
-T*
-(     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs) Tj
-T*
-(Maximum Benefit: 100% piped household water connection, municipal sewerage networking, and green) Tj
-T*
-(urban park spaces) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: AMRUT Portal \(https://amrut.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([59] Smart Cities Mission \(SCM\)) Tj
-T*
-(     Hindi Title:   ) Tj
-T*
-(     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs) Tj
-T*
-(Maximum Benefit: Integrated Command and Control Centres \(ICCC\), smart mobility, digital) Tj
-T*
-(municipal kiosks, and public safety) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-ET
-
-endstream
-endobj
-27 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 26 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
-endobj
-28 0 obj
-<< /Length 4363 >>
-stream
-q
-0.976 0.451 0.086 rg 40 826 40 3 re f
-1 1 1 rg 80 826 40 3 re f
-0.086 0.639 0.290 rg 120 826 40 3 re f
-Q
-BT
-/F2 8.5 Tf
-0.25 0.25 0.28 rg
-40 812 Td (PROJECT_DETAILS) Tj
-ET
-q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
-q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
-BT
-/F1 7.8 Tf
-0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 12 of 25) Tj
-ET
-BT
-/F3 8.2 Tf
-12.5 TL
-0.12 0.14 0.18 rg
-40 788 Td
-(     Official Portal: Smart Cities Mission Portal \(https://smartcities.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([60] Swachh Bharat Mission - Urban 2.0 \(SBM-U 2.0\)) Tj
-T*
-(     Hindi Title:    -  2.0) Tj
-T*
-(     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs) Tj
-T*
-(Maximum Benefit: Up to Rs. 12,000 subsidy for Individual Household Latrines \(IHHL\) + 100%) Tj
-T*
-(scientific solid & liquid waste management) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: Swachh Bharat Urban Portal \(https://sbmurban.org\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([61] Beti Bachao Beti Padhao \(BBBP\)) Tj
-T*
-(     Hindi Title:     ) Tj
-T*
-(     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development) Tj
-T*
-(Maximum Benefit: Free school education assistance, institutional monitoring of Sex Ratio at) Tj
-T*
-(Birth, and Sukanya Samriddhi linkage) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: BBBP National Portal \(https://wcd.nic.in/bbbp-schemes\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([62] Mission Shakti \(Sambal & Samarthya\)) Tj
-T*
-(     Hindi Title:   \(  \)) Tj
-T*
-(     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development) Tj
-T*
-(Maximum Benefit: Integrated safety via 181/One Stop Centres, Sakhi Niwas working women hostels,) Tj
-T*
-(and livelihood grants) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: Ministry of Women & Child Development \(https://wcd.nic.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([63] Saksham Anganwadi and Poshan 2.0) Tj
-T*
-(     Hindi Title:     2.0) Tj
-T*
-(     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development) Tj
-T*
-(Maximum Benefit: Free hot cooked meals, fortified Take-Home Rations \(THR\), micronutrients, and) Tj
-T*
-(smart preschool stimulation) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: Poshan Tracker Portal \(https://poshantracker.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([64] Mission Vatsalya \(Child Protection Services\)) Tj
-T*
-(     Hindi Title:   \(  \)) Tj
-T*
-(     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development) Tj
-T*
-(Maximum Benefit: Rs. 4,00,000/month sponsorship per child for foster care, institutional) Tj
-T*
-(shelter, and CARA legal adoption) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: CARA & Mission Vatsalya Portal \(https://cara.wcd.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([65] One Stop Centre Scheme \(Sakhi Centre / 181\)) Tj
-T*
-(     Hindi Title:     \( \)) Tj
-T*
-(     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development) Tj
-T*
-(Maximum Benefit: 100% free integrated emergency hospital care, FIR registration,) Tj
-ET
-
-endstream
-endobj
-29 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 28 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
-endobj
-30 0 obj
-<< /Length 4362 >>
-stream
-q
-0.976 0.451 0.086 rg 40 826 40 3 re f
-1 1 1 rg 80 826 40 3 re f
-0.086 0.639 0.290 rg 120 826 40 3 re f
-Q
-BT
-/F2 8.5 Tf
-0.25 0.25 0.28 rg
-40 812 Td (PROJECT_DETAILS) Tj
-ET
-q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
-q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
-BT
-/F1 7.8 Tf
-0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 13 of 25) Tj
-ET
-BT
-/F3 8.2 Tf
-12.5 TL
-0.12 0.14 0.18 rg
-40 788 Td
-(video-conferencing court aid & temporary shelter) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open \(24x7 Emergency\)) Tj
-T*
-(     Official Portal: National Portal for One Stop Centres \(https://wcd.nic.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([66] Palna \(National Crche Scheme under Mission Shakti\)) Tj
-T*
-(     Hindi Title:   \(   \)) Tj
-T*
-(     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development) Tj
-T*
-(Maximum Benefit: Quality day-care \(7.5 hours/day, 26 days/month\), supplementary nutrition,) Tj
-T*
-(immunization monitoring, and preschool play) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: Ministry of Women & Child Development \(https://wcd.nic.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([67] Pradhan Mantri Jan Dhan Yojana \(PMJDY\)) Tj
-T*
-(     Hindi Title:    ) Tj
-T*
-(     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance) Tj
-T*
-(Maximum Benefit: Zero balance BSBD account, free RuPay debit card with Rs. 2 Lakh accidental) Tj
-T*
-(insurance, and Rs. 10,000 overdraft) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: PMJDY National Portal \(https://pmjdy.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([68] Pradhan Mantri Jeevan Jyoti Bima Yojana \(PMJJBY\)) Tj
-T*
-(     Hindi Title:     ) Tj
-T*
-(     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance) Tj
-T*
-(Maximum Benefit: Rs. 2,00,000 term life insurance payout on death due to any reason for an) Tj
-T*
-(annual premium of just Rs. 436) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Continuous 365 Days) Tj
-T*
-(     Official Portal: Jan Suraksha Portal \(https://jansuraksha.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([69] Pradhan Mantri Suraksha Bima Yojana \(PMSBY\)) Tj
-T*
-(     Hindi Title:    ) Tj
-T*
-(     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance) Tj
-T*
-(Maximum Benefit: Rs. 2,00,000 on accidental death or permanent total disability \(Rs. 1,00,000 on) Tj
-T*
-(partial disability\) for just Rs. 20/year) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Continuous 365 Days) Tj
-T*
-(     Official Portal: Jan Suraksha Portal \(https://jansuraksha.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([70] Atal Pension Yojana \(APY\)) Tj
-T*
-(     Hindi Title:   ) Tj
-T*
-(     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance \(PFRDA\)) Tj
-T*
-(Maximum Benefit: Guaranteed lifetime pension after age 60, continuing to spouse for life, with) Tj
-T*
-(return of 100% corpus to nominee) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: PFRDA / Protean APY Portal \(https://www.npscra.nsdl.co.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-ET
-
-endstream
-endobj
-31 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 30 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
-endobj
-32 0 obj
-<< /Length 4406 >>
-stream
-q
-0.976 0.451 0.086 rg 40 826 40 3 re f
-1 1 1 rg 80 826 40 3 re f
-0.086 0.639 0.290 rg 120 826 40 3 re f
-Q
-BT
-/F2 8.5 Tf
-0.25 0.25 0.28 rg
-40 812 Td (PROJECT_DETAILS) Tj
-ET
-q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
-q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
-BT
-/F1 7.8 Tf
-0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 14 of 25) Tj
-ET
-BT
-/F3 8.2 Tf
-12.5 TL
-0.12 0.14 0.18 rg
-40 788 Td
-([71] Pradhan Mantri Shram Yogi Maandhan \(PM-SYM\)) Tj
-T*
-(     Hindi Title:    - ) Tj
-T*
-(     Category: SOCIAL_SECURITY | Ministry: Ministry of Labour and Employment) Tj
-T*
-(Maximum Benefit: Assured monthly pension of Rs. 3,000 after age 60 with 50:50 matching) Tj
-T*
-(contribution by Central Government) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Always Open) Tj
-T*
-(     Official Portal: Maandhan National Portal \(https://maandhan.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([72] National Family Benefit Scheme \(NFBS under NSAP\)) Tj
-T*
-(     Hindi Title:    ) Tj
-T*
-(     Category: SOCIAL_SECURITY | Ministry: Ministry of Rural Development) Tj
-T*
-(Maximum Benefit: Lump-sum cash assistance of Rs. 20,000 transferred via DBT to bereaved BPL) Tj
-T*
-(family upon death of primary breadwinner) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Within 6 months of death) Tj
-T*
-(     Official Portal: National Social Assistance Programme \(NSAP\) \(https://nsap.nic.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([73] MahaDBT Post-Matric Scholarship & Rajarshi Chhatrapati Shahu Maharaj Fee Reimbursement) Tj
+([24] MahaDBT Post-Matric Scholarship & Rajarshi Chhatrapati Shahu Maharaj Fee Reimbursement) Tj
 T*
 (\(Maharashtra\)) Tj
 T*
@@ -1970,34 +728,44 @@ T*
 (     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
 T*
 (     Application Deadline: 31 March 2027) Tj
-T*
+ET
+
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 14 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+16 0 obj
+<< /Length 4519 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (PROJECT_DETAILS) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 6 of 25) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
 (     Official Portal: Aaple Sarkar MahaDBT Portal \(https://mahadbt.maharashtra.gov.in\)) Tj
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([74] Mukhyamantri Majhi Ladki Bahin Yojana \(Maharashtra\)) Tj
-T*
-(     Hindi Title:      \(\)) Tj
-T*
-(Category: WOMEN_CHILD | Ministry: Women and Child Development Department, Government of) Tj
-T*
-(Maharashtra) Tj
-T*
-(     Maximum Benefit: Rs. 18,000 / Year \(Rs. 1,500 per month direct bank transfer\)) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Continuous) Tj
-T*
-(Official Portal: Ladki Bahin Maharashtra Portal / Nari Shakti Doot) Tj
-T*
-(\(https://ladkibahin.maharashtra.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([75] Pudhumai Penn & Tamizh Pudhalvan Higher Education Scheme \(Tamil Nadu\)) Tj
+([25] Pudhumai Penn & Tamizh Pudhalvan Higher Education Scheme \(Tamil Nadu\)) Tj
 T*
 (     Hindi Title:         \(\)) Tj
 T*
@@ -2019,44 +787,12 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([76] UP Scholarship & Fee Reimbursement Online System \(Uttar Pradesh\)) Tj
+([26] UP Scholarship & Fee Reimbursement Online System \(Uttar Pradesh\)) Tj
 T*
 (     Hindi Title:         \(UP Scholarship\)) Tj
 T*
 (Category: SCHOLARSHIPS | Ministry: Social Welfare, OBC, Minority & Tribal Welfare Departments,) Tj
-ET
-
-endstream
-endobj
-33 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 32 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
-endobj
-34 0 obj
-<< /Length 4422 >>
-stream
-q
-0.976 0.451 0.086 rg 40 826 40 3 re f
-1 1 1 rg 80 826 40 3 re f
-0.086 0.639 0.290 rg 120 826 40 3 re f
-Q
-BT
-/F2 8.5 Tf
-0.25 0.25 0.28 rg
-40 812 Td (PROJECT_DETAILS) Tj
-ET
-q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
-q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
-BT
-/F1 7.8 Tf
-0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 15 of 25) Tj
-ET
-BT
-/F3 8.2 Tf
-12.5 TL
-0.12 0.14 0.18 rg
-40 788 Td
+T*
 (Govt of Uttar Pradesh) Tj
 T*
 (Maximum Benefit: Up to Rs. 55,000 / Year \(Full Non-Refundable Fee Reimbursement + Maintenance) Tj
@@ -2073,29 +809,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([77] Mukhyamantri Kanya Sumangala Yojana \(Uttar Pradesh\)) Tj
-T*
-(     Hindi Title:     \( \)) Tj
-T*
-(Category: WOMEN_CHILD | Ministry: Department of Women and Child Development, Government of Uttar) Tj
-T*
-(Pradesh) Tj
-T*
-(Maximum Benefit: Rs. 25,000 Total Grant \(From Birth, Immunization, Class 1, 6, 9 up to) Tj
-T*
-(Degree/Diploma Admission\)) Tj
-T*
-(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
-T*
-(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
-T*
-(     Application Deadline: Continuous 365 Days) Tj
-T*
-(     Official Portal: MKSY UP Official Portal \(https://mksy.up.gov.in\)) Tj
-T*
-(--------------------------------------------------------------------------------) Tj
-T*
-([78] ePASS Post-Matric Scholarship \(RTF & MTF\) & Jnanabhumi \(Telangana & Andhra Pradesh\)) Tj
+([27] ePASS Post-Matric Scholarship \(RTF & MTF\) & Jnanabhumi \(Telangana & Andhra Pradesh\)) Tj
 T*
 (     Hindi Title: - -     \(   \)) Tj
 T*
@@ -2117,7 +831,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([79] Mukhyamantri Kanya Utthan Yojana & Bihar PMS / Student Credit Card \(Bihar\)) Tj
+([28] Mukhyamantri Kanya Utthan Yojana & Bihar PMS / Student Credit Card \(Bihar\)) Tj
 T*
 (     Hindi Title:       -  \(\)) Tj
 T*
@@ -2137,7 +851,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([80] Mukhyamantri Medhavi Vidyarthi Yojana \(MMVY\) & MPTAAS \(Madhya Pradesh\)) Tj
+([29] Mukhyamantri Medhavi Vidyarthi Yojana \(MMVY\) & MPTAAS \(Madhya Pradesh\)) Tj
 T*
 (     Hindi Title:        \( \)) Tj
 T*
@@ -2158,25 +872,15 @@ T*
 (     Official Portal: MP Scholarship Portal 2.0 & MPTAAS \(https://scholarshipportal.mp.nic.in\)) Tj
 T*
 (--------------------------------------------------------------------------------) Tj
-T*
-([81] Mukhyamantri Yuva Swavalamban Yojana \(MYSY\) & Digital Gujarat Scholarship) Tj
-T*
-(     Hindi Title:     \(MYSY\)    ) Tj
-T*
-(     Category: SCHOLARSHIPS | Ministry: Education Department, Government of Gujarat) Tj
-T*
-(Maximum Benefit: Up to Rs. 2,00,000 / Year \(Medical/Dental\) or Rs. 50,000 / Year \(Engineering\) +) Tj
-T*
-(Rs. 12,000 Hostel Grant) Tj
 ET
 
 endstream
 endobj
-35 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 34 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 16 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-36 0 obj
-<< /Length 4510 >>
+18 0 obj
+<< /Length 4423 >>
 stream
 q
 0.976 0.451 0.086 rg 40 826 40 3 re f
@@ -2193,14 +897,24 @@ q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
 BT
 /F1 7.8 Tf
 0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 16 of 25) Tj
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 7 of 25) Tj
 ET
 BT
 /F3 8.2 Tf
 12.5 TL
 0.12 0.14 0.18 rg
 40 788 Td
+([30] Mukhyamantri Yuva Swavalamban Yojana \(MYSY\) & Digital Gujarat Scholarship) Tj
+T*
+(     Hindi Title:     \(MYSY\)    ) Tj
+T*
+(     Category: SCHOLARSHIPS | Ministry: Education Department, Government of Gujarat) Tj
+T*
+(Maximum Benefit: Up to Rs. 2,00,000 / Year \(Medical/Dental\) or Rs. 50,000 / Year \(Engineering\) +) Tj
+T*
+(Rs. 12,000 Hostel Grant) Tj
+T*
 (     Academic Eligibility: Minimum 40% \(Minimum 40% marks in previous standard\)) Tj
 T*
 (     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
@@ -2211,7 +925,7 @@ T*
 T*
 (--------------------------------------------------------------------------------) Tj
 T*
-([82] Rajasthan Chief Minister Higher Education & Uttar Matric Scholarship \(SSO Portal\)) Tj
+([31] Rajasthan Chief Minister Higher Education & Uttar Matric Scholarship \(SSO Portal\)) Tj
 T*
 (     Hindi Title:          \(\)) Tj
 T*
@@ -2230,6 +944,1292 @@ T*
 (     Application Deadline: 31 March 2027) Tj
 T*
 (     Official Portal: Rajasthan SSO / Jan Aadhaar Portal \(https://sso.rajasthan.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([32] PM-KISAN \(Pradhan Mantri Kisan Samman Nidhi\)) Tj
+T*
+(     Hindi Title:     ) Tj
+T*
+(     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare) Tj
+T*
+(     Maximum Benefit: Rs. 6,000 per year in 3 equal installments of Rs. 2,000) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Continuous \(Next Installment Dec 2026\)) Tj
+T*
+(     Official Portal: PM-Kisan Official Portal \(https://pmkisan.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([33] Pradhan Mantri Fasal Bima Yojana \(PMFBY\)) Tj
+T*
+(     Hindi Title:    ) Tj
+T*
+(     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare) Tj
+T*
+(     Maximum Benefit: Full Claim against Non-Preventable Natural Calamities) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: 31 December 2026 \(Rabi\)) Tj
+T*
+(     Official Portal: PMFBY National Portal \(https://pmfby.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([34] Kisan Credit Card \(KCC\) Scheme) Tj
+T*
+(     Hindi Title:    ) Tj
+T*
+(     Category: AGRICULTURE | Ministry: Ministry of Agriculture / RBI / NABARD) Tj
+T*
+(     Maximum Benefit: Up to Rs. 3,00,000 Loan at effective 4% interest rate) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: JanSamarth Portal & Banks \(https://jansamarth.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([35] Pradhan Mantri Krishi Sinchayee Yojana \(PMKSY\)) Tj
+T*
+(     Hindi Title:     \(\)) Tj
+T*
+(Category: AGRICULTURE | Ministry: Ministry of Agriculture & Farmers Welfare / Ministry of Jal) Tj
+T*
+(Shakti) Tj
+T*
+(Maximum Benefit: Up to 55% subsidy for Small & Marginal Farmers \(45% for others\) on Drip &) Tj
+T*
+(Sprinkler Systems) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+ET
+
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 18 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+20 0 obj
+<< /Length 4333 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (PROJECT_DETAILS) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 8 of 25) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
+(     Application Deadline: Continuous 365 Days) Tj
+T*
+(     Official Portal: PMKSY National Portal \(https://pmksy.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([36] Soil Health Card Scheme) Tj
+T*
+(     Hindi Title:    ) Tj
+T*
+(     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare) Tj
+T*
+(Maximum Benefit: Free 12-parameter soil lab testing + customized crop-wise fertilizer dosage) Tj
+T*
+(card every 2 years) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Continuous 365 Days) Tj
+T*
+(     Official Portal: Soil Health Management Portal \(https://soilhealth.dac.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([37] e-NAM \(National Agriculture Market\)) Tj
+T*
+(     Hindi Title:    \(-\)) Tj
+T*
+(     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare) Tj
+T*
+(Maximum Benefit: Access to 1,361+ wholesale APMC mandis across 27 States/UTs with unified) Tj
+T*
+(national trading licence) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: National Agriculture Market Portal \(https://enam.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([38] PM-KUSUM \(Kisan Urja Suraksha evam Utthaan Mahabhiyan\)) Tj
+T*
+(     Hindi Title: - \(     \)) Tj
+T*
+(     Category: AGRICULTURE | Ministry: Ministry of New and Renewable Energy) Tj
+T*
+(Maximum Benefit: 60% subsidy on Standalone Solar Pumps \(Component B\) & Feeder Solarisation +) Tj
+T*
+(power sale revenue) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: 31 December 2026) Tj
+T*
+(     Official Portal: PM-KUSUM National Portal \(https://pmkusum.mnre.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([39] Agriculture Infrastructure Fund \(AIF\)) Tj
+T*
+(     Hindi Title:    \(\)) Tj
+T*
+(     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare) Tj
+T*
+(Maximum Benefit: Medium-to-long term debt financing up to Rs. 2 Crore with 3% interest) Tj
+T*
+(subvention for up to 7 years) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Continuous 365 Days) Tj
+T*
+(     Official Portal: Agriculture Infrastructure Fund Portal \(https://agriinfra.dac.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([40] Rashtriya Krishi Vikas Yojana \(RKVY-RAFTAAR\)) Tj
+T*
+(     Hindi Title:     \(\)) Tj
+T*
+(     Category: AGRICULTURE | Ministry: Ministry of Agriculture and Farmers Welfare) Tj
+T*
+(Maximum Benefit: Rs. 5 Lakhs \(Idea Stage\) & up to Rs. 25 Lakhs \(Seed Stage\) grant for) Tj
+T*
+(agri-startups, plus farm mechanization subsidies) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: 30 November 2026) Tj
+T*
+(     Official Portal: RKVY Knowledge Network \(https://rkvy.nic.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([41] Ayushman Bharat - PM-JAY) Tj
+T*
+(     Hindi Title:   -    ) Tj
+T*
+(     Category: HEALTH | Ministry: Ministry of Health and Family Welfare / NHA) Tj
+ET
+
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 20 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+22 0 obj
+<< /Length 4406 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (PROJECT_DETAILS) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 9 of 25) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
+(     Maximum Benefit: Rs. 5,00,000 Cashless Hospitalization per family per year) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Any / No Education Barrier\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Year-round Open) Tj
+T*
+(     Official Portal: Beneficiary NHA Portal \(https://beneficiary.nha.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([42] Ayushman Bharat - Ayushman Arogya Mandirs \(Health & Wellness Centres\)) Tj
+T*
+(     Hindi Title:   -    \(   \)) Tj
+T*
+(     Category: HEALTH | Ministry: Ministry of Health and Family Welfare) Tj
+T*
+(Maximum Benefit: Free CPHC care, 172+ essential medicines, 63+ diagnostic tests & e-Sanjeevani) Tj
+T*
+(tele-consultation) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Continuous 365 Days) Tj
+T*
+(     Official Portal: Ayushman Arogya Mandir Portal \(https://ab-hwc.nhp.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([43] PM Ayushman Bharat Health Infrastructure Mission \(PM-ABHIM\)) Tj
+T*
+(     Hindi Title:      ) Tj
+T*
+(     Category: HEALTH | Ministry: Ministry of Health and Family Welfare) Tj
+T*
+(Maximum Benefit: State-of-the-art critical care hospital beds, district surveillance units, and) Tj
+T*
+(pandemic preparedness) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: Ministry of Health & Family Welfare \(https://pmabhim.mohfw.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([44] Pradhan Mantri Bhartiya Janaushadhi Pariyojana \(PMBJP\)) Tj
+T*
+(     Hindi Title:    ) Tj
+T*
+(     Category: HEALTH | Ministry: Ministry of Chemicals and Fertilizers) Tj
+T*
+(Maximum Benefit: WHO-GMP quality generic medicines at 50-90% lower prices than branded) Tj
+T*
+(equivalents across 10,000+ Kendras) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(Official Portal: Pharmaceuticals & Medical Devices Bureau of India \(PMBI\)) Tj
+T*
+(\(https://janaushadhi.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([45] National Health Mission \(NHM - NRHM & NUHM\)) Tj
+T*
+(     Hindi Title:    \(\)) Tj
+T*
+(     Category: HEALTH | Ministry: Ministry of Health and Family Welfare) Tj
+T*
+(Maximum Benefit: 100% cashless hospital deliveries, free C-sections, 108/102 free ambulance, and) Tj
+T*
+(newborn sick-care) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: National Health Mission Portal \(https://nhm.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([46] Mission Indradhanush \(Intensified Mission Indradhanush / U-WIN\)) Tj
+T*
+(     Hindi Title:   \(  \)) Tj
+T*
+(     Category: HEALTH | Ministry: Ministry of Health and Family Welfare) Tj
+T*
+(Maximum Benefit: Free vaccination against 12 life-threatening diseases with digital U-WIN) Tj
+T*
+(vaccination certificate) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: U-WIN Digital Immunisation Platform \(https://uwin.mohfw.gov.in\)) Tj
+ET
+
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 22 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+24 0 obj
+<< /Length 4425 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (PROJECT_DETAILS) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 10 of 25) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
+(--------------------------------------------------------------------------------) Tj
+T*
+([47] Pradhan Mantri National Dialysis Programme \(PMNDP\)) Tj
+T*
+(     Hindi Title:    ) Tj
+T*
+(     Category: HEALTH | Ministry: Ministry of Health and Family Welfare) Tj
+T*
+(Maximum Benefit: Complete cashless dialysis sessions at District Hospitals for all BPL renal) Tj
+T*
+(failure patients) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: National Dialysis Portal \(https://dialysis.nhp.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([48] Pradhan Mantri Matru Vandana Yojana \(PMMVY\)) Tj
+T*
+(     Hindi Title:    ) Tj
+T*
+(     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development) Tj
+T*
+(     Maximum Benefit: Rs. 5,000 \(First Child\) & Rs. 6,000 \(Second Girl Child\)) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Within 270 days of pregnancy / childbirth) Tj
+T*
+(     Official Portal: PMMVY Official Portal \(https://pmmvy.wcd.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([49] Sukanya Samriddhi Yojana \(SSY\)) Tj
+T*
+(     Hindi Title:   ) Tj
+T*
+(     Category: WOMEN_CHILD | Ministry: Ministry of Finance / India Post) Tj
+T*
+(     Maximum Benefit: 8.2% Guaranteed Sovereign Interest + 100% Tax Free \(EEE\)) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Girl Child Account\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: female) Tj
+T*
+(     Application Deadline: Anytime before girl turns 10) Tj
+T*
+(     Official Portal: India Post & Participating Banks \(https://www.indiapost.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([50] Lakhpati Didi Initiative) Tj
+T*
+(     Hindi Title:   ) Tj
+T*
+(     Category: WOMEN_CHILD | Ministry: Ministry of Rural Development / DAY-NRLM) Tj
+T*
+(     Maximum Benefit: Target sustainable income > Rs. 1,00,000/yr per woman SHG member) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: DAY-NRLM Official Portal \(https://nrlm.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([51] Subhadra Yojana - Phase 1 Direct Financial Aid) Tj
+T*
+(     Hindi Title:   -     \( \)) Tj
+T*
+(     Category: WOMEN_CHILD | Ministry: Women & Child Development Department) Tj
+T*
+(     Maximum Benefit: Rs. 10,000 per year \(Rs. 50,000 over 5 years\)) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: 15 September 2026) Tj
+T*
+(     Official Portal: Subhadra Portal \(subhadra.odisha.gov.in\) \(https://subhadra.odisha.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([52] Beti Bachao Beti Padhao \(BBBP\)) Tj
+T*
+(     Hindi Title:     ) Tj
+T*
+(     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development) Tj
+T*
+(Maximum Benefit: Free school education assistance, institutional monitoring of Sex Ratio at) Tj
+T*
+(Birth, and Sukanya Samriddhi linkage) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: BBBP National Portal \(https://wcd.nic.in/bbbp-schemes\)) Tj
+ET
+
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 24 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+26 0 obj
+<< /Length 4380 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (PROJECT_DETAILS) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 11 of 25) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
+(--------------------------------------------------------------------------------) Tj
+T*
+([53] Mission Shakti \(Sambal & Samarthya\)) Tj
+T*
+(     Hindi Title:   \(  \)) Tj
+T*
+(     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development) Tj
+T*
+(Maximum Benefit: Integrated safety via 181/One Stop Centres, Sakhi Niwas working women hostels,) Tj
+T*
+(and livelihood grants) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: Ministry of Women & Child Development \(https://wcd.nic.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([54] Saksham Anganwadi and Poshan 2.0) Tj
+T*
+(     Hindi Title:     2.0) Tj
+T*
+(     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development) Tj
+T*
+(Maximum Benefit: Free hot cooked meals, fortified Take-Home Rations \(THR\), micronutrients, and) Tj
+T*
+(smart preschool stimulation) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: Poshan Tracker Portal \(https://poshantracker.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([55] Mission Vatsalya \(Child Protection Services\)) Tj
+T*
+(     Hindi Title:   \(  \)) Tj
+T*
+(     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development) Tj
+T*
+(Maximum Benefit: Rs. 4,00,000/month sponsorship per child for foster care, institutional) Tj
+T*
+(shelter, and CARA legal adoption) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: CARA & Mission Vatsalya Portal \(https://cara.wcd.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([56] One Stop Centre Scheme \(Sakhi Centre / 181\)) Tj
+T*
+(     Hindi Title:     \( \)) Tj
+T*
+(     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development) Tj
+T*
+(Maximum Benefit: 100% free integrated emergency hospital care, FIR registration,) Tj
+T*
+(video-conferencing court aid & temporary shelter) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open \(24x7 Emergency\)) Tj
+T*
+(     Official Portal: National Portal for One Stop Centres \(https://wcd.nic.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([57] Palna \(National Crche Scheme under Mission Shakti\)) Tj
+T*
+(     Hindi Title:   \(   \)) Tj
+T*
+(     Category: WOMEN_CHILD | Ministry: Ministry of Women and Child Development) Tj
+T*
+(Maximum Benefit: Quality day-care \(7.5 hours/day, 26 days/month\), supplementary nutrition,) Tj
+T*
+(immunization monitoring, and preschool play) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: Ministry of Women & Child Development \(https://wcd.nic.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([58] Mukhyamantri Majhi Ladki Bahin Yojana \(Maharashtra\)) Tj
+T*
+(     Hindi Title:      \(\)) Tj
+T*
+(Category: WOMEN_CHILD | Ministry: Women and Child Development Department, Government of) Tj
+T*
+(Maharashtra) Tj
+T*
+(     Maximum Benefit: Rs. 18,000 / Year \(Rs. 1,500 per month direct bank transfer\)) Tj
+ET
+
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 26 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+28 0 obj
+<< /Length 4293 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (PROJECT_DETAILS) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 12 of 25) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Continuous) Tj
+T*
+(Official Portal: Ladki Bahin Maharashtra Portal / Nari Shakti Doot) Tj
+T*
+(\(https://ladkibahin.maharashtra.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([59] Mukhyamantri Kanya Sumangala Yojana \(Uttar Pradesh\)) Tj
+T*
+(     Hindi Title:     \( \)) Tj
+T*
+(Category: WOMEN_CHILD | Ministry: Department of Women and Child Development, Government of Uttar) Tj
+T*
+(Pradesh) Tj
+T*
+(Maximum Benefit: Rs. 25,000 Total Grant \(From Birth, Immunization, Class 1, 6, 9 up to) Tj
+T*
+(Degree/Diploma Admission\)) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Continuous 365 Days) Tj
+T*
+(     Official Portal: MKSY UP Official Portal \(https://mksy.up.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([60] Pradhan Mantri MUDRA Yojana \(PMMY\)) Tj
+T*
+(     Hindi Title:   ) Tj
+T*
+(     Category: BUSINESS | Ministry: Ministry of Finance / DFS) Tj
+T*
+(     Maximum Benefit: Collateral-free loans up to Rs. 20,00,000 \(Tarun Plus\)) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: UdyamiMitra & JanSamarth Portal \(https://www.mudra.org.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([61] PM Vishwakarma Yojana) Tj
+T*
+(     Hindi Title:   ) Tj
+T*
+(     Category: BUSINESS | Ministry: Ministry of Micro, Small and Medium Enterprises) Tj
+T*
+(     Maximum Benefit: Rs. 15,000 Modern Toolkit + Rs. 3,00,000 Loan @ 5% interest) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Year-round Open) Tj
+T*
+(     Official Portal: PM Vishwakarma Portal \(https://pmvishwakarma.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([62] Prime Minister's Employment Generation Programme \(PMEGP\)) Tj
+T*
+(     Hindi Title:     \(PMEGP\)) Tj
+T*
+(     Category: BUSINESS | Ministry: Ministry of MSME / KVIC) Tj
+T*
+(     Maximum Benefit: Up to Rs. 17.5 Lakh Subsidy on Rs. 50 Lakh Project) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: PMEGP e-Portal & KVIC \(https://www.kviconline.gov.in/pmegpeportal\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([63] PM VIKAS \(Pradhan Mantri Virasat Ka Samvardhan\)) Tj
+T*
+(     Hindi Title:     \( \)) Tj
+T*
+(     Category: BUSINESS | Ministry: Ministry of Minority Affairs) Tj
+T*
+(Maximum Benefit: Free NSQF Certified Skill Training + Rs. 1,500/month Stipend + MUDRA / KMDC) Tj
+T*
+(Credit Linkage) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: Skill India Digital & MoMA \(https://minorityaffairs.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([64] Credit Guarantee Scheme for Micro & Small Enterprises \(CGTMSE\)) Tj
+T*
+(     Hindi Title:       ) Tj
+ET
+
+endstream
+endobj
+29 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 28 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+30 0 obj
+<< /Length 4333 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (PROJECT_DETAILS) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 13 of 25) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
+(     Category: BUSINESS | Ministry: Ministry of Micro, Small and Medium Enterprises) Tj
+T*
+(Maximum Benefit: 100% collateral-free bank loans up to Rs. 5 Crore with up to 85% credit) Tj
+T*
+(guarantee coverage) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: CGTMSE Portal \(https://www.cgtmse.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([65] Stand-Up India Scheme) Tj
+T*
+(     Hindi Title: -  ) Tj
+T*
+(     Category: BUSINESS | Ministry: Ministry of Finance) Tj
+T*
+(Maximum Benefit: Rs. 10 Lakhs to Rs. 1 Crore composite loan per bank branch for SC/ST and Women) Tj
+T*
+(entrepreneurs) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: Stand-Up Mitra Portal \(SIDBI\) \(https://www.standupmitra.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([66] Startup India Initiative \(DPIIT Recognition\)) Tj
+T*
+(     Hindi Title:    \( \)) Tj
+T*
+(     Category: BUSINESS | Ministry: Ministry of Commerce and Industry) Tj
+T*
+(Maximum Benefit: 3-year complete income tax holiday \(80-IAC\), Rs. 50 Lakh seed fund, and 80%) Tj
+T*
+(patent fee rebate) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: Startup India Hub \(https://www.startupindia.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([67] Udyam MSME Registration Portal) Tj
+T*
+(     Hindi Title:    ) Tj
+T*
+(     Category: BUSINESS | Ministry: Ministry of Micro, Small and Medium Enterprises) Tj
+T*
+(Maximum Benefit: Zero cost instant registration, 1% interest exemption on overdraft, and delayed) Tj
+T*
+(payment legal protection) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: Udyam Registration Portal \(https://udyamregistration.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([68] PM Surya Ghar: Muft Bijli Yojana) Tj
+T*
+(     Hindi Title:   :   ) Tj
+T*
+(     Category: HOUSING | Ministry: Ministry of New and Renewable Energy) Tj
+T*
+(     Maximum Benefit: Up to Rs. 78,000 Direct Subsidy + 300 Units Free Electricity/mo) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Year-round Open) Tj
+T*
+(     Official Portal: National Rooftop Solar Portal \(https://pmsuryaghar.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([69] Pradhan Mantri Awas Yojana - Gramin \(PMAY-G\)) Tj
+T*
+(     Hindi Title:    - ) Tj
+T*
+(     Category: HOUSING | Ministry: Ministry of Rural Development) Tj
+T*
+(     Maximum Benefit: Rs. 1,20,000 \(Plains\) / Rs. 1,30,000 \(Hilly\) + MGNREGA wages + Toilet aid) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Continuous Registration) Tj
+T*
+(     Official Portal: PMAY-G Official Portal \(https://pmayg.nic.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+ET
+
+endstream
+endobj
+31 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 30 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+32 0 obj
+<< /Length 4399 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (PROJECT_DETAILS) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 14 of 25) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
+([70] Pradhan Mantri Ujjwala Yojana 2.0 \(PMUY\)) Tj
+T*
+(     Hindi Title:    2.0) Tj
+T*
+(     Category: HOUSING | Ministry: Ministry of Petroleum and Natural Gas) Tj
+T*
+(     Maximum Benefit: Free LPG Connection + First Refill + Stove + Rs. 300 Subsidy/cylinder) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: PMUY 2.0 Portal \(https://www.pmuy.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([71] Pradhan Mantri Awas Yojana - Urban \(PMAY-U 2.0\)) Tj
+T*
+(     Hindi Title:    -  2.0) Tj
+T*
+(     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs) Tj
+T*
+(Maximum Benefit: Rs. 1.5 Lakh to Rs. 2.67 Lakhs central assistance \(or 4% interest subsidy up to) Tj
+T*
+(Rs. 1.80 Lakh\) for urban pucca house) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Continuous 365 Days) Tj
+T*
+(     Official Portal: PMAY-Urban National Portal \(https://pmay-urban.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([72] PM SVANidhi \(PM Street Vendor's AtmaNirbhar Nidhi\)) Tj
+T*
+(     Hindi Title:   \(    \)) Tj
+T*
+(     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs) Tj
+T*
+(Maximum Benefit: Collateral-free working capital loan of Rs. 10,000 \(1st tranche\), Rs. 20,000) Tj
+T*
+(\(2nd\), and Rs. 50,000 \(3rd\) + Rs. 1,200/yr digital cashback) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: PM SVANidhi Portal \(https://pmsvanidhi.mohua.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([73] AMRUT 2.0 \(Atal Mission for Rejuvenation and Urban Transformation\)) Tj
+T*
+(     Hindi Title:  2.0 \(     \)) Tj
+T*
+(     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs) Tj
+T*
+(Maximum Benefit: 100% piped household water connection, municipal sewerage networking, and green) Tj
+T*
+(urban park spaces) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: AMRUT Portal \(https://amrut.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([74] Smart Cities Mission \(SCM\)) Tj
+T*
+(     Hindi Title:   ) Tj
+T*
+(     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs) Tj
+T*
+(Maximum Benefit: Integrated Command and Control Centres \(ICCC\), smart mobility, digital) Tj
+T*
+(municipal kiosks, and public safety) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: Smart Cities Mission Portal \(https://smartcities.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([75] Swachh Bharat Mission - Urban 2.0 \(SBM-U 2.0\)) Tj
+T*
+(     Hindi Title:    -  2.0) Tj
+T*
+(     Category: HOUSING | Ministry: Ministry of Housing and Urban Affairs) Tj
+T*
+(Maximum Benefit: Up to Rs. 12,000 subsidy for Individual Household Latrines \(IHHL\) + 100%) Tj
+T*
+(scientific solid & liquid waste management) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+ET
+
+endstream
+endobj
+33 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 32 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+34 0 obj
+<< /Length 4346 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (PROJECT_DETAILS) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 15 of 25) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: Swachh Bharat Urban Portal \(https://sbmurban.org\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([76] Indira Gandhi National Old Age Pension Scheme \(IGNOAPS\)) Tj
+T*
+(     Hindi Title:      ) Tj
+T*
+(     Category: SOCIAL_SECURITY | Ministry: Ministry of Rural Development) Tj
+T*
+(     Maximum Benefit: Monthly Pension up to Rs. 1,000 - Rs. 3,000 \(Central + State Top-up\)) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: NSAP National Portal & State Social Welfare \(https://nsap.nic.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([77] Pradhan Mantri Jan Dhan Yojana \(PMJDY\)) Tj
+T*
+(     Hindi Title:    ) Tj
+T*
+(     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance) Tj
+T*
+(Maximum Benefit: Zero balance BSBD account, free RuPay debit card with Rs. 2 Lakh accidental) Tj
+T*
+(insurance, and Rs. 10,000 overdraft) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: PMJDY National Portal \(https://pmjdy.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([78] Pradhan Mantri Jeevan Jyoti Bima Yojana \(PMJJBY\)) Tj
+T*
+(     Hindi Title:     ) Tj
+T*
+(     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance) Tj
+T*
+(Maximum Benefit: Rs. 2,00,000 term life insurance payout on death due to any reason for an) Tj
+T*
+(annual premium of just Rs. 436) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Continuous 365 Days) Tj
+T*
+(     Official Portal: Jan Suraksha Portal \(https://jansuraksha.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([79] Pradhan Mantri Suraksha Bima Yojana \(PMSBY\)) Tj
+T*
+(     Hindi Title:    ) Tj
+T*
+(     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance) Tj
+T*
+(Maximum Benefit: Rs. 2,00,000 on accidental death or permanent total disability \(Rs. 1,00,000 on) Tj
+T*
+(partial disability\) for just Rs. 20/year) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Continuous 365 Days) Tj
+T*
+(     Official Portal: Jan Suraksha Portal \(https://jansuraksha.gov.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([80] Atal Pension Yojana \(APY\)) Tj
+T*
+(     Hindi Title:   ) Tj
+T*
+(     Category: SOCIAL_SECURITY | Ministry: Ministry of Finance \(PFRDA\)) Tj
+T*
+(Maximum Benefit: Guaranteed lifetime pension after age 60, continuing to spouse for life, with) Tj
+T*
+(return of 100% corpus to nominee) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: PFRDA / Protean APY Portal \(https://www.npscra.nsdl.co.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([81] Pradhan Mantri Shram Yogi Maandhan \(PM-SYM\)) Tj
+T*
+(     Hindi Title:    - ) Tj
+T*
+(     Category: SOCIAL_SECURITY | Ministry: Ministry of Labour and Employment) Tj
+T*
+(Maximum Benefit: Assured monthly pension of Rs. 3,000 after age 60 with 50:50 matching) Tj
+ET
+
+endstream
+endobj
+35 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 34 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+36 0 obj
+<< /Length 4480 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (PROJECT_DETAILS) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 16 of 25) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
+(contribution by Central Government) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Always Open) Tj
+T*
+(     Official Portal: Maandhan National Portal \(https://maandhan.in\)) Tj
+T*
+(--------------------------------------------------------------------------------) Tj
+T*
+([82] National Family Benefit Scheme \(NFBS under NSAP\)) Tj
+T*
+(     Hindi Title:    ) Tj
+T*
+(     Category: SOCIAL_SECURITY | Ministry: Ministry of Rural Development) Tj
+T*
+(Maximum Benefit: Lump-sum cash assistance of Rs. 20,000 transferred via DBT to bereaved BPL) Tj
+T*
+(family upon death of primary breadwinner) Tj
+T*
+(     Academic Eligibility: Minimum Passing marks / None \(Open / Universal\)) Tj
+T*
+(     Age & Gender Eligibility: Age Open | Gender: All Genders) Tj
+T*
+(     Application Deadline: Within 6 months of death) Tj
+T*
+(     Official Portal: National Social Assistance Programme \(NSAP\) \(https://nsap.nic.in\)) Tj
 T*
 () Tj
 T*
@@ -2320,7 +2320,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 36 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 38 0 obj
-<< /Length 4661 >>
+<< /Length 4663 >>
 stream
 q
 0.976 0.451 0.086 rg 40 826 40 3 re f
@@ -2337,7 +2337,7 @@ q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
 BT
 /F1 7.8 Tf
 0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
 475 34 Td (Page 17 of 25) Tj
 ET
 BT
@@ -2464,7 +2464,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 38 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 40 0 obj
-<< /Length 3968 >>
+<< /Length 3970 >>
 stream
 q
 0.976 0.451 0.086 rg 40 826 40 3 re f
@@ -2481,7 +2481,7 @@ q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
 BT
 /F1 7.8 Tf
 0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
 475 34 Td (Page 18 of 25) Tj
 ET
 BT
@@ -2551,7 +2551,7 @@ T*
 T*
 (================================================================================) Tj
 T*
-(5. MAPPED PHYSICAL BANK BRANCHES FOR GEOLOCATION RADAR \(32 Branches\)) Tj
+(5. MAPPED PHYSICAL BANK BRANCHES FOR GEOLOCATION RADAR \(37 Branches\)) Tj
 T*
 (================================================================================) Tj
 T*
@@ -2608,7 +2608,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 40 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 42 0 obj
-<< /Length 3269 >>
+<< /Length 3250 >>
 stream
 q
 0.976 0.451 0.086 rg 40 826 40 3 re f
@@ -2625,7 +2625,7 @@ q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
 BT
 /F1 7.8 Tf
 0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
 475 34 Td (Page 19 of 25) Tj
 ET
 BT
@@ -2667,7 +2667,17 @@ T*
 T*
 () Tj
 T*
-([09] PNB Connaught Circus Branch - PNB) Tj
+([09] SBI Belagavi Main Branch \(Camp\) - SBI) Tj
+T*
+(     Location: Belagavi, Karnataka) Tj
+T*
+(     Address: Club Road, Camp, Belagavi - 590001) Tj
+T*
+(     Coordinates: Lat 15.8523, Lng 74.5065 | Desk Phone: 0831-2420114) Tj
+T*
+() Tj
+T*
+([10] PNB Connaught Circus Branch - PNB) Tj
 T*
 (     Location: New Delhi, Delhi \(UT\)) Tj
 T*
@@ -2677,7 +2687,7 @@ T*
 T*
 () Tj
 T*
-([10] PNB Sector 17 Main Branch - PNB) Tj
+([11] PNB Sector 17 Main Branch - PNB) Tj
 T*
 (     Location: Chandigarh, Punjab) Tj
 T*
@@ -2687,7 +2697,7 @@ T*
 T*
 () Tj
 T*
-([11] PNB Ashok Marg Branch - PNB) Tj
+([12] PNB Ashok Marg Branch - PNB) Tj
 T*
 (     Location: Lucknow, Uttar Pradesh) Tj
 T*
@@ -2697,7 +2707,7 @@ T*
 T*
 () Tj
 T*
-([12] BOB Ashram Road Main Branch - Bank of Baroda) Tj
+([13] BOB Ashram Road Main Branch - Bank of Baroda) Tj
 T*
 (     Location: Ahmedabad, Gujarat) Tj
 T*
@@ -2707,7 +2717,7 @@ T*
 T*
 () Tj
 T*
-([13] BOB Bank of Baroda Bhawan - Bank of Baroda) Tj
+([14] BOB Bank of Baroda Bhawan - Bank of Baroda) Tj
 T*
 (     Location: New Delhi, Delhi \(UT\)) Tj
 T*
@@ -2717,7 +2727,7 @@ T*
 T*
 () Tj
 T*
-([14] BOB The Mall Branch - Bank of Baroda) Tj
+([15] BOB The Mall Branch - Bank of Baroda) Tj
 T*
 (     Location: Kanpur, Uttar Pradesh) Tj
 T*
@@ -2727,23 +2737,13 @@ T*
 T*
 () Tj
 T*
-([15] Canara Bank Head Office Circle Branch - Canara Bank) Tj
+([16] Bank of Baroda Belagavi Tilakwadi Branch - Bank of Baroda) Tj
 T*
-(     Location: Bengaluru, Karnataka) Tj
+(     Location: Belagavi, Karnataka) Tj
 T*
-(     Address: 112, J.C. Road, Town Hall, Bengaluru - 560002) Tj
+(     Address: Khanapur Road, Tilakwadi, Belagavi - 590006) Tj
 T*
-(     Coordinates: Lat 12.9640, Lng 77.5850 | Desk Phone: 080-22221581) Tj
-T*
-() Tj
-T*
-([16] Canara Bank Nehru Place Branch - Canara Bank) Tj
-T*
-(     Location: New Delhi, Delhi \(UT\)) Tj
-T*
-(     Address: Hemkunt Tower, 98 Nehru Place, New Delhi - 110019) Tj
-T*
-(     Coordinates: Lat 28.5490, Lng 77.2510 | Desk Phone: 011-26418820) Tj
+(     Coordinates: Lat 15.8360, Lng 74.5010 | Desk Phone: 0831-2481022) Tj
 ET
 
 endstream
@@ -2752,7 +2752,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 42 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 44 0 obj
-<< /Length 3492 >>
+<< /Length 3517 >>
 stream
 q
 0.976 0.451 0.086 rg 40 826 40 3 re f
@@ -2769,7 +2769,7 @@ q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
 BT
 /F1 7.8 Tf
 0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
 475 34 Td (Page 20 of 25) Tj
 ET
 BT
@@ -2779,7 +2779,37 @@ BT
 40 788 Td
 () Tj
 T*
-([17] Aryavart Bank Gomti Nagar Head Branch - Aryavart Gramin Bank) Tj
+([17] Canara Bank Head Office Circle Branch - Canara Bank) Tj
+T*
+(     Location: Bengaluru, Karnataka) Tj
+T*
+(     Address: 112, J.C. Road, Town Hall, Bengaluru - 560002) Tj
+T*
+(     Coordinates: Lat 12.9640, Lng 77.5850 | Desk Phone: 080-22221581) Tj
+T*
+() Tj
+T*
+([18] Canara Bank Nehru Place Branch - Canara Bank) Tj
+T*
+(     Location: New Delhi, Delhi \(UT\)) Tj
+T*
+(     Address: Hemkunt Tower, 98 Nehru Place, New Delhi - 110019) Tj
+T*
+(     Coordinates: Lat 28.5490, Lng 77.2510 | Desk Phone: 011-26418820) Tj
+T*
+() Tj
+T*
+([19] Canara Bank Belagavi Khade Bazar Branch - Canara Bank) Tj
+T*
+(     Location: Belagavi, Karnataka) Tj
+T*
+(     Address: Khade Bazar, Raviwar Peth, Belagavi - 590002) Tj
+T*
+(     Coordinates: Lat 15.8610, Lng 74.5125 | Desk Phone: 0831-2422550) Tj
+T*
+() Tj
+T*
+([20] Aryavart Bank Gomti Nagar Head Branch - Aryavart Gramin Bank) Tj
 T*
 (     Location: Lucknow, Uttar Pradesh) Tj
 T*
@@ -2789,7 +2819,7 @@ T*
 T*
 () Tj
 T*
-([18] Aryavart Bank Ayodhya Civil Lines - Aryavart Gramin Bank) Tj
+([21] Aryavart Bank Ayodhya Civil Lines - Aryavart Gramin Bank) Tj
 T*
 (     Location: Ayodhya, Uttar Pradesh) Tj
 T*
@@ -2799,7 +2829,7 @@ T*
 T*
 () Tj
 T*
-([19] Aryavart Bank Varanasi Branch - Aryavart Gramin Bank) Tj
+([22] Aryavart Bank Varanasi Branch - Aryavart Gramin Bank) Tj
 T*
 (     Location: Varanasi, Uttar Pradesh) Tj
 T*
@@ -2809,7 +2839,7 @@ T*
 T*
 () Tj
 T*
-([20] Baroda UP Bank Head Office Branch \(Buddh Vihar\) - Baroda UP Gramin Bank) Tj
+([23] Baroda UP Bank Head Office Branch \(Buddh Vihar\) - Baroda UP Gramin Bank) Tj
 T*
 (     Location: Gorakhpur, Uttar Pradesh) Tj
 T*
@@ -2819,7 +2849,7 @@ T*
 T*
 () Tj
 T*
-([21] Baroda UP Bank Prayagraj Main Branch - Baroda UP Gramin Bank) Tj
+([24] Baroda UP Bank Prayagraj Main Branch - Baroda UP Gramin Bank) Tj
 T*
 (     Location: Prayagraj \(Allahabad\), Uttar Pradesh) Tj
 T*
@@ -2829,7 +2859,7 @@ T*
 T*
 () Tj
 T*
-([22] Baroda UP Bank Bareilly Branch - Baroda UP Gramin Bank) Tj
+([25] Baroda UP Bank Bareilly Branch - Baroda UP Gramin Bank) Tj
 T*
 (     Location: Bareilly, Uttar Pradesh) Tj
 T*
@@ -2839,7 +2869,7 @@ T*
 T*
 () Tj
 T*
-([23] Kerala Gramin Bank Kochi Main Branch - Kerala Gramin Bank) Tj
+([26] Kerala Gramin Bank Kochi Main Branch - Kerala Gramin Bank) Tj
 T*
 (     Location: Ernakulam \(Kochi\), Kerala) Tj
 T*
@@ -2849,43 +2879,13 @@ T*
 T*
 () Tj
 T*
-([24] Kerala Gramin Bank Thiruvananthapuram Branch - Kerala Gramin Bank) Tj
+([27] Kerala Gramin Bank Thiruvananthapuram Branch - Kerala Gramin Bank) Tj
 T*
 (     Location: Thiruvananthapuram, Kerala) Tj
 T*
 (     Address: M.G. Road, Statue Junction, Thiruvananthapuram - 695001) Tj
 T*
 (     Coordinates: Lat 8.4900, Lng 76.9500 | Desk Phone: 0471-2470033) Tj
-T*
-() Tj
-T*
-([25] KVGB Head Office Branch \(Belgaum Road\) - KVG Bank) Tj
-T*
-(     Location: Dharwad, Karnataka) Tj
-T*
-(     Address: Belgaum Road, Dharwad - 580008) Tj
-T*
-(     Coordinates: Lat 15.4589, Lng 75.0078 | Desk Phone: 0836-2448328) Tj
-T*
-() Tj
-T*
-([26] KVGB Bengaluru Regional Branch - KVG Bank) Tj
-T*
-(     Location: Bengaluru, Karnataka) Tj
-T*
-(     Address: Dr. Rajkumar Road, Rajajinagar, Bengaluru - 560010) Tj
-T*
-(     Coordinates: Lat 12.9980, Lng 77.5530 | Desk Phone: 080-23321155) Tj
-T*
-() Tj
-T*
-([27] PBGB Head Office Branch - Paschim Banga Gramin Bank) Tj
-T*
-(     Location: Howrah, West Bengal) Tj
-T*
-(     Address: Nataraj Bhaban, 3, N.S. Road, Howrah - 711101) Tj
-T*
-(     Coordinates: Lat 22.5958, Lng 88.2636 | Desk Phone: 033-26679478) Tj
 T*
 () Tj
 ET
@@ -2896,7 +2896,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 44 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 46 0 obj
-<< /Length 3272 >>
+<< /Length 3550 >>
 stream
 q
 0.976 0.451 0.086 rg 40 826 40 3 re f
@@ -2913,7 +2913,7 @@ q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
 BT
 /F1 7.8 Tf
 0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
 475 34 Td (Page 21 of 25) Tj
 ET
 BT
@@ -2921,7 +2921,47 @@ BT
 12.5 TL
 0.12 0.14 0.18 rg
 40 788 Td
-([28] PBGB Bidhannagar Branch - Paschim Banga Gramin Bank) Tj
+([28] KVGB Head Office Branch \(Belgaum Road\) - KVG Bank) Tj
+T*
+(     Location: Dharwad, Karnataka) Tj
+T*
+(     Address: Belgaum Road, Dharwad - 580008) Tj
+T*
+(     Coordinates: Lat 15.4589, Lng 75.0078 | Desk Phone: 0836-2448328) Tj
+T*
+() Tj
+T*
+([29] KVGB Bengaluru Regional Branch - KVG Bank) Tj
+T*
+(     Location: Bengaluru, Karnataka) Tj
+T*
+(     Address: Dr. Rajkumar Road, Rajajinagar, Bengaluru - 560010) Tj
+T*
+(     Coordinates: Lat 12.9980, Lng 77.5530 | Desk Phone: 080-23321155) Tj
+T*
+() Tj
+T*
+([30] KVGB Belagavi City Branch - KVG Bank) Tj
+T*
+(     Location: Belagavi, Karnataka) Tj
+T*
+(     Address: Kirloskar Road, Near Bogarves, Belagavi - 590001) Tj
+T*
+(     Coordinates: Lat 15.8505, Lng 74.5082 | Desk Phone: 0831-2467210) Tj
+T*
+() Tj
+T*
+([31] PBGB Head Office Branch - Paschim Banga Gramin Bank) Tj
+T*
+(     Location: Howrah, West Bengal) Tj
+T*
+(     Address: Nataraj Bhaban, 3, N.S. Road, Howrah - 711101) Tj
+T*
+(     Coordinates: Lat 22.5958, Lng 88.2636 | Desk Phone: 033-26679478) Tj
+T*
+() Tj
+T*
+([32] PBGB Bidhannagar Branch - Paschim Banga Gramin Bank) Tj
 T*
 (     Location: Kolkata, West Bengal) Tj
 T*
@@ -2931,7 +2971,7 @@ T*
 T*
 () Tj
 T*
-([29] HDFC Bank Barakhamba Branch - HDFC Credila) Tj
+([33] HDFC Bank Barakhamba Branch - HDFC Credila) Tj
 T*
 (     Location: New Delhi, Delhi \(UT\)) Tj
 T*
@@ -2941,7 +2981,7 @@ T*
 T*
 () Tj
 T*
-([30] HDFC Bank Koramangala Branch - HDFC Credila) Tj
+([34] HDFC Bank Koramangala Branch - HDFC Credila) Tj
 T*
 (     Location: Bengaluru, Karnataka) Tj
 T*
@@ -2951,7 +2991,17 @@ T*
 T*
 () Tj
 T*
-([31] AU Bank Bank House Branch \(Ashok Marg\) - AU Small Finance Bank) Tj
+([35] HDFC Bank Belagavi Branch - HDFC Credila) Tj
+T*
+(     Location: Belagavi, Karnataka) Tj
+T*
+(     Address: Dr. B.R. Ambedkar Road, Civil Hospital Circle, Belagavi - 590001) Tj
+T*
+(     Coordinates: Lat 15.8550, Lng 74.5150 | Desk Phone: 0831-4209500) Tj
+T*
+() Tj
+T*
+([36] AU Bank Bank House Branch \(Ashok Marg\) - AU Small Finance Bank) Tj
 T*
 (     Location: Jaipur, Rajasthan) Tj
 T*
@@ -2961,7 +3011,7 @@ T*
 T*
 () Tj
 T*
-([32] AU Bank Lajpat Nagar Branch - AU Small Finance Bank) Tj
+([37] AU Bank Lajpat Nagar Branch - AU Small Finance Bank) Tj
 T*
 (     Location: South Delhi, Delhi \(UT\)) Tj
 T*
@@ -2982,7 +3032,39 @@ T*
 (     Script: Latin | Region: National / Official) Tj
 T*
 (     Denomination Note Sample: "Five Hundred Rupees" | Currency Symbol: Rs. 500) Tj
-T*
+ET
+
+endstream
+endobj
+47 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 46 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+48 0 obj
+<< /Length 2756 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (PROJECT_DETAILS) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 22 of 25) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
 () Tj
 T*
 ([02] Hindi \(\)) Tj
@@ -3032,39 +3114,7 @@ T*
 (     Denomination Note Sample: "  " | Currency Symbol: Rs. ) Tj
 T*
 () Tj
-ET
-
-endstream
-endobj
-47 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 46 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
-endobj
-48 0 obj
-<< /Length 2802 >>
-stream
-q
-0.976 0.451 0.086 rg 40 826 40 3 re f
-1 1 1 rg 80 826 40 3 re f
-0.086 0.639 0.290 rg 120 826 40 3 re f
-Q
-BT
-/F2 8.5 Tf
-0.25 0.25 0.28 rg
-40 812 Td (PROJECT_DETAILS) Tj
-ET
-q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
-q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
-BT
-/F1 7.8 Tf
-0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 22 of 25) Tj
-ET
-BT
-/F3 8.2 Tf
-12.5 TL
-0.12 0.14 0.18 rg
-40 788 Td
+T*
 ([08] Konkani \(\)) Tj
 T*
 (     Script: Devanagari | Region: Goa & Konkan Coast) Tj
@@ -3126,7 +3176,39 @@ T*
 (     Script: Tamil | Region: Tamil Nadu & Puducherry) Tj
 T*
 (     Denomination Note Sample: " " | Currency Symbol: Rs. 00) Tj
-T*
+ET
+
+endstream
+endobj
+49 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 48 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+50 0 obj
+<< /Length 3281 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (PROJECT_DETAILS) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 23 of 25) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
 () Tj
 T*
 ([16] Telugu \(\)) Tj
@@ -3176,39 +3258,7 @@ T*
 (     Denomination Note Sample: " " | Currency Symbol: Rs. ) Tj
 T*
 () Tj
-ET
-
-endstream
-endobj
-49 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 48 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
-endobj
-50 0 obj
-<< /Length 3864 >>
-stream
-q
-0.976 0.451 0.086 rg 40 826 40 3 re f
-1 1 1 rg 80 826 40 3 re f
-0.086 0.639 0.290 rg 120 826 40 3 re f
-Q
-BT
-/F2 8.5 Tf
-0.25 0.25 0.28 rg
-40 812 Td (PROJECT_DETAILS) Tj
-ET
-q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
-q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
-BT
-/F1 7.8 Tf
-0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 23 of 25) Tj
-ET
-BT
-/F3 8.2 Tf
-12.5 TL
-0.12 0.14 0.18 rg
-40 788 Td
+T*
 ([22] Santali \( / \)) Tj
 T*
 (     Script: Ol Chiki / Devanagari | Region: Jharkhand, Odisha, West Bengal) Tj
@@ -3270,7 +3320,39 @@ T*
 () Tj
 T*
 (3. Gender Restrictions & Inclusivity:) Tj
-T*
+ET
+
+endstream
+endobj
+51 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 50 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+52 0 obj
+<< /Length 4455 >>
+stream
+q
+0.976 0.451 0.086 rg 40 826 40 3 re f
+1 1 1 rg 80 826 40 3 re f
+0.086 0.639 0.290 rg 120 826 40 3 re f
+Q
+BT
+/F2 8.5 Tf
+0.25 0.25 0.28 rg
+40 812 Td (PROJECT_DETAILS) Tj
+ET
+q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
+q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
+BT
+/F1 7.8 Tf
+0.45 0.45 0.50 rg
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
+475 34 Td (Page 24 of 25) Tj
+ET
+BT
+/F3 8.2 Tf
+12.5 TL
+0.12 0.14 0.18 rg
+40 788 Td
 (   - Evaluates female-specific scholarships \(Pragati, Begum Hazrat Mahal, Ladki Bahin\).) Tj
 T*
 (   - Inclusivity for Male, Female, and Transgender categories.) Tj
@@ -3320,39 +3402,7 @@ T*
 (9. CLIENT-SIDE STATE PERSISTENCE \(ZERO-LOGIN ARCHITECTURE\)) Tj
 T*
 (================================================================================) Tj
-ET
-
-endstream
-endobj
-51 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 50 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
-endobj
-52 0 obj
-<< /Length 4930 >>
-stream
-q
-0.976 0.451 0.086 rg 40 826 40 3 re f
-1 1 1 rg 80 826 40 3 re f
-0.086 0.639 0.290 rg 120 826 40 3 re f
-Q
-BT
-/F2 8.5 Tf
-0.25 0.25 0.28 rg
-40 812 Td (PROJECT_DETAILS) Tj
-ET
-q 0.82 0.84 0.88 RG 0.75 w 40 804 m 555 804 l S Q
-q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
-BT
-/F1 7.8 Tf
-0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
-475 34 Td (Page 24 of 25) Tj
-ET
-BT
-/F3 8.2 Tf
-12.5 TL
-0.12 0.14 0.18 rg
-40 788 Td
+T*
 (The portal utilizes client-side localStorage to provide an instant, frictionless) Tj
 T*
 (experience without requiring user registration or storing personal data on external servers:) Tj
@@ -3393,11 +3443,11 @@ T*
 T*
 (================================================================================) Tj
 T*
-(src/App.jsx                                        |  1057 lines |   38.6 KB) Tj
+(src/App.jsx                                        |  1101 lines |   39.3 KB) Tj
 T*
-(src/components/BankLoanFinder.jsx                  |  1746 lines |   75.4 KB) Tj
+(src/components/BankLoanFinder.jsx                  |  2013 lines |   89.3 KB) Tj
 T*
-(src/components/ChatbotAssistant.jsx                |  2498 lines |  117.1 KB) Tj
+(src/components/ChatbotAssistant.jsx                |  2524 lines |  118.7 KB) Tj
 T*
 (src/components/CurrencyLanguageModal.jsx           |   282 lines |   11.1 KB) Tj
 T*
@@ -3405,65 +3455,15 @@ T*
 T*
 (src/components/DocReadinessTool.jsx                |   292 lines |   11.3 KB) Tj
 T*
-(src/components/EligibilityWizard.jsx               |   665 lines |   30.2 KB) Tj
+(src/components/EligibilityWizard.jsx               |   667 lines |   30.3 KB) Tj
 T*
 (src/components/Footer.jsx                          |   208 lines |    8.8 KB) Tj
 T*
 (src/components/HelplineDirectoryModal.jsx          |   134 lines |    4.9 KB) Tj
 T*
-(src/components/HeroBanner.jsx                      |   611 lines |   23.2 KB) Tj
+(src/components/HeroBanner.jsx                      |   837 lines |   31.5 KB) Tj
 T*
-(src/components/Navbar.jsx                          |   697 lines |   30.0 KB) Tj
-T*
-(src/components/NspHub.jsx                          |  1017 lines |   46.6 KB) Tj
-T*
-(src/components/pages/AllSchemesPage.jsx            |  1178 lines |   49.0 KB) Tj
-T*
-(src/components/pages/BankPage.jsx                  |   240 lines |   10.1 KB) Tj
-T*
-(src/components/pages/CategoryDedicatedPage.jsx     |  1027 lines |   42.2 KB) Tj
-T*
-(src/components/pages/MatchedSchemesPage.jsx        |  1002 lines |   44.1 KB) Tj
-T*
-(src/components/pages/ReligionsPage.jsx             |  1476 lines |   62.6 KB) Tj
-T*
-(src/components/SavedSchemesModal.jsx               |   366 lines |   15.6 KB) Tj
-T*
-(src/components/SchemeCard.jsx                      |   414 lines |   16.8 KB) Tj
-T*
-(src/components/SchemeCompareModal.jsx              |   215 lines |    9.6 KB) Tj
-T*
-(src/components/SchemeDetailModal.jsx               |   496 lines |   21.3 KB) Tj
-T*
-(src/components/ScholarshipClassificationModal.jsx  |   675 lines |   37.2 KB) Tj
-T*
-(src/data/banksData.js                              |   898 lines |   32.0 KB) Tj
-T*
-(src/data/categoryPageConfigs.js                    |   195 lines |   10.6 KB) Tj
-T*
-(src/data/religionsData.js                          |   399 lines |   23.6 KB) Tj
-T*
-(src/data/schemesData.js                            |  4631 lines |  223.4 KB) Tj
-T*
-(src/i18n/translations.js                           |  2565 lines |  101.8 KB) Tj
-T*
-(src/index.css                                      |  2217 lines |   63.2 KB) Tj
-T*
-(src/main.jsx                                       |    11 lines |    0.2 KB) Tj
-T*
-(src/utils/chatbotEngine.js                         |  1879 lines |  106.3 KB) Tj
-T*
-(src/utils/deadlineUtils.js                         |   199 lines |    6.5 KB) Tj
-T*
-(src/utils/eligibilityEngine.js                     |   128 lines |    4.9 KB) Tj
-T*
-(src/utils/geoUtils.js                              |   316 lines |   15.3 KB) Tj
-T*
-(src/utils/liveAiService.js                         |   161 lines |    5.3 KB) Tj
-T*
-(src/utils/qualificationSearch.js                   |  1049 lines |   49.5 KB) Tj
-T*
-(src/utils/schemesSyncService.js                    |   425 lines |   19.0 KB) Tj
+(src/components/Navbar.jsx                          |   696 lines |   29.8 KB) Tj
 ET
 
 endstream
@@ -3472,7 +3472,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 52 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 54 0 obj
-<< /Length 663 >>
+<< /Length 3555 >>
 stream
 q
 0.976 0.451 0.086 rg 40 826 40 3 re f
@@ -3489,7 +3489,7 @@ q 0.82 0.84 0.88 RG 0.75 w 40 46 m 555 46 l S Q
 BT
 /F1 7.8 Tf
 0.45 0.45 0.50 rg
-40 34 Td (SHRIE National Welfare, Scholarships & Bank Loans Portal) Tj
+40 34 Td (IGENITE National Welfare, Scholarships & Bank Loans Portal) Tj
 475 34 Td (Page 25 of 25) Tj
 ET
 BT
@@ -3497,9 +3497,77 @@ BT
 12.5 TL
 0.12 0.14 0.18 rg
 40 788 Td
+(src/components/NspHub.jsx                          |  1017 lines |   46.6 KB) Tj
+T*
+(src/components/pages/AllSchemesPage.jsx            |  1464 lines |   62.5 KB) Tj
+T*
+(src/components/pages/BankPage.jsx                  |   240 lines |   10.1 KB) Tj
+T*
+(src/components/pages/CategoryDedicatedPage.jsx     |  1038 lines |   43.7 KB) Tj
+T*
+(src/components/pages/MatchedSchemesPage.jsx        |  1051 lines |   46.2 KB) Tj
+T*
+(src/components/pages/ReligionsPage.jsx             |  1526 lines |   66.5 KB) Tj
+T*
+(src/components/SavedSchemesModal.jsx               |   525 lines |   22.3 KB) Tj
+T*
+(src/components/SchemeCard.jsx                      |   446 lines |   17.9 KB) Tj
+T*
+(src/components/SchemeCompareModal.jsx              |   239 lines |   10.8 KB) Tj
+T*
+(src/components/SchemeDetailModal.jsx               |   697 lines |   29.7 KB) Tj
+T*
+(src/components/ScholarshipClassificationModal.jsx  |   675 lines |   37.2 KB) Tj
+T*
+(src/data/banksData.js                              |   958 lines |   34.0 KB) Tj
+T*
+(src/data/categoryPageConfigs.js                    |   195 lines |   10.6 KB) Tj
+T*
+(src/data/religionsData.js                          |   399 lines |   23.7 KB) Tj
+T*
+(src/data/schemes/agriculture.js                    |   528 lines |   23.8 KB) Tj
+T*
+(src/data/schemes/business.js                       |   507 lines |   22.3 KB) Tj
+T*
+(src/data/schemes/health.js                         |   402 lines |   18.4 KB) Tj
+T*
+(src/data/schemes/housing.js                        |   458 lines |   20.5 KB) Tj
+T*
+(src/data/schemes/scholarships.js                   |  1964 lines |   86.7 KB) Tj
+T*
+(src/data/schemes/socialSecurity.js                 |   429 lines |   19.1 KB) Tj
+T*
+(src/data/schemes/womenChild.js                     |   696 lines |   30.7 KB) Tj
+T*
+(src/data/schemesData.js                            |   177 lines |    9.1 KB) Tj
+T*
+(src/i18n/translations.js                           |  2618 lines |  104.8 KB) Tj
+T*
+(src/index.css                                      |  2581 lines |   71.6 KB) Tj
+T*
+(src/main.jsx                                       |    11 lines |    0.2 KB) Tj
+T*
+(src/utils/chatbotEngine.js                         |  1881 lines |  106.4 KB) Tj
+T*
+(src/utils/deadlineUtils.js                         |   202 lines |    6.5 KB) Tj
+T*
+(src/utils/eligibilityEngine.js                     |   128 lines |    4.9 KB) Tj
+T*
+(src/utils/geoUtils.js                              |   420 lines |   19.3 KB) Tj
+T*
+(src/utils/liveAiService.js                         |   184 lines |    6.1 KB) Tj
+T*
+(src/utils/qualificationSearch.js                   |  1049 lines |   49.5 KB) Tj
+T*
+(src/utils/schemesSyncService.js                    |   457 lines |   19.8 KB) Tj
+T*
+(src/utils/security.js                              |   222 lines |    7.5 KB) Tj
+T*
+(src/utils/userFriendlyHelpers.js                   |   299 lines |    9.3 KB) Tj
+T*
 () Tj
 T*
-(Total: 36 files, 31,631 total lines of code.) Tj
+(Total: 45 files, 34,699 total lines of code.) Tj
 T*
 (================================================================================) Tj
 T*
@@ -3522,57 +3590,57 @@ xref
 0000000386 00000 n 
 0000000488 00000 n 
 0000000583 00000 n 
-0000004834 00000 n 
-0000004986 00000 n 
-0000009575 00000 n 
-0000009727 00000 n 
-0000014163 00000 n 
-0000014317 00000 n 
-0000018919 00000 n 
-0000019073 00000 n 
-0000023807 00000 n 
-0000023961 00000 n 
-0000028583 00000 n 
-0000028737 00000 n 
-0000033224 00000 n 
-0000033378 00000 n 
-0000037797 00000 n 
-0000037951 00000 n 
-0000042427 00000 n 
-0000042581 00000 n 
-0000046842 00000 n 
-0000046996 00000 n 
-0000051419 00000 n 
-0000051573 00000 n 
-0000055989 00000 n 
-0000056143 00000 n 
-0000060558 00000 n 
-0000060712 00000 n 
-0000065171 00000 n 
-0000065325 00000 n 
-0000069800 00000 n 
-0000069954 00000 n 
-0000074517 00000 n 
-0000074671 00000 n 
-0000079385 00000 n 
-0000079539 00000 n 
-0000083560 00000 n 
-0000083714 00000 n 
-0000087036 00000 n 
-0000087190 00000 n 
-0000090735 00000 n 
-0000090889 00000 n 
-0000094214 00000 n 
-0000094368 00000 n 
-0000097223 00000 n 
-0000097377 00000 n 
-0000101294 00000 n 
-0000101448 00000 n 
-0000106431 00000 n 
-0000106585 00000 n 
-0000107300 00000 n 
+0000004839 00000 n 
+0000004991 00000 n 
+0000009659 00000 n 
+0000009811 00000 n 
+0000014491 00000 n 
+0000014645 00000 n 
+0000019256 00000 n 
+0000019410 00000 n 
+0000023938 00000 n 
+0000024092 00000 n 
+0000028664 00000 n 
+0000028818 00000 n 
+0000033294 00000 n 
+0000033448 00000 n 
+0000037834 00000 n 
+0000037988 00000 n 
+0000042447 00000 n 
+0000042601 00000 n 
+0000047079 00000 n 
+0000047233 00000 n 
+0000051666 00000 n 
+0000051820 00000 n 
+0000056166 00000 n 
+0000056320 00000 n 
+0000060706 00000 n 
+0000060860 00000 n 
+0000065312 00000 n 
+0000065466 00000 n 
+0000069865 00000 n 
+0000070019 00000 n 
+0000074552 00000 n 
+0000074706 00000 n 
+0000079422 00000 n 
+0000079576 00000 n 
+0000083599 00000 n 
+0000083753 00000 n 
+0000087056 00000 n 
+0000087210 00000 n 
+0000090780 00000 n 
+0000090934 00000 n 
+0000094537 00000 n 
+0000094691 00000 n 
+0000097500 00000 n 
+0000097654 00000 n 
+0000100988 00000 n 
+0000101142 00000 n 
+0000105650 00000 n 
+0000105804 00000 n 
+0000109412 00000 n 
 trailer
-<< /Size 56 /Root 1 0 R /Info << /Title (PROJECT_DETAILS) /Creator (SHRIE PDF Converter) /CreationDate (D:20261103134120Z) >> >>
+<< /Size 56 /Root 1 0 R /Info << /Title (PROJECT_DETAILS) /Creator (IGENITE PDF Converter) /CreationDate (D:20261219060715Z) >> >>
 startxref
-107454
+109566
 %%EOF

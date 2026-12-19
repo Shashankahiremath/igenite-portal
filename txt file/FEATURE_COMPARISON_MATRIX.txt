@@ -1,10 +1,10 @@
 ====================================================================================================
-                        SHRIE (श्री) vs COMPETITORS: COMPREHENSIVE FEATURE MATRIX
+                        IGENITE vs COMPETITORS: COMPREHENSIVE FEATURE MATRIX
       National Welfare Schemes, Scholarships & Nearest Bank Loans Discovery Portal (India)
 ====================================================================================================
 Date of Analysis : November 3, 2026 (Updated with Daily Internet Auto-Sync & Dual-Engine Internet AI)
 Target Market    : Indian Citizens (Students, Farmers, Women, Youth, Seniors, MSMEs, Artisans, Minorities)
-Scope Covered    : Shrie (Our Portal) vs myScheme vs Haqdarshak vs Buddy4Study vs JanSamarth vs NSP
+Scope Covered    : IGENITE (Our Portal) vs myScheme vs Haqdarshak vs Buddy4Study vs JanSamarth vs NSP
 
 ----------------------------------------------------------------------------------------------------
 1. EXECUTIVE SUMMARY & COMPETITIVE POSITIONING
@@ -15,10 +15,10 @@ In India's civic-tech and citizen welfare space, users typically face severe fra
 - Concessional Bank Loans   -> JanSamarth.in / Vidya Lakshmi (vidyalakshmi.co.in)
 - Local Assisted Filing     -> Haqdarshak (field agent network)
 
-SHRIE (श्री) is designed as a unified single-window platform bringing all three pillars
+IGENITE is designed as a unified single-window platform bringing all three pillars
 (Welfare Schemes + National Scholarships + Nearest Bank/Gramin Bank Loans) into one friction-free,
 100% private, client-side web application without requiring Aadhaar OTPs, phone logins, or data tracking.
-With its newly added Daily Internet Auto-Sync service, Shrie connects daily to scholarships.gov.in,
+With its newly added Daily Internet Auto-Sync service, IGENITE connects daily to scholarships.gov.in,
 myscheme.gov.in, and dbtbharat.gov.in to synchronize the latest 2026-27 schemes and application deadlines,
 while functioning seamlessly offline with 100% data persistence.
 
@@ -27,7 +27,7 @@ while functioning seamlessly offline with 100% data persistence.
 ====================================================================================================
 
 +-------------------------------------+-----------------+-----------------+-----------------+-----------------+-----------------+-----------------+
-| FEATURE / CAPABILITY                | SHRIE (OURS)    | myScheme        | Haqdarshak      | Buddy4Study     | JanSamarth      | NSP             |
+| FEATURE / CAPABILITY                | IGENITE (OURS)  | myScheme        | Haqdarshak      | Buddy4Study     | JanSamarth      | NSP             |
 +-------------------------------------+-----------------+-----------------+-----------------+-----------------+-----------------+-----------------+
 | 1. Scope: Curated Welfare Schemes   | YES (85 Curated | YES (1,000+)    | YES (6,000+)    | NO              | NO              | NO              |
 |                                     |  Central+State) |                 |                 |                 |                 |                 |
@@ -75,7 +75,7 @@ while functioning seamlessly offline with 100% data persistence.
 +-------------------------------------+-----------------+-----------------+-----------------+-----------------+-----------------+-----------------+
 
 ====================================================================================================
-3. SUMMARY OF KEY DIFFERENTIATORS FOR SHRIE (श्री)
+3. SUMMARY OF KEY DIFFERENTIATORS FOR IGENITE
 ====================================================================================================
 1. Single Window Convergence: Integrates welfare schemes, central/state scholarships, and bank education loans in one portal.
 2. Dual-Engine Live AI: Answers queries in English, Kannada, and Hindi with real-time web verification and offline fallback.
