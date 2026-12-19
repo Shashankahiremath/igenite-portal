@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { 
   Building2, 
   MapPin, 
@@ -23,8 +23,10 @@ import {
   findNearestBranches, 
   calculateEmi, 
   calculateCsisSubsidy, 
-  resolveLocationQuery, 
+    resolveLocationQuery, 
   fetchIpLocation,
+  getAccurateBrowserPosition,
+  evaluateDetectedLocation,
   getClosestDistrictPreset,
   reverseGeocodeCoords
 } from '../utils/geoUtils';
@@ -99,6 +101,10 @@ export function BankLoanFinder({
   });
   const [isLocating, setIsLocating] = useState(false);
   const [locationStatus, setLocationStatus] = useState('resolved');
+  const [gpsAccuracyMeters, setGpsAccuracyMeters] = useState(null);
+  const [ispReportedCity, setIspReportedCity] = useState(null);
+  const selectedDistrictIdRef = useRef(selectedDistrictId);
+  selectedDistrictIdRef.current = selectedDistrictId;
   const [searchBranchQuery, setSearchBranchQuery] = useState('');
   const [searchBankQuery, setSearchBankQuery] = useState('');
   const [nearestViewMode, setNearestViewMode] = useState('list'); // 'list' | 'map'
@@ -190,6 +196,8 @@ export function BankLoanFinder({
         setUserCoords({ lat: resolved.lat, lng: resolved.lng });
         setResolvedLocationName(resolved.name);
         setLocationStatus('resolved');
+        setGpsAccuracyMeters(null);
+        setIspReportedCity(null);
         if (resolved.matchedPreset) {
           setSelectedDistrictId(resolved.matchedPreset.id);
         }
@@ -207,6 +215,8 @@ export function BankLoanFinder({
       setUserCoords({ lat: resolved.lat, lng: resolved.lng });
       setResolvedLocationName(resolved.name);
       setLocationStatus('resolved');
+      setGpsAccuracyMeters(null);
+      setIspReportedCity(null);
       if (resolved.matchedPreset) {
         setSelectedDistrictId(resolved.matchedPreset.id);
       }
@@ -222,6 +232,8 @@ export function BankLoanFinder({
       setResolvedLocationName(`${found.name}, ${found.state}`);
       setLocationQuery(found.name);
       setLocationStatus('resolved');
+      setGpsAccuracyMeters(null);
+      setIspReportedCity(null);
     }
   };
 
@@ -289,26 +301,67 @@ export function BankLoanFinder({
     setIsLocating(false);
   };
 
-  // Trigger browser GPS or automatic IP location detection with pinpoint accuracy & live reverse-geocoding
+  // Trigger browser GPS or automatic IP location detection with pinpoint accuracy & coarse-ISP protection
   const handleDetectLocation = useCallback(async () => {
     setIsLocating(true);
     setLocationStatus('detecting');
+    setIspReportedCity(null);
+
+    const activeDistrictId = selectedDistrictIdRef.current;
+
+    const applyDetectedFix = async ({ lat, lng, accuracy = 25000, isIpFallback = false, fallbackLabel = '' }) => {
+      const evaluation = evaluateDetectedLocation({
+        detectedLat: lat,
+        detectedLng: lng,
+        accuracy,
+        isIpFallback,
+        currentDistrictId: activeDistrictId
+      });
+
+      if (evaluation.action === 'preserve_current') {
+        // ISP gateway mapped Belagavi/Karnataka IP to Bengaluru: keep accurate active district instead of clobbering it
+        setGpsAccuracyMeters(Math.round(accuracy));
+        setIspReportedCity(evaluation.closestDetected?.name || 'Bengaluru');
+        setLocationStatus('isp_preserved');
+        setIsLocating(false);
+        return;
+      }
+
+      setUserCoords({ lat, lng });
+      setGpsAccuracyMeters(Math.round(accuracy));
+      setLocationStatus(evaluation.isCoarseFix ? 'ip_approx' : 'gps_active');
+      setIsLocating(false);
+
+      if (isIpFallback) {
+        const closest = evaluation.closestDetected;
+        const bestLabel = closest && closest.distanceKm < 60
+          ? `${closest.name}, ${closest.state}`
+          : (fallbackLabel || 'Detected Area, India');
+        setResolvedLocationName(bestLabel);
+        setLocationQuery(closest ? closest.name : (fallbackLabel.split(',')[0] || 'Current Location'));
+        if (closest) setSelectedDistrictId(closest.id);
+        return;
+      }
+
+      const geoInfo = await reverseGeocodeCoords(lat, lng);
+      setResolvedLocationName(geoInfo.label);
+      setLocationQuery(geoInfo.city || 'Current Location');
+      if (geoInfo.closestPreset) {
+        setSelectedDistrictId(geoInfo.closestPreset.id);
+      }
+    };
 
     const tryIpFallback = async () => {
       try {
         const ipLoc = await fetchIpLocation();
         if (ipLoc) {
-          const closest = getClosestDistrictPreset(ipLoc.lat, ipLoc.lng);
-          const bestLabel = closest && closest.distanceKm < 60 
-            ? `${closest.name}, ${closest.state}` 
-            : (ipLoc.label || `${ipLoc.city}, ${ipLoc.region}`);
-
-          setUserCoords({ lat: ipLoc.lat, lng: ipLoc.lng });
-          setResolvedLocationName(bestLabel);
-          setLocationQuery(ipLoc.city || (closest ? closest.name : 'Current Location'));
-          setLocationStatus('gps_active');
-          if (closest) setSelectedDistrictId(closest.id);
-          setIsLocating(false);
+          await applyDetectedFix({
+            lat: ipLoc.lat,
+            lng: ipLoc.lng,
+            accuracy: ipLoc.accuracyMeters || 25000,
+            isIpFallback: true,
+            fallbackLabel: ipLoc.label || `${ipLoc.city}, ${ipLoc.region}`
+          });
           return true;
         }
       } catch (err) {
@@ -317,44 +370,22 @@ export function BankLoanFinder({
       return false;
     };
 
-    if (!navigator.geolocation) {
+    try {
+      const fix = await getAccurateBrowserPosition({ timeoutMs: 10000, refineWindowMs: 3500 });
+      await applyDetectedFix({
+        lat: fix.lat,
+        lng: fix.lng,
+        accuracy: fix.accuracy,
+        isIpFallback: false
+      });
+    } catch (error) {
+      console.warn('Browser GPS error or timeout, trying IP fallback:', error);
       const ipSuccess = await tryIpFallback();
       if (!ipSuccess) {
-        setUserCoords({ lat: 28.6139, lng: 77.2090 });
-        setResolvedLocationName('New Delhi / NCR (Central Hub)');
         setLocationStatus('resolved');
       }
       setIsLocating(false);
-      return;
     }
-
-    navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        const { latitude, longitude } = position.coords;
-        setUserCoords({ lat: latitude, lng: longitude });
-        setIsLocating(false);
-        setLocationStatus('gps_active');
-
-        // Pinpoint reverse-geocode matching user's exact city/state
-        const geoInfo = await reverseGeocodeCoords(latitude, longitude);
-        setResolvedLocationName(geoInfo.label);
-        setLocationQuery(geoInfo.city || 'Current Location');
-        if (geoInfo.closestPreset) {
-          setSelectedDistrictId(geoInfo.closestPreset.id);
-        }
-      },
-      async (error) => {
-        console.warn('Browser GPS error or timeout, trying IP fallback:', error);
-        const ipSuccess = await tryIpFallback();
-        if (!ipSuccess) {
-          setUserCoords({ lat: 28.6139, lng: 77.2090 });
-          setResolvedLocationName('New Delhi / NCR (Central Hub)');
-          setLocationStatus('resolved');
-        }
-        setIsLocating(false);
-      },
-      { timeout: 6000, enableHighAccuracy: false, maximumAge: 300000 }
-    );
   }, []);
 
   // On mount/open: only auto-refresh live GPS if finder is visible and no manual location was previously saved
@@ -589,7 +620,35 @@ export function BankLoanFinder({
               )}
               {locationStatus === 'gps_active' && userCoords && (
                 <span className="badge badge-blue" style={{ fontSize: '0.72rem' }}>
-                  GPS: {userCoords.lat.toFixed(4)}°N, {userCoords.lng.toFixed(4)}°E
+                  GPS{gpsAccuracyMeters ? ` (±${gpsAccuracyMeters}m)` : ''}: {userCoords.lat.toFixed(4)}°N, {userCoords.lng.toFixed(4)}°E
+                </span>
+              )}
+              {locationStatus === 'ip_approx' && userCoords && (
+                <span className="badge badge-amber" style={{ fontSize: '0.72rem', color: '#d97706' }}>
+                  Approx. Network/ISP (±{Math.max(1, Math.round((gpsAccuracyMeters || 25000) / 1000))} km — ISPs often route via Bengaluru): {userCoords.lat.toFixed(4)}°N, {userCoords.lng.toFixed(4)}°E
+                </span>
+              )}
+              {locationStatus === 'isp_preserved' && (
+                <span className="badge badge-amber" style={{ fontSize: '0.72rem', color: '#d97706', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                  <span>
+                    ISP network reported {ispReportedCity || 'Bengaluru'} (±{Math.max(1, Math.round((gpsAccuracyMeters || 25000) / 1000))} km); kept {resolvedLocationName || 'Belagavi'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectDistrict('bengaluru')}
+                    style={{
+                      background: 'transparent',
+                      border: '1px solid currentColor',
+                      color: 'inherit',
+                      borderRadius: 'var(--radius-full)',
+                      padding: '0.05rem 0.45rem',
+                      fontSize: '0.68rem',
+                      fontWeight: 700,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Switch to Bengaluru
+                  </button>
                 </span>
               )}
               {locationStatus === 'detecting' && (

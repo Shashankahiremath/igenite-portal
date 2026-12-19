@@ -1721,7 +1721,8 @@
           No GPS Permission? Lock In Any City With 1-Click (100% Offline & Private):
         </div>
         <div class="cities-chips">
-          <button class="city-chip active" onclick="lockCity('delhi', 28.6139, 77.2090, 'New Delhi / Central Delhi', 'Delhi (UT)')">New Delhi</button>
+          <button class="city-chip active" onclick="lockCity('belagavi', 15.8497, 74.4977, 'Belagavi (Belgaum)', 'Karnataka')">Belagavi (Belgaum)</button>
+          <button class="city-chip" onclick="lockCity('delhi', 28.6139, 77.2090, 'New Delhi / Central Delhi', 'Delhi (UT)')">New Delhi</button>
           <button class="city-chip" onclick="lockCity('lucknow', 26.8467, 80.9462, 'Lucknow', 'Uttar Pradesh')">Lucknow</button>
           <button class="city-chip" onclick="lockCity('mumbai', 18.9220, 72.8347, 'Mumbai', 'Maharashtra')">Mumbai</button>
           <button class="city-chip" onclick="lockCity('bengaluru', 12.9716, 77.5946, 'Bengaluru', 'Karnataka')">Bengaluru</button>
@@ -1748,7 +1749,7 @@
           <p style="font-size:0.86rem; color:var(--text-muted);">Real-time Haversine distance from your active location:</p>
         </div>
         <div id="active-location-pill" style="font-size:0.82rem; font-weight:700; color:#10b981; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.4); padding:0.35rem 0.85rem; border-radius:9999px;">
-          📍 Active Hub: New Delhi (28.61° N, 77.20° E)
+          📍 Active Hub: Belagavi (Belgaum) (15.85° N, 74.50° E)
         </div>
       </div>
 
@@ -2191,11 +2192,11 @@
       { name: 'Jaipur', state: 'Rajasthan', lat: 26.9124, lng: 75.7873, aliases: ['jaipur', '302001'] }
     ];
 
-    // Current State
-    let currentCoords = { lat: 28.6139, lng: 77.2090 };
-    let currentAccuracy = 15;
-    let currentResolvedName = 'New Delhi / Central Delhi';
-    let currentDistrictId = 'delhi';
+    // Current State (synced with saved portal preferences, defaulting to Belagavi)
+    let currentCoords = { lat: 15.8497, lng: 74.4977 };
+    let currentAccuracy = 250;
+    let currentResolvedName = 'Belagavi (Belgaum), Karnataka';
+    let currentDistrictId = 'belagavi';
     let mapInstance = null;
     let tileLayerInstance = null;
     let currentMapTheme = 'dark';
@@ -2349,7 +2350,56 @@
       burst.classList.add('animate-burst');
     }
 
-    // Trigger Real Hardware GPS
+    const NON_BENGALURU_KARNATAKA_IDS = new Set([
+      'belagavi', 'dharwad', 'mysuru', 'mangaluru', 'kalaburagi', 'ballari', 'vijayapura', 'shivamogga', 'udupi', 'davanagere'
+    ]);
+
+    function isCoarseKarnatakaBengaluru(lat, lng, acc, isIp) {
+      if (!isIp && acc <= 5000) return false;
+      const distBlr = calcDistance(lat, lng, 12.9716, 77.5946);
+      return distBlr !== null && distBlr < 75 && NON_BENGALURU_KARNATAKA_IDS.has(currentDistrictId);
+    }
+
+    function applyAcquiredPosition(pos, isIp) {
+      const lat = typeof pos.latitude === 'number' ? pos.latitude : pos.coords.latitude;
+      const lng = typeof pos.longitude === 'number' ? pos.longitude : pos.coords.longitude;
+      const acc = typeof pos.accuracy === 'number' ? pos.accuracy : (pos.coords ? (pos.coords.accuracy || 20) : 25000);
+      const isCoarse = Boolean(isIp || acc > 5000);
+
+      if (isCoarseKarnatakaBengaluru(lat, lng, acc, isIp)) {
+        const km = Math.max(1, Math.round(acc / 1000));
+        setRadarUiState('locked', 'Belagavi', `ISP routed via Bengaluru (±${km} km) • Kept ${currentResolvedName}`);
+        updateTelemetry(currentCoords.lat, currentCoords.lng, currentAccuracy, `${currentResolvedName} (Kept over ISP Bengaluru)`);
+        renderCoordinatesOnMap(currentCoords.lat, currentCoords.lng, currentAccuracy);
+        recalculateBanks(currentCoords.lat, currentCoords.lng);
+        showToast(`ℹ️ Network IP reported Bengaluru (±${km} km); kept ${currentResolvedName}`);
+        return;
+      }
+
+      currentCoords = { lat, lng };
+      currentAccuracy = Math.round(acc);
+
+      if (isCoarse) {
+        const km = Math.max(1, Math.round(acc / 1000));
+        const label = pos.areaLabel || 'Detected Area, India';
+        currentResolvedName = label;
+        setRadarUiState('locked', 'Network', `Approximate Network/ISP • ±${km} km`);
+        updateTelemetry(lat, lng, currentAccuracy, `${label} (Approx. ISP ±${km} km)`);
+        if (!isIp) reverseGeocode(lat, lng);
+        showToast(`⚠️ Coarse Network/ISP Location (±${km} km). Use city chips if your ISP maps to Bengaluru.`);
+      } else {
+        setRadarUiState('locked', 'Locked', `Signal Locked • ±${currentAccuracy}m Precision`);
+        updateTelemetry(lat, lng, currentAccuracy, 'Live Satellite GPS');
+        reverseGeocode(lat, lng);
+        playSonarChime();
+        showToast('✅ Precision GPS Coordinates Acquired!');
+      }
+
+      renderCoordinatesOnMap(lat, lng, currentAccuracy);
+      recalculateBanks(lat, lng);
+    }
+
+    // Trigger Real Hardware GPS with Watch-Position Refinement
     function triggerHardwareGps() {
       triggerRadarShockwave();
       setRadarUiState('scanning', 'Syncing', 'Triangulating GPS & Wi-Fi Nodes...');
@@ -2363,44 +2413,69 @@
 
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          const lat = pos.coords.latitude;
-          const lng = pos.coords.longitude;
-          const acc = pos.coords.accuracy || 20;
-
-          currentCoords = { lat, lng };
-          currentAccuracy = Math.round(acc);
-          setRadarUiState('locked', 'Locked', `Signal Locked • ±${currentAccuracy}m Precision`);
-
           updatePermissionBadge('granted');
-          updateTelemetry(lat, lng, currentAccuracy, 'Live Satellite GPS');
-          renderCoordinatesOnMap(lat, lng, currentAccuracy);
-          reverseGeocode(lat, lng);
-          recalculateBanks(lat, lng);
-          playSonarChime();
-          showToast('✅ Precision GPS Coordinates Acquired!');
+          const initialAcc = pos.coords.accuracy ?? 25000;
+          if (initialAcc <= 2500 || typeof navigator.geolocation.watchPosition !== 'function') {
+            applyAcquiredPosition(pos, false);
+            return;
+          }
+
+          // Coarse initial fix: give GPS/Wi-Fi 3.5s to tighten accuracy before accepting
+          let bestPos = pos;
+          let settled = false;
+          let watchId = null;
+          const finalize = () => {
+            if (settled) return;
+            settled = true;
+            if (watchId !== null) {
+              try { navigator.geolocation.clearWatch(watchId); } catch {}
+            }
+            applyAcquiredPosition(bestPos, false);
+          };
+
+          const refineTimer = setTimeout(finalize, 3500);
+          watchId = navigator.geolocation.watchPosition(
+            (nextPos) => {
+              const bestAcc = bestPos.coords.accuracy ?? Infinity;
+              const nextAcc = nextPos.coords.accuracy ?? Infinity;
+              if (nextAcc < bestAcc) bestPos = nextPos;
+              if (nextAcc <= 1500) {
+                clearTimeout(refineTimer);
+                finalize();
+              }
+            },
+            () => {
+              clearTimeout(refineTimer);
+              finalize();
+            },
+            { enableHighAccuracy: true, maximumAge: 0, timeout: 3500 }
+          );
         },
         async (err) => {
           console.warn('GPS prompt dismissed or blocked:', err);
-          updatePermissionBadge('denied');
-          setRadarUiState('retry', 'Retry', 'GPS Blocked • Using IP Triangulation');
+          if (err && err.code === 1) {
+            updatePermissionBadge('denied');
+          }
+          setRadarUiState('retry', 'Retry', 'GPS Unavailable • Checking Network IP');
 
-          // Automatic IP Triangulation Fallback
           const ipData = await fetchIpData();
           if (ipData && ipData.latitude && ipData.longitude) {
             const lat = parseFloat(ipData.latitude);
             const lng = parseFloat(ipData.longitude);
-            currentCoords = { lat, lng };
-            currentAccuracy = 3500;
-            setRadarUiState('locked', 'IP Lock', `Located via IP • ${ipData.city || 'India'}`);
-            updateTelemetry(lat, lng, 3500, `${ipData.city || 'Detected'}, ${ipData.region || 'India'} (IP Triangulation)`);
-            renderCoordinatesOnMap(lat, lng, 3500);
-            recalculateBanks(lat, lng);
-            showToast('📍 Located via Wi-Fi / IP Address (Zero Permission Needed)!');
+            applyAcquiredPosition(
+              {
+                latitude: lat,
+                longitude: lng,
+                accuracy: 25000,
+                areaLabel: `${ipData.city || 'Detected'}, ${ipData.region || 'India'}`
+              },
+              true
+            );
           } else {
             showToast('⚠️ Could not detect GPS. Select a city below!');
           }
         },
-        { timeout: 8000, enableHighAccuracy: true, maximumAge: 60000 }
+        { timeout: 10000, enableHighAccuracy: true, maximumAge: 0 }
       );
     }
 
@@ -2929,8 +3004,23 @@
         return;
       }
 
+      try {
+        const savedCoords = localStorage.getItem('shrie_bank_user_coords');
+        const savedName = localStorage.getItem('shrie_bank_resolved_name');
+        const savedDistrict = localStorage.getItem('shrie_bank_district_id');
+        if (savedCoords) {
+          const parsed = JSON.parse(savedCoords);
+          if (parsed && typeof parsed.lat === 'number' && typeof parsed.lng === 'number') {
+            currentCoords = parsed;
+          }
+        }
+        if (savedName) currentResolvedName = savedName;
+        if (savedDistrict) currentDistrictId = savedDistrict;
+      } catch {}
+
       checkPermissionState();
       fetchIpData();
+      updateTelemetry(currentCoords.lat, currentCoords.lng, currentAccuracy, currentResolvedName);
       renderCoordinatesOnMap(currentCoords.lat, currentCoords.lng, currentAccuracy);
       recalculateBanks(currentCoords.lat, currentCoords.lng);
       autoSelectBrowserTab();

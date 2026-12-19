@@ -285,49 +285,202 @@ export async function reverseGeocodeCoords(lat, lng) {
   };
 }
 
+const NON_BENGALURU_KARNATAKA_IDS = new Set([
+  'belagavi',
+  'dharwad',
+  'mysuru',
+  'mangaluru',
+  'kalaburagi',
+  'ballari',
+  'vijayapura',
+  'shivamogga',
+  'udupi',
+  'davanagere'
+]);
+
+const COARSE_ACCURACY_THRESHOLD_METERS = 5000;
+
+/**
+ * Evaluates whether a detected GPS/IP coordinate is high precision or a coarse
+ * ISP gateway guess (e.g. Karnataka broadband routing Belagavi via Bengaluru).
+ */
+export function evaluateDetectedLocation({
+  detectedLat,
+  detectedLng,
+  accuracy = 0,
+  isIpFallback = false,
+  currentDistrictId = ''
+}) {
+  const closestDetected = getClosestDistrictPreset(detectedLat, detectedLng);
+  const numericAccuracy = typeof accuracy === 'number' && !Number.isNaN(accuracy) ? accuracy : 25000;
+  const isCoarseFix = Boolean(isIpFallback || numericAccuracy > COARSE_ACCURACY_THRESHOLD_METERS);
+  const accuracyKm = Math.max(1, Math.round((numericAccuracy || 25000) / 1000));
+
+  if (
+    isCoarseFix &&
+    closestDetected?.id === 'bengaluru' &&
+    NON_BENGALURU_KARNATAKA_IDS.has(currentDistrictId)
+  ) {
+    return {
+      action: 'preserve_current',
+      isCoarseFix: true,
+      closestDetected,
+      accuracyKm,
+      reason: 'isp_bengaluru_gateway'
+    };
+  }
+
+  return {
+    action: 'apply',
+    isCoarseFix,
+    closestDetected,
+    accuracyKm,
+    reason: isCoarseFix ? 'coarse_network' : 'high_accuracy_gps'
+  };
+}
+
+/**
+ * Requests a fresh high-accuracy browser geolocation fix and briefly refines coarse
+ * initial fixes (where OS returns ISP-level coordinates before Wi-Fi/GPS locks).
+ */
+export function getAccurateBrowserPosition({ timeoutMs = 10000, refineWindowMs = 3500 } = {}) {
+  return new Promise((resolve, reject) => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      reject(new Error('Geolocation API unavailable'));
+      return;
+    }
+
+    const extractFix = (position) => ({
+      lat: position.coords.latitude,
+      lng: position.coords.longitude,
+      accuracy: typeof position.coords.accuracy === 'number' ? position.coords.accuracy : 25000,
+      isCoarse: (typeof position.coords.accuracy === 'number' ? position.coords.accuracy : 25000) > COARSE_ACCURACY_THRESHOLD_METERS
+    });
+
+    const refineCoarseFix = (initialPos) => {
+      let bestPos = initialPos;
+      if (
+        (bestPos.coords.accuracy ?? Infinity) <= 2500 ||
+        typeof navigator.geolocation.watchPosition !== 'function'
+      ) {
+        resolve(extractFix(bestPos));
+        return;
+      }
+
+      let settled = false;
+      let watchId = null;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        if (watchId !== null) {
+          try {
+            navigator.geolocation.clearWatch(watchId);
+          } catch {}
+        }
+        resolve(extractFix(bestPos));
+      };
+
+      const timer = setTimeout(finish, refineWindowMs);
+      watchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          const bestAcc = bestPos.coords.accuracy ?? Infinity;
+          const nextAcc = pos.coords.accuracy ?? Infinity;
+          if (nextAcc < bestAcc) {
+            bestPos = pos;
+          }
+          if (nextAcc <= 1500) {
+            clearTimeout(timer);
+            finish();
+          }
+        },
+        () => {
+          clearTimeout(timer);
+          finish();
+        },
+        { enableHighAccuracy: true, maximumAge: 0, timeout: refineWindowMs }
+      );
+    };
+
+    navigator.geolocation.getCurrentPosition(
+      refineCoarseFix,
+      (err) => {
+        // Retry once with coarse network settings only when high-accuracy times out or is unavailable
+        if (err && err.code !== 1) {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => resolve(extractFix(pos)),
+            reject,
+            { enableHighAccuracy: false, maximumAge: 60000, timeout: 4000 }
+          );
+          return;
+        }
+        reject(err);
+      },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: timeoutMs }
+    );
+  });
+}
+
 /**
  * Fetch automatic IP-based location fallback
  * Works seamlessly in browsers without GPS hardware or when permissions are blocked!
  */
 export async function fetchIpLocation() {
-  try {
-    const res = await fetch('https://get.geojs.io/v1/ip/geo.json');
-    if (res.ok) {
-      const data = await res.json();
-      if (data && data.latitude && data.longitude) {
-        const lat = parseFloat(data.latitude);
-        const lng = parseFloat(data.longitude);
-        if (!isNaN(lat) && !isNaN(lng)) {
-          return {
-            lat,
-            lng,
-            city: data.city || 'Detected Location',
-            region: data.region || 'India',
-            label: `${data.city || 'Auto-Detected Area'}, ${data.region || 'India'}`
-          };
-        }
-      }
+  const providers = [
+    {
+      name: 'geojs',
+      url: 'https://get.geojs.io/v1/ip/geo.json',
+      parse: (data) => ({
+        lat: parseFloat(data?.latitude),
+        lng: parseFloat(data?.longitude),
+        city: data?.city,
+        region: data?.region
+      })
+    },
+    {
+      name: 'ipwhois',
+      url: 'https://ipwho.is/',
+      parse: (data) => (data?.success === false ? null : {
+        lat: parseFloat(data?.latitude),
+        lng: parseFloat(data?.longitude),
+        city: data?.city,
+        region: data?.region
+      })
+    },
+    {
+      name: 'ipapi',
+      url: 'https://ipapi.co/json/',
+      parse: (data) => ({
+        lat: parseFloat(data?.latitude),
+        lng: parseFloat(data?.longitude),
+        city: data?.city,
+        region: data?.region
+      })
     }
-  } catch (err) {
-    console.warn('GeoJS IP location fetch error, trying secondary:', err);
-  }
+  ];
 
-  try {
-    const res = await fetch('https://ipapi.co/json/');
-    if (res.ok) {
-      const data = await res.json();
-      if (data && data.latitude && data.longitude) {
+  for (const provider of providers) {
+    try {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 3500) : null;
+      const res = await fetch(provider.url, controller ? { signal: controller.signal } : undefined);
+      if (timeoutId) clearTimeout(timeoutId);
+      if (!res.ok) continue;
+
+      const parsed = provider.parse(await res.json());
+      if (parsed && !isNaN(parsed.lat) && !isNaN(parsed.lng)) {
         return {
-          lat: parseFloat(data.latitude),
-          lng: parseFloat(data.longitude),
-          city: data.city || 'Detected Location',
-          region: data.region || 'India',
-          label: `${data.city || 'Auto-Detected Area'}, ${data.region || 'India'}`
+          lat: parsed.lat,
+          lng: parsed.lng,
+          city: parsed.city || 'Detected Location',
+          region: parsed.region || 'India',
+          label: `${parsed.city || 'Auto-Detected Area'}, ${parsed.region || 'India'}`,
+          isIpFallback: true,
+          accuracyMeters: 25000
         };
       }
+    } catch (err) {
+      console.warn(`${provider.name} IP location fallback error:`, err);
     }
-  } catch (err) {
-    console.warn('ipapi.co fallback error:', err);
   }
 
   return null;
