@@ -159,7 +159,7 @@ Documentation Structure & Quality:
     * `FEATURE_COMPARISON_MATRIX.txt`: Rigorous feature-by-feature
       benchmarking against myScheme, Haqdarshak, Buddy4Study,
       JanSamarth, and NSP.
-    * `Shrie_PPT_All_Content.txt`: Slide-by-slide executive presentation
+    * `IGENITE_PPT_All_Content.txt`: Slide-by-slide executive presentation
       content structured for final-year project viva & evaluations.
     * `coding languages.txt`: Detailed stack and technology breakdown.
     * `ISO 32000-1 PDF Generation`: Complete companion `.pdf` documents
