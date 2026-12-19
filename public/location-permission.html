@@ -2354,8 +2354,10 @@
       'belagavi', 'dharwad', 'mysuru', 'mangaluru', 'kalaburagi', 'ballari', 'vijayapura', 'shivamogga', 'udupi', 'davanagere'
     ]);
 
+    const COARSE_ACCURACY_THRESHOLD_M = 2500;
+
     function isCoarseKarnatakaBengaluru(lat, lng, acc, isIp) {
-      if (!isIp && acc <= 5000) return false;
+      if (!isIp && acc < COARSE_ACCURACY_THRESHOLD_M) return false;
       const distBlr = calcDistance(lat, lng, 12.9716, 77.5946);
       return distBlr !== null && distBlr < 75 && NON_BENGALURU_KARNATAKA_IDS.has(currentDistrictId);
     }
@@ -2364,7 +2366,7 @@
       const lat = typeof pos.latitude === 'number' ? pos.latitude : pos.coords.latitude;
       const lng = typeof pos.longitude === 'number' ? pos.longitude : pos.coords.longitude;
       const acc = typeof pos.accuracy === 'number' ? pos.accuracy : (pos.coords ? (pos.coords.accuracy || 20) : 25000);
-      const isCoarse = Boolean(isIp || acc > 5000);
+      const isCoarse = Boolean(isIp || acc >= COARSE_ACCURACY_THRESHOLD_M);
 
       if (isCoarseKarnatakaBengaluru(lat, lng, acc, isIp)) {
         const km = Math.max(1, Math.round(acc / 1000));
@@ -2415,7 +2417,7 @@
         (pos) => {
           updatePermissionBadge('granted');
           const initialAcc = pos.coords.accuracy ?? 25000;
-          if (initialAcc <= 2500 || typeof navigator.geolocation.watchPosition !== 'function') {
+          if (initialAcc < COARSE_ACCURACY_THRESHOLD_M || typeof navigator.geolocation.watchPosition !== 'function') {
             applyAcquiredPosition(pos, false);
             return;
           }
@@ -2433,7 +2435,7 @@
             applyAcquiredPosition(bestPos, false);
           };
 
-          const refineTimer = setTimeout(finalize, 3500);
+          const refineTimer = setTimeout(finalize, 2500);
           watchId = navigator.geolocation.watchPosition(
             (nextPos) => {
               const bestAcc = bestPos.coords.accuracy ?? Infinity;
@@ -2448,7 +2450,7 @@
               clearTimeout(refineTimer);
               finalize();
             },
-            { enableHighAccuracy: true, maximumAge: 0, timeout: 3500 }
+            { enableHighAccuracy: true, maximumAge: 0, timeout: 2500 }
           );
         },
         async (err) => {
@@ -2475,7 +2477,7 @@
             showToast('⚠️ Could not detect GPS. Select a city below!');
           }
         },
-        { timeout: 10000, enableHighAccuracy: true, maximumAge: 0 }
+        { timeout: 8000, enableHighAccuracy: true, maximumAge: 0 }
       );
     }
 

@@ -19,14 +19,15 @@ test('evaluateDetectedLocation preserves Belagavi when coarse ISP/IP location re
   assert.equal(ipResult.reason, 'isp_bengaluru_gateway');
 
   const coarseNetworkResult = evaluateDetectedLocation({
-    detectedLat: 12.9716,
-    detectedLng: 77.5946,
-    accuracy: 15000,
+    detectedLat: 12.9786,
+    detectedLng: 77.3640,
+    accuracy: 5000,
     isIpFallback: false,
     currentDistrictId: 'belagavi'
   });
   assert.equal(coarseNetworkResult.action, 'preserve_current');
   assert.equal(coarseNetworkResult.isCoarseFix, true);
+  assert.equal(coarseNetworkResult.closestDetected?.id, 'bengaluru');
 });
 
 test('evaluateDetectedLocation applies true high-accuracy GPS for both Belagavi and Bengaluru', () => {

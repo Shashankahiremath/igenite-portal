@@ -298,7 +298,7 @@ const NON_BENGALURU_KARNATAKA_IDS = new Set([
   'davanagere'
 ]);
 
-const COARSE_ACCURACY_THRESHOLD_METERS = 5000;
+const COARSE_ACCURACY_THRESHOLD_METERS = 2500;
 
 /**
  * Evaluates whether a detected GPS/IP coordinate is high precision or a coarse
@@ -313,7 +313,7 @@ export function evaluateDetectedLocation({
 }) {
   const closestDetected = getClosestDistrictPreset(detectedLat, detectedLng);
   const numericAccuracy = typeof accuracy === 'number' && !Number.isNaN(accuracy) ? accuracy : 25000;
-  const isCoarseFix = Boolean(isIpFallback || numericAccuracy > COARSE_ACCURACY_THRESHOLD_METERS);
+  const isCoarseFix = Boolean(isIpFallback || numericAccuracy >= COARSE_ACCURACY_THRESHOLD_METERS);
   const accuracyKm = Math.max(1, Math.round((numericAccuracy || 25000) / 1000));
 
   if (
@@ -343,24 +343,27 @@ export function evaluateDetectedLocation({
  * Requests a fresh high-accuracy browser geolocation fix and briefly refines coarse
  * initial fixes (where OS returns ISP-level coordinates before Wi-Fi/GPS locks).
  */
-export function getAccurateBrowserPosition({ timeoutMs = 10000, refineWindowMs = 3500 } = {}) {
+export function getAccurateBrowserPosition({ timeoutMs = 8000, refineWindowMs = 2500 } = {}) {
   return new Promise((resolve, reject) => {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
       reject(new Error('Geolocation API unavailable'));
       return;
     }
 
-    const extractFix = (position) => ({
-      lat: position.coords.latitude,
-      lng: position.coords.longitude,
-      accuracy: typeof position.coords.accuracy === 'number' ? position.coords.accuracy : 25000,
-      isCoarse: (typeof position.coords.accuracy === 'number' ? position.coords.accuracy : 25000) > COARSE_ACCURACY_THRESHOLD_METERS
-    });
+    const extractFix = (position) => {
+      const acc = typeof position.coords.accuracy === 'number' ? position.coords.accuracy : 25000;
+      return {
+        lat: position.coords.latitude,
+        lng: position.coords.longitude,
+        accuracy: acc,
+        isCoarse: acc >= COARSE_ACCURACY_THRESHOLD_METERS
+      };
+    };
 
     const refineCoarseFix = (initialPos) => {
       let bestPos = initialPos;
       if (
-        (bestPos.coords.accuracy ?? Infinity) <= 2500 ||
+        (bestPos.coords.accuracy ?? Infinity) < COARSE_ACCURACY_THRESHOLD_METERS ||
         typeof navigator.geolocation.watchPosition !== 'function'
       ) {
         resolve(extractFix(bestPos));

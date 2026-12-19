@@ -371,7 +371,7 @@ export function BankLoanFinder({
     };
 
     try {
-      const fix = await getAccurateBrowserPosition({ timeoutMs: 10000, refineWindowMs: 3500 });
+      const fix = await getAccurateBrowserPosition({ timeoutMs: 8000, refineWindowMs: 2500 });
       await applyDetectedFix({
         lat: fix.lat,
         lng: fix.lng,

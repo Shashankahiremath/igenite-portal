@@ -2,10 +2,10 @@
   "project": {
     "name": "IGENITE - National Schemes, Scholarships & Nearest Bank Loans Discovery Portal",
     "version": "0.0.0",
-    "lastUpdated": "Saturday, 19 December 2026 at 11:45:05 am IST",
+    "lastUpdated": "Saturday, 19 December 2026 at 11:52:07 am IST",
     "framework": "React 19 + Vite 8",
     "totalSourceFiles": 45,
-    "totalSourceLines": 34911
+    "totalSourceLines": 34914
   },
   "metrics": {
     "totalSchemesCount": 82,
@@ -4159,7 +4159,7 @@
     },
     {
       "path": "src/components/BankLoanFinder.jsx",
-      "sizeBytes": 94133,
+      "sizeBytes": 94132,
       "lines": 2072
     },
     {
@@ -4349,8 +4349,8 @@
     },
     {
       "path": "src/utils/geoUtils.js",
-      "sizeBytes": 24257,
-      "lines": 573
+      "sizeBytes": 24260,
+      "lines": 576
     },
     {
       "path": "src/utils/liveAiService.js",
