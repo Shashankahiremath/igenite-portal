@@ -5,6 +5,7 @@
 // Hardened: redacts PII before external requests and keeps optional API keys in sessionStorage only.
 
 import { isValidGeminiApiKey, redactSensitivePii, sanitizeText } from './security.js';
+import { CURRENCY_LANGUAGES } from '../i18n/translations.js';
 
 export function isDeviceOnline() {
   return typeof navigator !== 'undefined' ? navigator.onLine : true;
@@ -22,6 +23,18 @@ Always refer users to official government portals like scholarships.gov.in, mysc
 ಕನ್ನಡದಲ್ಲಿ ನಿಖರವಾದ ಮತ್ತು ಸ್ಪಷ್ಟವಾದ ಮಾಹಿತಿ ನೀಡಿ.
 ಲಾಭದ ಮೊತ್ತ (₹ ಗಳಲ್ಲಿ), ಅರ್ಹತಾ ಮಾನದಂಡಗಳು ಮತ್ತು ಅಧಿಕೃತ ಅರ್ಜಿ ಪೋರ್ಟಲ್‌ಗಳನ್ನು (gov.in) ಸ್ಪಷ್ಟವಾಗಿ ತಿಳಿಸಿ.`
 };
+
+function getSystemInstruction(language = 'en') {
+  if (SYSTEM_INSTRUCTIONS[language]) {
+    return SYSTEM_INSTRUCTIONS[language];
+  }
+  const langMeta = CURRENCY_LANGUAGES.find(l => l.code === language);
+  const langLabel = langMeta ? `${langMeta.name} (${langMeta.nativeName})` : 'English';
+  return `You are IGENITE AI, an authoritative, helpful navigator for Indian Government Schemes, National Scholarship Portal (NSP) grants, and educational bank loans.
+Respond clearly and accurately in ${langLabel} for Indian citizens.
+Format your reply with clean markdown, bullet points, and key details (Benefit amount in ₹, Eligibility criteria, Application portal URL).
+Always refer users to official government portals like scholarships.gov.in, myscheme.gov.in, or dbtbharat.gov.in. Avoid broken symbols or emojis.`;
+}
 
 /**
  * Fetch a live, internet-grounded response for queries beyond local database
@@ -63,8 +76,7 @@ export async function fetchLiveInternetAnswer(query, language = 'en') {
  * Calls public live AI engine (zero API key required)
  */
 async function callPublicLiveAi(query, language = 'en') {
-  const langKey = language === 'kn' ? 'kn' : language === 'hi' ? 'hi' : 'en';
-  const systemPrompt = SYSTEM_INSTRUCTIONS[langKey] || SYSTEM_INSTRUCTIONS.en;
+  const systemPrompt = getSystemInstruction(language);
 
   const fullPrompt = `${systemPrompt}\n\nUser Question: ${query}\n\nProvide an authentic, helpful answer for Indian citizens:`;
 
@@ -100,8 +112,7 @@ async function callPublicLiveAi(query, language = 'en') {
  * Calls Google Gemini API if user supplied their own API key
  */
 async function callGeminiApi(query, language = 'en', apiKey) {
-  const langKey = language === 'kn' ? 'kn' : language === 'hi' ? 'hi' : 'en';
-  const systemPrompt = SYSTEM_INSTRUCTIONS[langKey] || SYSTEM_INSTRUCTIONS.en;
+  const systemPrompt = getSystemInstruction(language);
 
   const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
 

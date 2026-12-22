@@ -1,7 +1,7 @@
 # 🇮🇳 IGENITE — National Schemes, Scholarships & Nearest Bank Loans Discovery Portal
 > **Comprehensive Master Project Documentation & Verified Data Registry**  
 > *Auto-generated and synchronized on every code or data modification.*  
-> **Last Synchronized:** `Saturday, 19 December 2026 at 7:53:57 pm IST`
+> **Last Synchronized:** `Tuesday, 22 December 2026 at 10:24:15 am IST`
 
 ---
 
@@ -15,7 +15,7 @@
 | **Eighth Schedule Currency Languages** | **23 Languages** | 100% of official languages on the RBI Banknote Language Panel |
 | **Beneficiary Personas** | **8 Personas** | Students, Farmers, Women, Youth, Seniors (60+), Divyangjan (PWD), Artisans |
 | **District Geolocation Presets** | **77 Districts** | Major city & rural centers across North, South, East, West & Central India |
-| **Source Code Statistics** | **45 Files / 35,057 Lines** | React 19, Vite 8, pure CSS design system with Dark Theme default |
+| **Source Code Statistics** | **45 Files / 35,244 Lines** | React 19, Vite 8, pure CSS design system with Dark Theme default |
 
 ---
 
@@ -273,7 +273,7 @@ The portal features comprehensive **instant auto-saving** across `localStorage` 
 ```text
 src/App.jsx                                   |  1112 lines | 39.7 KB
 src/components/BankLoanFinder.jsx             |  2076 lines | 92.2 KB
-src/components/ChatbotAssistant.jsx           |  2524 lines | 118.7 KB
+src/components/ChatbotAssistant.jsx           |  2698 lines | 125.2 KB
 src/components/CurrencyLanguageModal.jsx      |   287 lines | 11.3 KB
 src/components/DbtGuideModal.jsx              |   267 lines | 14.4 KB
 src/components/DocReadinessTool.jsx           |   297 lines | 11.5 KB
@@ -281,7 +281,7 @@ src/components/EligibilityWizard.jsx          |   675 lines | 30.7 KB
 src/components/Footer.jsx                     |   208 lines | 8.9 KB
 src/components/HelplineDirectoryModal.jsx     |   137 lines | 5.0 KB
 src/components/HeroBanner.jsx                 |   860 lines | 32.4 KB
-src/components/Navbar.jsx                     |   721 lines | 30.8 KB
+src/components/Navbar.jsx                     |   718 lines | 30.7 KB
 src/components/NspHub.jsx                     |  1017 lines | 46.6 KB
 src/components/pages/AllSchemesPage.jsx       |  1464 lines | 62.5 KB
 src/components/pages/BankPage.jsx             |   240 lines | 10.1 KB
@@ -307,11 +307,11 @@ src/data/schemesData.js                       |   177 lines | 9.1 KB
 src/i18n/translations.js                      |  2618 lines | 104.8 KB
 src/index.css                                 |  2616 lines | 72.4 KB
 src/main.jsx                                  |    11 lines | 0.2 KB
-src/utils/chatbotEngine.js                    |  1881 lines | 106.4 KB
+src/utils/chatbotEngine.js                    |  1886 lines | 107.1 KB
 src/utils/deadlineUtils.js                    |   202 lines | 6.5 KB
 src/utils/eligibilityEngine.js                |   128 lines | 4.9 KB
 src/utils/geoUtils.js                         |   576 lines | 23.7 KB
-src/utils/liveAiService.js                    |   184 lines | 6.1 KB
+src/utils/liveAiService.js                    |   195 lines | 6.7 KB
 src/utils/qualificationSearch.js              |  1049 lines | 49.5 KB
 src/utils/schemesSyncService.js               |   457 lines | 19.8 KB
 src/utils/security.js                         |   222 lines | 7.5 KB

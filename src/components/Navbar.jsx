@@ -88,9 +88,6 @@ export function Navbar({
       <div style={{ backgroundColor: 'var(--bg-muted)', borderBottom: '1px solid var(--border-color)', fontSize: '0.8rem', padding: '0.35rem 0', width: '100%' }}>
         <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <span style={{ display: 'flex', alignItems: 'center', fontWeight: 600, color: 'var(--text-main)' }}>
-              {t('govOfIndia', language)}
-            </span>
             <span className="dbt-subtitle-desktop" style={{ color: 'var(--text-muted)' }}>
               {t('dbtSubtitle', language)}
             </span>

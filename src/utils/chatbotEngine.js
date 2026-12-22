@@ -1,5 +1,5 @@
 // Comprehensive Rule-based & RAG Chatbot Engine for IGENITE Portal
-// Multilingual support: English, Kannada (ಕನ್ನಡ), Hindi (हिन्दी)
+// Multilingual support: All 22 Indian Official Languages + English
 // Strictly grounded in authentic Indian Government Schemes & National Scholarship data
 
 import { getLiveSchemes } from './schemesSyncService.js';
@@ -53,16 +53,21 @@ export function getEnrichedBankLoans(bankId) {
  */
 export function detectLanguage(text) {
   if (!text || typeof text !== 'string') return 'en';
-  
-  // Kannada Unicode range: 0C80 - 0CFF
-  if (/[\u0C80-\u0CFF]/.test(text)) {
-    return 'kn';
-  }
-  // Devanagari / Hindi Unicode range: 0900 - 097F
-  if (/[\u0900-\u097F]/.test(text)) {
-    return 'hi';
-  }
-  
+
+  // Unicode script detection across Indian languages
+  if (/[\u0C80-\u0CFF]/.test(text)) return 'kn'; // Kannada
+  if (/[\u0B80-\u0BFF]/.test(text)) return 'ta'; // Tamil
+  if (/[\u0C00-\u0C7F]/.test(text)) return 'te'; // Telugu
+  if (/[\u0D00-\u0D7F]/.test(text)) return 'ml'; // Malayalam
+  if (/[\u0A80-\u0AFF]/.test(text)) return 'gu'; // Gujarati
+  if (/[\u0B00-\u0B7F]/.test(text)) return 'or'; // Odia
+  if (/[\u0A00-\u0A7F]/.test(text)) return 'pa'; // Punjabi (Gurmukhi)
+  if (/[\u0980-\u09FF]/.test(text)) return 'bn'; // Bengali / Assamese
+  if (/[\u0600-\u06FF]/.test(text)) return 'ur'; // Urdu / Kashmiri / Sindhi
+  if (/[\u1C50-\u1C7F]/.test(text)) return 'sat'; // Santali (Ol Chiki)
+  if (/[\uABC0-\uABFF]/.test(text)) return 'mni'; // Manipuri (Meitei Mayek)
+  if (/[\u0900-\u097F]/.test(text)) return 'hi'; // Devanagari (Hindi / Marathi / Nepali / Sanskrit / Konkani / Maithili / Bodo / Dogri)
+
   // Check for transliterated Kannada / Hindi greetings or tokens
   const lower = text.toLowerCase();
   if (lower.includes('namaskara') || lower.includes('yavudu') || lower.includes('arhate') || lower.includes('vidyarthi')) {
@@ -71,7 +76,7 @@ export function detectLanguage(text) {
   if (lower.includes('namaste') || lower.includes('kya') || lower.includes('chhatravritti') || lower.includes('yojana') || lower.includes('patrata')) {
     return 'hi';
   }
-  
+
   return 'en';
 }
 
@@ -81,7 +86,7 @@ export function detectLanguage(text) {
 export const BOT_KNOWLEDGE = {
   en: {
     welcome: "Hello! How can I help you?",
-    fallback: "I couldn't find an exact match for this specific query. Here are the closest verified schemes. If you have an unresolved issue, you can escalate to our human helpdesk via WhatsApp or Email.",
+    fallback: "I couldn't find an exact match for this specific query. Here are the closest verified schemes. If you have an unresolved issue, you can escalate to our human helpdesk via Email or National Helplines.",
     needMoreInfo: "To provide the exact eligibility, could you please specify your current course/class, state, and category?",
     sourcesLabel: "Verified Official Sources",
     commonMistakesTitle: "Top 5 Mistakes to Avoid in Scholarship Applications:",
@@ -105,7 +110,7 @@ export const BOT_KNOWLEDGE = {
   },
   kn: {
     welcome: "ನಮಸ್ಕಾರ! ನಾನು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?",
-    fallback: "ಈ ನಿರ್ದಿಷ್ಟ ಪ್ರಶ್ನೆಗೆ ನಮ್ಮ ದೃಢೀಕೃತ ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ನಿಖರವಾದ ಹೊಂದಾಣಿಕೆ ಕಂಡುಬಂದಿಲ್ಲ. ಹತ್ತಿರದ ಯೋಜನೆಗಳು ಕೆಳಗಿವೆ. ಹೆಚ್ಚಿನ ಸಹಾಯಕ್ಕಾಗಿ ನಮ್ಮ WhatsApp ಅಥವಾ ಇಮೇಲ್ ಸಹಾಯವಾಣಿಯನ್ನು ಸಂಪರ್ಕಿಸಬಹುದು.",
+    fallback: "ಈ ನಿರ್ದಿಷ್ಟ ಪ್ರಶ್ನೆಗೆ ನಮ್ಮ ದೃಢೀಕೃತ ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ನಿಖರವಾದ ಹೊಂದಾಣಿಕೆ ಕಂಡುಬಂದಿಲ್ಲ. ಹತ್ತಿರದ ಯೋಜನೆಗಳು ಕೆಳಗಿವೆ. ಹೆಚ್ಚಿನ ಸಹಾಯಕ್ಕಾಗಿ ನಮ್ಮ ಇಮೇಲ್ ಅಥವಾ ರಾಷ್ಟ್ರೀಯ ಸಹಾಯವಾಣಿಯನ್ನು ಸಂಪರ್ಕಿಸಬಹುದು.",
     needMoreInfo: "ನಿಖರ ಫಲಿತಾಂಶಕ್ಕಾಗಿ, ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಕೋರ್ಸ್, ರಾಜ್ಯ ಮತ್ತು ಜಾತಿ ವರ್ಗವನ್ನು ತಿಳಿಸಿ.",
     sourcesLabel: "ದೃಢೀಕೃತ ಅಧಿಕೃತ ಮೂಲಗಳು",
     commonMistakesTitle: "ವಿದ್ಯಾರ್ಥಿವೇತನ ಅರ್ಜಿಯಲ್ಲಿ ತಪ್ಪಿಸಬೇಕಾದ 5 ಪ್ರಮುಖ ತಪ್ಪುಗಳು:",
@@ -129,7 +134,7 @@ export const BOT_KNOWLEDGE = {
   },
   hi: {
     welcome: "नमस्ते! मैं आपकी क्या सहायता कर सकता हूँ?",
-    fallback: "इस विशिष्ट प्रश्न के लिए हमारे सत्यापित डेटाबेस में सटीक विवरण नहीं मिला। सबसे प्रासंगिक योजनाएँ नीचे दी गई हैं। यदि आपकी समस्या हल नहीं हुई है, तो आप WhatsApp या ईमेल द्वारा सहायता ले सकते हैं।",
+    fallback: "इस विशिष्ट प्रश्न के लिए हमारे सत्यापित डेटाबेस में सटीक विवरण नहीं मिला। सबसे प्रासंगिक योजनाएँ नीचे दी गई हैं। यदि आपकी समस्या हल नहीं हुई है, तो आप ईमेल या राष्ट्रीय हेल्पलाइन द्वारा सहायता ले सकते हैं।",
     needMoreInfo: "सटीक जानकारी के लिए कृपया अपनी कक्षा/कोर्स, राज्य और श्रेणी साझा करें।",
     sourcesLabel: "सत्यापित आधिकारिक स्रोत",
     commonMistakesTitle: "छात्रवृत्ति आवेदन में होने वाली 5 सामान्य गलतियाँ:",
@@ -466,7 +471,7 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
         `• 100% ದೃಢೀಕೃತ ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್ ಮಾಹಿತಿ (NSP, SSP, myScheme, DBT Bharat).\n` +
         `• 35+ ಅಧಿಕೃತ ಯೋಜನೆಗಳ ಆಧಾರದ ಮೇಲೆ ನಿಖರ ಅರ್ಹತಾ ಪರಿಶೀಲನೆ.\n` +
         `• ಅರ್ಜಿ ಹಂತಗಳು ಮತ್ತು ದಾಖಲೆಗಳ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ.\n` +
-        `• ಗಡುವು ಮುಕ್ತಾಯವಾಗುವ ಮುನ್ನ ಉಚಿತ WhatsApp/SMS ಜ್ಞಾಪನೆಗಳು.\n` +
+        `• ಗಡುವು ಮುಕ್ತಾಯವಾಗುವ ಮುನ್ನ ಉಚಿತ SMS/ಇಮೇಲ್ ಜ್ಞಾಪನೆಗಳು.\n` +
         `• ಪರಿಹರಿಸಲಾಗದ ಸಮಸ್ಯೆಗಳಿಗೆ ಮಾನವ ಸಹಾಯವಾಣಿ ಸಂಪರ್ಕ.`;
     } else if (activeLang === 'hi') {
       answer = `मैं **IGENITE AI** हूँ - भारतीय विद्यार्थियों और नागरिकों के लिए समर्पित छात्रवृत्ति एवं सरकारी योजना सहायक।\n\n` +
@@ -474,7 +479,7 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
         `• आधिकारिक पोर्टल्स (NSP, SSP, myScheme, DBT Bharat) से 100% सत्यापित जानकारी।\n` +
         `• 35+ सत्यापित योजनाओं पर आधारित 6-चरणीय पात्रता मूल्यांकन।\n` +
         `• आवेदन के चरण, आवश्यक दस्तावेज़ और बचने योग्य गलतियों का मार्गदर्शन।\n` +
-        `• WhatsApp व ईमेल पर निःशुल्क अंतिम तिथि रिमाइंडर सुविधा।\n` +
+        `• SMS व ईमेल पर निःशुल्क अंतिम तिथि रिमाइंडर सुविधा।\n` +
         `• जटिल समस्याओं के लिए मानव हेल्पडेस्क ट्रांसफर।`;
     } else {
       answer = `I am **IGENITE AI**, an authentic Scholarship & Government Scheme Navigator designed specifically for Indian students and citizens.\n\n` +
@@ -482,8 +487,8 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
         `• **Official Portal Grounding:** Direct RAG retrieval from scholarships.gov.in, ssp.karnataka.gov.in, myscheme.gov.in, and dbtbharat.gov.in.\n` +
         `• **Interactive Eligibility Wizard:** 6-question flow to find your matching schemes out of 35+ programs.\n` +
         `• **Document & Process Guides:** Step-by-step checklists to guarantee zero application rejections.\n` +
-        `• **Deadline Reminders:** Free WhatsApp & Email alert subscriptions.\n` +
-        `• **Human Counselor Escalation:** Instant escalation to WhatsApp desk for edge cases.`;
+        `• **Deadline Reminders:** Free Email & SMS alert subscriptions.\n` +
+        `• **Human Counselor Escalation:** Direct escalation via Email & National Helplines for edge cases.`;
     }
 
     return {
@@ -521,7 +526,7 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
       quickChips: [
         { id: 'deadlines', label: '⏰ Check Closing Deadlines', query: 'Which scholarships close this month?' },
         { id: 'docs', label: '📑 Check Document Checklist', query: 'What documents are needed for NSP pre-matric scholarship?' },
-        { id: 'esc_wa', label: '💬 WhatsApp Support Desk', action: 'whatsapp' }
+        { id: 'esc_mail', label: '📧 Email Support Desk', action: 'email' }
       ]
     };
   }
@@ -584,7 +589,7 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
         { id: 'quiz', label: '🎯 Start Eligibility Quiz', action: 'start_quiz' },
         { id: 'docs', label: '📑 Document Checklist', query: 'What documents are needed for NSP pre-matric scholarship?' },
         { id: 'deadlines', label: '⏰ Deadlines This Month', query: 'Which scholarships close this month?' },
-        { id: 'esc_wa', label: '💬 WhatsApp Human Desk', action: 'whatsapp' }
+        { id: 'esc_mail', label: '📧 Email Human Desk', action: 'email' }
       ]
     };
   }
@@ -811,21 +816,21 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
           const info = getDeadlineInfo(s);
           return `• **${s.name}**\n  ಗಡುವು: **${s.deadline}** (${info.daysRemaining !== null ? `${info.daysRemaining} ದಿನಗಳು ಬಾಕಿ` : 'ಶೀಘ್ರದಲ್ಲೇ ಮುಕ್ತಾಯ'}) | ಲಾಭ: ${s.maxBenefit}`;
         }).join('\n\n') +
-        `\n\n🔔 **ಉಚಿತ WhatsApp/ಇಮೇಲ್ ರಿಮೈಂಡರ್:** ಈ ಗಡುವು ತಪ್ಪಿಸಿಕೊಳ್ಳದಿರಲು ನೀವು ಕೆಳಗಿನ ಫಾರ್ಮ್‌ನಲ್ಲಿ ರಿಮೈಂಡರ್‌ಗೆ ನೋಂದಾಯಿಸಿಕೊಳ್ಳಬಹುದು!`;
+        `\n\n🔔 **ಉಚಿತ SMS/ಇಮೇಲ್ ರಿಮೈಂಡರ್:** ಈ ಗಡುವು ತಪ್ಪಿಸಿಕೊಳ್ಳದಿರಲು ನೀವು ಕೆಳಗಿನ ಫಾರ್ಮ್‌ನಲ್ಲಿ ರಿಮೈಂಡರ್‌ಗೆ ನೋಂದಾಯಿಸಿಕೊಳ್ಳಬಹುದು!`;
     } else if (activeLang === 'hi') {
       answer = `**इस महीने और जल्द समाप्त होने वाली प्रमुख छात्रवृत्तियाँ:**\n\n` +
         activeList.map(s => {
           const info = getDeadlineInfo(s);
           return `• **${s.name}**\n  अंतिम तिथि: **${s.deadline}** (${info.daysRemaining !== null ? `${info.daysRemaining} दिन शेष` : 'जल्द बंद'}) | लाभ: ${s.maxBenefit}`;
         }).join('\n\n') +
-        `\n\n🔔 **WhatsApp/ईमेल रिमाइंडर सुविधा:** अंतिम तिथि से पहले अलर्ट पाने के लिए नीचे अपना नंबर या ईमेल दर्ज करें।`;
+        `\n\n🔔 **SMS/ईमेल रिमाइंडर सुविधा:** अंतिम तिथि से पहले अलर्ट पाने के लिए नीचे अपना नंबर या ईमेल दर्ज करें।`;
     } else {
       answer = `**Here are the prominent scholarships closing this month and in upcoming weeks:**\n\n` +
         activeList.map(s => {
           const info = getDeadlineInfo(s);
           return `• **${s.name}**\n  ⏰ Deadline: **${s.deadline}** (${info.daysRemaining !== null ? `${info.daysRemaining} days left` : 'Closing soon'}) • Benefit: ${s.maxBenefit}`;
         }).join('\n\n') +
-        `\n\n🔔 **Free Reminder Alert:** Never miss a government deadline! You can sign up for instant WhatsApp or Email reminders below.`;
+        `\n\n🔔 **Free Reminder Alert:** Never miss a government deadline! You can sign up for Email or SMS reminders below.`;
     }
 
     return {
@@ -1689,19 +1694,19 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
       `ನಿಖರವಾದ ಸ್ಕಾಲರ್‌ಶಿಪ್ ಹುಡುಕಲು ನೀವು ಹೀಗೆ ಮಾಡಬಹುದು:\n` +
       `1. ನಿಮ್ಮ **ಕೋರ್ಸ್, ರಾಜ್ಯ ಮತ್ತು ಜಾತಿ ವರ್ಗವನ್ನು** ತಿಳಿಸಿ (ಉದಾ: *"1st year BSc in Karnataka OBC"*).\n` +
       `2. ನಮ್ಮ **5-ಪ್ರಶ್ನೆಗಳ ಮಾರ್ಗದರ್ಶಿ ಅರ್ಹತಾ ಪರೀಕ್ಷೆಯನ್ನು (Quiz)** ಪ್ರಯತ್ನಿಸಿ.\n` +
-      `3. ನಮ್ಮ WhatsApp ಸಹಾಯವಾಣಿಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ ನೇರ ಮಾನವ ಅಧಿಕಾರಿಯ ಮಾರ್ಗದರ್ಶನ ಪಡೆಯಿರಿ.`;
+      `3. ನಮ್ಮ ಇಮೇಲ್ ಅಥವಾ ರಾಷ್ಟ್ರೀಯ ಸಹಾಯವಾಣಿಗೆ ಸಂಪರ್ಕಿಸಿ ನೇರ ಮಾನವ ಅಧಿಕಾರಿಯ ಮಾರ್ಗದರ್ಶನ ಪಡೆಯಿರಿ.`;
   } else if (activeLang === 'hi') {
     fallbackAnswer = `सत्यापित योजनाओं में **"${query}"** के लिए कोई सीधा परिणाम नहीं मिला।\n\n` +
       `सटीक छात्रवृत्ति खोजने के लिए आप निम्न कर सकते हैं:\n` +
       `1. अपना **कोर्स, राज्य और श्रेणी** साझा करें (जैसे: *"1st year BSc in Karnataka OBC"*).\n` +
       `2. हमारा **5-प्रश्नों वाला पात्रता क्विज़ (Quiz)** आज़माएँ।\n` +
-      `3. या सीधे हमारे WhatsApp हेल्पडेस्क से जुड़कर मानव सहायता प्राप्त करें।`;
+      `3. या सीधे हमारे ईमेल हेल्पडेस्क व राष्ट्रीय हेल्पलाइन से जुड़कर सहायता प्राप्त करें।`;
   } else {
     fallbackAnswer = `I couldn't find a direct verified match for **"${query}"**.\n\n` +
       `Here is how to get the exact financial aid you need:\n` +
       `1. Specify your **course, state, and category** (e.g. *"1st year BSc in Karnataka OBC"*).\n` +
       `2. Click **Start 5-Question Quiz** below to filter all 35+ verified programs automatically.\n` +
-      `3. Connect directly with our student counselor desk on WhatsApp.`;
+      `3. Connect with our student counselor desk via Email or National Helplines.`;
   }
 
   return {
@@ -1714,7 +1719,7 @@ export function searchSchemesKnowledgeBase(query, language = 'en', sessionContex
     quickChips: [
       { id: 'quiz', label: '🎯 Start Eligibility Quiz (5 Questions)', action: 'start_quiz' },
       { id: 'karnataka', label: '🏛️ Karnataka SSP Post-Matric', query: 'Am I eligible for post-matric SC scholarship in Karnataka?' },
-      { id: 'esc_wa', label: '💬 Chat on WhatsApp Desk', action: 'whatsapp' },
+      { id: 'esc_mail', label: '📧 Email Counselor Desk', action: 'email' },
       { id: 'docs', label: '📑 NSP Documents Checklist', query: 'What documents are needed for NSP pre-matric scholarship?' }
     ],
     sources: [
@@ -1851,7 +1856,7 @@ export function clearUnansweredQueries() {
   safeRemoveItem(UNANSWERED_STORAGE_KEY);
 }
 
-export function registerSchemeReminder(contactInfo, schemeName, type = 'whatsapp') {
+export function registerSchemeReminder(contactInfo, schemeName, type = 'email') {
   try {
     const raw = safeGetItem(REMINDERS_STORAGE_KEY);
     const list = raw ? JSON.parse(raw) : [];
@@ -1859,7 +1864,7 @@ export function registerSchemeReminder(contactInfo, schemeName, type = 'whatsapp
       id: 'rem_' + Date.now(),
       contact: contactInfo,
       schemeName,
-      type, // 'whatsapp' | 'email'
+      type, // 'email' | 'sms'
       createdAt: new Date().toISOString()
     });
     safeSetItem(REMINDERS_STORAGE_KEY, JSON.stringify(list));

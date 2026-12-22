@@ -49,7 +49,35 @@ import {
   getUnansweredQueries,
   clearUnansweredQueries
 } from '../utils/chatbotEngine';
-import botAvatarImg from '../assets/bot-avatar.jpg';
+import botAvatarImg from '../assets/bot-avatar.png';
+import { CURRENCY_LANGUAGES, t } from '../i18n/translations';
+import { getSpeechLocale } from '../utils/userFriendlyHelpers';
+
+const CHAT_GREETINGS = {
+  en: (name) => `Hello${name}! How can I help you?`,
+  hi: (name) => `नमस्ते${name}! मैं आपकी क्या सहायता कर सकता हूँ?`,
+  kn: (name) => `ನಮಸ್ಕಾರ${name}! ನಾನು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?`,
+  ta: (name) => `வணக்கம்${name}! நான் உங்களுக்கு எப்படி உதவ முடியும்?`,
+  te: (name) => `నమస్కారం${name}! నేను మీకు ఎలా సహాయం చేయగలను?`,
+  bn: (name) => `নমস্কার${name}! আমি আপনাকে কীভাবে সাহায্য করতে পারি?`,
+  mr: (name) => `नमस्कार${name}! मी तुम्हाला कशी मदत करू शकतो?`,
+  gu: (name) => `નમસ્તે${name}! હું તમને કેવી રીતે મદદ કરી શકું?`,
+  ml: (name) => `നമസ്കാരം${name}! എനിക്ക് നിങ്ങളെ എങ്ങനെ സഹായിക്കാനാകും?`,
+  pa: (name) => `ਸਤ ਸ੍ਰੀ ਅਕਾਲ${name}! ਮੈਂ ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ?`,
+  or: (name) => `ନମସ୍କାର${name}! ମୁଁ ଆପଣଙ୍କୁ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?`,
+  as: (name) => `নমস্কাৰ${name}! মই আপোনাক কেনেকৈ সহায় কৰিব পাৰোঁ?`,
+  ur: (name) => `آداب${name}! میں آپ کی کس طرح مدد کر سکتا ہوں؟`,
+  sa: (name) => `नमस्ते${name}! अहं भवते कथं साहाय्यं कर्तुं शक्नोमि?`,
+  ne: (name) => `नमस्ते${name}! म तपाईंलाई कसरी मद्दत गर्न सक्छु?`,
+  gom: (name) => `नमस्कार${name}! हांव तुमकां कशी मदत करूं शकतां?`,
+  ks: (name) => `آداب${name}! بہٕ کِتھ کٔنؠ ہیکہٕ تۄہہِ مَدَتھ کٔرِتھ؟`,
+  sd: (name) => `السلام عليڪم${name}! مان اوهان جي ڪيئن مدد ڪري سگهان ٿو؟`,
+  mai: (name) => `नमस्कार${name}! हम अहाँ के कोना मदद क' सकैत छी?`,
+  doi: (name) => `नमस्ते${name}! में तुंदी किस चाल्ली मदद करी सकदां?`,
+  brx: (name) => `खुलुमबाय${name}! आं नोंथांखौ माबोरै मदद खालामनो हायो?`,
+  mni: (name) => `খুরুমজরি${name}! ঐনা নহাকপু করম্না মতেং পাংবা য়াগনি?`,
+  sat: (name) => `ᱡᱚᱦᱟᱨ${name}! ᱤᱧ ᱟᱢ ᱪᱮᱫ ᱞᱮᱠᱟᱛᱮᱧ ᱜᱚᱲᱚ ᱫᱟᱲᱮᱭᱟᱢᱟ?`
+};
 
 let msgSequence = 0;
 const createMsgId = (prefix) => `${prefix}_${Date.now()}_${++msgSequence}`;
@@ -147,7 +175,9 @@ export function ChatbotAssistant({
   const [inputText, setInputText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [isListening, setIsListening] = useState(false);
+  const [voiceStatus, setVoiceStatus] = useState(null);
   const recognitionRef = useRef(null);
+  const voiceTimerRef = useRef(null);
 
   // Live Internet & Online AI Integration State
   const [isOnline, setIsOnline] = useState(() => isDeviceOnline());
@@ -200,7 +230,7 @@ export function ChatbotAssistant({
 
   // In-chat Reminder Form state
   const [reminderContact, setReminderContact] = useState('');
-  const [reminderType, setReminderType] = useState('whatsapp');
+  const [reminderType, setReminderType] = useState('email');
   const [reminderSchemeName] = useState('Upcoming Scholarships');
   const [reminderSavedStatus, setReminderSavedStatus] = useState(false);
 
@@ -211,6 +241,124 @@ export function ChatbotAssistant({
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
+
+  const showVoiceStatus = (text, tone = 'info', autoClearMs = 4500) => {
+    if (voiceTimerRef.current) clearTimeout(voiceTimerRef.current);
+    setVoiceStatus(text ? { text, tone } : null);
+    if (text && autoClearMs > 0) {
+      voiceTimerRef.current = setTimeout(() => {
+        setVoiceStatus(null);
+      }, autoClearMs);
+    }
+  };
+
+  const handleVoiceToggle = async () => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      showVoiceStatus('Voice input requires Chrome, Edge, or Safari.', 'warning');
+      return;
+    }
+
+    if (isListening && recognitionRef.current) {
+      try {
+        recognitionRef.current.stop();
+      } catch {}
+      setIsListening(false);
+      setVoiceStatus(null);
+      return;
+    }
+
+    // Request mic permission upfront so browser prompts clearly and surfaces device errors
+    if (navigator.mediaDevices?.getUserMedia) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach((track) => track.stop());
+      } catch (err) {
+        const errName = err?.name || '';
+        if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
+          showVoiceStatus('Microphone access blocked. Allow mic permission in your browser address bar.', 'warning', 6000);
+        } else if (errName === 'NotFoundError' || errName === 'DevicesNotFoundError') {
+          showVoiceStatus('No microphone detected. Please connect a mic and try again.', 'warning', 6000);
+        } else {
+          showVoiceStatus('Could not access microphone. Check browser mic settings.', 'warning', 5000);
+        }
+        return;
+      }
+    }
+
+    try {
+      const recognition = new SpeechRecognition();
+      const speechLocale = getSpeechLocale(language);
+      const selectedLang = CURRENCY_LANGUAGES.find((l) => l.code === language);
+      const langLabel = selectedLang ? selectedLang.nativeName : 'English';
+
+      recognition.lang = speechLocale;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+      recognitionRef.current = recognition;
+
+      let hadError = false;
+
+      recognition.onstart = () => {
+        setIsListening(true);
+        showVoiceStatus(`Listening in ${langLabel} (${speechLocale})... Speak now`, 'listening', 0);
+      };
+
+      recognition.onresult = (event) => {
+        const results = event.results;
+        if (!results || results.length === 0) return;
+
+        let transcript = '';
+        let isFinal = false;
+        for (let i = 0; i < results.length; i++) {
+          transcript += results[i][0]?.transcript || '';
+          if (results[i].isFinal) isFinal = true;
+        }
+
+        const cleanTranscript = transcript.trim();
+        if (cleanTranscript) {
+          setInputText(cleanTranscript);
+        }
+
+        if (isFinal) {
+          setIsListening(false);
+          setVoiceStatus(null);
+          if (cleanTranscript) {
+            handleSendMessage(cleanTranscript);
+          }
+        }
+      };
+
+      recognition.onerror = (event) => {
+        hadError = true;
+        setIsListening(false);
+        const code = event?.error || '';
+        if (code === 'not-allowed' || code === 'service-not-allowed') {
+          showVoiceStatus('Microphone permission denied. Enable mic access in browser settings.', 'warning', 6000);
+        } else if (code === 'audio-capture') {
+          showVoiceStatus('No working microphone found on this device.', 'warning', 5000);
+        } else if (code === 'no-speech') {
+          showVoiceStatus('No speech detected. Tap the mic and speak clearly.', 'warning', 4000);
+        } else if (code === 'network') {
+          showVoiceStatus('Voice recognition service unavailable offline or blocked.', 'warning', 5000);
+        } else if (code !== 'aborted') {
+          showVoiceStatus('Could not capture voice. Please try again.', 'warning', 4000);
+        }
+      };
+
+      recognition.onend = () => {
+        setIsListening(false);
+        if (!hadError) {
+          setVoiceStatus((prev) => (prev?.tone === 'listening' ? null : prev));
+        }
+      };
+
+      recognition.start();
+    } catch {
+      setIsListening(false);
+      showVoiceStatus('Unable to start microphone right now.', 'warning');
+    }
+  };
 
   // Close on Escape key press
   useEffect(() => {
@@ -234,6 +382,25 @@ export function ChatbotAssistant({
     window.addEventListener('resize', checkWidth);
     return () => window.removeEventListener('resize', checkWidth);
   }, []);
+
+  // Stop microphone cleanly when closing chat or unmounting
+  useEffect(() => {
+    if (!isOpen && recognitionRef.current) {
+      try {
+        recognitionRef.current.abort();
+      } catch {}
+      setIsListening(false);
+      setVoiceStatus(null);
+    }
+    return () => {
+      if (voiceTimerRef.current) clearTimeout(voiceTimerRef.current);
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.abort();
+        } catch {}
+      }
+    };
+  }, [isOpen]);
 
   // Initial welcome message — run once on mount
   useEffect(() => {
@@ -261,13 +428,8 @@ export function ChatbotAssistant({
     } catch {}
 
     const cleanName = name ? ` ${name.trim()}` : '';
-    if (lang === 'kn') {
-      return cleanName ? `ನಮಸ್ಕಾರ${cleanName}! ನಾನು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?` : `ನಮಸ್ಕಾರ! ನಾನು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?`;
-    }
-    if (lang === 'hi') {
-      return cleanName ? `नमस्ते${cleanName}! मैं आपकी क्या सहायता कर सकता हूँ?` : `नमस्ते! मैं आपकी क्या सहायता कर सकता हूँ?`;
-    }
-    return cleanName ? `Hello${cleanName}! How can I help you?` : `Hello! How can I help you?`;
+    const greetFn = CHAT_GREETINGS[lang] || CHAT_GREETINGS.en;
+    return greetFn(cleanName);
   };
 
   const resetChat = (lang = language) => {
@@ -294,8 +456,8 @@ export function ChatbotAssistant({
         text: getUserGreeting(lang),
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         quickChips: [
-          { id: 'quiz', label: lang === 'kn' ? '🎯 ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ' : lang === 'hi' ? '🎯 पात्रता चेक करें' : '🎯 Check Eligibility', action: 'start_quiz' },
-          { id: 'karnataka', label: lang === 'kn' ? '🏛️ ಸ್ಕಾಲರ್‌ಶಿಪ್‌ಗಳು' : lang === 'hi' ? '🏛️ छात्रवृत्तियाँ' : '🏛️ Find Scholarships', query: 'Which scholarships are currently open?' },
+          { id: 'quiz', label: lang === 'kn' ? '🎯 ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ' : lang === 'hi' ? '🎯 पात्रता चेक करें' : `🎯 ${t('checkEligibility', lang)}`, action: 'start_quiz' },
+          { id: 'karnataka', label: lang === 'kn' ? '🏛️ ಸ್ಕಾಲರ್‌ಶಿಪ್‌ಗಳು' : lang === 'hi' ? '🏛️ छात्रवृत्तियाँ' : `🏛️ ${t('cat_scholarships', lang)}`, query: 'Which scholarships are currently open?' },
           { id: 'loans', label: lang === 'kn' ? '🏦 ಶೈಕ್ಷಣಿಕ ಸಾಲಗಳು' : lang === 'hi' ? '🏦 शिक्षा ऋण' : '🏦 Education Loans', query: 'What education loan schemes are available?' },
           { id: 'nsp_docs', label: lang === 'kn' ? '📑 ಅಗತ್ಯ ದಾಖಲೆಗಳು' : lang === 'hi' ? '📑 आवश्यक दस्तावेज' : '📑 Required Documents', query: 'What documents are needed for scholarship applications?' }
         ]
@@ -507,7 +669,6 @@ export function ChatbotAssistant({
       quickChips: localResult.quickChips || (localResult.isFallback && !isLiveResult
         ? [
             { id: 'quiz', label: '🎯 Eligibility Quiz', action: 'start_quiz' },
-            { id: 'esc_wa', label: '💬 Chat on WhatsApp', action: 'whatsapp' },
             { id: 'esc_mail', label: '📧 Email Helpdesk', action: 'email' },
             { id: 'esc_help', label: '📞 National Helplines', action: 'helpline' }
           ]
@@ -528,8 +689,6 @@ export function ChatbotAssistant({
       handleStartWizard();
     } else if (chip.action === 'escalate') {
       handleEscalateToHuman();
-    } else if (chip.action === 'whatsapp') {
-      openWhatsAppSupport();
     } else if (chip.action === 'email') {
       openEmailSupport();
     } else if (chip.action === 'helpline') {
@@ -553,18 +712,15 @@ export function ChatbotAssistant({
     const escalationText = language === 'kn'
       ? `**ಮಾನವ ಬೆಂಬಲ ಮತ್ತು ಕುಂದುಕೊರತೆ ನಿವಾರಣೆ (Human Escalation):**\n\n` +
         `ನಿಮ್ಮ ಅಪ್ಲಿಕೇಶನ್ ತಿರಸ್ಕೃತವಾಗಿದ್ದರೆ ಅಥವಾ ತಾಂತ್ರಿಕ ಸಮಸ್ಯೆಗಳಿದ್ದರೆ ನೀವು ನಮ್ಮೊಂದಿಗೆ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಬಹುದು:\n\n` +
-        `• **WhatsApp ತ್ವರಿತ ಸಹಾಯ:** ನಮ್ಮ WhatsApp ಸಹಾಯವಾಣಿಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ.\n` +
         `• **ಇಮೇಲ್ ಸಹಾಯವಾಣಿ:** grievance@igenite.gov.in ಗೆ ನಿಮ್ಮ ವಿವರ ಕಳುಹಿಸಿ.\n` +
         `• **ರಾಷ್ಟ್ರೀಯ ಟೋಲ್-ಫ್ರೀ:** NSP (0120-6619540) | ಕರ್ನಾಟಕ SSP (1902)`
       : language === 'hi'
       ? `**मानव सहायता एवं शिकायत निवारण (Human Escalation):**\n\n` +
         `यदि आपका आवेदन अस्वीकृत हो गया है या कोई जटिल तकनीकी समस्या है, तो आप नीचे दिए गए माध्यमों से संपर्क कर सकते हैं:\n\n` +
-        `• **WhatsApp सहायता:** सीधे हमारे हेल्पडेस्क से चैट करें।\n` +
         `• **ईमेल सहायता:** grievance@igenite.gov.in पर विवरण भेजें।\n` +
         `• **राष्ट्रीय टोल-फ्री:** NSP (0120-6619540) | राष्ट्रीय हेल्पलाइन (1800-11-2001)`
       : `**Human Escalation & Grievance Resolution:**\n\n` +
         `For complicated edge cases, rejected scholarship appeals, or Aadhaar seeding discrepancies, connect with our dedicated human helpdesk:\n\n` +
-        `• **WhatsApp Quick Desk:** Instant resolution for application doubts.\n` +
         `• **Email Grievance Desk:** grievance@igenite.gov.in with CPGRAMS ticket logging.\n` +
         `• **National Toll-Free Helplines:** NSP (0120-6619540) | DBT Bharat (1800-11-2001)`;
 
@@ -575,20 +731,12 @@ export function ChatbotAssistant({
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       isFallback: true,
       quickChips: [
-        { id: 'wa', label: '💬 WhatsApp Support Desk', action: 'whatsapp' },
         { id: 'mail', label: '📧 Send Grievance Email', action: 'email' },
         { id: 'help', label: '📞 National Helplines Directory', action: 'helpline' }
       ]
     };
 
     setMessages(prev => [...prev, userMsg, botMsg]);
-  };
-
-  const openWhatsAppSupport = () => {
-    const text = encodeURIComponent(
-      `Hello IGENITE Helpdesk! I need assistance regarding my scholarship application. Query: "${sessionContext.lastQueryTopic || 'Eligibility and application status'}"`
-    );
-    window.open(`https://wa.me/911800112001?text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
   const openEmailSupport = () => {
@@ -902,74 +1050,61 @@ export function ChatbotAssistant({
 
               {/* Language Switcher & Utilities */}
               <div style={{ padding: '0.95rem 1rem', borderTop: '1px solid var(--border-color)', backgroundColor: 'var(--bg-muted)' }}>
-                <div style={{ fontSize: '0.68rem', fontWeight: 800, color: 'var(--text-muted)', marginBottom: '0.45rem', textTransform: 'uppercase' }}>
-                  Conversation Language
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.45rem' }}>
+                  <span style={{ fontSize: '0.68rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+                    Conversation Language
+                  </span>
+                  <span style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--primary)' }}>
+                    22 Official + EN
+                  </span>
                 </div>
 
                 <div
                   style={{
                     display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.45rem',
                     backgroundColor: 'var(--bg-card)',
-                    borderRadius: 'var(--radius-full)',
-                    padding: '3px',
+                    borderRadius: 'var(--radius-md)',
+                    padding: '0.35rem 0.6rem',
                     border: '1px solid var(--border-color)',
-                    marginBottom: '0.85rem'
+                    marginBottom: '0.75rem'
                   }}
                 >
-                  {[
-                    { code: 'en', label: 'English' },
-                    { code: 'kn', label: 'ಕನ್ನಡ' },
-                    { code: 'hi', label: 'हिन्दी' }
-                  ].map((item) => (
-                    <button
-                      key={item.code}
-                      onClick={() => { setLanguage(item.code); resetChat(item.code); }}
-                      style={{
-                        flex: 1,
-                        border: 'none',
-                        background: language === item.code ? 'var(--primary)' : 'transparent',
-                        color: language === item.code ? '#ffffff' : 'var(--text-main)',
-                        fontSize: '0.74rem',
-                        fontWeight: 800,
-                        padding: '5px 0',
-                        borderRadius: 'var(--radius-full)',
-                        cursor: 'pointer',
-                        transition: 'all 0.15s ease',
-                        textAlign: 'center'
-                      }}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
+                  <Globe size={14} style={{ color: 'var(--primary)', flexShrink: 0 }} />
+                  <select
+                    aria-label="Conversation Language"
+                    value={language}
+                    onChange={(e) => {
+                      const nextLang = e.target.value;
+                      setLanguage(nextLang);
+                      resetChat(nextLang);
+                    }}
+                    style={{
+                      flex: 1,
+                      width: '100%',
+                      background: 'transparent',
+                      border: 'none',
+                      outline: 'none',
+                      color: 'var(--text-main)',
+                      fontSize: '0.78rem',
+                      fontWeight: 700,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {CURRENCY_LANGUAGES.map((item) => (
+                      <option key={item.code} value={item.code} style={{ backgroundColor: 'var(--bg-card)', color: 'var(--text-main)' }}>
+                        {item.nativeName} ({item.name})
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 <div style={{ display: 'flex', gap: '0.45rem' }}>
                   <button
-                    onClick={openWhatsAppSupport}
-                    style={{
-                      flex: 1,
-                      padding: '0.5rem',
-                      backgroundColor: '#22c55e',
-                      color: '#ffffff',
-                      border: 'none',
-                      borderRadius: 'var(--radius-md)',
-                      fontSize: '0.74rem',
-                      fontWeight: 800,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '0.35rem',
-                      cursor: 'pointer'
-                    }}
-                    title="Chat with Counselor on WhatsApp"
-                  >
-                    <PhoneCall size={13} />
-                    <span>WhatsApp</span>
-                  </button>
-
-                  <button
                     onClick={() => setShowAnalyticsModal(true)}
                     style={{
+                      flex: 1,
                       padding: '0.5rem 0.75rem',
                       backgroundColor: 'var(--bg-card)',
                       color: 'var(--text-main)',
@@ -1125,40 +1260,45 @@ export function ChatbotAssistant({
                   <span style={{ display: 'none', md: 'inline' }}>Live AI</span>
                 </button>
 
-                {/* Language buttons when in compact mode */}
+                {/* Language selector when in compact mode */}
                 {!isFullScreen && (
                   <div
                     style={{
                       display: 'flex',
+                      alignItems: 'center',
                       backgroundColor: 'rgba(255, 255, 255, 0.12)',
                       borderRadius: 'var(--radius-full)',
-                      padding: '2px',
+                      padding: '2px 8px',
                       border: '1px solid rgba(255, 255, 255, 0.15)',
-                      marginRight: '0.35rem'
+                      marginRight: '0.35rem',
+                      maxWidth: '130px'
                     }}
                   >
-                    {[
-                      { code: 'en', label: 'EN' },
-                      { code: 'kn', label: 'ಕನ್ನಡ' },
-                      { code: 'hi', label: 'हिंदी' }
-                    ].map((item) => (
-                      <button
-                        key={item.code}
-                        onClick={() => { setLanguage(item.code); resetChat(item.code); }}
-                        style={{
-                          border: 'none',
-                          background: language === item.code ? '#ffffff' : 'transparent',
-                          color: language === item.code ? 'var(--ashoka-navy)' : '#ffffff',
-                          fontSize: '0.68rem',
-                          fontWeight: 800,
-                          padding: '3px 8px',
-                          borderRadius: 'var(--radius-full)',
-                          cursor: 'pointer'
-                        }}
-                      >
-                        {item.label}
-                      </button>
-                    ))}
+                    <select
+                      aria-label="Conversation Language"
+                      value={language}
+                      onChange={(e) => {
+                        const nextLang = e.target.value;
+                        setLanguage(nextLang);
+                        resetChat(nextLang);
+                      }}
+                      style={{
+                        background: 'transparent',
+                        border: 'none',
+                        outline: 'none',
+                        color: '#ffffff',
+                        fontSize: '0.68rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        width: '100%'
+                      }}
+                    >
+                      {CURRENCY_LANGUAGES.map((item) => (
+                        <option key={item.code} value={item.code} style={{ color: '#0f172a', backgroundColor: '#ffffff' }}>
+                          {item.nativeName} ({item.name})
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 )}
 
@@ -1830,8 +1970,8 @@ export function ChatbotAssistant({
                                         fontWeight: 700
                                       }}
                                     >
-                                      <option value="whatsapp">WhatsApp</option>
                                       <option value="email">Email</option>
+                                      <option value="sms">SMS</option>
                                     </select>
 
                                     <input
@@ -1886,27 +2026,6 @@ export function ChatbotAssistant({
                               </p>
                               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                                 <button
-                                  onClick={openWhatsAppSupport}
-                                  style={{
-                                    backgroundColor: '#22c55e',
-                                    color: '#ffffff',
-                                    border: 'none',
-                                    borderRadius: 'var(--radius-sm)',
-                                    padding: '0.45rem 0.85rem',
-                                    fontWeight: 800,
-                                    fontSize: '0.78rem',
-                                    cursor: 'pointer',
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '0.35rem',
-                                    boxShadow: '0 2px 8px rgba(34, 197, 94, 0.4)'
-                                  }}
-                                >
-                                  <PhoneCall size={14} />
-                                  <span>WhatsApp Helpdesk</span>
-                                </button>
-
-                                <button
                                   onClick={openEmailSupport}
                                   style={{
                                     backgroundColor: 'var(--ashoka-navy)',
@@ -1925,6 +2044,27 @@ export function ChatbotAssistant({
                                   <Mail size={14} />
                                   <span>Email Support</span>
                                 </button>
+                                {onOpenHelpline && (
+                                  <button
+                                    onClick={onOpenHelpline}
+                                    style={{
+                                      backgroundColor: 'var(--bg-card)',
+                                      color: 'var(--text-main)',
+                                      border: '1px solid var(--border-color)',
+                                      borderRadius: 'var(--radius-sm)',
+                                      padding: '0.45rem 0.85rem',
+                                      fontWeight: 800,
+                                      fontSize: '0.78rem',
+                                      cursor: 'pointer',
+                                      display: 'inline-flex',
+                                      alignItems: 'center',
+                                      gap: '0.35rem'
+                                    }}
+                                  >
+                                    <PhoneCall size={14} />
+                                    <span>National Helplines</span>
+                                  </button>
+                                )}
                               </div>
                             </div>
                           )}
@@ -2141,6 +2281,66 @@ export function ChatbotAssistant({
                   ))}
                 </div>
 
+                {/* Live Voice / Microphone Status Banner */}
+                {voiceStatus && (
+                  <div
+                    role="status"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '0.5rem',
+                      padding: '0.4rem 0.85rem',
+                      borderRadius: 'var(--radius-full)',
+                      fontSize: '0.76rem',
+                      fontWeight: 700,
+                      backgroundColor:
+                        voiceStatus.tone === 'listening'
+                          ? 'rgba(239, 68, 68, 0.14)'
+                          : 'rgba(245, 158, 11, 0.14)',
+                      color: voiceStatus.tone === 'listening' ? '#ef4444' : '#f59e0b',
+                      border: `1px solid ${
+                        voiceStatus.tone === 'listening'
+                          ? 'rgba(239, 68, 68, 0.35)'
+                          : 'rgba(245, 158, 11, 0.35)'
+                      }`
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                      {voiceStatus.tone === 'listening' && (
+                        <span
+                          style={{
+                            width: 8,
+                            height: 8,
+                            borderRadius: '50%',
+                            backgroundColor: '#ef4444',
+                            display: 'inline-block',
+                            animation: 'ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite'
+                          }}
+                        />
+                      )}
+                      <span>{voiceStatus.text}</span>
+                    </div>
+                    {voiceStatus.tone === 'listening' && (
+                      <button
+                        type="button"
+                        onClick={handleVoiceToggle}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          color: 'inherit',
+                          fontWeight: 800,
+                          fontSize: '0.72rem',
+                          cursor: 'pointer',
+                          textDecoration: 'underline'
+                        }}
+                      >
+                        Stop
+                      </button>
+                    )}
+                  </div>
+                )}
+
                 {/* Sleek Input Stadium Bar */}
                 <form
                   onSubmit={(e) => {
@@ -2173,7 +2373,12 @@ export function ChatbotAssistant({
                         ? 'ಕನ್ನಡದಲ್ಲಿ ಕೇಳಿ (ಉದಾ: "ನಾನು 1ನೇ ವರ್ಷದ BSc ವಿದ್ಯಾರ್ಥಿನಿ, ಯಾವ ಸ್ಕಾಲರ್‌ಶಿಪ್ ಇವೆ?")...'
                         : language === 'hi'
                         ? 'हिन्दी में पूछें (उदा: "कर्नाटक में SC पोस्ट-मैट्रिक छात्रवृत्ति की पात्रता क्या है?")...'
-                        : 'Ask in English, ಕನ್ನಡ, or हिन्दी (e.g., "Am I eligible for Karnataka SC scholarship?")...'
+                        : (() => {
+                            const selectedLang = CURRENCY_LANGUAGES.find(l => l.code === language);
+                            return selectedLang && selectedLang.code !== 'en'
+                              ? `Ask in ${selectedLang.nativeName} (${selectedLang.name})...`
+                              : 'Ask in any of 22+ Indian languages or English (e.g., "Am I eligible for SC scholarship?")...';
+                          })()
                     }
                     style={{
                       flex: 1,
@@ -2189,41 +2394,10 @@ export function ChatbotAssistant({
 
                   <button
                     type="button"
-                    onClick={() => {
-                      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-                      if (!SpeechRecognition) {
-                        setShowAiSettings(true);
-                        showNotice('Voice input is supported in Chrome, Edge, and Safari browsers.', 'warning');
-                        return;
-                      }
-                      if (isListening && recognitionRef.current) {
-                        recognitionRef.current.stop();
-                        setIsListening(false);
-                        return;
-                      }
-                      try {
-                        const recognition = new SpeechRecognition();
-                        recognition.lang = language === 'hi' ? 'hi-IN' : language === 'kn' ? 'kn-IN' : 'en-IN';
-                        recognition.interimResults = false;
-                        recognition.maxAlternatives = 1;
-                        recognitionRef.current = recognition;
-                        setIsListening(true);
-                        recognition.onresult = (event) => {
-                          const transcript = event.results?.[0]?.[0]?.transcript || '';
-                          setIsListening(false);
-                          if (transcript.trim()) {
-                            setInputText(transcript);
-                            handleSendMessage(transcript);
-                          }
-                        };
-                        recognition.onerror = () => setIsListening(false);
-                        recognition.onend = () => setIsListening(false);
-                        recognition.start();
-                      } catch {
-                        setIsListening(false);
-                      }
-                    }}
-                    title={isListening ? 'Listening... Click to stop' : 'Speak your question (English / हिन्दी / ಕನ್ನಡ)'}
+                    onClick={handleVoiceToggle}
+                    aria-label={isListening ? 'Stop voice input' : 'Start microphone voice input'}
+                    aria-pressed={isListening}
+                    title={isListening ? 'Listening... Click to stop' : 'Speak your question in your selected language'}
                     style={{
                       background: isListening
                         ? 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)'
@@ -2320,7 +2494,7 @@ export function ChatbotAssistant({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            zIndex: 110,
+            zIndex: 2100,
             padding: '1rem'
           }}
         >
