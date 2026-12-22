@@ -3,9 +3,9 @@
                      COMPREHENSIVE MASTER PROJECT DOCUMENTATION
 ================================================================================
 Platform: Single-Window Government Welfare, Scholarship & Education Loan Discovery
-Last Synchronized: Tuesday, 22 December 2026 at 10:29:12 am IST
+Last Synchronized: Tuesday, 22 December 2026 at 10:37:57 am IST
 Framework: React 19 + Vite 8
-Total Source Code: 45 Files | 35,244 Lines of Code
+Total Source Code: 45 Files | 35,256 Lines of Code
 
 ================================================================================
 1. EXECUTIVE SUMMARY & KEY PORTAL METRICS
@@ -1253,7 +1253,7 @@ experience without requiring user registration or storing personal data on exter
 ================================================================================
 src/App.jsx                                        |  1112 lines |   39.7 KB
 src/components/BankLoanFinder.jsx                  |  2076 lines |   92.2 KB
-src/components/ChatbotAssistant.jsx                |  2698 lines |  125.2 KB
+src/components/ChatbotAssistant.jsx                |  2704 lines |  125.4 KB
 src/components/CurrencyLanguageModal.jsx           |   287 lines |   11.3 KB
 src/components/DbtGuideModal.jsx                   |   267 lines |   14.4 KB
 src/components/DocReadinessTool.jsx                |   297 lines |   11.5 KB
@@ -1267,7 +1267,7 @@ src/components/pages/AllSchemesPage.jsx            |  1464 lines |   62.5 KB
 src/components/pages/BankPage.jsx                  |   240 lines |   10.1 KB
 src/components/pages/CategoryDedicatedPage.jsx     |  1038 lines |   43.7 KB
 src/components/pages/MatchedSchemesPage.jsx        |  1051 lines |   46.2 KB
-src/components/pages/ReligionsPage.jsx             |  1526 lines |   66.5 KB
+src/components/pages/ReligionsPage.jsx             |  1532 lines |   66.6 KB
 src/components/SavedSchemesModal.jsx               |   526 lines |   22.4 KB
 src/components/SchemeCard.jsx                      |   455 lines |   18.6 KB
 src/components/SchemeCompareModal.jsx              |   242 lines |   11.0 KB
@@ -1297,6 +1297,6 @@ src/utils/schemesSyncService.js                    |   457 lines |   19.8 KB
 src/utils/security.js                              |   222 lines |    7.5 KB
 src/utils/userFriendlyHelpers.js                   |   299 lines |    9.3 KB
 
-Total: 45 files, 35,244 total lines of code.
+Total: 45 files, 35,256 total lines of code.
 ================================================================================
 End of Project Documentation Registry.

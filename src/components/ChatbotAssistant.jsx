@@ -49,7 +49,7 @@ import {
   getUnansweredQueries,
   clearUnansweredQueries
 } from '../utils/chatbotEngine';
-import botAvatarImg from '../assets/bot-avatar.png';
+import botAvatarImg from '../assets/bot-avatar.jpg';
 import { CURRENCY_LANGUAGES, t } from '../i18n/translations';
 import { getSpeechLocale } from '../utils/userFriendlyHelpers';
 
@@ -171,6 +171,7 @@ export function ChatbotAssistant({
   const [isFullScreen, setIsFullScreen] = useState(true);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [language, setLanguage] = useState(appLanguage);
+  const [botAvatarSrc] = useState(botAvatarImg);
   const [messages, setMessages] = useState([]);
   const [inputText, setInputText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -834,8 +835,9 @@ export function ChatbotAssistant({
                 }}
               />
               <img
-                src={botAvatarImg}
+                src={botAvatarSrc}
                 alt="IGENITE AI Avatar"
+                decoding="async"
                 style={{
                   position: 'relative',
                   width: 42,
@@ -918,8 +920,9 @@ export function ChatbotAssistant({
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                     <div style={{ position: 'relative' }}>
                       <img
-                        src={botAvatarImg}
+                        src={botAvatarSrc}
                         alt="IGENITE AI"
+                        decoding="async"
                         style={{
                           width: 42,
                           height: 42,
@@ -1178,8 +1181,9 @@ export function ChatbotAssistant({
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                   <div style={{ position: 'relative' }}>
                     <img
-                      src={botAvatarImg}
+                      src={botAvatarSrc}
                       alt="IGENITE AI"
+                      decoding="async"
                       style={{
                         width: 38,
                         height: 38,
@@ -1506,8 +1510,9 @@ export function ChatbotAssistant({
                       {/* Avatar */}
                       {msg.sender === 'bot' && (
                         <img
-                          src={botAvatarImg}
+                          src={botAvatarSrc}
                           alt="Bot"
+                          decoding="async"
                           style={{
                             width: 32,
                             height: 32,
@@ -2181,8 +2186,9 @@ export function ChatbotAssistant({
                 {isTyping && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                     <img
-                      src={botAvatarImg}
+                      src={botAvatarSrc}
                       alt="AI Bot Typing"
+                      decoding="async"
                       style={{
                         width: 32,
                         height: 32,

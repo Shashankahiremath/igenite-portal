@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { RELIGIONS_FAITHS_DATA, NATIONAL_UNITY_STATEMENT } from '../../data/religionsData';
 import religionsFooterSymbolsImg from '../../assets/religions-footer-symbols.jpg';
-import religionsMasterPanoramaImg from '../../assets/religions-master-panoramic.png';
+import religionsMasterPanoramaImg from '../../assets/religions-master-panoramic.jpg';
 
 const PANORAMA_FAITHS_ORDER = [
   'hinduism',
@@ -189,6 +189,7 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification, theme = 'g
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeTabInModal, setActiveTabInModal] = useState('schemes'); // 'schemes', 'philosophy'
   const [selectedSpotlightFaithId, setSelectedSpotlightFaithId] = useState('hinduism');
+  const [panoramaSrc] = useState(religionsMasterPanoramaImg);
 
   const activeFaith = selectedFaithId 
     ? RELIGIONS_FAITHS_DATA.find(f => f.id === selectedFaithId) 
@@ -477,8 +478,8 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification, theme = 'g
                 </button>
 
                 <a
-                  href={religionsMasterPanoramaImg}
-                  download="8-Religions-Master-Panorama.png"
+                  href={panoramaSrc}
+                  download="8-Religions-Master-Panorama.jpg"
                   className="btn btn-sm btn-outline"
                   style={{
                     fontWeight: 700,
@@ -504,8 +505,10 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification, theme = 'g
                 boxShadow: isGalaxy ? '0 14px 40px rgba(0, 0, 0, 0.8), 0 0 28px rgba(168, 85, 247, 0.25)' : 'var(--shadow-lg)'
               }}>
                 <img 
-                  src={religionsMasterPanoramaImg} 
-                  alt="8 Religions and Faiths in India Master Panoramic Artwork" 
+                  src={panoramaSrc} 
+                  alt="8 Religions and Faiths in India Master Panoramic Artwork"
+                  loading="lazy"
+                  decoding="async" 
                   style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}
                 />
                 {/* Interactive Hotspots for the 8 Arches */}
@@ -885,7 +888,9 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification, theme = 'g
             }}>
               <img 
                 src={religionsFooterSymbolsImg} 
-                alt="Symbols at a Glance - All 8 Faiths of India and Vasudhaiva Kutumbakam Statement" 
+                alt="Symbols at a Glance - All 8 Faiths of India and Vasudhaiva Kutumbakam Statement"
+                loading="lazy"
+                decoding="async" 
                 style={{
                   width: '100%',
                   height: 'auto',
@@ -1472,8 +1477,8 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification, theme = 'g
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
               <a
-                href={religionsMasterPanoramaImg}
-                download="8-Religions-Master-Panorama.png"
+                href={panoramaSrc}
+                download="8-Religions-Master-Panorama.jpg"
                 className="btn btn-sm"
                 style={{ backgroundColor: '#d97706', color: '#ffffff', gap: '0.35rem', fontWeight: 800 }}
               >
@@ -1502,8 +1507,9 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification, theme = 'g
           </div>
 
           <img
-            src={religionsMasterPanoramaImg}
+            src={panoramaSrc}
             alt="Religions and Faiths of India Original HD Artwork"
+            decoding="async"
             style={{
               maxWidth: '96vw',
               maxHeight: '84vh',
