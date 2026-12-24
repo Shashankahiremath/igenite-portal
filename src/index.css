@@ -435,120 +435,121 @@ html.cyber .hero-trending-tag:hover {
 }
 
 /* ==========================================================================
-   Obsidian OLED Black Theme (Pure #000000 Void + Crisp Monochrome White)
-   Retains html.galaxy class for saved user preferences.
+   Galaxy Cosmic Violet Theme (Deep Indigo Nebula + Purple/Magenta Glow)
+   Matches reference Galaxy UI palette.
    ========================================================================== */
 html.galaxy {
-  --primary: #fafafa;
-  --on-primary: #000000;
-  --primary-dark: #e4e4e7;
-  --primary-light: rgba(255, 255, 255, 0.08);
-  --brand-mark-bg: #fafafa;
-  --brand-mark-fg: #000000;
-  --semantic-info-bg: rgba(96, 165, 250, 0.12);
-  --semantic-info-border: rgba(96, 165, 250, 0.3);
+  --primary: #a855f7;
+  --on-primary: #ffffff;
+  --primary-dark: #7c3aed;
+  --primary-light: rgba(168, 85, 247, 0.18);
+  --brand-mark-bg: linear-gradient(135deg, #7c3aed 0%, #a855f7 55%, #ec4899 100%);
+  --brand-mark-fg: #ffffff;
+  --semantic-info-bg: rgba(96, 165, 250, 0.14);
+  --semantic-info-border: rgba(96, 165, 250, 0.35);
   --semantic-info-fg: #93c5fd;
-  --semantic-success-bg: rgba(74, 222, 128, 0.12);
-  --semantic-success-border: rgba(74, 222, 128, 0.3);
+  --semantic-success-bg: rgba(34, 197, 94, 0.14);
+  --semantic-success-border: rgba(34, 197, 94, 0.35);
   --semantic-success-fg: #4ade80;
-  --semantic-warning-bg: rgba(251, 191, 36, 0.12);
-  --semantic-warning-border: rgba(251, 191, 36, 0.3);
+  --semantic-warning-bg: rgba(251, 191, 36, 0.14);
+  --semantic-warning-border: rgba(251, 191, 36, 0.35);
   --semantic-warning-fg: #fde047;
-  --semantic-danger-bg: rgba(248, 113, 113, 0.12);
-  --semantic-danger-border: rgba(248, 113, 113, 0.3);
-  --semantic-danger-fg: #f87171;
-  --saffron: #fb923c;
-  --saffron-light: rgba(251, 146, 60, 0.14);
-  --india-green: #4ade80;
-  --india-green-light: rgba(74, 222, 128, 0.12);
-  --ashoka-navy: #ffffff;
-  
-  --bg-page: #000000;
-  --bg-card: #0a0a0c;
-  --bg-muted: #111114;
-  --bg-elevated: #18181b;
-  --border-color: rgba(255, 255, 255, 0.11);
-  --border-hover: rgba(255, 255, 255, 0.3);
-  
-  --text-main: #fafafa;
-  --text-muted: #a1a1aa;
-  --text-light: #71717a;
-  
-  --hero-gradient: #000000;
-  --chip-bg: rgba(255, 255, 255, 0.06);
-  --chip-text: #f4f4f5;
-  --card-glow: 0 12px 28px -8px rgba(0, 0, 0, 0.9);
-  
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.6);
-  --shadow-md: 0 6px 14px -2px rgba(0, 0, 0, 0.72);
-  --shadow-lg: 0 14px 28px -4px rgba(0, 0, 0, 0.85);
-  --shadow-xl: 0 22px 36px -6px rgba(0, 0, 0, 0.95);
+  --semantic-danger-bg: rgba(244, 63, 94, 0.14);
+  --semantic-danger-border: rgba(244, 63, 94, 0.35);
+  --semantic-danger-fg: #fda4af;
+  --saffron: #f472b6;
+  --saffron-light: rgba(236, 72, 153, 0.16);
+  --india-green: #38bdf8;
+  --india-green-light: rgba(56, 189, 248, 0.14);
+  --ashoka-navy: #e9d5ff;
+
+  --bg-page: #0b031d;
+  --bg-card: #140a2c;
+  --bg-muted: #1b0e3a;
+  --bg-elevated: #221247;
+  --border-color: rgba(167, 139, 250, 0.25);
+  --border-hover: rgba(216, 180, 254, 0.6);
+
+  --text-main: #f8f5ff;
+  --text-muted: #c4b5fd;
+  --text-light: #9f8ec9;
+
+  --hero-gradient: radial-gradient(70% 80% at 78% 18%, rgba(168, 85, 247, 0.28) 0%, transparent 60%),
+                   radial-gradient(60% 70% at 15% 25%, rgba(88, 28, 135, 0.32) 0%, transparent 58%),
+                   linear-gradient(180deg, #13062e 0%, #0b031d 100%);
+  --chip-bg: rgba(168, 85, 247, 0.16);
+  --chip-text: #f3e8ff;
+  --card-glow: 0 12px 32px -6px rgba(139, 92, 246, 0.35), 0 0 22px rgba(217, 70, 239, 0.18);
+
+  --shadow-sm: 0 2px 6px rgba(5, 1, 15, 0.6);
+  --shadow-md: 0 8px 18px -2px rgba(5, 1, 15, 0.72);
+  --shadow-lg: 0 16px 32px -4px rgba(5, 1, 15, 0.85);
+  --shadow-xl: 0 24px 42px -6px rgba(5, 1, 15, 0.92);
 }
 
 html.galaxy body {
-  background-color: #000000;
-  background-image: none;
-  color: #fafafa;
-}
-
-html.galaxy body::before,
-html.galaxy .hero-starfield-overlay {
-  display: none !important;
-  animation: none !important;
+  background-color: #0b031d;
+  background-image:
+    radial-gradient(65% 50% at 85% 8%, rgba(168, 85, 247, 0.2) 0%, transparent 60%),
+    radial-gradient(55% 45% at 12% 30%, rgba(126, 34, 206, 0.22) 0%, transparent 60%),
+    radial-gradient(50% 40% at 50% 95%, rgba(217, 70, 239, 0.12) 0%, transparent 60%);
+  background-attachment: fixed;
+  color: #f8f5ff;
 }
 
 html.galaxy ::selection {
-  background: rgba(255, 255, 255, 0.25);
-  color: #000000;
+  background: rgba(192, 38, 211, 0.45);
+  color: #ffffff;
 }
 
 html.galaxy .btn-primary {
-  background: #ffffff !important;
-  color: #000000 !important;
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 55%, #ec4899 100%) !important;
+  color: #ffffff !important;
   font-weight: 600 !important;
-  border: 1px solid #ffffff !important;
-  box-shadow: none !important;
+  border: 1px solid rgba(232, 121, 249, 0.5) !important;
+  box-shadow: 0 6px 20px -4px rgba(168, 85, 247, 0.55) !important;
 }
 html.galaxy .btn-primary:hover {
-  background: #e4e4e7 !important;
+  filter: brightness(1.08);
   transform: translateY(-1px);
+  box-shadow: 0 10px 26px -4px rgba(217, 70, 239, 0.6) !important;
 }
 
 html.galaxy .btn-outline {
-  border-color: var(--border-color) !important;
-  color: var(--text-main) !important;
-  background-color: transparent;
+  border-color: rgba(167, 139, 250, 0.32) !important;
+  color: #f3e8ff !important;
+  background-color: rgba(20, 10, 44, 0.65);
 }
 html.galaxy .btn-outline:hover {
-  border-color: rgba(255, 255, 255, 0.34) !important;
-  background-color: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(216, 180, 254, 0.65) !important;
+  background-color: rgba(168, 85, 247, 0.2) !important;
   color: #ffffff !important;
 }
 
 html.galaxy .badge-blue {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  color: #f4f4f5 !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background-color: rgba(124, 58, 237, 0.24) !important;
+  color: #e9d5ff !important;
+  border: 1px solid rgba(167, 139, 250, 0.38) !important;
 }
 html.galaxy .badge-green {
-  background-color: rgba(74, 222, 128, 0.12) !important;
+  background-color: rgba(34, 197, 94, 0.14) !important;
   color: #4ade80 !important;
-  border: 1px solid rgba(74, 222, 128, 0.28) !important;
+  border: 1px solid rgba(34, 197, 94, 0.34) !important;
 }
 html.galaxy .badge-amber {
-  background-color: rgba(251, 191, 36, 0.12) !important;
+  background-color: rgba(251, 191, 36, 0.14) !important;
   color: #fde047 !important;
-  border: 1px solid rgba(251, 191, 36, 0.28) !important;
+  border: 1px solid rgba(251, 191, 36, 0.34) !important;
 }
 html.galaxy .badge-saffron {
-  background-color: rgba(251, 146, 60, 0.14) !important;
-  color: #fdba74 !important;
-  border: 1px solid rgba(251, 146, 60, 0.3) !important;
+  background-color: rgba(236, 72, 153, 0.18) !important;
+  color: #f9a8d4 !important;
+  border: 1px solid rgba(244, 114, 182, 0.4) !important;
 }
 html.galaxy .badge-purple {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  color: #d4d4d8 !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background-color: rgba(168, 85, 247, 0.22) !important;
+  color: #e9d5ff !important;
+  border: 1px solid rgba(192, 132, 252, 0.42) !important;
 }
 
 html.galaxy .category-pill-direct.active,
@@ -557,119 +558,123 @@ html.galaxy .persona-tile-card.active,
 html.galaxy .persona-chip-cool.active,
 html.galaxy .page-nav-pill.active,
 html.galaxy .hero-audience-pill.active {
-  background: transparent !important;
-  border-color: transparent !important;
-  color: #000000 !important;
-  box-shadow: none !important;
+  background: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%) !important;
+  border-color: rgba(232, 121, 249, 0.55) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px -2px rgba(168, 85, 247, 0.55) !important;
 }
 html.galaxy .status-pill-btn.active,
 html.galaxy .category-pill-direct.active,
 html.galaxy .persona-tile-card.active,
 html.galaxy .persona-chip-cool.active {
-  background: #ffffff !important;
-  border-color: #ffffff !important;
+  background: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%) !important;
+  border-color: rgba(232, 121, 249, 0.55) !important;
 }
 
 html.galaxy .hero-discovery-console {
-  background: #0a0a0c !important;
-  border: 1px solid var(--border-color) !important;
-  box-shadow: none !important;
+  background: rgba(20, 10, 44, 0.85) !important;
+  border: 1px solid rgba(167, 139, 250, 0.34) !important;
+  box-shadow: 0 18px 42px -12px rgba(124, 58, 237, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
 }
 
 html.galaxy .card-interactive:hover {
-  box-shadow: none !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  box-shadow: var(--card-glow) !important;
+  border-color: rgba(216, 180, 254, 0.55) !important;
 }
 
 html.galaxy .search-bar-interactive-wow:focus-within,
 html.galaxy .hero-search-shell:focus-within {
-  border-color: rgba(255, 255, 255, 0.48) !important;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(216, 180, 254, 0.72) !important;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.28), 0 10px 28px -8px rgba(192, 38, 211, 0.35) !important;
 }
 
 html.galaxy .category-page-hero,
 html.galaxy .bank-page-hero,
 html.galaxy .religions-page-hero,
 html.galaxy .nsp-hero-banner {
-  background: #070709 !important;
-  border-bottom: 1px solid var(--border-color) !important;
-  box-shadow: none !important;
+  background: linear-gradient(135deg, #1b0a3d 0%, #2e1065 55%, #4a044e 100%) !important;
+  border-bottom: 1px solid rgba(192, 132, 252, 0.3) !important;
+  box-shadow: 0 10px 30px -10px rgba(124, 58, 237, 0.35) !important;
 }
 html.galaxy .nsp-notice-banner {
-  background: rgba(255, 255, 255, 0.04) !important;
-  border: 1px solid var(--border-color) !important;
+  background: rgba(168, 85, 247, 0.14) !important;
+  border: 1px solid rgba(192, 132, 252, 0.32) !important;
 }
 
 html.galaxy .modal-content,
 html.galaxy .chatbot-compact-container {
-  border: 1px solid var(--border-color) !important;
-  box-shadow: var(--shadow-xl) !important;
+  background: #140a2c !important;
+  border: 1px solid rgba(167, 139, 250, 0.34) !important;
+  box-shadow: 0 24px 52px -8px rgba(5, 1, 15, 0.92), 0 0 30px rgba(168, 85, 247, 0.2) !important;
 }
 
 html.galaxy .chatbot-hero-card {
-  background: #111114 !important;
-  border-color: var(--border-color) !important;
+  background: linear-gradient(135deg, #1b0e3a 0%, #2a1052 100%) !important;
+  border-color: rgba(192, 132, 252, 0.34) !important;
 }
 
 html.galaxy .chatbot-chip-btn {
-  color: #e4e4e7 !important;
-  background-color: var(--bg-elevated) !important;
-  border-color: var(--border-color) !important;
+  color: #f3e8ff !important;
+  background-color: rgba(168, 85, 247, 0.16) !important;
+  border-color: rgba(192, 132, 252, 0.34) !important;
 }
 html.galaxy .chatbot-chip-btn:hover {
-  background-color: rgba(255, 255, 255, 0.1) !important;
-  border-color: rgba(255, 255, 255, 0.34) !important;
+  background-color: rgba(192, 38, 211, 0.28) !important;
+  border-color: rgba(232, 121, 249, 0.6) !important;
   color: #ffffff !important;
 }
 
 html.galaxy .gradient-text-shimmer {
-  background: none !important;
-  -webkit-text-fill-color: #ffffff !important;
-  color: #ffffff !important;
-  filter: none !important;
+  background: linear-gradient(90deg, #e879f9 0%, #c084fc 50%, #818cf8 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  filter: drop-shadow(0 0 18px rgba(217, 70, 239, 0.28));
 }
 
 html.galaxy .hero-action-card-eligibility {
-  background: #ffffff !important;
-  color: #000000 !important;
-  border: 1px solid #ffffff !important;
-  box-shadow: none !important;
+  background: linear-gradient(135deg, #6d28d9 0%, #a855f7 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(216, 180, 254, 0.45) !important;
+  box-shadow: 0 8px 24px -6px rgba(124, 58, 237, 0.55) !important;
 }
 html.galaxy .hero-action-card-assistant {
-  background: #111114 !important;
-  border: 1px solid var(--border-color) !important;
-  box-shadow: none !important;
+  background: linear-gradient(135deg, #9d174d 0%, #db2777 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(249, 168, 212, 0.4) !important;
+  box-shadow: 0 8px 24px -6px rgba(219, 39, 119, 0.45) !important;
 }
 html.galaxy .hero-action-badge-assistant {
-  background: rgba(255, 255, 255, 0.1) !important;
-  color: #fafafa !important;
-  border: 1px solid var(--border-color) !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
 }
 
 html.galaxy .hero-stat-icon-1,
 html.galaxy .hero-stat-icon-2,
 html.galaxy .hero-stat-icon-3,
 html.galaxy .hero-stat-icon-4 {
-  background-color: rgba(255, 255, 255, 0.06) !important;
-  color: #f4f4f5 !important;
-  border: 1px solid var(--border-color) !important;
-  box-shadow: none !important;
+  background-color: rgba(168, 85, 247, 0.18) !important;
+  color: #e9d5ff !important;
+  border: 1px solid rgba(192, 132, 252, 0.34) !important;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.25) !important;
 }
 
 html.galaxy .hero-live-badge {
-  border-color: var(--border-color) !important;
-  background: #0a0a0c !important;
-  box-shadow: none !important;
+  border-color: rgba(192, 132, 252, 0.4) !important;
+  background: rgba(20, 10, 44, 0.85) !important;
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.22) !important;
 }
 
 html.galaxy .hero-trending-tag {
-  background-color: rgba(255, 255, 255, 0.05) !important;
-  border-color: var(--border-color) !important;
-  color: #e4e4e7 !important;
+  background-color: rgba(168, 85, 247, 0.14) !important;
+  border-color: rgba(192, 132, 252, 0.3) !important;
+  color: #f3e8ff !important;
 }
 html.galaxy .hero-trending-tag:hover {
-  background-color: rgba(255, 255, 255, 0.12) !important;
-  border-color: rgba(255, 255, 255, 0.34) !important;
+  background-color: rgba(192, 38, 211, 0.28) !important;
+  border-color: rgba(232, 121, 249, 0.58) !important;
   color: #ffffff !important;
 }
 
@@ -1325,9 +1330,9 @@ html.cyber .hero-banner-section::before {
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 html.galaxy .hero-search-shell {
-  background-color: #101014;
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.75);
+  background-color: rgba(20, 10, 44, 0.9);
+  border-color: rgba(167, 139, 250, 0.42);
+  box-shadow: 0 8px 30px -8px rgba(124, 58, 237, 0.45);
 }
 html.cyber .hero-search-shell {
   background-color: #141418;
@@ -1370,16 +1375,18 @@ html.dark .hero-search-shell:focus-within {
   transform: translateY(-1px);
 }
 html.galaxy .hero-metric-card {
-  background-color: #0c0c0f;
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: none;
+  background-color: rgba(20, 10, 44, 0.85);
+  border-color: rgba(167, 139, 250, 0.28);
+  box-shadow: 0 8px 24px -10px rgba(124, 58, 237, 0.32);
 }
 html.cyber .hero-metric-card {
   background-color: #111115;
   border-color: rgba(255, 255, 255, 0.1);
   box-shadow: none;
 }
-html.galaxy .hero-metric-card:hover,
+html.galaxy .hero-metric-card:hover {
+  border-color: rgba(216, 180, 254, 0.58);
+}
 html.cyber .hero-metric-card:hover {
   border-color: rgba(255, 255, 255, 0.22);
 }
