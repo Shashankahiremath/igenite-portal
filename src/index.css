@@ -1257,26 +1257,10 @@ html.dark .btn-primary {
 .hero-banner-section {
   position: relative;
   overflow: hidden;
-  background-color: var(--hero-gradient);
-}
-.hero-banner-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(circle, rgba(15, 41, 74, 0.085) 1px, transparent 1px);
-  background-size: 24px 24px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 35%, transparent 100%);
-  mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 35%, transparent 100%);
-  z-index: 0;
+  background: var(--hero-gradient);
 }
 html.light .hero-banner-section {
   background-color: #f8fafc;
-}
-html.dark .hero-banner-section::before,
-html.galaxy .hero-banner-section::before,
-html.cyber .hero-banner-section::before {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.085) 1px, transparent 1px);
 }
 .hero-banner-section > .container {
   position: relative;
