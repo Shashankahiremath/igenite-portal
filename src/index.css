@@ -2312,9 +2312,10 @@ html.cyber select:focus {
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
 }
 html.galaxy .chatbot-launcher-glow {
-  background: #fafafa;
-  color: #000000;
-  border-color: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 55%, #ec4899 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(232, 121, 249, 0.6) !important;
+  box-shadow: 0 8px 26px -4px rgba(168, 85, 247, 0.65), 0 0 18px rgba(236, 72, 153, 0.35) !important;
 }
 html.cyber .chatbot-launcher-glow {
   background: #f4f4f5;
