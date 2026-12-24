@@ -57,11 +57,11 @@
 
 /* Accessibility: Universal Font Size Adjusters */
 html.font-sm {
-  font-size: 13.5px !important;
-  --font-base-size: 13.5px !important;
+  font-size: 14.5px !important;
+  --font-base-size: 14.5px !important;
 }
 html.font-sm body {
-  font-size: 13.5px !important;
+  font-size: 14.5px !important;
 }
 html.font-normal {
   font-size: 16px !important;
@@ -702,23 +702,22 @@ body {
   width: 100%;
 }
 
-/* Full-width Edge-to-Edge Responsive Container (zero dead side margins) */
+/* Responsive Centered Container (prevents edge-to-edge stretching on ultra-wide displays) */
 .container {
-  max-width: 100% !important;
-  width: 100% !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  padding-left: clamp(1rem, 2.2vw, 2.25rem) !important;
-  padding-right: clamp(1rem, 2.2vw, 2.25rem) !important;
-  box-sizing: border-box !important;
+  max-width: 1440px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1rem, 2.2vw, 2.25rem);
+  padding-right: clamp(1rem, 2.2vw, 2.25rem);
+  box-sizing: border-box;
 }
 
 @media (min-width: 1800px) {
   .container {
-    max-width: 100% !important;
-    width: 100% !important;
-    padding-left: 2.5rem !important;
-    padding-right: 2.5rem !important;
+    max-width: 1520px;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
 }
 
@@ -746,15 +745,12 @@ body {
 :focus-visible,
 button:focus-visible,
 a:focus-visible,
+input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [role="button"]:focus-visible {
   outline: 2px solid var(--primary) !important;
   outline-offset: 2px !important;
-}
-
-input:focus-visible {
-  outline: none !important;
 }
 
 /* Never draw a square inner focus box inside rounded search bars */

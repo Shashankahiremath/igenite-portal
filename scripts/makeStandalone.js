@@ -38,23 +38,40 @@ scriptContent = scriptContent
   .replace(/import\.meta\.resolve/g, '(u=>String(u))')
   .replace(/import\.meta\.url/g, 'window.location.href');
 
-// Extract favicon and fonts and meta from head
-const title = 'IGENITE | National Schemes & Scholarships Portal of India';
-const desc = 'Discover, check eligibility, and apply for Central and State Government Schemes, National Scholarship Portal (NSP) grants, PM-KISAN, Ayushman Bharat, and Direct Benefit Transfers (DBT) across India.';
+// Preserve full <head> metadata (Plus Jakarta Sans, Inter, OG/Twitter tags, theme-color, JSON-LD) from index.template.html
+const templateHtmlPath = path.join(rootDir, 'index.template.html');
+const templateHtml = fs.existsSync(templateHtmlPath) ? fs.readFileSync(templateHtmlPath, 'utf8') : '';
+const headMatch = templateHtml.match(/<head[^>]*>([\s\S]*?)<\/head>/i);
+const htmlTagMatch = templateHtml.match(/<html[^>]*>/i);
+const htmlOpenTag = htmlTagMatch ? htmlTagMatch[0] : '<html lang="en" class="light">';
 
-const standaloneHtml = `<!doctype html>
-<html lang="en" class="dark galaxy">
-  <head>
+const fallbackHead = `
     <meta charset="UTF-8" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%231e3a8a'/><circle cx='50' cy='50' r='38' fill='none' stroke='%23f97316' stroke-width='4'/><path d='M50 20 L50 80 M20 50 L80 50 M29 29 L71 71 M29 71 L71 29' stroke='%23ffffff' stroke-width='3'/></svg>" />
+    <meta name="theme-color" content="#0f294a" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%230f294a'/><circle cx='50' cy='50' r='38' fill='none' stroke='%23ea580c' stroke-width='4'/><path d='M50 20 L50 80 M20 50 L80 50 M29 29 L71 71 M29 71 L71 29' stroke='%23ffffff' stroke-width='3'/></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>${title}</title>
-    <meta name="description" content="${desc}" />
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <title>IGENITE — National Schemes & Scholarships Portal of India</title>
+    <meta name="description" content="Find, check eligibility, and apply directly on official .gov.in portals for Central and State Government schemes, NSP scholarships, PM-KISAN, Ayushman Bharat, and DBT programs across India." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="IGENITE — National Schemes & Scholarships Portal of India" />
+    <meta property="og:description" content="Explore verified Indian Central and State Government schemes, scholarships, and Direct Benefit Transfer (DBT) programs in 22 official languages." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="IGENITE — National Schemes & Scholarships Portal of India" />
+    <meta name="twitter:description" content="Check eligibility and apply on official .gov.in portals for schemes and scholarships across India." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />`;
+
+// Strip any module CSP meta tag that can interfere with offline file:/// inline execution
+const headContent = (headMatch ? headMatch[1] : fallbackHead)
+  .replace(/<meta[^>]*http-equiv=["']Content-Security-Policy["'][^>]*>\s*/i, '');
+
+const standaloneHtml = `<!doctype html>
+${htmlOpenTag}
+  <head>
+${headContent}
     ${styleTag}
   </head>
   <body>
