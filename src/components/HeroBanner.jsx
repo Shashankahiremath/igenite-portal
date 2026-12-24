@@ -1,74 +1,91 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Search, 
-  Sparkles, 
-  X, 
-  ShieldCheck, 
-  CheckCircle2, 
+import { motion } from 'motion/react';
+import {
+  Search,
+  X,
+  ArrowRight,
   GraduationCap,
   Sprout,
   HeartPulse,
   Briefcase,
   Users,
   UserCheck,
-  Globe,
   Zap,
   Layers,
-  Bot,
+  MessageSquare,
   Mic,
   MicOff,
-  History
+  History,
+  BadgeCheck,
+  Coins,
+  Languages,
+  ShieldCheck
 } from 'lucide-react';
 import { t } from '../i18n/translations';
 import { getSpeechLocale } from '../utils/userFriendlyHelpers';
+import { Odometer } from './MotionPrimitives';
+import { CIVIC_EASE, CIVIC_SPRING, TAP_SPRING } from '../utils/motionConstants';
 
-// Smooth number counter hook
-function useCountUp(end, duration = 1200) {
-  const [count, setCount] = useState(0);
+const QUICK_SEARCH_TAGS = [
+  'Post Matric SC/ST',
+  'PM-KISAN',
+  'Ayushman PM-JAY',
+  'Mudra Loan',
+  'PM Surya Ghar',
+  'Sukanya Samriddhi'
+];
 
-  useEffect(() => {
-    let startTimestamp = null;
-    let animationFrame;
+const PERSONA_PILLS = [
+  { id: 'all', label: 'All Citizens', icon: Layers },
+  { id: 'student', label: 'Students', icon: GraduationCap },
+  { id: 'farmer', label: 'Farmers', icon: Sprout },
+  { id: 'women', label: 'Women & Girls', icon: Users },
+  { id: 'youth', label: 'Youth & Jobs', icon: Zap },
+  { id: 'health', label: 'Healthcare', icon: HeartPulse },
+  { id: 'business', label: 'MSME & Business', icon: Briefcase },
+  { id: 'senior', label: 'Senior Citizens', icon: UserCheck }
+];
 
-    const step = (timestamp) => {
-      if (!startTimestamp) startTimestamp = timestamp;
-      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      const easeProgress = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.floor(easeProgress * end));
-
-      if (progress < 1) {
-        animationFrame = requestAnimationFrame(step);
-      } else {
-        setCount(end);
-      }
-    };
-
-    animationFrame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(animationFrame);
-  }, [end, duration]);
-
-  return count;
-}
-
-export function HeroBanner({ 
-  searchQuery, 
-  setSearchQuery, 
-  selectedPersona, 
+export function HeroBanner({
+  searchQuery,
+  setSearchQuery,
+  selectedPersona,
   setSelectedPersona,
   onOpenEligibility,
   onOpenAssistant,
   onOpenCurrencyLanguages,
   onOpenBankFinder: _onOpenBankFinder,
-  totalSchemesCount = 72,
+  totalSchemesCount = 88,
   language = 'en'
 }) {
-  const animatedSchemes = useCountUp(totalSchemesCount, 1000);
-  const animatedLanguages = useCountUp(22, 1200);
-  const animatedDirect = useCountUp(100, 1400);
-
   const searchInputRef = useRef(null);
   const recognitionRef = useRef(null);
+  const debounceTimerRef = useRef(null);
+  const [localInput, setLocalInput] = useState(searchQuery || '');
+  const [prevSearchQuery, setPrevSearchQuery] = useState(searchQuery);
+  if (searchQuery !== prevSearchQuery) {
+    setPrevSearchQuery(searchQuery);
+    setLocalInput(searchQuery || '');
+  }
   const [isListening, setIsListening] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+    };
+  }, []);
+
+  const handleInputChange = (val) => {
+    setLocalInput(val);
+    if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+    if (!val.trim()) {
+      setSearchQuery('');
+      return;
+    }
+    debounceTimerRef.current = setTimeout(() => {
+      setSearchQuery(val);
+    }, 140);
+  };
   const [voiceNotice, setVoiceNotice] = useState('');
   const [recentSearches, setRecentSearches] = useState(() => {
     try {
@@ -84,7 +101,7 @@ export function HeroBanner({
     const clean = (term || '').trim();
     if (clean.length < 2) return;
     setRecentSearches((prev) => {
-      const updated = [clean, ...prev.filter(item => item.toLowerCase() !== clean.toLowerCase())].slice(0, 5);
+      const updated = [clean, ...prev.filter((item) => item.toLowerCase() !== clean.toLowerCase())].slice(0, 5);
       try {
         localStorage.setItem('shrie_recent_searches', JSON.stringify(updated));
       } catch {}
@@ -92,7 +109,6 @@ export function HeroBanner({
     });
   };
 
-  // Global keyboard shortcut: '/' or 'Ctrl+K' / 'Cmd+K' focuses main search input
   useEffect(() => {
     const handleGlobalKey = (e) => {
       const tag = document.activeElement?.tagName;
@@ -109,7 +125,6 @@ export function HeroBanner({
     return () => window.removeEventListener('keydown', handleGlobalKey);
   }, []);
 
-  // Cleanup active voice recognition on unmount
   useEffect(() => {
     return () => {
       try {
@@ -148,9 +163,10 @@ export function HeroBanner({
       recognition.onresult = (event) => {
         const transcript = event.results?.[0]?.[0]?.transcript || '';
         if (transcript.trim()) {
+          setLocalInput(transcript.trim());
           setSearchQuery(transcript.trim());
           recordRecentSearch(transcript.trim());
-          window.scrollTo({ top: 480, behavior: 'smooth' });
+          window.scrollTo({ top: 520, behavior: 'smooth' });
         }
       };
       recognition.onerror = (event) => {
@@ -162,10 +178,7 @@ export function HeroBanner({
         }
         setTimeout(() => setVoiceNotice(''), 4000);
       };
-      recognition.onend = () => {
-        setIsListening(false);
-      };
-
+      recognition.onend = () => setIsListening(false);
       recognition.start();
     } catch {
       setIsListening(false);
@@ -174,682 +187,438 @@ export function HeroBanner({
     }
   };
 
-  const quickSearchTags = [
-    'Post Matric SC/ST',
-    'PM-KISAN ₹6,000',
-    'Ayushman PM-JAY',
-    'Mudra Loan',
-    'PM Surya Ghar',
-    'Sukanya Samriddhi'
-  ];
-
-  const PERSONA_PILLS = [
-    { id: 'all', label: 'All Citizens', icon: Layers },
-    { id: 'student', label: 'Students', icon: GraduationCap },
-    { id: 'farmer', label: 'Farmers', icon: Sprout },
-    { id: 'women', label: 'Women & Girls', icon: Users },
-    { id: 'youth', label: 'Youth & Jobs', icon: Zap },
-    { id: 'health', label: 'Healthcare', icon: HeartPulse },
-    { id: 'business', label: 'MSME & Business', icon: Briefcase },
-    { id: 'senior', label: 'Senior Citizens', icon: UserCheck }
-  ];
+  const handleSubmitSearch = (e) => {
+    e.preventDefault();
+    if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+    setSearchQuery(localInput);
+    if (localInput.trim()) {
+      recordRecentSearch(localInput);
+      window.scrollTo({ top: 520, behavior: 'smooth' });
+    }
+  };
 
   return (
-    <section 
+    <section
       className="hero-banner-section"
       style={{
-        background: 'var(--hero-gradient)',
         borderBottom: '1px solid var(--border-color)',
-        padding: '2.5rem 1.25rem 2.25rem 1.25rem',
-        position: 'relative',
-        overflow: 'hidden',
-        transition: 'background 0.3s ease',
-        width: '100%',
-        textAlign: 'left'
+        padding: '3.25rem 0 2.25rem',
+        width: '100%'
       }}
     >
-      {/* Dynamic Cosmic Starlight Sky Overlay (Zero circular banding, pure twinkling stars) */}
-      <div className="hero-starfield-overlay" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 0 }} />
+      <div className="container" style={{ textAlign: 'center' }}>
+        {/* Restrained Static Civic Tricolor Accent */}
+        <div className="hero-civic-mark" aria-hidden="true">
+          <span style={{ backgroundColor: '#ea580c' }} />
+          <span style={{ backgroundColor: 'var(--border-hover)' }} />
+          <span style={{ backgroundColor: '#15803d' }} />
+        </div>
 
-      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-        <div className="hero-grid" style={{ alignItems: 'center' }}>
-          
-          {/* Left Column: Official Heading, Subtitle & National Trust Stats */}
-          <div>
-            {/* Top Live National Status Badge */}
-            <div style={{ marginBottom: '1.25rem' }}>
-              <div 
-                className="hero-live-badge animate-fade-in-up"
-                style={{ 
-                  display: 'inline-flex', 
-                  alignItems: 'center', 
-                  gap: '0.6rem', 
-                  backgroundColor: 'var(--bg-card)', 
-                  border: '1px solid var(--border-color)', 
-                  color: 'var(--text-main)', 
-                  padding: '0.35rem 1.05rem', 
-                  borderRadius: '9999px', 
-                  fontSize: '0.82rem', 
-                  fontWeight: 700,
-                  boxShadow: 'var(--shadow-sm)',
-                  backdropFilter: 'blur(12px)'
-                }}
-              >
-                <span>{t('dbtSubtitle', language)}</span>
-                <span style={{ color: 'var(--primary)', fontWeight: 800 }}>{totalSchemesCount} {t('verifiedSchemes', language)}</span>
-              </div>
-            </div>
+        {/* Main Heading */}
+        <motion.h1
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.36, delay: 0.05, ease: CIVIC_EASE }}
+          style={{
+            fontSize: 'clamp(2.1rem, 4.4vw, 3.35rem)',
+            fontWeight: 800,
+            color: 'var(--text-main)',
+            letterSpacing: '-0.035em',
+            lineHeight: 1.08,
+            maxWidth: '19ch',
+            margin: '0 auto 1.1rem'
+          }}
+        >
+          {language === 'hi'
+            ? 'भारत की सरकारी योजनाएं और छात्रवृत्तियां खोजें'
+            : language === 'kn'
+            ? 'ಭಾರತ ಸರ್ಕಾರದ ಯೋಜನೆಗಳು ಮತ್ತು ವಿದ್ಯಾರ್ಥಿವೇತನಗಳನ್ನು ಹುಡುಕಿ'
+            : 'Find Indian government schemes and scholarships'}
+        </motion.h1>
 
-            {/* Main Headline with Animated Gradient Shimmer */}
-            <h1 
-              className="animate-fade-in-up stagger-1"
-              style={{ 
-                fontSize: 'clamp(1.75rem, 3.8vw, 3.5rem)', 
-                fontWeight: 900, 
-                color: 'var(--text-main)', 
-                letterSpacing: '-0.03em', 
-                lineHeight: 1.18,
-                margin: '0 0 1rem 0',
-                overflowWrap: 'break-word',
-                maxWidth: '100%'
+        {/* Subtitle */}
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.36, delay: 0.1, ease: CIVIC_EASE }}
+          style={{
+            fontSize: 'clamp(1rem, 1.3vw, 1.12rem)',
+            color: 'var(--text-muted)',
+            lineHeight: 1.6,
+            maxWidth: '58ch',
+            margin: '0 auto 2rem'
+          }}
+        >
+          Check your eligibility in minutes and apply directly on verified .gov.in portals.
+          Covers Central &amp; State DBT programs, NSP scholarships, healthcare, farming, and MSME loans.
+        </motion.p>
+
+        {/* Single Wide Search Bar */}
+        <motion.form
+          role="search"
+          onSubmit={handleSubmitSearch}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.36, delay: 0.15, ease: CIVIC_EASE }}
+          className="hero-search-shell"
+        >
+          <Search size={19} style={{ color: 'var(--text-light)', flexShrink: 0 }} aria-hidden="true" />
+          <input
+            ref={searchInputRef}
+            type="search"
+            value={localInput}
+            onChange={(e) => handleInputChange(e.target.value)}
+            placeholder="Search schemes, states, or marks (e.g. PM-KISAN)"
+            aria-label="Search schemes and scholarships"
+            style={{
+              flex: 1,
+              border: 'none',
+              outline: 'none',
+              boxShadow: 'none',
+              background: 'transparent',
+              color: 'var(--text-main)',
+              fontSize: '0.98rem',
+              fontFamily: 'inherit',
+              fontWeight: 400,
+              minWidth: 0,
+              padding: '0.55rem 0',
+              transition: 'color 0.15s ease'
+            }}
+          />
+          {localInput && (
+            <motion.button
+              type="button"
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.14 }}
+              onClick={() => {
+                if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+                setLocalInput('');
+                setSearchQuery('');
+                searchInputRef.current?.focus();
               }}
-            >
-              {t('heroTitle1', language)} <br />
-              <span className="gradient-text-shimmer">{t('heroTitle2', language)}</span>
-            </h1>
-
-            {/* Subtitle */}
-            <p 
-              className="animate-fade-in-up stagger-2"
-              style={{ 
-                fontSize: '1.05rem', 
-                color: 'var(--text-muted)', 
-                lineHeight: 1.6, 
-                maxWidth: '100%',
-                margin: '0 0 1.75rem 0'
-              }}
-            >
-              {t('heroSubtitle', language)}
-            </p>
-
-            {/* 4 Animated Live Stat Counters (Expansive Grid) */}
-            <div 
-              className="animate-fade-in-up stagger-3"
+              aria-label="Clear search"
               style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(2, 1fr)',
-                gap: '0.85rem',
-                width: '100%'
+                background: 'none',
+                border: 'none',
+                color: 'var(--text-muted)',
+                cursor: 'pointer',
+                padding: '0.35rem',
+                display: 'flex',
+                alignItems: 'center'
               }}
             >
-              {/* Stat 1: Verified Schemes */}
-              <div 
-                className="stat-card-wow card-interactive"
-                style={{
-                  backgroundColor: 'var(--bg-card)',
-                  border: '1px solid var(--border-color)',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: '0.95rem 1.1rem',
-                  textAlign: 'left',
-                  boxShadow: 'var(--shadow-sm)'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.3rem' }}>
-                  <div 
-                    className="hero-stat-icon-1"
-                    style={{
-                      width: '32px',
-                      height: '32px',
-                      borderRadius: '50%',
-                      backgroundColor: 'rgba(59, 130, 246, 0.12)',
-                      color: '#3b82f6',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0
-                    }}
-                  >
-                    <ShieldCheck size={18} />
-                  </div>
-                  <div style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--text-main)', lineHeight: 1 }}>
-                    {animatedSchemes}+
-                  </div>
-                </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                  {t('verifiedSchemes', language)}
-                </div>
-              </div>
+              <X size={17} />
+            </motion.button>
+          )}
+          <button
+            type="button"
+            onClick={handleToggleVoiceSearch}
+            title={isListening ? 'Stop voice search' : 'Search by voice'}
+            aria-label={isListening ? 'Stop voice search' : 'Start voice search'}
+            style={{
+              background: isListening ? 'rgba(239, 68, 68, 0.12)' : 'transparent',
+              border: '1px solid transparent',
+              color: isListening ? '#dc2626' : 'var(--text-muted)',
+              borderRadius: 'var(--radius-sm)',
+              width: 38,
+              height: 38,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0
+            }}
+          >
+            {isListening ? <MicOff size={17} /> : <Mic size={17} />}
+          </button>
+          <button
+            type="submit"
+            className="btn btn-primary"
+            style={{
+              padding: '0.68rem 1.35rem',
+              borderRadius: 'calc(var(--radius-md) - 3px)',
+              fontWeight: 600,
+              fontSize: '0.92rem',
+              whiteSpace: 'nowrap',
+              boxShadow: 'none'
+            }}
+          >
+            {t('search', language)}
+          </button>
+        </motion.form>
 
-              {/* Stat 2: Annual DBT */}
-              <div 
-                className="stat-card-wow card-interactive"
-                style={{
-                  backgroundColor: 'var(--bg-card)',
-                  border: '1px solid var(--border-color)',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: '0.95rem 1.1rem',
-                  textAlign: 'left',
-                  boxShadow: 'var(--shadow-sm)'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.3rem' }}>
-                  <div 
-                    className="hero-stat-icon-2"
-                    style={{
-                      width: '32px',
-                      height: '32px',
-                      borderRadius: '50%',
-                      backgroundColor: 'rgba(249, 115, 22, 0.12)',
-                      color: '#f97316',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0
-                    }}
-                  >
-                    <Zap size={18} />
-                  </div>
-                  <div style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--text-main)', lineHeight: 1 }}>
-                    ₹4.2L Cr+
-                  </div>
-                </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                  {t('directBenefitTransfer', language)}
-                </div>
-              </div>
+        {(isListening || voiceNotice) && (
+          <p
+            role="status"
+            style={{
+              fontSize: '0.82rem',
+              fontWeight: 500,
+              color: isListening ? '#dc2626' : 'var(--saffron)',
+              marginTop: '0.6rem'
+            }}
+          >
+            {isListening
+              ? 'Listening... speak a scheme name, state, or marks.'
+              : voiceNotice}
+          </p>
+        )}
 
-              {/* Stat 3: 22 Languages */}
-              <div 
-                onClick={onOpenCurrencyLanguages}
-                className="stat-card-wow card-interactive"
-                style={{
-                  backgroundColor: 'var(--bg-card)',
-                  border: '1px solid var(--border-color)',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: '0.95rem 1.1rem',
-                  textAlign: 'left',
-                  cursor: 'pointer',
-                  boxShadow: 'var(--shadow-sm)'
-                }}
-                title="Click to explore all 22 Indian Currency Note Languages"
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.3rem' }}>
-                  <div 
-                    className="hero-stat-icon-3"
-                    style={{
-                      width: '32px',
-                      height: '32px',
-                      borderRadius: '50%',
-                      backgroundColor: 'rgba(16, 185, 129, 0.12)',
-                      color: '#10b981',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0
-                    }}
-                  >
-                    <Globe size={18} />
-                  </div>
-                  <div style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--text-main)', lineHeight: 1 }}>
-                    {animatedLanguages}
-                  </div>
-                </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                  <span>{t('officialLanguages', language)}</span>
-                </div>
-              </div>
+        {/* Primary Action Pair */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.34, delay: 0.2, ease: CIVIC_EASE }}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexWrap: 'wrap',
+            gap: '0.75rem',
+            marginTop: '1.25rem'
+          }}
+        >
+          <motion.button
+            type="button"
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.985 }}
+            transition={TAP_SPRING}
+            onClick={onOpenEligibility}
+            className="btn btn-primary"
+            style={{
+              padding: '0.65rem 1.25rem',
+              fontSize: '0.9rem',
+              fontWeight: 600,
+              boxShadow: 'none'
+            }}
+          >
+            <span>{t('checkEligibility', language)}</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </motion.button>
 
-              {/* Stat 4: Direct to Bank */}
-              <div 
-                className="stat-card-wow card-interactive"
-                style={{
-                  backgroundColor: 'var(--bg-card)',
-                  border: '1px solid var(--border-color)',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: '0.95rem 1.1rem',
-                  textAlign: 'left',
-                  boxShadow: 'var(--shadow-sm)'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.3rem' }}>
-                  <div 
-                    className="hero-stat-icon-4"
-                    style={{
-                      width: '32px',
-                      height: '32px',
-                      borderRadius: '50%',
-                      backgroundColor: 'rgba(139, 92, 246, 0.12)',
-                      color: '#8b5cf6',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0
-                    }}
-                  >
-                    <CheckCircle2 size={18} />
-                  </div>
-                  <div style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--text-main)', lineHeight: 1 }}>
-                    {animatedDirect}%
-                  </div>
-                </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                  {t('directToBank', language)}
-                </div>
-              </div>
-            </div>
-          </div>
+          <motion.button
+            type="button"
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.985 }}
+            transition={TAP_SPRING}
+            onClick={onOpenAssistant}
+            className="btn btn-outline"
+            style={{
+              backgroundColor: 'var(--bg-card)',
+              padding: '0.65rem 1.2rem',
+              fontSize: '0.9rem',
+              fontWeight: 600
+            }}
+          >
+            <MessageSquare size={15} aria-hidden="true" />
+            <span>Ask Scheme Assistant</span>
+          </motion.button>
+        </motion.div>
 
-          {/* Right Column: Unified Hero Discovery Console */}
-          <div>
-            <div 
-              className="hero-discovery-console animate-fade-in-up stagger-2"
+        {/* Trending & Recent Searches */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.35, delay: 0.24 }}
+          style={{
+            marginTop: '1.35rem',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexWrap: 'wrap',
+            gap: '0.4rem',
+            fontSize: '0.8rem'
+          }}
+        >
+          <span style={{ color: 'var(--text-light)', fontWeight: 500, marginRight: '0.15rem' }}>
+            Popular:
+          </span>
+          {QUICK_SEARCH_TAGS.map((tag) => (
+            <button
+              key={tag}
+              type="button"
+              onClick={() => {
+                setSearchQuery(tag);
+                recordRecentSearch(tag);
+                window.scrollTo({ top: 520, behavior: 'smooth' });
+              }}
+              className="hero-popular-tag"
             >
-              {/* First-time Browser User 3-Step Quick Onboarding */}
-              <div
+              {tag}
+            </button>
+          ))}
+        </motion.div>
+
+        {recentSearches.length > 0 && (
+          <div
+            style={{
+              marginTop: '0.65rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexWrap: 'wrap',
+              gap: '0.4rem',
+              fontSize: '0.76rem'
+            }}
+          >
+            <span style={{ color: 'var(--text-light)', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+              <History size={12} aria-hidden="true" /> Recent:
+            </span>
+            {recentSearches.map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setSearchQuery(item)}
                 style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  gap: '0.45rem',
-                  fontSize: '0.73rem',
+                  background: 'transparent',
+                  border: '1px dashed var(--border-color)',
                   color: 'var(--text-muted)',
-                  marginBottom: '0.65rem',
-                  fontWeight: 600
+                  borderRadius: 'var(--radius-full)',
+                  padding: '0.15rem 0.55rem',
+                  fontSize: '0.74rem',
+                  cursor: 'pointer'
                 }}
               >
-                <span style={{ color: 'var(--primary)', fontWeight: 800 }}>Quick Start:</span>
-                <span>1. Type marks or pick who you are</span>
-                <span aria-hidden="true">→</span>
-                <span>2. Check Eligibility</span>
-                <span aria-hidden="true">→</span>
-                <span>3. Apply free on official .gov.in</span>
-              </div>
+                {item}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setRecentSearches([]);
+                try {
+                  localStorage.removeItem('shrie_recent_searches');
+                } catch {}
+              }}
+              style={{
+                background: 'none',
+                border: 'none',
+                color: 'var(--text-light)',
+                fontSize: '0.73rem',
+                cursor: 'pointer',
+                textDecoration: 'underline',
+                marginLeft: '0.2rem'
+              }}
+            >
+              Clear
+            </button>
+          </div>
+        )}
 
-              {/* 1. Main Search Bar */}
-              <div 
-                className="search-bar-interactive-wow"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  backgroundColor: 'var(--bg-elevated)',
-                  border: '2px solid var(--primary)',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: '0.45rem 0.55rem 0.45rem 1.15rem',
-                  gap: '0.65rem',
-                  boxShadow: '0 8px 24px -4px rgba(37, 99, 235, 0.18)',
-                  marginBottom: '1rem'
-                }}
-              >
-                <Search size={20} style={{ color: 'var(--primary)', flexShrink: 0 }} />
-                <input 
-                  ref={searchInputRef}
-                  type="text"
-                  placeholder={t('searchPlaceholder', language)}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && searchQuery.trim()) {
-                      recordRecentSearch(searchQuery);
-                      window.scrollTo({ top: 480, behavior: 'smooth' });
-                    }
-                  }}
-                  aria-label="Search schemes and scholarships"
-                  style={{
-                    flex: 1,
-                    border: 'none',
-                    outline: 'none',
-                    fontSize: '0.96rem',
-                    backgroundColor: 'transparent',
-                    color: 'var(--text-main)',
-                    fontFamily: 'inherit',
-                    fontWeight: 500,
-                    minWidth: 0
-                  }}
-                />
-                {!searchQuery && (
-                  <span
-                    className="btn-label-desktop"
-                    style={{
-                      fontSize: '0.68rem',
-                      fontWeight: 700,
-                      color: 'var(--text-muted)',
-                      border: '1px solid var(--border-color)',
-                      borderRadius: '4px',
-                      padding: '0.12rem 0.4rem',
-                      flexShrink: 0,
-                      opacity: 0.8
-                    }}
-                    title="Press / or Ctrl+K anytime to focus search"
-                  >
-                    Ctrl+K
-                  </span>
-                )}
-                {searchQuery && (
-                  <button 
-                    onClick={() => setSearchQuery('')}
-                    style={{ 
-                      background: 'none', 
-                      border: 'none', 
-                      color: 'var(--text-muted)', 
-                      cursor: 'pointer', 
-                      padding: '0.35rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center'
-                    }}
-                    title={t('resetSearch', language)}
-                    aria-label="Clear search"
-                  >
-                    <X size={18} />
-                  </button>
-                )}
+        {/* Audience Filter Pills with Shared-Element layoutId */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.36, delay: 0.28, ease: CIVIC_EASE }}
+          style={{ marginTop: '2.25rem' }}
+        >
+          <div className="hero-audience-row" role="tablist" aria-label="Filter schemes by citizen group">
+            {PERSONA_PILLS.map((persona) => {
+              const Icon = persona.icon;
+              const isActive = selectedPersona === persona.id;
+              const label = t('persona_' + persona.id, language) || persona.label;
+
+              return (
                 <button
+                  key={persona.id}
                   type="button"
-                  onClick={handleToggleVoiceSearch}
-                  title={isListening ? 'Stop listening' : 'Search by voice (regional languages supported)'}
-                  aria-label={isListening ? 'Stop voice search' : 'Start voice search'}
-                  style={{
-                    background: isListening ? 'rgba(239, 68, 68, 0.16)' : 'var(--bg-muted)',
-                    border: isListening ? '1px solid #ef4444' : '1px solid var(--border-color)',
-                    color: isListening ? '#ef4444' : 'var(--text-main)',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '0.45rem',
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0
-                  }}
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSelectedPersona(persona.id)}
+                  className={`hero-audience-pill ${isActive ? 'active' : ''}`}
                 >
-                  {isListening ? <MicOff size={16} className="animate-pulse" /> : <Mic size={16} />}
-                </button>
-                <button 
-                  onClick={() => {
-                    if (searchQuery.trim()) {
-                      recordRecentSearch(searchQuery);
-                      window.scrollTo({ top: 480, behavior: 'smooth' });
-                    }
-                  }}
-                  className="btn btn-primary"
-                  style={{ 
-                    padding: '0.65rem 1.35rem', 
-                    borderRadius: 'calc(var(--radius-lg) - 4px)', 
-                    whiteSpace: 'nowrap', 
-                    fontWeight: 700,
-                    fontSize: '0.88rem',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.4rem'
-                  }}
-                >
-                  <Search size={16} />
-                  <span>{t('search', language)}</span>
-                </button>
-              </div>
-
-              {(isListening || voiceNotice) && (
-                <div style={{
-                  fontSize: '0.76rem',
-                  fontWeight: 600,
-                  color: isListening ? '#ef4444' : '#f59e0b',
-                  marginTop: '-0.6rem',
-                  marginBottom: '0.75rem',
-                  paddingLeft: '0.35rem'
-                }}>
-                  {isListening ? 'Listening... speak scheme name, state, or marks (e.g. "PM Kisan" or "85% B.Tech")' : voiceNotice}
-                </div>
-              )}
-
-              {/* 2. Symmetrical Dual Action Cards (Flagship Discovery Tools) */}
-              <div 
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-                  gap: '0.75rem',
-                  marginBottom: '1.15rem'
-                }}
-              >
-                {/* Card 1: Smart Eligibility Wizard */}
-                <div 
-                  onClick={onOpenEligibility}
-                  className="hero-action-card-eligibility card-interactive"
-                  style={{
-                    background: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
-                    color: '#ffffff',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '0.85rem 1.1rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    cursor: 'pointer',
-                    boxShadow: '0 6px 18px rgba(249, 115, 22, 0.28)',
-                    border: '1px solid rgba(255, 255, 255, 0.25)',
-                    textAlign: 'left'
-                  }}
-                  title="Start Interactive 4-Step Eligibility Wizard"
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                    <div style={{
-                      width: 36,
-                      height: 36,
-                      borderRadius: '50%',
-                      backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0
-                    }}>
-                      <Sparkles size={18} />
-                    </div>
-                    <div>
-                      <div style={{ fontWeight: 800, fontSize: '0.9rem', lineHeight: 1.2 }}>
-                        {t('checkEligibility', language)}
-                      </div>
-                      <div style={{ fontSize: '0.7rem', opacity: 0.9, marginTop: '2px' }}>
-                        {t('calculatorSubtitle', language)}
-                      </div>
-                    </div>
-                  </div>
-                  <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.2)', padding: '0.22rem 0.5rem', borderRadius: 'var(--radius-full)', fontSize: '0.68rem', fontWeight: 800 }}>
-                    {t('startWizard', language)}
-                  </div>
-                </div>
-
-                {/* Card 2: 24/7 AI Scheme Assistant */}
-                <div 
-                  onClick={onOpenAssistant}
-                  className="hero-action-card-assistant card-interactive"
-                  style={{
-                    background: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)',
-                    color: '#ffffff',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '0.85rem 1.1rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    cursor: 'pointer',
-                    boxShadow: '0 6px 18px rgba(30, 58, 138, 0.35)',
-                    border: '1px solid rgba(255, 255, 255, 0.25)',
-                    textAlign: 'left'
-                  }}
-                  title="Open 24/7 AI Scholarship & Scheme Assistant"
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                    <div style={{
-                      width: 36,
-                      height: 36,
-                      borderRadius: '50%',
-                      backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0
-                    }}>
-                      <Bot size={18} />
-                    </div>
-                    <div>
-                      <div style={{ fontWeight: 800, fontSize: '0.9rem', lineHeight: 1.2 }}>
-                        {t('askAiAssistant', language)}
-                      </div>
-                      <div style={{ fontSize: '0.7rem', opacity: 0.9, marginTop: '2px' }}>
-                        {t('aiLanguagesSubtitle', language)}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="hero-action-badge-assistant" style={{ padding: '0.22rem 0.5rem', borderRadius: 'var(--radius-full)', fontSize: '0.68rem', fontWeight: 800 }}>
-                    {t('liveAiBadge', language)}
-                  </div>
-                </div>
-              </div>
-
-              {/* 3. Beneficiary Audience (Symmetrical Balanced Grid - No Orphans) */}
-              <div style={{ marginBottom: '1rem' }}>
-                <div style={{ 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'space-between', 
-                  marginBottom: '0.45rem', 
-                  fontSize: '0.72rem', 
-                  fontWeight: 700, 
-                  textTransform: 'uppercase', 
-                  letterSpacing: '0.05em', 
-                  color: 'var(--text-muted)' 
-                }}>
-                  <span>{t('filterByAudience', language)}</span>
-                  {selectedPersona !== 'all' && (
-                    <button
-                      onClick={() => setSelectedPersona('all')}
+                  {isActive && (
+                    <motion.span
+                      layoutId="activePersonaPill"
+                      transition={CIVIC_SPRING}
                       style={{
-                        background: 'none',
-                        border: 'none',
-                        color: 'var(--primary)',
-                        cursor: 'pointer',
-                        fontSize: '0.72rem',
-                        fontWeight: 700
+                        position: 'absolute',
+                        inset: 0,
+                        borderRadius: 'var(--radius-full)',
+                        backgroundColor: 'var(--primary)',
+                        zIndex: 0
                       }}
-                    >
-                      {t('resetToAll', language)}
-                    </button>
+                    />
                   )}
-                </div>
+                  <Icon size={14} style={{ position: 'relative', zIndex: 1 }} aria-hidden="true" />
+                  <span style={{ position: 'relative', zIndex: 1 }}>{label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
 
-                <div className="persona-grid-8">
-                  {PERSONA_PILLS.map((persona) => {
-                    const Icon = persona.icon;
-                    const isActive = selectedPersona === persona.id;
-                    const translatedLabel = t('persona_' + persona.id, language) || persona.label;
-
-                    return (
-                      <button
-                        key={persona.id}
-                        onClick={() => setSelectedPersona(persona.id)}
-                        className={`persona-tile-card ${isActive ? 'active' : ''}`}
-                        title={`Filter schemes for ${translatedLabel}`}
-                      >
-                        <Icon size={15} style={{ color: isActive ? '#ffffff' : 'var(--primary)', flexShrink: 0 }} />
-                        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{translatedLabel}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* 4. Trending Searches (Organized Footer with Clean Divider) */}
-              <div 
-                style={{ 
-                  borderTop: '1px solid var(--border-color)',
-                  paddingTop: '0.85rem',
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  flexWrap: 'wrap', 
-                  gap: '0.45rem', 
-                  fontSize: '0.8rem'
-                }}
-              >
-                <span style={{ color: 'var(--text-muted)', fontWeight: 700 }}>
-                  {t('trending', language)}:
-                </span>
-                {quickSearchTags.map((tag) => (
-                  <button
-                    key={tag}
-                    onClick={() => {
-                      setSearchQuery(tag);
-                      recordRecentSearch(tag);
-                    }}
-                    style={{
-                      backgroundColor: 'var(--chip-bg)',
-                      border: '1px solid var(--border-color)',
-                      color: 'var(--text-main)',
-                      borderRadius: '9999px',
-                      padding: '0.2rem 0.65rem',
-                      fontSize: '0.75rem',
-                      cursor: 'pointer',
-                      fontWeight: 600,
-                      transition: 'all 0.2s ease'
-                    }}
-                    className="hero-trending-tag card-interactive"
-                  >
-                    {tag}
-                  </button>
-                ))}
-              </div>
-
-              {recentSearches.length > 0 && (
-                <div
-                  style={{
-                    marginTop: '0.6rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    flexWrap: 'wrap',
-                    gap: '0.4rem',
-                    fontSize: '0.76rem'
-                  }}
-                >
-                  <span style={{ color: 'var(--text-muted)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                    <History size={12} /> Recent:
-                  </span>
-                  {recentSearches.map((item) => (
-                    <button
-                      key={item}
-                      onClick={() => setSearchQuery(item)}
-                      style={{
-                        backgroundColor: 'var(--bg-muted)',
-                        border: '1px dashed var(--border-color)',
-                        color: 'var(--text-main)',
-                        borderRadius: '9999px',
-                        padding: '0.16rem 0.55rem',
-                        fontSize: '0.72rem',
-                        cursor: 'pointer',
-                        fontWeight: 600
-                      }}
-                    >
-                      {item}
-                    </button>
-                  ))}
-                  <button
-                    onClick={() => {
-                      setRecentSearches([]);
-                      try {
-                        localStorage.removeItem('shrie_recent_searches');
-                      } catch {}
-                    }}
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: 'var(--text-muted)',
-                      fontSize: '0.7rem',
-                      cursor: 'pointer',
-                      textDecoration: 'underline',
-                      marginLeft: '0.2rem'
-                    }}
-                  >
-                    Clear
-                  </button>
-                </div>
-              )}
+        {/* Subtle 4-Card Odometer Metrics Strip (Theme-Aware, No Watermark) */}
+        <div className="hero-metrics-strip">
+          <div className="hero-metric-card hero-metric-card--green">
+            <span className="hero-metric-icon" style={{ color: 'var(--india-green)' }} aria-hidden="true">
+              <BadgeCheck size={19} strokeWidth={1.85} />
+            </span>
+            <svg className="hero-metric-decor" width="44" height="22" viewBox="0 0 44 22" fill="none" aria-hidden="true">
+              <line x1="2" y1="5" x2="36" y2="5" stroke="var(--india-green)" strokeWidth="1.5" strokeLinecap="round" />
+              <line x1="2" y1="11" x2="26" y2="11" stroke="var(--india-green)" strokeWidth="1.5" strokeLinecap="round" />
+              <line x1="2" y1="17" x2="40" y2="17" stroke="var(--india-green)" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+            <div className="hero-metric-value">
+              <Odometer value={`${totalSchemesCount}+`} baseDelay={0.08} />
+            </div>
+            <div className="hero-metric-label">
+              {t('verifiedSchemes', language)}
             </div>
           </div>
 
+          <div className="hero-metric-card hero-metric-card--amber">
+            <span className="hero-metric-icon" style={{ color: 'var(--saffron)' }} aria-hidden="true">
+              <Coins size={19} strokeWidth={1.85} />
+            </span>
+            <svg className="hero-metric-decor" width="46" height="24" viewBox="0 0 46 24" fill="none" aria-hidden="true">
+              <polyline points="2,20 14,15 22,17 34,8 43,4" stroke="var(--saffron)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="43" cy="4" r="2" fill="var(--saffron)" />
+            </svg>
+            <div className="hero-metric-value">
+              <Odometer value="₹4.2L Cr+" baseDelay={0.18} />
+            </div>
+            <div className="hero-metric-label">
+              {t('directBenefitTransfer', language)}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onOpenCurrencyLanguages}
+            className="hero-metric-card hero-metric-card--slate"
+            style={{ cursor: 'pointer', font: 'inherit', width: '100%' }}
+            title="Explore all 22 Constitutional Languages"
+          >
+            <span className="hero-metric-icon" style={{ color: 'var(--text-muted)' }} aria-hidden="true">
+              <Languages size={19} strokeWidth={1.85} />
+            </span>
+            <span className="hero-metric-decor" style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: '0.02em', lineHeight: 1.2, textAlign: 'left' }} aria-hidden="true">
+              अ • ಕ • த<br />বাংলা • م
+            </span>
+            <div className="hero-metric-value">
+              <Odometer value={22} baseDelay={0.28} />
+            </div>
+            <div className="hero-metric-label" style={{ color: 'var(--text-main)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+              {t('officialLanguages', language)}
+            </div>
+          </button>
+
+          <div className="hero-metric-card hero-metric-card--teal">
+            <span className="hero-metric-icon" style={{ color: 'var(--text-muted)' }} aria-hidden="true">
+              <ShieldCheck size={19} strokeWidth={1.85} />
+            </span>
+            <svg className="hero-metric-decor" width="44" height="18" viewBox="0 0 44 18" fill="none" aria-hidden="true">
+              <line x1="2" y1="5" x2="32" y2="5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+            <div className="hero-metric-value">
+              <Odometer value="100%" baseDelay={0.36} />
+            </div>
+            <div className="hero-metric-label">
+              {t('directToBank', language)}
+            </div>
+          </div>
         </div>
       </div>
     </section>

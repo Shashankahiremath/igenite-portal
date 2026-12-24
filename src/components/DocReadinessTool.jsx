@@ -4,7 +4,8 @@ import {
   ExternalLink, 
   Info, 
   Check, 
-  X
+  X,
+  MapPin
 } from 'lucide-react';
 import { ESSENTIAL_DOCUMENTS } from '../data/schemesData';
 
@@ -85,29 +86,20 @@ export function DocReadinessTool({ onClose, language = 'en' }) {
         style={{ maxWidth: '820px', maxHeight: '92vh' }}
       >
         {/* Header */}
-        <div className="modal-header" style={{ background: 'linear-gradient(90deg, #1e3a8a 0%, #1e40af 100%)', color: '#fff' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            <div style={{
-              width: 36,
-              height: 36,
-              borderRadius: '50%',
-              backgroundColor: 'rgba(255, 255, 255, 0.15)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#38bdf8'
-            }}>
-              <FileCheck2 size={20} />
+        <div className="modal-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+            <div className="modal-icon-badge" style={{ color: 'var(--semantic-info-fg)', backgroundColor: 'var(--semantic-info-bg)', borderColor: 'var(--semantic-info-border)' }}>
+              <FileCheck2 size={18} aria-hidden="true" />
             </div>
-            <div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff' }}>
+            <div style={{ minWidth: 0 }}>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
                 {language === 'kn'
                   ? 'ದಾಖಲೆಗಳ ಸಿದ್ಧತೆ ಪರಿಶೀಲನೆ | Document Readiness'
                   : language === 'hi'
                   ? 'दस्तावेज तत्परता परीक्षक | Document Readiness'
                   : 'Document Readiness Checker'}
               </h3>
-              <p style={{ fontSize: '0.78rem', color: '#cbd5e1' }}>
+              <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: '0.15rem 0 0 0' }}>
                 Test your paperwork readiness privately on this device (saved locally, no login or upload needed)
               </p>
             </div>
@@ -117,9 +109,9 @@ export function DocReadinessTool({ onClose, language = 'en' }) {
             type="button"
             onClick={onClose}
             aria-label="Close Document Readiness Checker"
-            style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', padding: '0.25rem' }}
+            className="modal-close-btn"
           >
-            <X size={22} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
@@ -152,12 +144,12 @@ export function DocReadinessTool({ onClose, language = 'en' }) {
 
             {/* Progress Bar Gauge */}
             <div style={{ minWidth: '220px', flex: 1, maxWidth: '280px' }}>
-              <div style={{ height: 14, backgroundColor: '#e2e8f0', borderRadius: 7, overflow: 'hidden', marginBottom: '0.5rem' }}>
+              <div style={{ height: 12, backgroundColor: 'var(--border-color)', borderRadius: 6, overflow: 'hidden', marginBottom: '0.5rem' }}>
                 <div style={{
                   height: '100%',
                   width: `${currentScore}%`,
                   backgroundColor: getScoreColor(currentScore),
-                  borderRadius: 7,
+                  borderRadius: 6,
                   transition: 'width 0.3s ease, background-color 0.3s ease'
                 }} />
               </div>
@@ -169,21 +161,18 @@ export function DocReadinessTool({ onClose, language = 'en' }) {
           </div>
 
           {/* Quick Notice about DigiLocker */}
-          <div style={{
-            backgroundColor: '#eff6ff',
-            border: '1px solid #bfdbfe',
-            borderRadius: 'var(--radius-md)',
-            padding: '0.85rem 1rem',
-            marginBottom: '1.5rem',
+          <div className="callout-info" style={{
+            padding: '0.9rem 1rem',
+            marginBottom: '1.25rem',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
             gap: '0.75rem'
           }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <Info size={18} style={{ color: '#1d4ed8', flexShrink: 0 }} />
-              <span style={{ fontSize: '0.85rem', color: '#1e40af' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flex: 1, minWidth: '240px' }}>
+              <Info size={18} style={{ color: 'var(--semantic-info-fg)', flexShrink: 0 }} aria-hidden="true" />
+              <span style={{ fontSize: '0.84rem', color: 'var(--text-main)', lineHeight: 1.45 }}>
                 Under National e-Governance rules, certificates fetched via <strong>DigiLocker</strong> are legally valid at par with original physical documents across all portals.
               </span>
             </div>
@@ -192,10 +181,10 @@ export function DocReadinessTool({ onClose, language = 'en' }) {
               target="_blank" 
               rel="noopener noreferrer"
               className="btn btn-sm btn-primary"
-              style={{ textDecoration: 'none', whiteSpace: 'nowrap' }}
+              style={{ whiteSpace: 'nowrap' }}
             >
               <span>Open DigiLocker</span>
-              <ExternalLink size={12} />
+              <ExternalLink size={12} aria-hidden="true" />
             </a>
           </div>
 
@@ -260,13 +249,14 @@ export function DocReadinessTool({ onClose, language = 'en' }) {
                           {doc.description}
                         </p>
 
-                        <div style={{ fontSize: '0.8rem', color: '#0369a1', fontWeight: 600, marginTop: '0.4rem' }}>
-                          📍 How to obtain: {doc.howToGet}
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8rem', color: 'var(--semantic-info-fg)', fontWeight: 600, marginTop: '0.45rem' }}>
+                          <MapPin size={13} style={{ flexShrink: 0 }} aria-hidden="true" />
+                          <span>How to obtain: {doc.howToGet}</span>
                         </div>
                       </div>
                     </div>
 
-                    <div style={{ fontSize: '0.85rem', fontWeight: 800, color: isChecked ? '#16a34a' : '#94a3b8', flexShrink: 0 }}>
+                    <div style={{ fontSize: '0.85rem', fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: isChecked ? 'var(--semantic-success-fg)' : 'var(--text-muted)', flexShrink: 0 }}>
                       +{doc.weight} pts
                     </div>
                   </div>

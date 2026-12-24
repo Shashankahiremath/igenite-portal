@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { 
   Bookmark, 
   Scale, 
@@ -20,6 +21,7 @@ import { evaluateSchemeAcademicEligibility } from '../utils/qualificationSearch'
 import { getDeadlineInfo } from '../utils/deadlineUtils';
 import { getSchemeShareUrl } from '../utils/userFriendlyHelpers';
 import { sanitizeExternalUrl } from '../utils/security';
+import { CIVIC_EASE } from '../utils/motionConstants';
 
 export function SchemeCard({ 
   scheme, 
@@ -65,20 +67,24 @@ export function SchemeCard({
     : null;
 
   return (
-    <div 
-      className={`card-interactive animate-fade-in-up ${deadlineInfo.isExpired ? 'card-expired' : ''}`}
+    <motion.article
+      initial={{ opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.3, ease: CIVIC_EASE }}
+      className={`card-interactive ${deadlineInfo.isExpired ? 'card-expired' : ''}`}
       style={{
         backgroundColor: 'var(--bg-card)',
         borderRadius: 'var(--radius-lg)',
-        border: deadlineInfo.isExpired ? '1px solid rgba(239, 68, 68, 0.35)' : '1px solid var(--border-color)',
-        padding: '1.4rem',
+        border: deadlineInfo.isExpired ? '1px solid rgba(239, 68, 68, 0.3)' : '1px solid var(--border-color)',
+        padding: '1.35rem',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         boxShadow: deadlineInfo.isExpired ? 'none' : 'var(--shadow-sm)',
         position: 'relative',
         opacity: deadlineInfo.isExpired ? 0.88 : 1,
-        transition: 'all 0.25s ease'
+        height: '100%'
       }}
     >
       <div>
@@ -270,13 +276,12 @@ export function SchemeCard({
             width: 38,
             height: 38,
             borderRadius: '50%',
-            backgroundColor: deadlineInfo.isExpired ? '#64748b' : 'var(--ashoka-navy)',
-            color: '#ffffff',
+            backgroundColor: deadlineInfo.isExpired ? '#64748b' : 'var(--brand-mark-bg)',
+            color: deadlineInfo.isExpired ? '#ffffff' : 'var(--brand-mark-fg)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            flexShrink: 0,
-            boxShadow: deadlineInfo.isExpired ? 'none' : '0 2px 8px rgba(59, 130, 246, 0.35)'
+            flexShrink: 0
           }}>
             <Banknote size={20} />
           </div>
@@ -344,16 +349,19 @@ export function SchemeCard({
         </div>
 
         {/* Buttons Row */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
           <button 
+            type="button"
             onClick={() => onViewDetails(scheme)} 
             className="btn btn-outline btn-arrow-hover"
             style={{ 
               flex: 1, 
-              padding: '0.5rem 0.65rem', 
+              height: 36,
+              padding: '0 0.65rem', 
               fontSize: '0.82rem',
-              fontWeight: 700,
-              minWidth: '105px',
+              fontWeight: 600,
+              minWidth: '104px',
+              whiteSpace: 'nowrap',
               ...(deadlineInfo.isExpired ? { 
                 borderColor: 'rgba(239, 68, 68, 0.4)', 
                 color: 'var(--text-main)',
@@ -362,7 +370,7 @@ export function SchemeCard({
             }}
           >
             <span>{deadlineInfo.isExpired ? 'Past Details' : t('viewDetails', language)}</span>
-            <ArrowRight size={13} className="btn-arrow-icon" />
+            <ArrowRight size={13} className="btn-arrow-icon" aria-hidden="true" />
           </button>
 
           {/* Direct Apply Button to Official Portal */}
@@ -374,14 +382,15 @@ export function SchemeCard({
             className="btn btn-saffron"
             style={{
               flex: 1,
-              padding: '0.5rem 0.65rem',
+              height: 36,
+              padding: '0 0.65rem',
               fontSize: '0.82rem',
-              fontWeight: 800,
+              fontWeight: 700,
               textDecoration: 'none',
               gap: '0.35rem',
-              minWidth: '105px',
-              justifyContent: 'center',
-              boxShadow: '0 2px 8px rgba(249, 115, 22, 0.35)'
+              minWidth: '104px',
+              whiteSpace: 'nowrap',
+              justifyContent: 'center'
             }}
             title={`Opens official government website (${scheme.portalName || 'gov.in'}) in a new tab`}
             aria-label={`Apply for ${scheme.name} on official government portal ${scheme.portalName || 'gov.in'} (opens in a new tab)`}
@@ -396,11 +405,13 @@ export function SchemeCard({
             onClick={handleWhatsAppShare}
             className="btn btn-outline btn-click-pop"
             style={{
-              padding: '0.5rem 0.65rem',
-              backgroundColor: 'rgba(34, 197, 94, 0.1)',
-              borderColor: 'rgba(34, 197, 94, 0.35)',
-              color: '#22c55e',
-              transition: 'all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)'
+              width: 36,
+              height: 36,
+              padding: 0,
+              flexShrink: 0,
+              backgroundColor: 'var(--semantic-success-bg)',
+              borderColor: 'var(--semantic-success-border)',
+              color: 'var(--semantic-success-fg)'
             }}
             title="Share scheme details via WhatsApp & Copy Link"
             aria-label={`Share ${scheme.name} details via WhatsApp`}
@@ -414,17 +425,19 @@ export function SchemeCard({
             onClick={() => onToggleCompare(scheme)}
             className="btn btn-outline btn-click-pop"
             style={{
-              padding: '0.5rem 0.65rem',
-              backgroundColor: isCompared ? 'rgba(59, 130, 246, 0.2)' : 'transparent',
-              borderColor: isCompared ? '#3b82f6' : 'var(--border-color)',
-              color: isCompared ? '#60a5fa' : 'var(--text-main)',
-              transition: 'all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)'
+              width: 36,
+              height: 36,
+              padding: 0,
+              flexShrink: 0,
+              backgroundColor: isCompared ? 'var(--semantic-info-bg)' : 'transparent',
+              borderColor: isCompared ? 'var(--semantic-info-border)' : 'var(--border-color)',
+              color: isCompared ? 'var(--semantic-info-fg)' : 'var(--text-main)'
             }}
             title={isCompared ? "Remove from comparison" : "Add to comparison"}
             aria-label={isCompared ? `Remove ${scheme.name} from comparison` : `Add ${scheme.name} to side-by-side comparison`}
             aria-pressed={isCompared}
           >
-            <Scale size={15} aria-hidden="true" style={{ transform: isCompared ? 'scale(1.15)' : 'scale(1)', transition: 'transform 0.2s ease' }} />
+            <Scale size={15} aria-hidden="true" style={{ transform: isCompared ? 'scale(1.12)' : 'scale(1)', transition: 'transform 0.2s ease' }} />
           </button>
 
           {/* Bookmark toggle */}
@@ -433,21 +446,23 @@ export function SchemeCard({
             onClick={() => onToggleSave(scheme)}
             className="btn btn-outline btn-click-pop"
             style={{
-              padding: '0.5rem 0.65rem',
-              backgroundColor: isSaved ? 'rgba(239, 68, 68, 0.2)' : 'transparent',
-              borderColor: isSaved ? '#ef4444' : 'var(--border-color)',
-              color: isSaved ? '#f87171' : 'var(--text-main)',
-              transition: 'all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)'
+              width: 36,
+              height: 36,
+              padding: 0,
+              flexShrink: 0,
+              backgroundColor: isSaved ? 'var(--semantic-danger-bg)' : 'transparent',
+              borderColor: isSaved ? 'var(--semantic-danger-border)' : 'var(--border-color)',
+              color: isSaved ? 'var(--semantic-danger-fg)' : 'var(--text-main)'
             }}
             title={isSaved ? "Saved privately in this browser — click to remove" : "Save scheme privately on this device"}
             aria-label={isSaved ? `Remove ${scheme.name} from saved list` : `Save ${scheme.name} privately on this device`}
             aria-pressed={isSaved}
           >
-            <Bookmark size={15} aria-hidden="true" fill={isSaved ? '#ef4444' : 'none'} style={{ transform: isSaved ? 'scale(1.15)' : 'scale(1)', transition: 'transform 0.2s ease' }} />
+            <Bookmark size={15} aria-hidden="true" fill={isSaved ? 'currentColor' : 'none'} style={{ transform: isSaved ? 'scale(1.12)' : 'scale(1)', transition: 'transform 0.2s ease' }} />
           </button>
         </div>
       </div>
-    </div>
+    </motion.article>
   );
 }
 

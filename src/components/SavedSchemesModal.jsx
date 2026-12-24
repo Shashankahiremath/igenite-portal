@@ -223,27 +223,29 @@ export function SavedSchemesModal({
       >
         {/* Header */}
         <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            <Bookmark size={22} style={{ color: '#dc2626' }} />
-            <div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)' }}>
-                Application Tracker & Multi-Year Benefit Calculator ({savedSchemes.length})
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+            <div className="modal-icon-badge" style={{ color: 'var(--semantic-danger-fg)', backgroundColor: 'var(--semantic-danger-bg)', borderColor: 'var(--semantic-danger-border)' }}>
+              <Bookmark size={18} aria-hidden="true" />
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
+                Application Tracker &amp; Benefit Calculator ({savedSchemes.length})
               </h3>
-              <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                Private device storage: your saved schemes &amp; notes stay only inside this browser (no login or server upload)
+              <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: '0.15rem 0 0 0' }}>
+                Private device storage: your saved schemes &amp; notes stay only inside this browser
               </p>
             </div>
           </div>
 
-          <button type="button" onClick={onClose} aria-label="Close My Saved Schemes" style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '0.25rem' }}>
-            <X size={22} />
+          <button type="button" onClick={onClose} aria-label="Close My Saved Schemes" className="modal-close-btn">
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
         {/* Interactive Multi-Year Scholarship & DBT Benefit Calculator Banner */}
         <div style={{
-          padding: '1rem 1.5rem',
-          background: 'linear-gradient(135deg, rgba(30, 58, 138, 0.14) 0%, rgba(16, 185, 129, 0.14) 100%)',
+          padding: '0.95rem 1.5rem',
+          backgroundColor: 'var(--bg-muted)',
           borderBottom: '1px solid var(--border-color)',
           display: 'flex',
           alignItems: 'center',
@@ -253,41 +255,41 @@ export function SavedSchemesModal({
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
             <div>
-              <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
-                1-Year Combined DBT Benefit
+              <div style={{ fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
+                1-Year Combined Benefit
               </div>
-              <div style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary)' }}>
+              <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', fontVariantNumeric: 'tabular-nums' }}>
                 ₹{benefitStats.annualTotal.toLocaleString('en-IN')} / yr
               </div>
             </div>
 
-            <div style={{ height: '32px', width: '1px', backgroundColor: 'var(--border-color)' }} />
+            <div style={{ height: '30px', width: '1px', backgroundColor: 'var(--border-color)' }} />
 
             <div>
-              <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
                 {projectionYears}-Year Projected Payout
               </div>
-              <div style={{ fontSize: '1.35rem', fontWeight: 900, color: '#10b981' }}>
+              <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--semantic-success-fg)', fontVariantNumeric: 'tabular-nums' }}>
                 ₹{benefitStats.multiYearTotal.toLocaleString('en-IN')}
               </div>
             </div>
 
-            <div style={{ height: '32px', width: '1px', backgroundColor: 'var(--border-color)' }} />
+            <div style={{ height: '30px', width: '1px', backgroundColor: 'var(--border-color)' }} />
 
             <div>
-              <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
                 Tracker Progress
               </div>
-              <div style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.2rem' }}>
-                <CheckCircle2 size={15} style={{ color: '#10b981' }} />
+              <div style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.15rem' }}>
+                <CheckCircle2 size={15} style={{ color: 'var(--semantic-success-fg)', flexShrink: 0 }} aria-hidden="true" />
                 <span>{benefitStats.submittedCount} Applied • {benefitStats.approvedCount} Sanctioned</span>
               </div>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-              <Calculator size={13} style={{ color: 'var(--primary)' }} /> Duration:
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+            <span style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: '0.25rem', marginRight: '0.15rem' }}>
+              <Calculator size={13} aria-hidden="true" /> Duration:
             </span>
             {[
               { yrs: 1, label: '1 Yr' },
@@ -297,17 +299,23 @@ export function SavedSchemesModal({
               { yrs: 5, label: '5 Yrs (MBBS)' }
             ].map((opt) => (
               <button
+                type="button"
                 key={opt.yrs}
                 onClick={() => setProjectionYears(opt.yrs)}
+                aria-pressed={projectionYears === opt.yrs}
                 style={{
-                  padding: '0.25rem 0.55rem',
+                  height: 28,
+                  padding: '0 0.55rem',
                   borderRadius: 'var(--radius-sm)',
                   border: projectionYears === opt.yrs ? '1px solid var(--primary)' : '1px solid var(--border-color)',
                   backgroundColor: projectionYears === opt.yrs ? 'var(--primary)' : 'var(--bg-card)',
-                  color: projectionYears === opt.yrs ? '#ffffff' : 'var(--text-main)',
+                  color: projectionYears === opt.yrs ? 'var(--on-primary)' : 'var(--text-main)',
                   fontSize: '0.72rem',
-                  fontWeight: 700,
-                  cursor: 'pointer'
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  whiteSpace: 'nowrap'
                 }}
               >
                 {opt.label}
@@ -364,13 +372,13 @@ export function SavedSchemesModal({
                           </div>
 
                           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', fontSize: '0.78rem', color: 'var(--text-muted)', flexWrap: 'wrap' }}>
-                            <span style={{ color: deadlineInfo.isExpired ? '#ef4444' : '#b91c1c', fontWeight: 600 }}>
-                              <Calendar size={13} style={{ display: 'inline', marginRight: 4 }} />
-                              {deadlineInfo.isExpired ? `Deadline Passed: ${scheme.deadline}` : `Deadline: ${scheme.deadline}`}
+                            <span style={{ color: 'var(--semantic-danger-fg)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                              <Calendar size={13} aria-hidden="true" />
+                              <span>{deadlineInfo.isExpired ? `Deadline Passed: ${scheme.deadline}` : `Deadline: ${scheme.deadline}`}</span>
                             </span>
-                            <span>
-                              <Building2 size={13} style={{ display: 'inline', marginRight: 4 }} />
-                              {scheme.ministry}
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                              <Building2 size={13} aria-hidden="true" />
+                              <span>{scheme.ministry}</span>
                             </span>
                           </div>
                         </>
@@ -381,11 +389,12 @@ export function SavedSchemesModal({
                   {/* Actions & Status Dropdown */}
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem' }}>
                     <button 
+                      type="button"
                       onClick={() => onRemoveScheme(scheme.id)}
-                      style={{ background: 'none', border: 'none', color: '#b91c1c', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.8rem' }}
+                      style={{ background: 'none', border: 'none', color: 'var(--semantic-danger-fg)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.8rem', fontWeight: 600, padding: '0.2rem 0.35rem', borderRadius: 'var(--radius-sm)' }}
                       title="Remove from saved"
                     >
-                      <Trash2 size={14} />
+                      <Trash2 size={14} aria-hidden="true" />
                       <span>Remove</span>
                     </button>
 
@@ -398,11 +407,11 @@ export function SavedSchemesModal({
                         style={{
                           fontSize: '0.8rem',
                           fontWeight: 600,
-                          padding: '0.25rem 0.5rem',
+                          padding: '0.3rem 0.55rem',
                           borderRadius: 'var(--radius-sm)',
-                          border: '1px solid var(--border-color)',
-                          backgroundColor: currentStatus === 'Approved' ? '#dcfce7' : currentStatus === 'Submitted' ? '#dbeafe' : 'var(--bg-muted)',
-                          color: currentStatus === 'Approved' ? '#166534' : currentStatus === 'Submitted' ? '#1e40af' : 'var(--text-main)',
+                          border: currentStatus === 'Approved' ? '1px solid var(--semantic-success-border)' : currentStatus === 'Submitted' ? '1px solid var(--semantic-info-border)' : '1px solid var(--border-color)',
+                          backgroundColor: currentStatus === 'Approved' ? 'var(--semantic-success-bg)' : currentStatus === 'Submitted' ? 'var(--semantic-info-bg)' : 'var(--bg-muted)',
+                          color: currentStatus === 'Approved' ? 'var(--semantic-success-fg)' : currentStatus === 'Submitted' ? 'var(--semantic-info-fg)' : 'var(--text-main)',
                           outline: 'none',
                           cursor: 'pointer'
                         }}

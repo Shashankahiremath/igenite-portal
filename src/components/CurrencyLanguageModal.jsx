@@ -4,7 +4,8 @@ import {
   Search, 
   Check, 
   Banknote, 
-  Info
+  Info,
+  MapPin
 } from 'lucide-react';
 import { CURRENCY_LANGUAGES, t } from '../i18n/translations';
 
@@ -46,37 +47,22 @@ export function CurrencyLanguageModal({
         style={{ maxWidth: '1140px', width: '92%', maxHeight: '92vh', display: 'flex', flexDirection: 'column' }}
       >
         {/* Modal Header */}
-        <div className="modal-header" style={{
-          background: 'linear-gradient(135deg, rgba(30, 58, 138, 0.15) 0%, rgba(249, 115, 22, 0.15) 100%)',
-          borderBottom: '1px solid var(--border-color)',
-          padding: '1.25rem 1.5rem'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-            <div style={{
-              width: 44,
-              height: 44,
-              borderRadius: '50%',
-              background: 'linear-gradient(135deg, #f97316 0%, #1e3a8a 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#ffffff',
-              boxShadow: '0 3px 10px rgba(249, 115, 22, 0.35)',
-              border: '2px solid rgba(255, 255, 255, 0.2)'
-            }}>
-              <Banknote size={24} />
+        <div className="modal-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+            <div className="modal-icon-badge" style={{ color: 'var(--saffron)', backgroundColor: 'var(--saffron-light)', borderColor: 'rgba(234, 88, 12, 0.28)' }}>
+              <Banknote size={19} aria-hidden="true" />
             </div>
 
-            <div>
+            <div style={{ minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
-                  {t('currencyPanelTitle', currentLanguage)} • 22 Official Currency Languages
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
+                  {t('currencyPanelTitle', currentLanguage)} • 22 Official Languages
                 </h3>
-                <span className="badge badge-amber" style={{ fontSize: '0.72rem', fontWeight: 700 }}>
+                <span className="badge badge-amber" style={{ fontSize: '0.7rem', fontWeight: 700 }}>
                   RBI 8th Schedule
                 </span>
               </div>
-              <p style={{ fontSize: '0.825rem', color: 'var(--text-muted)', margin: '0.2rem 0 0 0' }}>
+              <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '0.15rem 0 0 0' }}>
                 {t('currencyPanelSubtitle', currentLanguage) || 'Select any of the 22 constitutional languages depicted on Indian Rupee banknotes to browse the portal in that native language.'}
               </p>
             </div>
@@ -86,10 +72,9 @@ export function CurrencyLanguageModal({
             type="button"
             onClick={onClose}
             aria-label="Close 22 Official Currency Languages Selector"
-            className="btn btn-outline btn-sm"
-            style={{ borderRadius: '50%', width: 34, height: 34, padding: 0 }}
+            className="modal-close-btn"
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
@@ -139,10 +124,12 @@ export function CurrencyLanguageModal({
             />
             {search && (
               <button 
+                type="button"
                 onClick={() => setSearch('')}
-                style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
+                aria-label="Clear language search"
+                style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '0.15rem' }}
               >
-                <X size={16} />
+                <X size={16} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -245,8 +232,9 @@ export function CurrencyLanguageModal({
                     </span>
                   </div>
 
-                  <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--text-light)' }}>
-                    📍 {lang.region}
+                  <div style={{ marginTop: '0.45rem', fontSize: '0.72rem', color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                    <MapPin size={12} style={{ flexShrink: 0 }} aria-hidden="true" />
+                    <span>{lang.region}</span>
                   </div>
                 </div>
               );

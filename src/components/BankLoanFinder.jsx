@@ -104,7 +104,9 @@ export function BankLoanFinder({
   const [gpsAccuracyMeters, setGpsAccuracyMeters] = useState(null);
   const [ispReportedCity, setIspReportedCity] = useState(null);
   const selectedDistrictIdRef = useRef(selectedDistrictId);
-  selectedDistrictIdRef.current = selectedDistrictId;
+  useEffect(() => {
+    selectedDistrictIdRef.current = selectedDistrictId;
+  }, [selectedDistrictId]);
   const [searchBranchQuery, setSearchBranchQuery] = useState('');
   const [searchBankQuery, setSearchBankQuery] = useState('');
   const [nearestViewMode, setNearestViewMode] = useState('list'); // 'list' | 'map'
@@ -489,42 +491,22 @@ export function BankLoanFinder({
       }}
     >
       {/* Header */}
-      <div style={{
-        padding: '1.25rem 1.75rem',
-        borderBottom: '1px solid var(--border-color)',
-        background: 'linear-gradient(135deg, rgba(30, 58, 138, 0.15) 0%, rgba(5, 150, 105, 0.15) 100%)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: '1rem',
-        flexWrap: 'wrap'
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-          <div style={{
-            width: 48,
-            height: 48,
-            borderRadius: '50%',
-            background: 'linear-gradient(135deg, #1e3a8a 0%, #059669 100%)',
-            color: '#ffffff',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 4px 14px rgba(5, 150, 105, 0.4)',
-            flexShrink: 0
-          }}>
-            <Landmark size={26} />
+      <div className="modal-header" style={{ flexWrap: 'wrap', padding: '1.1rem 1.5rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+          <div className="modal-icon-badge" style={{ color: 'var(--semantic-success-fg)', backgroundColor: 'var(--semantic-success-bg)', borderColor: 'var(--semantic-success-border)' }}>
+            <Landmark size={20} aria-hidden="true" />
           </div>
-          <div>
+          <div style={{ minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 800, margin: 0, color: 'var(--text-main)' }}>
-                Banks & Nearest Education / MSME Loans
+              <h2 style={{ fontSize: '1.2rem', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>
+                Banks &amp; Nearest Education / MSME Loans
               </h2>
-              <span className="badge badge-green" style={{ fontSize: '0.72rem' }}>
-                <ShieldCheck size={11} /> Vidya Lakshmi & CSIS Linked
+              <span className="badge badge-green" style={{ fontSize: '0.7rem' }}>
+                <ShieldCheck size={11} aria-hidden="true" /> Vidya Lakshmi &amp; CSIS Linked
               </span>
             </div>
-            <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.825rem', color: 'var(--text-muted)' }}>
-              Locate all Public Sector & Regional Rural (Gramin) Banks near you offering collateral-free loans based on your qualification.
+            <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+              Locate all Public Sector &amp; Regional Rural (Gramin) Banks near you offering collateral-free loans based on your qualification.
             </p>
           </div>
         </div>
@@ -532,40 +514,30 @@ export function BankLoanFinder({
         {isInline ? (
           onClose && (
             <button 
+              type="button"
               onClick={onClose}
-              className="btn btn-sm btn-outline card-interactive"
+              className="btn btn-sm btn-outline"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.4rem',
-                fontSize: '0.825rem',
-                fontWeight: 700
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                whiteSpace: 'nowrap'
               }}
             >
-              <ArrowLeft size={15} />
+              <ArrowLeft size={15} aria-hidden="true" />
               <span>Back to All Schemes</span>
             </button>
           )
         ) : (
           <button 
+            type="button"
             onClick={onClose}
-            style={{
-              background: 'var(--bg-muted)',
-              border: '1px solid var(--border-color)',
-              color: 'var(--text-main)',
-              width: 36,
-              height: 36,
-              borderRadius: '50%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease'
-            }}
             aria-label="Close Bank Loan and Branch Locator"
-            className="card-interactive"
+            className="modal-close-btn"
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         )}
       </div>
@@ -904,84 +876,49 @@ export function BankLoanFinder({
           gap: '0.5rem',
           flexWrap: 'wrap'
         }}>
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', gap: '0.25rem', overflowX: 'auto', scrollbarWidth: 'none' }} role="tablist">
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'nearest'}
               onClick={() => setActiveTab('nearest')}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.85rem 1.15rem',
-                border: 'none',
-                borderBottom: activeTab === 'nearest' ? '3px solid var(--ashoka-navy)' : '3px solid transparent',
-                backgroundColor: 'transparent',
-                color: activeTab === 'nearest' ? 'var(--ashoka-navy)' : 'var(--text-muted)',
-                fontWeight: activeTab === 'nearest' ? 700 : 500,
-                fontSize: '0.9rem',
-                cursor: 'pointer'
-              }}
+              className={`modal-tab-btn${activeTab === 'nearest' ? ' active' : ''}`}
             >
-              <Compass size={17} />
+              <Compass size={16} aria-hidden="true" />
               <span>Nearest Bank Branches ({nearestBranches.length})</span>
             </button>
 
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'directory'}
               onClick={() => setActiveTab('directory')}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.85rem 1.15rem',
-                border: 'none',
-                borderBottom: activeTab === 'directory' ? '3px solid var(--ashoka-navy)' : '3px solid transparent',
-                backgroundColor: 'transparent',
-                color: activeTab === 'directory' ? 'var(--ashoka-navy)' : 'var(--text-muted)',
-                fontWeight: activeTab === 'directory' ? 700 : 500,
-                fontSize: '0.9rem',
-                cursor: 'pointer'
-              }}
+              className={`modal-tab-btn${activeTab === 'directory' ? ' active' : ''}`}
             >
-              <Building2 size={17} />
-              <span>All Banks & Gramin Directory ({BANKS_DATA.length})</span>
+              <Building2 size={16} aria-hidden="true" />
+              <span>All Banks &amp; Gramin Directory ({BANKS_DATA.length})</span>
             </button>
 
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'calculator'}
               onClick={() => setActiveTab('calculator')}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.85rem 1.15rem',
-                border: 'none',
-                borderBottom: activeTab === 'calculator' ? '3px solid var(--ashoka-navy)' : '3px solid transparent',
-                backgroundColor: 'transparent',
-                color: activeTab === 'calculator' ? 'var(--ashoka-navy)' : 'var(--text-muted)',
-                fontWeight: activeTab === 'calculator' ? 700 : 500,
-                fontSize: '0.9rem',
-                cursor: 'pointer'
-              }}
+              className={`modal-tab-btn${activeTab === 'calculator' ? ' active' : ''}`}
             >
-              <Calculator size={17} />
-              <span>EMI & 100% CSIS Subsidy Calculator</span>
+              <Calculator size={16} aria-hidden="true" />
+              <span>EMI &amp; CSIS Subsidy Calculator</span>
             </button>
 
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'csc'}
               onClick={() => setActiveTab('csc')}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.85rem 1.15rem',
-                border: 'none',
-                borderBottom: activeTab === 'csc' ? '3px solid #f97316' : '3px solid transparent',
-                backgroundColor: 'transparent',
-                color: activeTab === 'csc' ? '#f97316' : 'var(--text-muted)',
-                fontWeight: activeTab === 'csc' ? 800 : 600,
-                fontSize: '0.9rem',
-                cursor: 'pointer'
-              }}
+              className={`modal-tab-btn${activeTab === 'csc' ? ' active' : ''}`}
+              style={activeTab === 'csc' ? { borderBottomColor: 'var(--saffron)', color: 'var(--saffron)' } : undefined}
             >
-              <MapPin size={17} />
+              <MapPin size={16} aria-hidden="true" />
               <span>Nearest CSC / Jan Seva Kendras (6)</span>
             </button>
           </div>
@@ -1082,7 +1019,7 @@ export function BankLoanFinder({
                         fontWeight: 700,
                         cursor: 'pointer',
                         backgroundColor: nearestViewMode === 'list' ? 'var(--primary)' : 'transparent',
-                        color: nearestViewMode === 'list' ? '#ffffff' : 'var(--text-muted)'
+                        color: nearestViewMode === 'list' ? 'var(--on-primary)' : 'var(--text-muted)'
                       }}
                     >
                       List View
@@ -1101,7 +1038,7 @@ export function BankLoanFinder({
                         alignItems: 'center',
                         gap: '0.3rem',
                         backgroundColor: nearestViewMode === 'map' ? 'var(--primary)' : 'transparent',
-                        color: nearestViewMode === 'map' ? '#ffffff' : 'var(--text-muted)'
+                        color: nearestViewMode === 'map' ? 'var(--on-primary)' : 'var(--text-muted)'
                       }}
                     >
                       <MapPin size={13} /> Map View
@@ -1703,12 +1640,11 @@ export function BankLoanFinder({
                 backgroundColor: 'var(--bg-card)',
                 border: '1px solid var(--border-color)',
                 borderRadius: 'var(--radius-lg)',
-                padding: '1.75rem',
+                padding: '1.5rem',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                boxShadow: 'var(--shadow-md)',
-                background: 'linear-gradient(180deg, var(--bg-card) 0%, rgba(34, 197, 94, 0.04) 100%)'
+                boxShadow: 'var(--shadow-sm)'
               }}>
                 <div>
                   <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: '0 0 1.25rem 0', color: 'var(--text-main)' }}>

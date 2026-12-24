@@ -1,12 +1,13 @@
 import React, { useMemo, useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { HeroBanner } from '../HeroBanner';
 import { SchemeCard } from '../SchemeCard';
 import { SCHEMES_DATA } from '../../data/schemesData';
 import { t } from '../../i18n/translations';
 import { sanitizeExternalUrl } from '../../utils/security';
+import { FadeInView } from '../MotionPrimitives';
+import { CIVIC_EASE } from '../../utils/motionConstants';
 import { 
-  Sparkles, 
-  Search,
   X, 
   GraduationCap, 
   Sprout, 
@@ -24,16 +25,16 @@ import {
   PhoneCall,
   Bookmark,
   CheckCircle2,
-  Zap,
   BookOpen,
   Sun,
-  Bot,
+  MessageSquare,
   Globe,
   MapPin,
   ExternalLink,
   Clock,
   Infinity as InfinityIcon,
-  Lock
+  Lock,
+  Award
 } from 'lucide-react';
 
 const INDIA_STATES_UTS = [
@@ -312,64 +313,20 @@ export function AllSchemesPage({
         language={language}
       />
 
-      <div className="container" style={{ padding: '2.5rem 1.25rem', flex: 1 }}>
-        {/* Pan-India State / UT Explorer Filter Bar */}
+      <div className="container" style={{ padding: '2.75rem 1.5rem 4rem', flex: 1 }}>
+        {/* Pan-India State / UT Filter Strip (single search lives in Hero) */}
         <div
           style={{
             backgroundColor: 'var(--bg-card)',
             border: '1px solid var(--border-color)',
             borderRadius: 'var(--radius-lg)',
-            padding: '1rem 1.35rem',
-            marginBottom: '2rem',
-            boxShadow: 'var(--shadow-sm)',
+            padding: '1.15rem 1.35rem',
+            marginBottom: '2.75rem',
             display: 'flex',
             flexDirection: 'column',
             gap: '0.85rem'
           }}
         >
-          {/* Dedicated All Schemes Search Bar */}
-          <div style={{ position: 'relative', width: '100%' }}>
-            <Search size={16} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-            <input
-              type="text"
-              placeholder={language === 'hi' ? `सभी ${liveTotalCount} सरकारी योजनाओं, छात्रवृत्तियों व सब्सिडी में खोजें (उदा. PM-KISAN, NSP, Mudra, Post Matric)...` : language === 'kn' ? `ಎಲ್ಲಾ ${liveTotalCount} ಯೋಜನೆಗಳು, ವಿದ್ಯಾರ್ಥಿವೇತನಗಳು ಮತ್ತು ಸಾಲಗಳನ್ನು ಹುಡುಕಿ...` : `Search all ${liveTotalCount} government schemes, scholarships, loans & welfare programs (e.g. PM-KISAN, NSP, Mudra, Post Matric)...`}
-              value={searchQuery}
-              onChange={(e) => setSearchQuery && setSearchQuery(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '0.65rem 2.6rem 0.65rem 2.75rem',
-                borderRadius: 'var(--radius-md)',
-                border: searchQuery ? '1.5px solid var(--primary)' : '1px solid var(--border-color)',
-                backgroundColor: 'var(--bg-muted)',
-                color: 'var(--text-main)',
-                fontSize: '0.9rem',
-                fontWeight: 500,
-                outline: 'none',
-                boxSizing: 'border-box'
-              }}
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery && setSearchQuery('')}
-                style={{
-                  position: 'absolute',
-                  right: '0.85rem',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  background: 'none',
-                  border: 'none',
-                  cursor: 'pointer',
-                  color: 'var(--text-muted)',
-                  display: 'flex',
-                  alignItems: 'center'
-                }}
-                title="Clear search query"
-              >
-                <X size={16} />
-              </button>
-            )}
-          </div>
-
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.85rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
               <div style={{
@@ -438,7 +395,7 @@ export function AllSchemesPage({
                         fontWeight: 700,
                         cursor: 'pointer',
                         backgroundColor: selectedLevel === lvl.id ? 'var(--primary)' : 'transparent',
-                        color: selectedLevel === lvl.id ? '#ffffff' : 'var(--text-muted)',
+                        color: selectedLevel === lvl.id ? 'var(--on-primary)' : 'var(--text-muted)',
                         boxShadow: selectedLevel === lvl.id ? '0 1px 3px rgba(0,0,0,0.18)' : 'none',
                         transition: 'all 0.15s ease'
                       }}
@@ -480,7 +437,7 @@ export function AllSchemesPage({
                       borderRadius: 'var(--radius-full)',
                       border: active ? '1px solid var(--primary)' : '1px solid var(--border-color)',
                       backgroundColor: active ? 'var(--primary)' : 'var(--bg-muted)',
-                      color: active ? '#ffffff' : 'var(--text-main)',
+                      color: active ? 'var(--on-primary)' : 'var(--text-main)',
                       fontWeight: active ? 700 : 500,
                       fontSize: '0.73rem',
                       cursor: 'pointer',
@@ -700,13 +657,13 @@ export function AllSchemesPage({
                 boxShadow: 'var(--shadow-sm)'
               }}>
                 <span style={{ fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-muted)', marginRight: '0.2rem' }}>
-                  {t('cycleStatus', language)}:
+                  {t('cycleStatus', language)}
                 </span>
                 <button
                   onClick={() => setStatusFilter('all')}
                   className={`status-pill-btn ${statusFilter === 'all' ? 'active' : ''}`}
                 >
-                  <Sparkles size={13} />
+                  <Layers size={13} aria-hidden="true" />
                   <span>All ({statusCounts.all ?? (activeSchemes.length + expiredSchemes.length)})</span>
                 </button>
                 <button
@@ -760,7 +717,7 @@ export function AllSchemesPage({
                 alignItems: 'center',
                 gap: '0.6rem'
               }}>
-                <Sparkles size={18} style={{ color: 'var(--primary)' }} />
+                <Award size={18} style={{ color: 'var(--primary)' }} aria-hidden="true" />
                 <span>
                   Filtering for academic qualification: <strong>{parsedAcademic.qualification?.label}</strong> ({parsedAcademic.rawScore})
                 </span>
@@ -838,11 +795,11 @@ export function AllSchemesPage({
                   {onOpenAssistant && (
                     <button
                       onClick={onOpenAssistant}
-                      className="btn btn-saffron btn-sm"
-                      style={{ gap: '0.4rem', fontWeight: 700 }}
+                      className="btn btn-primary btn-sm"
+                      style={{ gap: '0.4rem', fontWeight: 600 }}
                     >
-                      <Bot size={15} />
-                      <span>{t('askAiAssistant', language)}</span>
+                      <MessageSquare size={15} aria-hidden="true" />
+                      <span>Ask Scheme Assistant</span>
                     </button>
                   )}
                 </div>
@@ -908,36 +865,34 @@ export function AllSchemesPage({
           </section>
         )}
         
-        {/* 3. Interactive Dedicated Sector Hubs (8 Clean, Animated Sector Cards) */}
-        <section style={{ marginBottom: '3rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
+        {/* 3. Interactive Dedicated Sector Hubs */}
+        <FadeInView style={{ marginBottom: '4rem' }}>
+        <section>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.75rem' }}>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.2rem' }}>
-                <Sparkles size={18} style={{ color: 'var(--primary)' }} />
-                <h2 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--text-main)', margin: 0, letterSpacing: '-0.02em' }}>
-                  {t('exploreSectors', language)}
-                </h2>
-              </div>
-              <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+              <h2 style={{ fontSize: '1.55rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 0.25rem', letterSpacing: '-0.025em' }}>
+                {t('exploreSectors', language)}
+              </h2>
+              <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text-muted)' }}>
                 {t('officialPortalsSubtitle', language)}
               </p>
             </div>
 
             <button
               onClick={() => setIsClassificationOpen(true)}
-              className="btn btn-sm btn-outline shimmer-pill"
-              style={{ fontSize: '0.78rem', gap: '0.4rem', borderColor: 'var(--border-color)', color: 'var(--text-main)' }}
+              className="btn btn-sm btn-outline"
+              style={{ fontSize: '0.82rem', gap: '0.4rem', borderColor: 'var(--border-color)', color: 'var(--text-main)', boxShadow: 'none' }}
               title="View Central & State Scheme Reservation Hierarchy"
             >
-              <BookOpen size={14} style={{ color: 'var(--primary)' }} />
+              <BookOpen size={14} style={{ color: 'var(--primary)' }} aria-hidden="true" />
               <span>{t('minorityQuotaTaxonomy', language)}</span>
             </button>
           </div>
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '1.15rem'
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gap: '1.25rem'
           }}>
             {SECTOR_CARDS_DATA.map((sector) => {
               const SectorIcon = sector.icon;
@@ -952,148 +907,117 @@ export function AllSchemesPage({
                 : null;
 
               return (
-                <div
+                <button
                   key={sector.id}
+                  type="button"
                   onClick={() => onNavigatePage(sector.id)}
-                  className={`cool-sector-card card-interactive animate-fade-in-up ${sector.staggerClass}`}
+                  className="cool-sector-card card-interactive"
                   style={{
                     backgroundColor: 'var(--bg-card)',
-                    border: `1px solid ${sector.border}`,
+                    border: '1px solid var(--border-color)',
                     borderRadius: 'var(--radius-lg)',
-                    padding: '1.35rem',
+                    padding: '1.4rem',
                     cursor: 'pointer',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    boxShadow: 'var(--shadow-sm)',
-                    position: 'relative',
-                    overflow: 'hidden',
-                    '--sector-glow': `${sector.color}35`
+                    textAlign: 'left',
+                    font: 'inherit',
+                    width: '100%'
                   }}
                 >
-                  {/* Top Glowing Color Accent Bar */}
-                  <div style={{ 
-                    position: 'absolute', 
-                    top: 0, 
-                    left: 0, 
-                    right: 0, 
-                    height: '3.5px', 
-                    background: `linear-gradient(90deg, ${sector.color} 0%, ${sector.color}88 100%)` 
-                  }} />
-
                   <div>
-                    {/* Top Row: Icon + Scheme Count Badge */}
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.85rem' }}>
-                      <div 
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
+                      <div
                         className="sector-icon-box"
                         style={{
-                          width: '42px',
-                          height: '42px',
+                          width: 38,
+                          height: 38,
                           borderRadius: 'var(--radius-md)',
-                          backgroundColor: `${sector.color}18`,
-                          color: sector.color,
+                          backgroundColor: 'var(--bg-muted)',
+                          color: 'var(--text-main)',
+                          border: '1px solid var(--border-color)',
                           display: 'flex',
                           alignItems: 'center',
-                          justifyContent: 'center',
-                          boxShadow: `0 4px 12px ${sector.color}25`
+                          justifyContent: 'center'
                         }}
                       >
-                        <SectorIcon size={22} />
+                        <SectorIcon size={19} aria-hidden="true" />
                       </div>
 
                       <span style={{
-                        backgroundColor: `${sector.color}14`,
-                        border: `1px solid ${sector.color}35`,
-                        color: sector.color,
-                        fontSize: '0.74rem',
-                        fontWeight: 800,
-                        padding: '0.22rem 0.65rem',
-                        borderRadius: 'var(--radius-full)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.35rem'
+                        color: 'var(--text-muted)',
+                        fontSize: '0.78rem',
+                        fontWeight: 500,
+                        fontVariantNumeric: 'tabular-nums'
                       }}>
-                        <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: sector.color }} />
-                        <span>{typeof count === 'number' ? `${count} ${t('schemesCountLabel', language)}` : count}</span>
+                        {typeof count === 'number' ? `${count} schemes` : count}
                       </span>
                     </div>
 
-                    <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 0.15rem 0' }}>
+                    <h3 style={{ fontSize: '1.08rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 0.25rem', letterSpacing: '-0.015em' }}>
                       {primaryTitle}
                     </h3>
 
                     {secondaryTitle && (
-                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600, marginBottom: '0.55rem' }}>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-light)', fontWeight: 500, marginBottom: '0.35rem' }}>
                         {secondaryTitle}
                       </div>
                     )}
 
                     <div style={{
-                      fontSize: '0.78rem',
-                      fontWeight: 700,
-                      color: sector.color,
-                      backgroundColor: `${sector.color}12`,
-                      padding: '0.38rem 0.65rem',
-                      borderRadius: 'var(--radius-sm)',
-                      marginBottom: '0.55rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.35rem'
+                      fontSize: '0.86rem',
+                      fontWeight: 600,
+                      color: 'var(--primary)',
+                      marginBottom: '0.45rem'
                     }}>
-                      <Zap size={13} />
-                      <span>{sector.benefit}</span>
+                      {sector.benefit}
                     </div>
 
-                    <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+                    <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                       {sector.scope}
                     </p>
                   </div>
 
                   <div style={{
-                    marginTop: '1.15rem',
+                    marginTop: '1.25rem',
                     paddingTop: '0.85rem',
                     borderTop: '1px solid var(--border-color)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    fontSize: '0.82rem',
-                    fontWeight: 800,
-                    color: sector.color
+                    fontSize: '0.84rem',
+                    fontWeight: 600,
+                    color: 'var(--text-main)'
                   }}>
                     <span>{t('explorePortal', language)}</span>
-                    <ArrowRight size={14} className="sector-arrow" />
+                    <ArrowRight size={14} className="sector-arrow" aria-hidden="true" />
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
         </section>
+        </FadeInView>
 
         {/* 4. DEFAULT CLEAN MODE: National Flagship Schemes Spotlight + Quick Citizen Tools (shown when not searching) */}
         {!isSearchActive && (
           <>
             {/* Spotlight: 4 Flagship National Schemes */}
-            <section style={{ marginBottom: '3rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+            <FadeInView style={{ marginBottom: '4rem' }}>
+            <section>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.2rem' }}>
-                    <span style={{ fontSize: '1.1rem' }}>⭐</span>
-                    <h2 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--text-main)', margin: 0, letterSpacing: '-0.02em' }}>
-                      {t('flagshipSchemes', language)}
-                    </h2>
-                    <span className="badge badge-saffron" style={{ fontSize: '0.72rem' }}>{t('topCentralDbt', language)}</span>
-                  </div>
-                  <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                  <h2 style={{ fontSize: '1.55rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 0.25rem', letterSpacing: '-0.025em' }}>
+                    {t('flagshipSchemes', language)}
+                  </h2>
+                  <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text-muted)' }}>
                     {t('flagshipSubtitle', language)}
                   </p>
                 </div>
               </div>
 
-              <div style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                gap: '1.25rem'
-              }}>
+              <div className="flagship-grid-4">
                 {FLAGSHIP_SPOTLIGHT_SCHEMES.map((scheme) => {
                   const SchemeIcon = scheme.icon;
                   const isSaved = savedSchemeIds.includes(scheme.id);
@@ -1101,26 +1025,26 @@ export function AllSchemesPage({
                   return (
                     <div
                       key={scheme.id}
-                      className="featured-spotlight-card card-interactive animate-fade-in-up"
+                      className="featured-spotlight-card card-interactive"
                       style={{
                         padding: '1.4rem',
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'space-between',
-                        borderLeft: `4px solid ${scheme.themeColor}`
+                        backgroundColor: 'var(--bg-card)',
+                        border: '1px solid var(--border-color)',
+                        borderRadius: 'var(--radius-lg)'
                       }}
                     >
                       <div>
-                        {/* Top Category Badge & Save Button */}
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
+                        {/* Top Category Label & Save Button */}
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.9rem' }}>
                           <span style={{
-                            backgroundColor: `${scheme.themeColor}15`,
-                            color: scheme.themeColor,
-                            border: `1px solid ${scheme.themeColor}35`,
-                            fontSize: '0.72rem',
-                            fontWeight: 800,
-                            padding: '0.2rem 0.6rem',
-                            borderRadius: 'var(--radius-full)'
+                            color: 'var(--text-muted)',
+                            fontSize: '0.73rem',
+                            fontWeight: 600,
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.05em'
                           }}>
                             {scheme.tag}
                           </span>
@@ -1131,54 +1055,55 @@ export function AllSchemesPage({
                               background: 'none',
                               border: 'none',
                               cursor: 'pointer',
-                              color: isSaved ? '#10b981' : 'var(--text-muted)',
-                              padding: '0.25rem',
+                              color: isSaved ? 'var(--primary)' : 'var(--text-light)',
+                              padding: '0.2rem',
                               display: 'flex',
                               alignItems: 'center'
                             }}
                             title={isSaved ? "Saved in My Schemes" : "Save Scheme"}
+                            aria-label={isSaved ? `Remove ${scheme.title} from saved` : `Save ${scheme.title}`}
                           >
-                            <Bookmark size={18} fill={isSaved ? "#10b981" : "none"} />
+                            <Bookmark size={17} fill={isSaved ? 'currentColor' : 'none'} />
                           </button>
                         </div>
 
                         {/* Title & Ministry */}
-                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem', marginBottom: '0.65rem' }}>
+                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem', marginBottom: '0.85rem' }}>
                           <div style={{
-                            width: '38px',
-                            height: '38px',
+                            width: 36,
+                            height: 36,
                             borderRadius: 'var(--radius-md)',
-                            backgroundColor: `${scheme.themeColor}15`,
-                            color: scheme.themeColor,
+                            backgroundColor: 'var(--bg-muted)',
+                            border: '1px solid var(--border-color)',
+                            color: 'var(--text-main)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
                             flexShrink: 0
                           }}>
-                            <SchemeIcon size={20} />
+                            <SchemeIcon size={18} aria-hidden="true" />
                           </div>
                           <div>
-                            <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 0.15rem 0', lineHeight: 1.25 }}>
+                            <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 0.15rem', lineHeight: 1.28, letterSpacing: '-0.015em' }}>
                               {scheme.title}
                             </h3>
-                            <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+                            <div style={{ fontSize: '0.78rem', color: 'var(--text-light)', fontWeight: 400 }}>
                               {scheme.ministry}
                             </div>
                           </div>
                         </div>
 
-                        {/* Benefit Box */}
+                        {/* Benefit Summary */}
                         <div style={{
-                          backgroundColor: `${scheme.themeColor}0f`,
-                          border: `1px solid ${scheme.themeColor}28`,
-                          borderRadius: 'var(--radius-md)',
-                          padding: '0.65rem 0.85rem',
-                          marginBottom: '0.75rem'
+                          borderTop: '1px solid var(--border-color)',
+                          borderBottom: '1px solid var(--border-color)',
+                          padding: '0.75rem 0',
+                          marginBottom: '0.85rem'
                         }}>
-                          <div style={{ fontSize: '1.05rem', fontWeight: 900, color: scheme.themeColor, lineHeight: 1.2 }}>
+                          <div style={{ fontSize: '1.08rem', fontWeight: 700, color: 'var(--primary)', lineHeight: 1.2, fontVariantNumeric: 'tabular-nums' }}>
                             {scheme.benefit}
                           </div>
-                          <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', lineHeight: 1.35, marginTop: '0.2rem' }}>
+                          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.4, marginTop: '0.25rem' }}>
                             {scheme.benefitDesc}
                           </div>
                         </div>
@@ -1197,10 +1122,10 @@ export function AllSchemesPage({
                         <button
                           onClick={() => handleFlagshipClick(scheme.id)}
                           className="btn btn-sm btn-outline"
-                          style={{ flex: 1, fontWeight: 700, fontSize: '0.8rem', padding: '0.5rem 0.65rem', minWidth: '100px' }}
+                          style={{ flex: 1, fontWeight: 600, fontSize: '0.82rem', padding: '0.5rem 0.65rem', whiteSpace: 'nowrap', boxShadow: 'none' }}
                         >
-                          <span>{t('viewDetails', language)}</span>
-                          <ArrowRight size={13} className="spotlight-cta-arrow" />
+                          <span>Details</span>
+                          <ArrowRight size={13} className="spotlight-cta-arrow" aria-hidden="true" />
                         </button>
 
                         {(() => {
@@ -1246,9 +1171,11 @@ export function AllSchemesPage({
                 })}
               </div>
             </section>
+            </FadeInView>
 
             {/* Quick Citizen Tools & Portals */}
-            <section style={{ marginBottom: '2.5rem' }}>
+            <FadeInView style={{ marginBottom: '2.5rem' }}>
+            <section>
               <div style={{ marginBottom: '1.25rem' }}>
                 <h2 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--text-main)', margin: '0 0 0.2rem 0', letterSpacing: '-0.02em' }}>
                   {t('citizenToolsTitle', language)}
@@ -1424,28 +1351,37 @@ export function AllSchemesPage({
                 </div>
               </div>
             </section>
+            </FadeInView>
           </>
         )}
 
       </div>
 
+      <AnimatePresence>
       {showBackToTop && (
-        <button
+        <motion.button
+          key="back-to-top"
+          initial={{ opacity: 0, y: 12, scale: 0.92 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 12, scale: 0.92 }}
+          transition={{ duration: 0.2, ease: CIVIC_EASE }}
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.94 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="no-print animate-fade-in-up"
+          className="no-print"
           aria-label="Back to top"
           title="Scroll back to top"
           style={{
             position: 'fixed',
-            bottom: '5.25rem',
-            left: '1.5rem',
+            bottom: '1.25rem',
+            left: '1.25rem',
             zIndex: 98,
             width: 42,
             height: 42,
             borderRadius: '50%',
             backgroundColor: 'var(--bg-card)',
             color: 'var(--primary)',
-            border: '1.5px solid var(--primary)',
+            border: '1px solid var(--border-color)',
             boxShadow: 'var(--shadow-lg)',
             display: 'flex',
             alignItems: 'center',
@@ -1453,9 +1389,10 @@ export function AllSchemesPage({
             cursor: 'pointer'
           }}
         >
-          <ArrowUp size={18} />
-        </button>
+          <ArrowUp size={18} aria-hidden="true" />
+        </motion.button>
       )}
+      </AnimatePresence>
     </div>
   );
 }

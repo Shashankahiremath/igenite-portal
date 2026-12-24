@@ -33,18 +33,18 @@ export const RELIGIONS_FAITHS_DATA = [
     schemesAndWelfare: [
       {
         name: 'PRASHAD Pilgrimage Rejuvenation',
-        desc: 'Central infrastructure development for sacred Hindu pilgrimage destinations across 28 states',
-        portal: 'https://tourism.gov.in/prashad'
+        desc: 'Central infrastructure development for sacred pilgrimage destinations across India (Ministry of Tourism)',
+        portal: 'https://tourism.gov.in/'
       },
       {
-        name: 'Rashtriya Sanskrit Sansthan Grants',
-        desc: 'Direct merit scholarships & stipends for students of Vedic studies, Sanskrit literature & philosophy',
+        name: 'Central Sanskrit University Scholarships',
+        desc: 'Direct merit scholarships & stipends for students of Vedic studies, Sanskrit literature & classical philosophy',
         portal: 'https://www.sanskrit.nic.in/'
       },
       {
         name: 'State Senior Citizen Teerth Darshan',
-        desc: '100% subsidized rail & accommodation pilgrimages for senior citizens in Karnataka, MP, UP & Gujarat',
-        portal: 'https://myscheme.gov.in'
+        desc: 'Subsidized rail & accommodation pilgrimages for senior citizens offered by states like Karnataka, MP, UP & Gujarat',
+        portal: 'https://www.myscheme.gov.in/'
       }
     ]
   },
@@ -77,23 +77,23 @@ export const RELIGIONS_FAITHS_DATA = [
     keyFestivals: ['Eid ul-Fitr', 'Eid ul-Adha (Bakrid)', 'Milad un-Nabi', 'Muharram'],
     schemesAndWelfare: [
       {
-        name: 'Begum Hazrat Mahal National Scholarship',
-        desc: 'Direct financial assistance for meritorious minority girl students from Class 9 to 12',
+        name: 'Pre-Matric & Post-Matric Minority Scholarships',
+        desc: 'Central scholarship assistance on NSP (replaces earlier Begum Hazrat Mahal scheme after MAEF merger)',
         portal: 'https://scholarships.gov.in/'
       },
       {
-        name: 'Maulana Azad National Fellowship (MANF)',
-        desc: '5-year fellowship for minority researchers pursuing M.Phil and Ph.D. degrees',
-        portal: 'https://ugcnet.nta.ac.in/'
+        name: 'PM VIKAS (Pradhan Mantri Virasat Ka Samvardhan)',
+        desc: 'Integrated skilling, entrepreneurship & artisan heritage scheme (merged Seekho aur Kamao, USTTAD, Hamari Dharohar, Nai Roshni & Nai Manzil)',
+        portal: 'https://minorityaffairs.gov.in/'
       },
       {
         name: 'NMDFC Concessional Microfinance',
-        desc: 'Subsidized 3%-6% term loans for minority artisans, self-help groups & entrepreneurs',
+        desc: 'Subsidized 3%–6% term loans for notified minority artisans, self-help groups & entrepreneurs',
         portal: 'https://www.nmdfc.org/'
       },
       {
         name: 'Karnataka SSP Cat-2B Minority Quota',
-        desc: 'Specific reservation and 100% tuition reimbursement under Karnataka State SSP portal',
+        desc: 'State reservation and tuition fee reimbursement under Karnataka State SSP portal',
         portal: 'https://ssp.postmatric.karnataka.gov.in/'
       }
     ]
@@ -128,17 +128,17 @@ export const RELIGIONS_FAITHS_DATA = [
     schemesAndWelfare: [
       {
         name: 'Post-Matric Minority Scholarship (MoMA)',
-        desc: '100% course fee reimbursement plus maintenance allowance for higher education',
+        desc: 'Tuition fee reimbursement plus maintenance allowance for notified minority students in higher education via NSP',
         portal: 'https://scholarships.gov.in/'
       },
       {
-        name: 'Padho Pardesh Overseas Loan Subsidy',
-        desc: '100% interest subsidy on education loans for minority students studying Masters/Ph.D abroad',
-        portal: 'https://minorityaffairs.gov.in/'
+        name: 'Merit-cum-Means Professional Scholarship',
+        desc: 'Grants for professional & technical degree programs (Engineering, MBBS, MBA) for notified minorities',
+        portal: 'https://scholarships.gov.in/'
       },
       {
-        name: 'Naya Savera Free Coaching Scheme',
-        desc: 'Free coaching for UPSC, NEET, JEE & banking exams for eligible minority candidates',
+        name: 'National Overseas Scholarship / Education Loans',
+        desc: 'Note: Padho Pardesh & Naya Savera were discontinued from 2022–23; check active Vidya Lakshmi loans & MoMA notices',
         portal: 'https://minorityaffairs.gov.in/'
       }
     ]
@@ -146,7 +146,7 @@ export const RELIGIONS_FAITHS_DATA = [
   {
     id: 'sikhism',
     title: 'Sikhism',
-    nativeTitle: 'ਸਿੱಖ ಧರಮ (Sikhism)',
+    nativeTitle: 'ਸਿੱਖ ਧਰਮ (Sikhism)',
     category: 'indic',
     symbol: '☬',
     symbolName: 'Khanda',
@@ -182,8 +182,8 @@ export const RELIGIONS_FAITHS_DATA = [
         portal: 'https://indiaculture.gov.in/'
       },
       {
-        name: 'USTTAD Skill Upgradation Scheme',
-        desc: 'Preservation of traditional craftsmanship, master artisan training & market linkages',
+        name: 'PM VIKAS Artisan & Craft Support',
+        desc: 'Preservation of traditional craftsmanship, master artisan training & market linkages (subsumed earlier USTTAD scheme)',
         portal: 'https://minorityaffairs.gov.in/'
       }
     ]
@@ -292,7 +292,7 @@ export const RELIGIONS_FAITHS_DATA = [
     borderTint: 'rgba(180, 83, 9, 0.35)',
     tag: 'RELIGIOUS MINORITY',
     tagType: 'minority',
-    populationNote: '~57,000 citizens (Special National Demographic Protection)',
+    populationNote: '57,264 citizens (2011 Census • Special National Demographic Protection)',
     historyOverview: 'Ancient monotheistic faith revealed by Prophet Zarathustra in ancient Persia. Seeking religious sanctuary, Zoroastrians arrived at Sanjan in Gujarat during the 8th–10th century CE. Celebrated for their legendary contributions to India’s freedom struggle (Dadabhai Naoroji, Pherozeshah Mehta), nuclear research (Homi Bhabha), industrialization (Tata, Godrej), and boundless civic philanthropy.',
     coreTeaching: 'Zoroastrianism teaches purity of thoughts, words and deeds and worship of Ahura Mazda.',
     philosophy: 'Humata, Hukhta, Huvarshta ("Good Thoughts, Good Words, Good Deeds"), veneration of pure natural elements (Fire, Water, Earth), and righteous action (Asha).',
@@ -308,8 +308,8 @@ export const RELIGIONS_FAITHS_DATA = [
     schemesAndWelfare: [
       {
         name: 'Jiyo Parsi Central Demographic Scheme',
-        desc: 'Flagship Central Government support providing up to ₹1 Lakh/month per child for healthcare, fertility & senior daycare',
-        portal: 'https://jiyoparsi.org/'
+        desc: 'Direct DBT support: ₹8,000/mo childcare (up to 18 yrs), ₹10,000/mo elderly care (60+), medical care up to ₹6L infertility / ₹4L childbearing / ₹2.5L post-natal, and ₹2L marriage incentive',
+        portal: 'https://www.myscheme.gov.in/'
       },
       {
         name: 'Everlasting Flame Cultural Project',
@@ -317,8 +317,8 @@ export const RELIGIONS_FAITHS_DATA = [
         portal: 'https://indiaculture.gov.in/'
       },
       {
-        name: 'Overseas Higher Education Interest Subsidy',
-        desc: 'Full interest reimbursement on study abroad education loans via Padho Pardesh',
+        name: 'Minority Higher Education & PM VIKAS',
+        desc: 'Post-Matric/MCM scholarships on NSP and skilling under PM VIKAS (Padho Pardesh was discontinued from 2022–23)',
         portal: 'https://minorityaffairs.gov.in/'
       }
     ]
@@ -362,8 +362,8 @@ export const RELIGIONS_FAITHS_DATA = [
         portal: 'https://mahaswayam.gov.in/'
       },
       {
-        name: 'Raigad & Western Ghats Forts UNESCO Mission',
-        desc: 'Central & State conservation project restoring 12 Maratha Military Landscapes nominated for UNESCO World Heritage status',
+        name: 'Maratha Military Landscapes (UNESCO World Heritage)',
+        desc: '12 historic Maratha forts (incl. Raigad, Shivneri, Sindhudurg, Pratapgad & Gingee) inscribed on the UNESCO World Heritage List on 11 July 2025 as India’s 44th property',
         portal: 'https://asi.nic.in/'
       }
     ]

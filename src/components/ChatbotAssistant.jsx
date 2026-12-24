@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Sparkles,
   Send,
   X,
   Minimize2,
@@ -156,16 +155,11 @@ export function ChatbotAssistant({
   savedSchemeIds = [],
   onToggleSaveScheme,
   appLanguage = 'en',
-  theme = 'galaxy',
-  hasCompareWidget = false
+  theme: _theme = 'light',
+  hasCompareWidget: _hasCompareWidget = false
 }) {
-  const isGalaxy = theme === 'galaxy';
-  const isCyber = theme === 'cyber';
-  const botAccentColor = isGalaxy ? '#c084fc' : isCyber ? '#00f2fe' : '#3b82f6';
-  const botGlowShadow = isGalaxy ? '0 0 16px rgba(168, 85, 247, 0.65)' : isCyber ? '0 0 16px rgba(0, 242, 254, 0.75)' : '0 0 14px rgba(59, 130, 246, 0.5)';
-  const botBadgeBg = isGalaxy ? '#a855f7' : isCyber ? '#00f2fe' : '#2563eb';
-  const botBadgeText = isCyber ? '#060515' : '#ffffff';
-  const botBadgeLabel = '24/7 AI';
+  const botAccentColor = 'var(--primary)';
+  const botGlowShadow = 'var(--shadow-sm)';
 
   // Full-screen by default as requested!
   const [isFullScreen, setIsFullScreen] = useState(true);
@@ -789,92 +783,44 @@ export function ChatbotAssistant({
 
   return (
     <>
-      {/* 1. Floating Launcher Button (Bottom-Right, Redesigned & Interactive) */}
+      {/* 1. Compact Floating Assistant Trigger */}
       {!isOpen && (
-        <div style={{ position: 'fixed', bottom: '1.5rem', right: '1.5rem', zIndex: 95 }}>
-          {/* Playful Floating Greeting Tooltip (Hidden when Compare Widget is active above launcher) */}
-          {!hasCompareWidget && (
-            <div
-              className="chatbot-preview-tooltip"
-              style={{
-                borderColor: botAccentColor,
-                boxShadow: botGlowShadow
-              }}
-            >
-              <Sparkles size={14} style={{ color: '#f97316' }} />
-              <span>Need scheme or scholarship help? Ask IGENITE AI!</span>
-            </div>
-          )}
-
-          <div
+        <div style={{ position: 'fixed', bottom: '1.25rem', right: '1.25rem', zIndex: 95 }}>
+          <button
+            type="button"
             onClick={onToggleOpen}
-            className="chatbot-launcher-glow animate-fade-in-up"
+            className="chatbot-launcher-glow"
             style={{
-              color: '#ffffff',
+              color: 'var(--brand-mark-fg)',
               borderRadius: 'var(--radius-full)',
-              padding: '0.75rem 1.35rem',
-              display: 'flex',
+              height: 44,
+              padding: '0 1rem 0 0.85rem',
+              display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.85rem',
+              gap: '0.5rem',
               cursor: 'pointer',
-              borderColor: botAccentColor,
-              boxShadow: botGlowShadow
+              fontSize: '0.86rem',
+              fontWeight: 600,
+              letterSpacing: '-0.01em'
             }}
-            title="Open 24/7 IGENITE AI Scholarship & Scheme Assistant"
+            title="Open Scheme & Scholarship Assistant"
+            aria-label="Open Scheme & Scholarship Assistant"
           >
-            {/* Glowing Bot Avatar */}
-            <div style={{ position: 'relative', display: 'flex' }}>
-              <span
-                style={{
-                  position: 'absolute',
-                  inset: -3,
-                  borderRadius: '50%',
-                  backgroundColor: botAccentColor,
-                  opacity: 0.75,
-                  animation: 'ping 2s cubic-bezier(0, 0, 0.2, 1) infinite'
-                }}
-              />
-              <img
-                src={botAvatarSrc}
-                alt="IGENITE AI Avatar"
-                decoding="async"
-                style={{
-                  position: 'relative',
-                  width: 42,
-                  height: 42,
-                  borderRadius: '50%',
-                  objectFit: 'cover',
-                  border: `2px solid ${botAccentColor}`,
-                  boxShadow: botGlowShadow
-                }}
-              />
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <span style={{ fontSize: '0.96rem', fontWeight: 800, letterSpacing: '-0.01em', color: '#ffffff' }}>
-                  IGENITE AI
-                </span>
-                <span
-                  style={{
-                    backgroundColor: botBadgeBg,
-                    color: botBadgeText,
-                    fontSize: '0.62rem',
-                    fontWeight: 900,
-                    padding: '0.12rem 0.45rem',
-                    borderRadius: 'var(--radius-full)',
-                    letterSpacing: '0.04em',
-                    boxShadow: `0 0 8px ${botAccentColor}`
-                  }}
-                >
-                  {botBadgeLabel}
-                </span>
-              </div>
-              <span style={{ fontSize: '0.74rem', opacity: 0.9, fontWeight: 500, color: '#e2e8f0' }}>
-                {language === 'kn' ? 'ವಿದ್ಯಾರ್ಥಿವೇತನ ಸಹಾಯಕ' : language === 'hi' ? 'योजना एवं छात्रवृत्ति सहायक' : 'Eligibility & Application Guide'}
-              </span>
-            </div>
-          </div>
+            <img
+              src={botAvatarSrc}
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              style={{
+                width: 24,
+                height: 24,
+                borderRadius: '50%',
+                objectFit: 'cover',
+                border: '1px solid rgba(255, 255, 255, 0.35)'
+              }}
+            />
+            <span>Assistant</span>
+          </button>
         </div>
       )}
 
@@ -884,7 +830,7 @@ export function ChatbotAssistant({
           className={isFullScreen ? "chatbot-fullscreen-container" : "chatbot-compact-container"}
           role="dialog"
           aria-modal="true"
-          aria-label="IGENITE AI Assistant"
+          aria-label="Scheme & Scholarship Assistant"
         >
           {/* Top Indian Tricolor Accent Line */}
           <div style={{
@@ -948,22 +894,22 @@ export function ChatbotAssistant({
                     </div>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                        <span style={{ fontSize: '1rem', fontWeight: 900, color: 'var(--text-main)', letterSpacing: '-0.02em' }}>
-                          IGENITE AI
+                        <span style={{ fontSize: '0.96rem', fontWeight: 700, color: 'var(--text-main)', letterSpacing: '-0.02em' }}>
+                          Scheme Assistant
                         </span>
                         <span
                           style={{
-                            backgroundColor: botBadgeBg,
-                            color: botBadgeText,
+                            backgroundColor: 'var(--bg-muted)',
+                            color: 'var(--text-muted)',
+                            border: '1px solid var(--border-color)',
                             fontSize: '0.62rem',
-                            fontWeight: 900,
-                            padding: '0.12rem 0.45rem',
+                            fontWeight: 600,
+                            padding: '0.1rem 0.42rem',
                             borderRadius: 'var(--radius-full)',
-                            letterSpacing: '0.04em',
-                            boxShadow: `0 0 6px ${botAccentColor}`
+                            letterSpacing: '0.02em'
                           }}
                         >
-                          RAG 2.0
+                          Official Data
                         </span>
                       </div>
                       <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '2px' }}>
@@ -1004,49 +950,48 @@ export function ChatbotAssistant({
                     padding: '0.65rem 1rem',
                     borderRadius: '12px',
                     backgroundColor: 'var(--primary)',
-                    color: '#ffffff',
+                    color: 'var(--on-primary)',
                     border: 'none',
-                    fontWeight: 800,
+                    fontWeight: 600,
                     fontSize: '0.84rem',
                     cursor: 'pointer',
-                    boxShadow: '0 4px 14px rgba(37, 99, 235, 0.3)',
-                    transition: 'all 0.2s ease'
+                    boxShadow: 'none',
+                    transition: 'opacity 0.15s ease'
                   }}
-                  className="hover-lift"
                 >
-                  <RotateCcw size={15} />
-                  <span>+ New Conversation</span>
+                  <RotateCcw size={14} aria-hidden="true" />
+                  <span>New Conversation</span>
                 </button>
               </div>
 
               {/* Scrollable Quick Guided Discoveries */}
-              <div style={{ flex: 1, overflowY: 'auto', padding: '1rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', padding: '0 0.5rem 0.35rem' }}>
-                  Guided Explorations
+              <div style={{ flex: 1, overflowY: 'auto', padding: '1rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+                <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-light)', textTransform: 'uppercase', letterSpacing: '0.06em', padding: '0 0.5rem 0.35rem' }}>
+                  Quick Topics
                 </div>
 
                 {[
-                  { icon: '🎯', label: '5-Question Eligibility Quiz', action: 'start_quiz' },
-                  { icon: '🏦', label: 'Bank Loans & CSIS Subsidy', query: 'What are the education loan schemes and interest subsidies available?' },
-                  { icon: '🏛️', label: 'Karnataka SSP Post-Matric SC', query: 'Am I eligible for post-matric SC scholarship in Karnataka?' },
-                  { icon: '👩‍🎓', label: '1st Year BSc Girls Schemes', query: 'Which schemes are open for 1st year BSc girls?' },
-                  { icon: '📑', label: 'NSP Pre-Matric Documents', query: 'What documents are needed for NSP pre-matric scholarship?' },
-                  { icon: '⏰', label: 'Scholarships Closing This Month', query: 'Which scholarships close this month?' },
-                  { icon: '⚠️', label: 'Avoid Top 5 Application Mistakes', query: 'What are the common mistakes in NSP application?' },
-                  { icon: '💳', label: 'NPCI & DBT Bank Seeding Check', query: 'How to seed Aadhaar with bank for scholarship DBT?' },
-                  { icon: '🛕', label: '8 Religions & Minority Concessions', query: 'What scholarships and schemes exist for religious minorities?' }
+                  { label: 'Eligibility Check (5 Questions)', action: 'start_quiz' },
+                  { label: 'Education Loans & CSIS Subsidy', query: 'What are the education loan schemes and interest subsidies available?' },
+                  { label: 'Karnataka SSP Post-Matric SC', query: 'Am I eligible for post-matric SC scholarship in Karnataka?' },
+                  { label: '1st Year BSc Girls Schemes', query: 'Which schemes are open for 1st year BSc girls?' },
+                  { label: 'NSP Pre-Matric Documents', query: 'What documents are needed for NSP pre-matric scholarship?' },
+                  { label: 'Scholarships Closing This Month', query: 'Which scholarships close this month?' },
+                  { label: 'Common NSP Application Mistakes', query: 'What are the common mistakes in NSP application?' },
+                  { label: 'NPCI & DBT Bank Seeding Check', query: 'How to seed Aadhaar with bank for scholarship DBT?' },
+                  { label: 'Minority & Community Schemes', query: 'What scholarships and schemes exist for religious minorities?' }
                 ].map((item, idx) => (
                   <button
                     key={idx}
+                    type="button"
                     onClick={() => {
                       if (item.action === 'start_quiz') handleStartWizard();
                       else handleSendMessage(item.query);
                     }}
                     className="chatbot-sidebar-btn"
                   >
-                    <span style={{ fontSize: '1rem' }}>{item.icon}</span>
                     <span style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.label}</span>
-                    <ChevronRight size={13} style={{ color: 'var(--text-muted)', opacity: 0.6 }} />
+                    <ChevronRight size={13} style={{ color: 'var(--text-light)', flexShrink: 0 }} aria-hidden="true" />
                   </button>
                 ))}
               </div>
@@ -1210,31 +1155,31 @@ export function ChatbotAssistant({
 
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                      <h3 style={{ fontSize: '0.98rem', fontWeight: 800, margin: 0, color: isFullScreen ? 'var(--text-main)' : '#ffffff' }}>
-                        IGENITE AI Scholarship Navigator
+                      <h3 style={{ fontSize: '0.96rem', fontWeight: 700, margin: 0, color: isFullScreen ? 'var(--text-main)' : '#ffffff' }}>
+                        Scheme &amp; Scholarship Assistant
                       </h3>
                       <span
                         style={{
-                          backgroundColor: isOnline ? 'rgba(34, 197, 94, 0.15)' : 'rgba(148, 163, 184, 0.2)',
+                          backgroundColor: isOnline ? 'rgba(34, 197, 94, 0.14)' : 'rgba(148, 163, 184, 0.2)',
                           color: isOnline ? '#15803d' : '#64748b',
-                          border: `1px solid ${isOnline ? 'rgba(34, 197, 94, 0.3)' : 'rgba(148, 163, 184, 0.3)'}`,
+                          border: `1px solid ${isOnline ? 'rgba(34, 197, 94, 0.28)' : 'rgba(148, 163, 184, 0.28)'}`,
                           fontSize: '0.64rem',
-                          fontWeight: 800,
-                          padding: '0.12rem 0.5rem',
+                          fontWeight: 700,
+                          padding: '0.12rem 0.48rem',
                           borderRadius: 'var(--radius-full)',
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '0.3rem'
                         }}
-                        title={isOnline ? "Connected to Internet: Real-time government portal search active" : "Offline: Verified portal schemes active"}
+                        title={isOnline ? "Online: Official portal database + web lookup active" : "Offline: Local scheme directory active"}
                       >
                         <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: isOnline ? '#22c55e' : '#94a3b8', display: 'inline-block' }} />
-                        <span>{isOnline ? 'Live Internet AI' : 'Offline Mode'}</span>
+                        <span>{isOnline ? 'Online' : 'Offline'}</span>
                       </span>
                     </div>
                     <div style={{ fontSize: '0.72rem', color: isFullScreen ? 'var(--text-muted)' : 'rgba(255, 255, 255, 0.85)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                       <ShieldCheck size={12} style={{ color: '#22c55e' }} />
-                      <span>{isOnline ? 'Dual-Engine: National Portals + Real-time Web Search' : 'Verified Schemes Active'}</span>
+                      <span>{isOnline ? 'Official .gov.in Portals + Web Lookup' : 'Local Scheme Directory'}</span>
                     </div>
                   </div>
                 </div>
@@ -1248,7 +1193,7 @@ export function ChatbotAssistant({
                   style={{
                     background: showAiSettings ? 'var(--primary)' : (isFullScreen ? 'var(--bg-muted)' : 'rgba(255, 255, 255, 0.12)'),
                     border: '1px solid var(--border-color)',
-                    color: showAiSettings ? '#ffffff' : (isFullScreen ? 'var(--text-main)' : '#ffffff'),
+                    color: showAiSettings ? 'var(--on-primary)' : (isFullScreen ? 'var(--text-main)' : '#ffffff'),
                     padding: '0.35rem 0.65rem',
                     borderRadius: '8px',
                     cursor: 'pointer',
@@ -1260,8 +1205,8 @@ export function ChatbotAssistant({
                   }}
                   title="Internet AI & Live Search Settings"
                 >
-                  <Globe size={14} style={{ color: isOnline ? '#22c55e' : '#94a3b8' }} />
-                  <span style={{ display: 'none', md: 'inline' }}>Live AI</span>
+                  <Globe size={14} style={{ color: isOnline ? '#22c55e' : '#94a3b8' }} aria-hidden="true" />
+                  <span className="btn-label-desktop">Web Lookup</span>
                 </button>
 
                 {/* Language selector when in compact mode */}
@@ -1387,7 +1332,7 @@ export function ChatbotAssistant({
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.65rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 800, fontSize: '0.88rem', color: 'var(--text-main)' }}>
                       <Globe size={16} style={{ color: 'var(--primary)' }} />
-                      <span>Live Internet AI & Auto-Search Settings</span>
+                      <span>Web Lookup &amp; Search Settings</span>
                     </div>
                     <button
                       onClick={() => setShowAiSettings(false)}
@@ -1520,8 +1465,7 @@ export function ChatbotAssistant({
                             objectFit: 'cover',
                             flexShrink: 0,
                             marginTop: '2px',
-                            border: `1.5px solid ${botAccentColor}`,
-                            boxShadow: `0 0 8px ${botAccentColor}66`
+                            border: '1px solid var(--border-color)'
                           }}
                         />
                       )}
@@ -1550,24 +1494,23 @@ export function ChatbotAssistant({
                               }}
                             >
                               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                                <Sparkles size={14} style={{ color: '#f97316' }} />
-                                <span>IGENITE AI Assistant</span>
+                                <span>Scheme Assistant</span>
                               </div>
                               <span style={{ 
                                 fontSize: '0.65rem', 
-                                color: msg.isLiveResult ? '#2563eb' : '#15803d', 
-                                backgroundColor: msg.isLiveResult ? 'rgba(37, 99, 235, 0.12)' : 'rgba(34, 197, 94, 0.15)', 
-                                padding: '0.12rem 0.5rem', 
+                                color: 'var(--text-muted)', 
+                                backgroundColor: 'var(--bg-muted)', 
+                                padding: '0.12rem 0.45rem', 
                                 borderRadius: 'var(--radius-full)',
-                                border: `1px solid ${msg.isLiveResult ? 'rgba(37, 99, 235, 0.3)' : 'rgba(34, 197, 94, 0.3)'}`
+                                border: '1px solid var(--border-color)'
                               }}>
-                                {msg.isLiveResult ? 'Live Verified' : 'Verified'}
+                                {msg.isLiveResult ? 'Web Lookup' : 'Local Data'}
                               </span>
                             </div>
                           )}
 
                           {/* Message Body Content */}
-                          <div style={{ color: msg.sender === 'user' ? '#ffffff' : 'var(--text-main)', fontWeight: 500 }}>
+                          <div style={{ color: msg.sender === 'user' ? 'var(--on-primary)' : 'var(--text-main)', fontWeight: 400 }}>
                             {msg.sender === 'bot' ? renderMarkdown(msg.text) : msg.text}
                           </div>
 
@@ -1846,8 +1789,8 @@ export function ChatbotAssistant({
                                         </div>
                                       )}
                                       {loan.subsidyAvailable && (
-                                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.4rem', lineHeight: 1.35, color: '#b45309' }}>
-                                          <Sparkles size={13} style={{ color: '#f59e0b', flexShrink: 0, marginTop: '2px' }} />
+                                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.4rem', lineHeight: 1.35, color: 'var(--semantic-warning-fg)' }}>
+                                          <Percent size={13} style={{ color: '#f59e0b', flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
                                           <span><strong>Subsidy:</strong> {loan.subsidyAvailable}</span>
                                         </div>
                                       )}
@@ -2031,22 +1974,17 @@ export function ChatbotAssistant({
                               </p>
                               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                                 <button
+                                  type="button"
                                   onClick={openEmailSupport}
+                                  className="btn btn-sm btn-primary"
                                   style={{
-                                    backgroundColor: 'var(--ashoka-navy)',
-                                    color: '#ffffff',
-                                    border: 'none',
-                                    borderRadius: 'var(--radius-sm)',
-                                    padding: '0.45rem 0.85rem',
-                                    fontWeight: 800,
+                                    padding: '0.42rem 0.85rem',
+                                    fontWeight: 700,
                                     fontSize: '0.78rem',
-                                    cursor: 'pointer',
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
                                     gap: '0.35rem'
                                   }}
                                 >
-                                  <Mail size={14} />
+                                  <Mail size={14} aria-hidden="true" />
                                   <span>Email Support</span>
                                 </button>
                                 {onOpenHelpline && (
@@ -2249,7 +2187,7 @@ export function ChatbotAssistant({
                   }}
                 >
                   <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                    <Sparkles size={12} style={{ color: '#f97316' }} />
+                    <CheckCircle2 size={12} style={{ color: 'var(--saffron)' }} aria-hidden="true" />
                     <span>Suggestions:</span>
                   </span>
 
@@ -2366,7 +2304,7 @@ export function ChatbotAssistant({
                   }}
                 >
                   <div style={{ color: '#f97316', display: 'flex', alignItems: 'center' }}>
-                    <Sparkles size={18} />
+                    <ShieldCheck size={18} aria-hidden="true" />
                   </div>
 
                   <input
@@ -2506,6 +2444,9 @@ export function ChatbotAssistant({
         >
           <div
             className="animate-fade-in-up"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Assistant Analytics and Continuous Improvement Loop"
             style={{
               backgroundColor: 'var(--bg-card)',
               borderRadius: 'var(--radius-lg)',
@@ -2520,33 +2461,27 @@ export function ChatbotAssistant({
             }}
           >
             {/* Modal Header */}
-            <div
-              style={{
-                padding: '1rem 1.25rem',
-                backgroundColor: 'var(--ashoka-navy)',
-                color: '#ffffff',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                borderBottom: '3px solid #22c55e'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                <BarChart2 size={22} style={{ color: '#22c55e' }} />
-                <div>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#ffffff' }}>
-                    Assistant Analytics & Continuous Improvement Loop
+            <div className="modal-header">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+                <div className="modal-icon-badge" style={{ color: 'var(--semantic-success-fg)', backgroundColor: 'var(--semantic-success-bg)', borderColor: 'var(--semantic-success-border)' }}>
+                  <BarChart2 size={18} aria-hidden="true" />
+                </div>
+                <div style={{ minWidth: 0 }}>
+                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)' }}>
+                    Assistant Analytics &amp; Evaluation Log
                   </h3>
-                  <div style={{ fontSize: '0.72rem', opacity: 0.9 }}>
-                    Evaluation dashboard for queries, fallbacks, and escalation metrics
+                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '0.1rem' }}>
+                    Evaluation metrics for queries, fallbacks, and escalations
                   </div>
                 </div>
               </div>
               <button
+                type="button"
                 onClick={() => setShowAnalyticsModal(false)}
-                style={{ background: 'none', border: 'none', color: '#ffffff', cursor: 'pointer' }}
+                aria-label="Close Assistant Analytics"
+                className="modal-close-btn"
               >
-                <X size={20} />
+                <X size={18} aria-hidden="true" />
               </button>
             </div>
 
@@ -2567,7 +2502,7 @@ export function ChatbotAssistant({
 
                 <div style={{ padding: '0.85rem', backgroundColor: 'var(--bg-muted)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
                   <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>MATCHED QUERIES</div>
-                  <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#15803d' }}>{analyticsData.matchedQueries}</div>
+                  <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--semantic-success-fg)' }}>{analyticsData.matchedQueries}</div>
                 </div>
 
                 <div style={{ padding: '0.85rem', backgroundColor: 'var(--bg-muted)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
@@ -2630,7 +2565,7 @@ export function ChatbotAssistant({
                             <td style={{ padding: '0.45rem 0.6rem', fontWeight: 600 }}>{item.query}</td>
                             <td style={{ padding: '0.45rem 0.6rem', textTransform: 'uppercase' }}>{item.language}</td>
                             <td style={{ padding: '0.45rem 0.6rem' }}>
-                              <span style={{ backgroundColor: '#ffedd5', color: '#c2410c', padding: '0.1rem 0.35rem', borderRadius: '4px', fontSize: '0.68rem', fontWeight: 700 }}>
+                              <span style={{ backgroundColor: 'var(--semantic-warning-bg)', color: 'var(--semantic-warning-fg)', border: '1px solid var(--semantic-warning-border)', padding: '0.1rem 0.4rem', borderRadius: '4px', fontSize: '0.68rem', fontWeight: 700 }}>
                                 Escalated
                               </span>
                             </td>
@@ -2663,7 +2598,7 @@ export function ChatbotAssistant({
                       }}
                     >
                       <span style={{ fontWeight: 600, color: 'var(--text-main)' }}>{topic.replace(/_/g, ' ')}</span>
-                      <span style={{ backgroundColor: 'var(--ashoka-navy)', color: '#ffffff', borderRadius: '50%', width: 18, height: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.65rem', fontWeight: 700 }}>
+                      <span style={{ backgroundColor: 'var(--primary)', color: 'var(--on-primary)', borderRadius: '50%', minWidth: 20, height: 20, padding: '0 0.25rem', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.68rem', fontWeight: 700 }}>
                         {count}
                       </span>
                     </div>

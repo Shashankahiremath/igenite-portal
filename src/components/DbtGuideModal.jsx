@@ -28,26 +28,17 @@ export function DbtGuideModal({ onClose }) {
         style={{ maxWidth: '820px', maxHeight: '92vh' }}
       >
         {/* Header */}
-        <div className="modal-header" style={{ background: 'linear-gradient(90deg, #1e3a8a 0%, #15803d 100%)', color: '#fff' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            <div style={{
-              width: 36,
-              height: 36,
-              borderRadius: '50%',
-              backgroundColor: 'rgba(255, 255, 255, 0.2)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#fef08a'
-            }}>
-              <Landmark size={20} />
+        <div className="modal-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+            <div className="modal-icon-badge" style={{ color: 'var(--semantic-success-fg)', backgroundColor: 'var(--semantic-success-bg)', borderColor: 'var(--semantic-success-border)' }}>
+              <Landmark size={18} aria-hidden="true" />
             </div>
-            <div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff' }}>
-                Direct Benefit Transfer (DBT) & NPCI Seeding Master Guide
+            <div style={{ minWidth: 0 }}>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
+                Direct Benefit Transfer (DBT) &amp; NPCI Seeding Guide
               </h3>
-              <p style={{ fontSize: '0.78rem', color: '#e2e8f0' }}>
-                Ensure your bank account is correctly configured to receive government subsidies & scholarships without delays
+              <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: '0.15rem 0 0 0' }}>
+                Ensure your bank account is configured to receive subsidies &amp; scholarships without delays
               </p>
             </div>
           </div>
@@ -56,14 +47,14 @@ export function DbtGuideModal({ onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close DBT and NPCI Seeding Guide"
-            style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', padding: '0.25rem' }}
+            className="modal-close-btn"
           >
-            <X size={22} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
         {/* Tab switcher */}
-        <div style={{ display: 'flex', borderBottom: '1px solid var(--border-color)', backgroundColor: 'var(--bg-card)', padding: '0 1.5rem', gap: '1rem' }}>
+        <div className="modal-tabs" role="tablist">
           {[
             { id: 'difference', label: 'Linking vs NPCI Seeding' },
             { id: 'check_status', label: 'How to Check Status' },
@@ -72,17 +63,11 @@ export function DbtGuideModal({ onClose }) {
           ].map((tab) => (
             <button
               key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
-              style={{
-                background: 'none',
-                border: 'none',
-                borderBottom: activeTab === tab.id ? '3px solid #15803d' : '3px solid transparent',
-                color: activeTab === tab.id ? '#15803d' : 'var(--text-muted)',
-                fontWeight: activeTab === tab.id ? 700 : 500,
-                padding: '0.85rem 0.25rem',
-                fontSize: '0.875rem',
-                cursor: 'pointer'
-              }}
+              className={`modal-tab-btn${activeTab === tab.id ? ' active' : ''}`}
             >
               {tab.label}
             </button>
@@ -94,22 +79,22 @@ export function DbtGuideModal({ onClose }) {
           {/* TAB 1: DIFFERENCE */}
           {activeTab === 'difference' && (
             <div>
-              <div style={{ backgroundColor: '#fff7ed', border: '1px solid #fed7aa', borderRadius: 'var(--radius-md)', padding: '1rem', marginBottom: '1.5rem', display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                <AlertTriangle size={24} style={{ color: '#ea580c', flexShrink: 0, marginTop: '2px' }} />
-                <div style={{ fontSize: '0.875rem', color: '#9a3412', lineHeight: 1.5 }}>
+              <div className="callout-warning" style={{ padding: '1rem', marginBottom: '1.25rem', display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
+                <AlertTriangle size={20} style={{ color: 'var(--semantic-warning-fg)', flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
+                <div style={{ fontSize: '0.86rem', color: 'var(--text-main)', lineHeight: 1.5 }}>
                   <strong>In Simple Words:</strong> <strong>DBT (Direct Benefit Transfer)</strong> sends government scholarship money straight to your bank account, and <strong>NPCI Aadhaar Seeding</strong> marks <em>one main bank account</em> in India&apos;s national banking network to receive it. More than 80% of rejected payouts happen because Aadhaar was only given for KYC linking instead of NPCI seeding.
                 </div>
               </div>
 
               {/* Side-by-Side Comparison Box */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem', marginBottom: '1.25rem' }}>
                 {/* Aadhaar Linking */}
-                <div style={{ backgroundColor: 'var(--bg-muted)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '1.25rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', color: '#1e40af', fontWeight: 700 }}>
-                    <FileText size={18} />
+                <div style={{ backgroundColor: 'var(--bg-muted)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '1.2rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.6rem', color: 'var(--semantic-info-fg)', fontWeight: 700, fontSize: '0.92rem' }}>
+                    <FileText size={17} aria-hidden="true" />
                     <span>Aadhaar Linking (General KYC)</span>
                   </div>
-                  <ul style={{ fontSize: '0.85rem', color: 'var(--text-muted)', paddingLeft: '1.25rem', lineHeight: 1.6 }}>
+                  <ul style={{ fontSize: '0.84rem', color: 'var(--text-muted)', paddingLeft: '1.2rem', lineHeight: 1.6 }}>
                     <li>Merely attaches your Aadhaar number as identity proof (KYC) for your bank account.</li>
                     <li>Can be linked with <strong>multiple</strong> bank accounts at the same time.</li>
                     <li>Does <strong>NOT</strong> enable automatic crediting of government DBT welfare funds.</li>
@@ -117,12 +102,12 @@ export function DbtGuideModal({ onClose }) {
                 </div>
 
                 {/* NPCI Aadhaar Seeding */}
-                <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #86efac', borderRadius: 'var(--radius-md)', padding: '1.25rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', color: '#15803d', fontWeight: 700 }}>
-                    <ShieldCheck size={18} />
+                <div className="callout-success" style={{ padding: '1.2rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.6rem', color: 'var(--semantic-success-fg)', fontWeight: 700, fontSize: '0.92rem' }}>
+                    <ShieldCheck size={17} aria-hidden="true" />
                     <span>NPCI Aadhaar Seeding (DBT Enabled)</span>
                   </div>
-                  <ul style={{ fontSize: '0.85rem', color: '#166534', paddingLeft: '1.25rem', lineHeight: 1.6 }}>
+                  <ul style={{ fontSize: '0.84rem', color: 'var(--text-main)', paddingLeft: '1.2rem', lineHeight: 1.6 }}>
                     <li>Maps your Aadhaar directly on the <strong>NPCI Aadhaar Payment Bridge (APB)</strong>.</li>
                     <li>Only <strong>ONE bank account</strong> in India can be active on the NPCI mapper at any given time.</li>
                     <li><strong>Mandatory</strong> for receiving scholarships, PM-KISAN, LPG subsidy, and pensions.</li>
@@ -216,8 +201,8 @@ export function DbtGuideModal({ onClose }) {
                     desc: 'Citizens often look for scholarship money in Account A, while the funds actually went into Account B because Account B was the one mapped with NPCI.'
                   }
                 ].map((item, idx) => (
-                  <div key={idx} style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '1rem' }}>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#b91c1c', marginBottom: '0.35rem' }}>
+                  <div key={idx} style={{ backgroundColor: 'var(--bg-muted)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '1rem' }}>
+                    <div style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--semantic-danger-fg)', marginBottom: '0.35rem' }}>
                       {item.title}
                     </div>
                     <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
@@ -232,11 +217,11 @@ export function DbtGuideModal({ onClose }) {
           {/* TAB 4: BANK MANDATE FORM */}
           {activeTab === 'mandate' && (
             <div>
-              <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #86efac', padding: '1rem', borderRadius: 'var(--radius-md)', marginBottom: '1.25rem' }}>
-                <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#166534', marginBottom: '0.25rem' }}>
+              <div className="callout-success" style={{ padding: '1rem', marginBottom: '1.25rem' }}>
+                <h4 style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--semantic-success-fg)', marginBottom: '0.25rem' }}>
                   Standard Mandate for NPCI Aadhaar Seeding
                 </h4>
-                <p style={{ fontSize: '0.85rem', color: '#15803d' }}>
+                <p style={{ fontSize: '0.84rem', color: 'var(--text-main)', margin: 0 }}>
                   Every commercial bank in India accepts the standard RBI/NPCI consent form:
                 </p>
               </div>

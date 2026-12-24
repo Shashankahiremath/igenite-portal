@@ -1,4 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { MotionConfig, motion, AnimatePresence } from 'motion/react';
+import { ScrollProgressBar } from './components/MotionPrimitives';
+import { CIVIC_EASE, CIVIC_SPRING } from './utils/motionConstants';
 import { 
   getLiveSchemes, 
   syncLiveSchemesNow, 
@@ -103,11 +106,11 @@ function MainApp() {
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem('shrie_theme');
-      if (saved === 'light') return 'light';
+      if (saved === 'galaxy') return 'galaxy';
       if (saved === 'cyber') return 'cyber';
-      return 'galaxy';
+      return 'light';
     } catch {
-      return 'galaxy';
+      return 'light';
     }
   });
   const [language, setLanguage] = useState(() => {
@@ -217,6 +220,16 @@ function MainApp() {
   const [isSyncing, setIsSyncing] = useState(false);
   const [syncStatus, setSyncStatus] = useState(() => getLastSyncTime());
   const [syncToast, setSyncToast] = useState(null);
+
+  // Always start at top on browser refresh
+  useEffect(() => {
+    try {
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    } catch {}
+  }, []);
 
   // Auto-sync listener & periodic background check
   useEffect(() => {
@@ -635,7 +648,9 @@ function MainApp() {
   }, [allSchemes, matchedSchemeIds, wizardProfile]);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <ScrollProgressBar />
       
       {/* 1. Global Master Navbar with Sub-Navigation for all Single Pages */}
       <Navbar 
@@ -668,8 +683,16 @@ function MainApp() {
         totalSchemesCount={allSchemes.length}
       />
 
-      {/* 2. Single Pages Router */}
+      {/* 2. Single Pages Router with Smooth View Transitions */}
       <main id="main-content" tabIndex={-1} style={{ flex: 1, outline: 'none' }}>
+      <AnimatePresence mode="wait">
+      <motion.div
+        key={currentPage}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -6 }}
+        transition={{ duration: 0.2, ease: CIVIC_EASE }}
+      >
       <ErrorBoundary key={currentPage}>
       {currentPage === 'matched' ? (
         <MatchedSchemesPage
@@ -766,44 +789,39 @@ function MainApp() {
         />
       )}
       </ErrorBoundary>
+      </motion.div>
+      </AnimatePresence>
       </main>
 
-      {/* Floating Compare Widget (High-contrast, theme-aware, positioned cleanly above Chatbot Launcher) */}
+      {/* Floating Compare Widget */}
+      <AnimatePresence>
       {comparedSchemeIds.length > 0 && (
-        <div 
+        <motion.div 
+          key="floating-compare-bar"
+          initial={{ opacity: 0, y: 18, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 14, scale: 0.96 }}
+          transition={CIVIC_SPRING}
           role="button"
           tabIndex={0}
           aria-label={`Open side-by-side comparison for ${comparedSchemeIds.length} selected schemes`}
-          className="floating-compare-widget animate-fade-in-up"
+          className="floating-compare-widget"
           style={{
             position: 'fixed',
-            bottom: isAssistantOpen ? '1.5rem' : '6.65rem',
+            bottom: isAssistantOpen ? '1.5rem' : '5.85rem',
             right: isAssistantOpen ? 'auto' : '1.5rem',
             left: isAssistantOpen ? '1.5rem' : 'auto',
-            background: theme === 'galaxy'
-              ? 'linear-gradient(135deg, #7c3aed 0%, #c026d3 100%)'
-              : theme === 'cyber'
-              ? 'linear-gradient(135deg, #00f2fe 0%, #0284c7 100%)'
-              : 'linear-gradient(135deg, #ea580c 0%, #1e3a8a 100%)',
-            color: theme === 'cyber' ? '#030712' : '#ffffff',
-            border: theme === 'galaxy'
-              ? '2px solid #f0abfc'
-              : theme === 'cyber'
-              ? '2px solid #ffffff'
-              : '2px solid #fdba74',
+            background: '#0f294a',
+            color: '#ffffff',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
             borderRadius: 'var(--radius-full)',
-            padding: '0.68rem 1.25rem',
+            padding: '0.62rem 1.15rem',
             display: 'flex',
             alignItems: 'center',
-            gap: '0.65rem',
-            boxShadow: theme === 'galaxy'
-              ? '0 12px 30px rgba(168, 85, 247, 0.65), 0 0 18px rgba(236, 72, 153, 0.5)'
-              : theme === 'cyber'
-              ? '0 12px 30px rgba(0, 242, 254, 0.65), 0 0 18px rgba(0, 242, 254, 0.5)'
-              : '0 12px 28px rgba(234, 88, 12, 0.55)',
+            gap: '0.6rem',
+            boxShadow: 'var(--shadow-xl)',
             zIndex: 99,
-            cursor: 'pointer',
-            transition: 'all 0.2s ease'
+            cursor: 'pointer'
           }}
           onClick={() => setIsCompareOpen(true)}
           onKeyDown={(e) => {
@@ -814,17 +832,17 @@ function MainApp() {
           }}
           title="Click to compare selected schemes side-by-side"
         >
-          <Scale size={18} style={{ flexShrink: 0 }} />
-          <span style={{ fontSize: '0.88rem', fontWeight: 800, letterSpacing: '0.01em' }}>
+          <Scale size={17} style={{ flexShrink: 0 }} aria-hidden="true" />
+          <span style={{ fontSize: '0.86rem', fontWeight: 700, letterSpacing: '0.01em', fontVariantNumeric: 'tabular-nums' }}>
             {t('compare', language)} ({comparedSchemeIds.length}/3 Schemes)
           </span>
           <span
             style={{
-              backgroundColor: theme === 'cyber' ? '#060515' : 'rgba(255, 255, 255, 0.24)',
-              color: theme === 'cyber' ? '#00f2fe' : '#ffffff',
-              fontSize: '0.7rem',
-              fontWeight: 900,
-              padding: '0.15rem 0.5rem',
+              backgroundColor: 'rgba(255, 255, 255, 0.18)',
+              color: '#ffffff',
+              fontSize: '0.68rem',
+              fontWeight: 700,
+              padding: '0.14rem 0.48rem',
               borderRadius: 'var(--radius-full)',
               textTransform: 'uppercase'
             }}
@@ -855,8 +873,9 @@ function MainApp() {
           >
             <X size={13} />
           </button>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
 
       {/* 3. Global Footer with Single Pages Navigation */}
       <Footer 
@@ -996,21 +1015,28 @@ function MainApp() {
       />
 
       {/* Floating Daily Internet Sync Notification Banner */}
+      <AnimatePresence>
       {syncToast && (
-        <div 
-          className="sync-toast-notification animate-fade-in-up"
+        <motion.div 
+          key="sync-toast"
+          initial={{ opacity: 0, y: 16, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 12, scale: 0.97 }}
+          transition={{ duration: 0.22, ease: CIVIC_EASE }}
+          className="sync-toast-notification"
+          role="status"
+          aria-live="polite"
           style={{
             position: 'fixed',
-            bottom: isAssistantOpen ? '5.5rem' : '2rem',
+            bottom: isAssistantOpen ? '5.5rem' : '6.25rem',
             right: '2rem',
             zIndex: 9999,
-            backgroundColor: 'rgba(15, 23, 42, 0.96)',
-            backdropFilter: 'blur(10px)',
+            backgroundColor: '#0f172a',
             color: '#ffffff',
-            border: syncToast.isWarning ? '1.5px solid rgba(245, 158, 11, 0.55)' : '1.5px solid rgba(34, 197, 94, 0.5)',
-            boxShadow: '0 12px 32px rgba(0, 0, 0, 0.4)',
+            border: syncToast.isWarning ? '1px solid rgba(245, 158, 11, 0.55)' : '1px solid rgba(34, 197, 94, 0.45)',
+            boxShadow: 'var(--shadow-xl)',
             borderRadius: 'var(--radius-lg)',
-            padding: '0.85rem 1.25rem',
+            padding: '0.85rem 1.2rem',
             display: 'flex',
             alignItems: 'center',
             gap: '0.85rem',
@@ -1026,15 +1052,14 @@ function MainApp() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            flexShrink: 0,
-            boxShadow: syncToast.isWarning ? '0 0 10px rgba(245, 158, 11, 0.5)' : '0 0 10px rgba(34, 197, 94, 0.5)'
+            flexShrink: 0
           }}>
-            <CheckCircle2 size={18} color="#ffffff" />
+            <CheckCircle2 size={18} color="#ffffff" aria-hidden="true" />
           </div>
           <div style={{ flex: 1 }}>
-            <div style={{ fontWeight: 800, color: syncToast.isWarning ? '#fbbf24' : '#4ade80', fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <span>{syncToast.title || 'Daily Internet Sync Active'}</span>
-              <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 500 }}>({syncToast.time})</span>
+            <div style={{ fontWeight: 700, color: syncToast.isWarning ? '#fbbf24' : '#4ade80', fontSize: '0.86rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <span>{syncToast.title || 'Daily Portal Sync'}</span>
+              <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 400 }}>({syncToast.time})</span>
             </div>
             <div style={{ color: '#cbd5e1', fontSize: '0.78rem', marginTop: '0.15rem', lineHeight: 1.35 }}>
               {syncToast.message}
@@ -1044,13 +1069,16 @@ function MainApp() {
             onClick={() => setSyncToast(null)}
             style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: '0.2rem', display: 'flex', alignItems: 'center' }}
             title="Dismiss notification"
+            aria-label="Dismiss notification"
           >
             <X size={15} />
           </button>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
 
     </div>
+    </MotionConfig>
   );
 }
 

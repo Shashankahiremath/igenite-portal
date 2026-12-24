@@ -560,7 +560,7 @@ export function NspHub({ onFilterNspScholarships, language = 'en' }) {
                         height: 34,
                         borderRadius: '50%',
                         backgroundColor: 'var(--primary)',
-                        color: '#fff',
+                        color: 'var(--on-primary)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',

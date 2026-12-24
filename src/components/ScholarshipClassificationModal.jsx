@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   X, 
   BookOpen, 
@@ -16,6 +16,13 @@ import { RELIGIONS_LIST, GOVERNMENT_ELIGIBILITY_CATEGORIES } from '../data/schem
 export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme }) {
   const [activeTab, setActiveTab] = useState('classification'); // 'classification', 'central_minority', 'karnataka', 'engineering'
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handler = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
@@ -29,29 +36,18 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
         style={{ maxWidth: '960px', maxHeight: '92vh' }}
       >
         {/* Modal Header */}
-        <div className="modal-header" style={{ padding: '1.25rem 1.75rem', background: 'var(--bg-muted)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-            <div style={{
-              width: 44,
-              height: 44,
-              borderRadius: '50%',
-              backgroundColor: 'var(--ashoka-navy)',
-              color: '#ffffff',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-              boxShadow: '0 2px 10px rgba(37, 99, 235, 0.35)'
-            }}>
-              <BookOpen size={22} />
+        <div className="modal-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+            <div className="modal-icon-badge" style={{ backgroundColor: 'var(--brand-mark-bg)', color: 'var(--brand-mark-fg)', borderColor: 'transparent' }}>
+              <BookOpen size={18} aria-hidden="true" />
             </div>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.2rem' }}>
-                <span className="badge badge-blue">Official Taxonomy & Portals</span>
-                <span className="badge badge-green">Central & Karnataka State 2026-27</span>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', marginBottom: '0.2rem' }}>
+                <span className="badge badge-blue">Official Taxonomy &amp; Portals</span>
+                <span className="badge badge-green">Central &amp; Karnataka State 2026-27</span>
               </div>
-              <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
-                Government Scholarship Classification & Minority Guidelines
+              <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
+                Government Scholarship Classification &amp; Minority Guidelines
               </h2>
             </div>
           </div>
@@ -60,53 +56,27 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
             type="button"
             onClick={onClose}
             aria-label="Close Government Scholarship Classification Guide"
-            className="no-print"
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              color: 'var(--text-muted)',
-              padding: '0.4rem',
-              borderRadius: '50%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}
+            className="modal-close-btn no-print"
           >
-            <X size={22} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
         {/* Tab Navigation */}
-        <div style={{ 
-          display: 'flex', 
-          borderBottom: '1px solid var(--border-color)', 
-          padding: '0 1.5rem', 
-          gap: '1rem', 
-          backgroundColor: 'var(--bg-card)',
-          overflowX: 'auto'
-        }}>
+        <div className="modal-tabs" role="tablist">
           {[
-            { id: 'classification', label: '1. Religion vs. Eligibility Classification' },
+            { id: 'classification', label: '1. Religion vs. Eligibility' },
             { id: 'central_minority', label: '2. Central Minority Schemes' },
-            { id: 'karnataka', label: '3. Karnataka State (SSP / Minorities)' },
-            { id: 'engineering', label: '4. Engineering & Professional Matrix' }
+            { id: 'karnataka', label: '3. Karnataka State (SSP)' },
+            { id: 'engineering', label: '4. Engineering Matrix' }
           ].map((tab) => (
             <button
               key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
-              style={{
-                background: 'none',
-                border: 'none',
-                borderBottom: activeTab === tab.id ? '3px solid var(--ashoka-navy)' : '3px solid transparent',
-                color: activeTab === tab.id ? 'var(--ashoka-navy)' : 'var(--text-muted)',
-                fontWeight: activeTab === tab.id ? 800 : 600,
-                padding: '0.85rem 0.25rem',
-                fontSize: '0.865rem',
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-                transition: 'all 0.15s ease'
-              }}
+              className={`modal-tab-btn${activeTab === tab.id ? ' active' : ''}`}
             >
               {tab.label}
             </button>
@@ -120,24 +90,21 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
           {activeTab === 'classification' && (
             <div>
               {/* Critical Clarification Callout */}
-              <div style={{
-                backgroundColor: 'rgba(245, 158, 11, 0.12)',
-                border: '1px solid rgba(245, 158, 11, 0.4)',
-                borderRadius: 'var(--radius-md)',
-                padding: '1.1rem 1.35rem',
-                marginBottom: '1.75rem',
+              <div className="callout-warning" style={{
+                padding: '1rem 1.2rem',
+                marginBottom: '1.5rem',
                 display: 'flex',
                 alignItems: 'flex-start',
-                gap: '0.85rem'
+                gap: '0.8rem'
               }}>
-                <AlertTriangle size={24} style={{ color: '#d97706', flexShrink: 0, marginTop: '2px' }} />
+                <AlertTriangle size={20} style={{ color: 'var(--semantic-warning-fg)', flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
                 <div>
-                  <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#b45309', margin: '0 0 0.35rem 0' }}>
-                    Important Constitutional & Government Classification Note
+                  <h4 style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--semantic-warning-fg)', margin: '0 0 0.3rem 0' }}>
+                    Important Constitutional &amp; Government Classification Note
                   </h4>
-                  <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-main)', lineHeight: 1.55 }}>
+                  <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--text-main)', lineHeight: 1.55 }}>
                     <strong>Hinduism is the national majority religion</strong> and is NOT a nationally notified religious-minority category. 
-                    Furthermore, <strong>Maratha is a community/caste identity, NOT a religion</strong>. A welfare chart or portal must never put "Hindu" or "Maratha" in the same category as the six notified religious minorities.
+                    Furthermore, <strong>Maratha is a community/caste identity, NOT a religion</strong>. A welfare chart or portal must never put &quot;Hindu&quot; or &quot;Maratha&quot; in the same category as the six notified religious minorities.
                   </p>
                 </div>
               </div>
@@ -198,7 +165,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                   padding: '1.25rem'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.85rem' }}>
-                    <ShieldCheck size={18} style={{ color: '#15803d' }} />
+                    <ShieldCheck size={18} style={{ color: 'var(--semantic-success-fg)' }} />
                     <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
                       Government Eligibility Hierarchy
                     </h3>
@@ -288,7 +255,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                       <td style={{ padding: '0.75rem 1rem' }}>
                         Minority students in Technical/Professional courses (Engineering, MBBS, MBA, Architecture)
                       </td>
-                      <td style={{ padding: '0.75rem 1rem', color: '#15803d', fontWeight: 700 }}>
+                      <td style={{ padding: '0.75rem 1rem', color: 'var(--semantic-success-fg)', fontWeight: 700 }}>
                         Up to ₹20,000/yr (100% full fee for 85+ premier institutes like IITs/NITs) + ₹1,000/mo
                       </td>
                       <td style={{ padding: '0.75rem 1rem' }}>₹2,50,000/yr</td>
@@ -312,7 +279,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                       <td style={{ padding: '0.75rem 1rem' }}>
                         Minority students from Class 11 up to Ph.D. (PUC, Diploma, BA, B.Sc, B.Com, MA, M.Sc)
                       </td>
-                      <td style={{ padding: '0.75rem 1rem', color: '#15803d', fontWeight: 700 }}>
+                      <td style={{ padding: '0.75rem 1rem', color: 'var(--semantic-success-fg)', fontWeight: 700 }}>
                         Admission & Tuition Fee (up to ₹10,000/yr) + Up to ₹1,200/month maintenance
                       </td>
                       <td style={{ padding: '0.75rem 1rem' }}>₹2,00,000/yr</td>
@@ -336,7 +303,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                       <td style={{ padding: '0.75rem 1rem' }}>
                         Minority craftspeople, traditional artisans, school dropouts & youth
                       </td>
-                      <td style={{ padding: '0.75rem 1rem', color: '#15803d', fontWeight: 700 }}>
+                      <td style={{ padding: '0.75rem 1rem', color: 'var(--semantic-success-fg)', fontWeight: 700 }}>
                         Free NSQF Skill Training + ₹1,500/mo Stipend + MUDRA credit linkage
                       </td>
                       <td style={{ padding: '0.75rem 1rem' }}>₹5,00,000/yr</td>
@@ -353,7 +320,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                       <td style={{ padding: '0.75rem 1rem' }}>
                         Meritorious minority girl students studying in Classes 9 to 12 (50%+ marks)
                       </td>
-                      <td style={{ padding: '0.75rem 1rem', color: '#15803d', fontWeight: 700 }}>
+                      <td style={{ padding: '0.75rem 1rem', color: 'var(--semantic-success-fg)', fontWeight: 700 }}>
                         ₹5,000/yr (Class 9-10) & ₹6,000/yr (Class 11-12)
                       </td>
                       <td style={{ padding: '0.75rem 1rem' }}>₹2,00,000/yr</td>
@@ -368,7 +335,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                         <button
                           type="button"
                           onClick={() => onSelectScheme && onSelectScheme('pre-matric-minority-scholarship')}
-                          style={{ background: 'none', border: 'none', color: '#ef4444', fontWeight: 700, textAlign: 'left', cursor: 'pointer', padding: 0, textDecoration: 'underline' }}
+                          style={{ background: 'none', border: 'none', color: 'var(--semantic-danger-fg)', fontWeight: 700, textAlign: 'left', cursor: 'pointer', padding: 0, textDecoration: 'underline' }}
                           title="Click to view archived scheme details"
                         >
                           Pre-Matric Scholarship for Minorities (Expired) ↗
@@ -377,7 +344,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                       <td style={{ padding: '0.75rem 1rem' }}>
                         Minority students studying in Class 9 and 10 with 50%+ marks
                       </td>
-                      <td style={{ padding: '0.75rem 1rem', color: '#15803d', fontWeight: 700 }}>
+                      <td style={{ padding: '0.75rem 1rem', color: 'var(--semantic-success-fg)', fontWeight: 700 }}>
                         Up to ₹10,700/year (Tuition + Maintenance)
                       </td>
                       <td style={{ padding: '0.75rem 1rem' }}>₹1,00,000/yr</td>
@@ -417,7 +384,9 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                   border: '1px solid var(--border-color)',
                   borderRadius: 'var(--radius-md)',
                   padding: '1.25rem',
-                  boxShadow: 'var(--shadow-sm)'
+                  boxShadow: 'var(--shadow-sm)',
+                  display: 'flex',
+                  flexDirection: 'column'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.5rem' }}>
                     <span className="badge badge-blue">Karnataka SSP</span>
@@ -433,7 +402,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                     • Quotas: SC, ST, Cat-1, 2A, 2B (Muslims), 3A, 3B, Minorities<br />
                     • Income: ₹2.5L (SC/ST/Minorities) | ₹1.0L (OBC)
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', marginTop: 'auto', paddingTop: '0.5rem' }}>
                     <button 
                       type="button" 
                       onClick={() => onSelectScheme && onSelectScheme('karnataka-ssp-post-matric')} 
@@ -455,7 +424,9 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                   border: '1px solid var(--border-color)',
                   borderRadius: 'var(--radius-md)',
                   padding: '1.25rem',
-                  boxShadow: 'var(--shadow-sm)'
+                  boxShadow: 'var(--shadow-sm)',
+                  display: 'flex',
+                  flexDirection: 'column'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.5rem' }}>
                     <span className="badge badge-amber">BCWD Karnataka</span>
@@ -471,7 +442,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                     • For students not getting departmental hostel seats<br />
                     • SC, ST, OBC, and Minority post-matric students
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', marginTop: 'auto', paddingTop: '0.5rem' }}>
                     <button 
                       type="button" 
                       onClick={() => onSelectScheme && onSelectScheme('karnataka-vidyasiri-epass')} 
@@ -493,7 +464,9 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                   border: '1px solid var(--border-color)',
                   borderRadius: 'var(--radius-md)',
                   padding: '1.25rem',
-                  boxShadow: 'var(--shadow-sm)'
+                  boxShadow: 'var(--shadow-sm)',
+                  display: 'flex',
+                  flexDirection: 'column'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.5rem' }}>
                     <span className="badge badge-green">KMDC Karnataka</span>
@@ -509,7 +482,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                     • Direct tuition demand draft to KEA / colleges<br />
                     • Repayment starts 1 year after graduation
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', marginTop: 'auto', paddingTop: '0.5rem' }}>
                     <button 
                       type="button" 
                       onClick={() => onSelectScheme && onSelectScheme('karnataka-arivu-education-loan')} 
@@ -531,7 +504,9 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                   border: '1px solid var(--border-color)',
                   borderRadius: 'var(--radius-md)',
                   padding: '1.25rem',
-                  boxShadow: 'var(--shadow-sm)'
+                  boxShadow: 'var(--shadow-sm)',
+                  display: 'flex',
+                  flexDirection: 'column'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.5rem' }}>
                     <span className="badge badge-purple">DOM Karnataka</span>
@@ -547,7 +522,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
                     • Minimum 60% marks in Bachelor degree<br />
                     • Family income under ₹8,00,000/year
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', marginTop: 'auto', paddingTop: '0.5rem' }}>
                     <button 
                       type="button" 
                       onClick={() => onSelectScheme && onSelectScheme('karnataka-minorities-overseas-scholarship')} 
@@ -615,7 +590,7 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
 
                 <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '1.1rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                    <GraduationCap size={16} style={{ color: '#15803d' }} />
+                    <GraduationCap size={16} style={{ color: 'var(--semantic-success-fg)' }} />
                     <span style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--text-main)' }}>
                       2. AICTE Scholarships
                     </span>
@@ -644,16 +619,19 @@ export function ScholarshipClassificationModal({ isOpen, onClose, onSelectScheme
               </div>
 
               {/* Pro-tip alert */}
-              <div style={{
-                backgroundColor: 'rgba(34, 197, 94, 0.1)',
-                border: '1px solid rgba(34, 197, 94, 0.35)',
-                borderRadius: 'var(--radius-md)',
-                padding: '0.85rem 1.25rem',
+              <div className="callout-success" style={{
+                padding: '0.9rem 1.15rem',
                 fontSize: '0.825rem',
-                color: 'var(--text-main)'
+                color: 'var(--text-main)',
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '0.6rem',
+                lineHeight: 1.5
               }}>
-                <CheckCircle2 size={16} style={{ color: '#16a34a', display: 'inline', marginRight: 6 }} />
-                <strong>Golden Rule for Engineering Students:</strong> Under Central Government norms, a student can avail only ONE government-funded tuition scholarship at a time for the same course. However, subsidized loans (like KMDC Arivu) or living/hostel grants (like Vidyasiri) can often be clubbed as per state rules.
+                <CheckCircle2 size={16} style={{ color: 'var(--semantic-success-fg)', flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
+                <div>
+                  <strong>Golden Rule for Engineering Students:</strong> Under Central Government norms, a student can avail only ONE government-funded tuition scholarship at a time for the same course. However, subsidized loans (like KMDC Arivu) or living/hostel grants (like Vidyasiri) can often be clubbed as per state rules.
+                </div>
               </div>
             </div>
           )}

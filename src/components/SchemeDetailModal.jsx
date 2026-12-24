@@ -203,35 +203,27 @@ export function SchemeDetailModal({
             )}
           </div>
 
-          <div className="no-print" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0 }}>
+          <div className="no-print" style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0 }}>
             {typeof window !== 'undefined' && 'speechSynthesis' in window && (
               <button
+                type="button"
                 onClick={handleToggleSpeak}
                 className={`btn btn-sm ${isSpeaking ? 'btn-primary' : 'btn-outline'}`}
-                style={{ fontSize: '0.76rem', gap: '0.35rem', padding: '0.35rem 0.65rem' }}
+                style={{ height: 34, fontSize: '0.78rem', gap: '0.35rem', padding: '0 0.7rem', whiteSpace: 'nowrap' }}
                 title={isSpeaking ? 'Stop reading aloud' : 'Listen to scheme summary, eligibility & steps'}
                 aria-label={isSpeaking ? 'Stop reading aloud' : 'Listen to scheme details'}
               >
-                {isSpeaking ? <VolumeX size={14} /> : <Volume2 size={14} />}
+                {isSpeaking ? <VolumeX size={14} aria-hidden="true" /> : <Volume2 size={14} aria-hidden="true" />}
                 <span>{isSpeaking ? 'Stop' : 'Listen'}</span>
               </button>
             )}
             <button 
+              type="button"
               onClick={onClose}
               aria-label="Close scheme details"
-              style={{
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                color: 'var(--text-muted)',
-                padding: '0.4rem',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-              }}
+              className="modal-close-btn"
             >
-              <X size={22} />
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -243,8 +235,8 @@ export function SchemeDetailModal({
             <span><strong>Ministry:</strong> {scheme.ministry}</span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: deadlineInfo.isExpired ? '#ef4444' : '#b91c1c', fontWeight: 600 }}>
-            <Calendar size={15} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--semantic-danger-fg)', fontWeight: 600 }}>
+            <Calendar size={15} aria-hidden="true" />
             <span>{deadlineInfo.isExpired ? 'Deadline Passed:' : 'Deadline:'} {scheme.deadline}</span>
           </div>
         </div>
@@ -274,7 +266,7 @@ export function SchemeDetailModal({
         )}
 
         {/* Tab Navigation */}
-        <div className="no-print" style={{ display: 'flex', borderBottom: '1px solid var(--border-color)', padding: '0 1.5rem', gap: '1rem', backgroundColor: 'var(--bg-card)' }}>
+        <div className="modal-tabs no-print" role="tablist">
           {[
             { id: 'overview', label: 'Overview & Benefits' },
             { id: 'eligibility', label: 'Eligibility Criteria' },
@@ -284,18 +276,11 @@ export function SchemeDetailModal({
           ].map((tab) => (
             <button
               key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
-              style={{
-                background: 'none',
-                border: 'none',
-                borderBottom: activeTab === tab.id ? '3px solid var(--ashoka-navy)' : '3px solid transparent',
-                color: activeTab === tab.id ? 'var(--ashoka-navy)' : 'var(--text-muted)',
-                fontWeight: activeTab === tab.id ? 700 : 500,
-                padding: '0.85rem 0.25rem',
-                fontSize: '0.9rem',
-                cursor: 'pointer',
-                transition: 'all 0.15s ease'
-              }}
+              className={`modal-tab-btn${activeTab === tab.id ? ' active' : ''}`}
             >
               {tab.label}
             </button>
@@ -309,7 +294,7 @@ export function SchemeDetailModal({
             <div>
               {/* Highlighted Benefit Card */}
               <div style={{
-                background: 'linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%)',
+                backgroundColor: '#0f294a',
                 color: '#ffffff',
                 borderRadius: 'var(--radius-md)',
                 padding: '1.25rem 1.5rem',
@@ -319,7 +304,7 @@ export function SchemeDetailModal({
                 justifyContent: 'space-between',
                 flexWrap: 'wrap',
                 gap: '1rem',
-                boxShadow: 'var(--shadow-md)'
+                border: '1px solid rgba(255, 255, 255, 0.1)'
               }}>
                 <div>
                   <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.9 }}>
@@ -525,12 +510,12 @@ export function SchemeDetailModal({
                       width: 32,
                       height: 32,
                       borderRadius: '50%',
-                      backgroundColor: 'var(--ashoka-navy)',
-                      color: '#ffffff',
+                      backgroundColor: 'var(--primary)',
+                      color: 'var(--on-primary)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      fontWeight: 800,
+                      fontWeight: 700,
                       fontSize: '0.85rem',
                       flexShrink: 0
                     }}>
@@ -591,7 +576,7 @@ export function SchemeDetailModal({
                       padding: '1rem'
                     }}
                   >
-                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--ashoka-navy)', marginBottom: '0.4rem', display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
+                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.4rem', display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
                       <HelpCircle size={18} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} />
                       <span>{faq.q}</span>
                     </div>
@@ -624,10 +609,10 @@ export function SchemeDetailModal({
             }}
             className="btn btn-outline"
             style={{
-              backgroundColor: 'rgba(34, 197, 94, 0.12)',
-              borderColor: 'rgba(34, 197, 94, 0.4)',
-              color: '#22c55e',
-              fontWeight: 700
+              backgroundColor: 'var(--semantic-success-bg)',
+              borderColor: 'var(--semantic-success-border)',
+              color: 'var(--semantic-success-fg)',
+              fontWeight: 600
             }}
             title="Share directly on WhatsApp"
           >
@@ -664,9 +649,9 @@ export function SchemeDetailModal({
             onClick={() => onToggleSave(scheme)}
             className="btn btn-outline"
             style={{
-              backgroundColor: isSaved ? 'rgba(239, 68, 68, 0.2)' : 'transparent',
-              borderColor: isSaved ? '#ef4444' : 'var(--border-color)',
-              color: isSaved ? '#f87171' : 'var(--text-main)'
+              backgroundColor: isSaved ? 'var(--semantic-danger-bg)' : 'transparent',
+              borderColor: isSaved ? 'var(--semantic-danger-border)' : 'var(--border-color)',
+              color: isSaved ? 'var(--semantic-danger-fg)' : 'var(--text-main)'
             }}
           >
             <Bookmark size={15} fill={isSaved ? '#ef4444' : 'none'} />

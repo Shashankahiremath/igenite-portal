@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { 
   Sparkles, 
   X, 
@@ -13,10 +14,12 @@ import {
   Accessibility, 
   Hammer, 
   RotateCcw,
+  SlidersHorizontal,
   Info
 } from 'lucide-react';
 import { STATES_LIST, SCHEMES_DATA, RELIGIONS_LIST } from '../data/schemesData';
 import { DEFAULT_WIZARD_FORM_DATA, calculateEligibleSchemes } from '../utils/eligibilityEngine';
+import { CIVIC_EASE } from '../utils/motionConstants';
 
 export function EligibilityWizard({ 
   onClose, 
@@ -66,39 +69,39 @@ export function EligibilityWizard({
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div 
+    <motion.div
+      className="modal-overlay"
+      onClick={onClose}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.18 }}
+    >
+      <motion.div 
         className="modal-content" 
         role="dialog"
         aria-modal="true"
-        aria-label="Smart Eligibility Wizard"
+        aria-label="Eligibility Checker"
         onClick={(e) => e.stopPropagation()}
+        initial={{ opacity: 0, scale: 0.97, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.24, ease: CIVIC_EASE }}
         style={{ maxWidth: '800px', maxHeight: '92vh' }}
       >
         {/* Header */}
-        <div className="modal-header" style={{ background: 'linear-gradient(90deg, #1e3a8a 0%, #172554 100%)', color: '#fff' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            <div style={{
-              width: 36,
-              height: 36,
-              borderRadius: '50%',
-              backgroundColor: 'rgba(255, 255, 255, 0.15)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#f97316'
-            }}>
-              <Sparkles size={20} />
+        <div className="modal-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+            <div className="modal-icon-badge" style={{ color: 'var(--saffron)', backgroundColor: 'var(--saffron-light)', borderColor: 'rgba(234, 88, 12, 0.28)' }}>
+              <SlidersHorizontal size={18} aria-hidden="true" />
             </div>
-            <div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff' }}>
+            <div style={{ minWidth: 0 }}>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
                 {language === 'kn'
-                  ? 'ಸ್ಮಾರ್ಟ್ ಅರ್ಹತಾ ಮಾರ್ಗದರ್ಶಿ'
+                  ? 'ಅರ್ಹತಾ ಪರಿಶೀಲಕ'
                   : language === 'hi'
-                  ? 'स्मार्ट पात्रता विज़ार्ड | पात्रता जांचें'
-                  : 'Smart Eligibility Wizard'}
+                  ? 'पात्रता जांचें'
+                  : 'Eligibility Checker'}
               </h3>
-              <p style={{ fontSize: '0.78rem', color: '#cbd5e1' }}>
+              <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: '0.15rem 0 0 0' }}>
                 Answer 4 simple questions to find matching schemes — your answers stay privately on this device
               </p>
             </div>
@@ -107,16 +110,16 @@ export function EligibilityWizard({
           <button 
             type="button"
             onClick={onClose}
-            aria-label="Close Smart Eligibility Wizard"
-            style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', padding: '0.25rem' }}
+            aria-label="Close Eligibility Checker"
+            className="modal-close-btn"
           >
-            <X size={22} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
         {/* Progress Bar */}
-        <div style={{ backgroundColor: 'var(--bg-muted)', padding: '0.5rem 1.5rem', borderBottom: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.8rem' }}>
-          <div style={{ display: 'flex', gap: '0.5rem', width: '60%' }}>
+        <div style={{ backgroundColor: 'var(--bg-muted)', padding: '0.65rem 1.5rem', borderBottom: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', fontSize: '0.8rem' }}>
+          <div style={{ display: 'flex', gap: '0.4rem', flex: 1, minWidth: '160px', maxWidth: '340px' }}>
             {[1, 2, 3, 4].map((i) => (
               <div 
                 key={i} 
@@ -124,14 +127,14 @@ export function EligibilityWizard({
                   height: 6,
                   flex: 1,
                   borderRadius: 3,
-                  backgroundColor: step >= i ? '#1e3a8a' : '#cbd5e1',
+                  backgroundColor: step >= i ? 'var(--primary)' : 'var(--border-color)',
                   transition: 'background-color 0.2s ease'
                 }} 
               />
             ))}
           </div>
 
-          <div style={{ fontWeight: 600, color: 'var(--text-muted)' }}>
+          <div style={{ fontWeight: 600, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
             Step {step} of 4: {
               step === 1 ? 'Persona & Age' :
               step === 2 ? 'Location & Residence' :
@@ -142,6 +145,14 @@ export function EligibilityWizard({
 
         {/* Body Content */}
         <div className="modal-body" style={{ minHeight: '340px' }}>
+          <AnimatePresence mode="wait">
+          <motion.div
+            key={step}
+            initial={{ opacity: 0, x: 10 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -10 }}
+            transition={{ duration: 0.18, ease: CIVIC_EASE }}
+          >
           
           {/* STEP 1: PERSONA & AGE */}
           {step === 1 && (
@@ -167,26 +178,29 @@ export function EligibilityWizard({
                   const isSelected = formData.persona === item.id;
                   return (
                     <button
+                      type="button"
                       key={item.id}
                       onClick={() => setFormData({ ...formData, persona: item.id })}
+                      aria-pressed={isSelected}
                       style={{
                         padding: '1rem 0.75rem',
                         borderRadius: 'var(--radius-md)',
-                        border: isSelected ? '2px solid var(--ashoka-navy)' : '1px solid var(--border-color)',
-                        backgroundColor: isSelected ? 'rgba(59, 130, 246, 0.18)' : 'var(--bg-card)',
-                        color: isSelected ? 'var(--ashoka-navy)' : 'var(--text-main)',
+                        border: isSelected ? '2px solid var(--primary)' : '1px solid var(--border-color)',
+                        backgroundColor: isSelected ? 'var(--primary-light)' : 'var(--bg-card)',
+                        color: 'var(--text-main)',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
+                        justifyContent: 'center',
                         gap: '0.5rem',
                         cursor: 'pointer',
                         textAlign: 'center',
-                        fontWeight: 600,
+                        fontWeight: isSelected ? 700 : 600,
                         fontSize: '0.85rem',
-                        transition: 'all 0.15s ease'
+                        transition: 'border-color 0.15s ease, background-color 0.15s ease'
                       }}
                     >
-                      <div style={{ color: isSelected ? '#1e3a8a' : 'var(--text-muted)' }}>
+                      <div style={{ color: isSelected ? 'var(--primary)' : 'var(--text-muted)', display: 'flex' }}>
                         {item.icon}
                       </div>
                       <span>{item.label}</span>
@@ -270,16 +284,18 @@ export function EligibilityWizard({
                     const isSelected = formData.residence === area.id;
                     return (
                       <button
+                        type="button"
                         key={area.id}
                         onClick={() => setFormData({ ...formData, residence: area.id })}
+                        aria-pressed={isSelected}
                         style={{
                           padding: '0.85rem 0.5rem',
                           borderRadius: 'var(--radius-md)',
-                          border: isSelected ? '2px solid var(--ashoka-navy)' : '1px solid var(--border-color)',
-                          backgroundColor: isSelected ? 'rgba(59, 130, 246, 0.18)' : 'var(--bg-card)',
-                          color: isSelected ? 'var(--ashoka-navy)' : 'var(--text-main)',
+                          border: isSelected ? '2px solid var(--primary)' : '1px solid var(--border-color)',
+                          backgroundColor: isSelected ? 'var(--primary-light)' : 'var(--bg-card)',
+                          color: 'var(--text-main)',
                           cursor: 'pointer',
-                          fontWeight: 600,
+                          fontWeight: isSelected ? 700 : 600,
                           fontSize: '0.85rem',
                           textAlign: 'center'
                         }}
@@ -304,19 +320,16 @@ export function EligibilityWizard({
               </p>
 
               {/* Constitutional Clarification Callout */}
-              <div style={{
-                backgroundColor: 'rgba(59, 130, 246, 0.08)',
-                border: '1px solid rgba(59, 130, 246, 0.25)',
-                borderRadius: 'var(--radius-md)',
+              <div className="callout-info" style={{
                 padding: '0.75rem 1rem',
                 marginBottom: '1.25rem',
                 display: 'flex',
                 alignItems: 'flex-start',
                 gap: '0.65rem'
               }}>
-                <Info size={18} style={{ color: '#3b82f6', flexShrink: 0, marginTop: '2px' }} />
+                <Info size={18} style={{ color: 'var(--semantic-info-fg)', flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-main)', lineHeight: 1.45 }}>
-                  <strong style={{ color: '#60a5fa' }}>Official Classification Note:</strong> Hinduism is the national majority religion. Maratha is a community/caste identity, NOT a religion. The 6 nationally notified religious-minority communities under the NCM Act 1992 are: <strong>Muslim, Christian, Sikh, Buddhist, Jain, and Parsi/Zoroastrian</strong>.
+                  <strong style={{ color: 'var(--semantic-info-fg)' }}>Official Classification Note:</strong> Hinduism is the national majority religion. Maratha is a community/caste identity, NOT a religion. The 6 nationally notified religious-minority communities under the NCM Act 1992 are: <strong>Muslim, Christian, Sikh, Buddhist, Jain, and Parsi/Zoroastrian</strong>.
                 </div>
               </div>
 
@@ -340,23 +353,24 @@ export function EligibilityWizard({
                           }
                           setFormData(newFormData);
                         }}
+                        aria-pressed={isSelected}
                         style={{
-                          padding: '0.65rem 0.6rem',
+                          padding: '0.65rem 0.7rem',
                           borderRadius: 'var(--radius-md)',
-                          border: isSelected ? '2px solid var(--ashoka-navy)' : '1px solid var(--border-color)',
-                          backgroundColor: isSelected ? 'rgba(59, 130, 246, 0.16)' : 'var(--bg-card)',
-                          color: isSelected ? 'var(--ashoka-navy)' : 'var(--text-main)',
+                          border: isSelected ? '2px solid var(--primary)' : '1px solid var(--border-color)',
+                          backgroundColor: isSelected ? 'var(--primary-light)' : 'var(--bg-card)',
+                          color: 'var(--text-main)',
                           cursor: 'pointer',
                           textAlign: 'left',
                           display: 'flex',
                           flexDirection: 'column',
                           gap: '0.25rem',
-                          transition: 'all 0.15s ease'
+                          transition: 'border-color 0.15s ease, background-color 0.15s ease'
                         }}
                       >
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: '0.35rem' }}>
                           <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>{rel.label}</span>
-                          {isSelected && <CheckCircle2 size={14} style={{ color: '#2563eb' }} />}
+                          {isSelected && <CheckCircle2 size={14} style={{ color: 'var(--primary)', flexShrink: 0 }} aria-hidden="true" />}
                         </div>
                         <span style={{
                           fontSize: '0.68rem',
@@ -365,8 +379,8 @@ export function EligibilityWizard({
                           borderRadius: '4px',
                           display: 'inline-block',
                           width: 'fit-content',
-                          backgroundColor: rel.isNotifiedMinority ? 'rgba(16, 185, 129, 0.15)' : 'rgba(100, 116, 139, 0.15)',
-                          color: rel.isNotifiedMinority ? '#10b981' : 'var(--text-muted)'
+                          backgroundColor: rel.isNotifiedMinority ? 'var(--semantic-success-bg)' : 'var(--bg-muted)',
+                          color: rel.isNotifiedMinority ? 'var(--semantic-success-fg)' : 'var(--text-muted)'
                         }}>
                           {rel.badge}
                         </span>
@@ -400,17 +414,21 @@ export function EligibilityWizard({
                             key={cat}
                             type="button"
                             onClick={() => setFormData({ ...formData, caste: cat })}
+                            aria-pressed={isSelected}
                             style={{
-                              padding: '0.65rem 0.4rem',
+                              padding: '0.6rem 0.4rem',
                               borderRadius: 'var(--radius-md)',
-                              border: isSelected ? '2px solid var(--ashoka-navy)' : '1px solid var(--border-color)',
-                              backgroundColor: isSelected ? 'var(--ashoka-navy)' : 'var(--bg-card)',
-                              color: isSelected ? '#ffffff' : 'var(--text-main)',
+                              border: isSelected ? '2px solid var(--primary)' : '1px solid var(--border-color)',
+                              backgroundColor: isSelected ? 'var(--primary)' : 'var(--bg-card)',
+                              color: isSelected ? 'var(--on-primary)' : 'var(--text-main)',
                               cursor: 'pointer',
                               fontWeight: 700,
-                              fontSize: '0.85rem',
+                              fontSize: '0.84rem',
                               textAlign: 'center',
-                              position: 'relative'
+                              display: 'flex',
+                              flexDirection: 'column',
+                              alignItems: 'center',
+                              justifyContent: 'center'
                             }}
                             title={is2B ? 'Category 2B: Karnataka Muslim backward class reservation' : cat}
                           >
@@ -437,15 +455,16 @@ export function EligibilityWizard({
                           key={cat}
                           type="button"
                           onClick={() => setFormData({ ...formData, caste: cat })}
+                          aria-pressed={isSelected}
                           style={{
-                            padding: '0.7rem 0.5rem',
+                            padding: '0.65rem 0.5rem',
                             borderRadius: 'var(--radius-md)',
-                            border: isSelected ? '2px solid var(--ashoka-navy)' : '1px solid var(--border-color)',
-                            backgroundColor: isSelected ? 'var(--ashoka-navy)' : 'var(--bg-card)',
-                            color: isSelected ? '#ffffff' : 'var(--text-main)',
+                            border: isSelected ? '2px solid var(--primary)' : '1px solid var(--border-color)',
+                            backgroundColor: isSelected ? 'var(--primary)' : 'var(--bg-card)',
+                            color: isSelected ? 'var(--on-primary)' : 'var(--text-main)',
                             cursor: 'pointer',
                             fontWeight: 700,
-                            fontSize: '0.88rem',
+                            fontSize: '0.86rem',
                             textAlign: 'center'
                           }}
                         >
@@ -463,7 +482,7 @@ export function EligibilityWizard({
                   <label htmlFor="wizard-income-slider" style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-main)' }}>
                     C. Annual Household Income (Gross):
                   </label>
-                  <span style={{ fontSize: '1.15rem', fontWeight: 800, color: '#16a34a' }}>
+                  <span style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--semantic-success-fg)', fontVariantNumeric: 'tabular-nums' }}>
                     {formatCurrency(formData.income)} / year
                   </span>
                 </div>
@@ -548,11 +567,8 @@ export function EligibilityWizard({
               </div>
 
               {/* Live Match Results Box */}
-              <div style={{
-                background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(34, 197, 94, 0.28) 100%)',
-                border: '1px solid rgba(34, 197, 94, 0.5)',
-                borderRadius: 'var(--radius-lg)',
-                padding: '1.25rem 1.5rem',
+              <div className="callout-success" style={{
+                padding: '1.25rem 1.4rem',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -560,47 +576,25 @@ export function EligibilityWizard({
                 gap: '1rem'
               }}>
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#22c55e', fontWeight: 700, fontSize: '0.9rem' }}>
-                    <CheckCircle2 size={20} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--semantic-success-fg)', fontWeight: 700, fontSize: '0.9rem' }}>
+                    <CheckCircle2 size={18} aria-hidden="true" />
                     <span>Eligibility Match Summary</span>
                   </div>
-                  <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '0.2rem' }}>
-                    {matchedSchemes.length} Schemes & Scholarships Matched!
+                  <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '0.2rem' }}>
+                    {matchedSchemes.length} Schemes &amp; Scholarships Matched!
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.4rem', marginBottom: '0.35rem' }}>
-                    <span style={{
-                      backgroundColor: 'rgba(59, 130, 246, 0.18)',
-                      border: '1px solid rgba(59, 130, 246, 0.45)',
-                      color: '#60a5fa',
-                      fontSize: '0.78rem',
-                      fontWeight: 800,
-                      padding: '0.2rem 0.65rem',
-                      borderRadius: 'var(--radius-full)',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.35rem'
-                    }}>
-                      <GraduationCap size={13} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.45rem', marginBottom: '0.4rem' }}>
+                    <span className="badge badge-blue" style={{ fontSize: '0.76rem', fontWeight: 700 }}>
+                      <GraduationCap size={13} aria-hidden="true" />
                       <span>{matchedScholarships.length} Eligible Scholarships</span>
                     </span>
-                    <span style={{
-                      backgroundColor: 'rgba(16, 185, 129, 0.18)',
-                      border: '1px solid rgba(16, 185, 129, 0.45)',
-                      color: '#34d399',
-                      fontSize: '0.78rem',
-                      fontWeight: 800,
-                      padding: '0.2rem 0.65rem',
-                      borderRadius: 'var(--radius-full)',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.35rem'
-                    }}>
-                      <CheckCircle2 size={13} />
+                    <span className="badge badge-green" style={{ fontSize: '0.76rem', fontWeight: 700 }}>
+                      <CheckCircle2 size={13} aria-hidden="true" />
                       <span>{matchedWelfareSchemes.length} Eligible Govt Schemes</span>
                     </span>
                   </div>
                   <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>
-                    Estimated Potential Entitlement: <strong style={{ color: '#22c55e' }}>{formatCurrency(totalPotentialBenefit)}</strong> in benefits
+                    Estimated Potential Entitlement: <strong style={{ color: 'var(--semantic-success-fg)', fontVariantNumeric: 'tabular-nums' }}>{formatCurrency(totalPotentialBenefit)}</strong> in benefits
                   </div>
                 </div>
 
@@ -620,6 +614,8 @@ export function EligibilityWizard({
             </div>
           )}
 
+          </motion.div>
+          </AnimatePresence>
         </div>
 
         {/* Modal Footer */}
@@ -668,7 +664,7 @@ export function EligibilityWizard({
             )}
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

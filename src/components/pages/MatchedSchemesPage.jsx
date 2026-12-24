@@ -236,26 +236,22 @@ export function MatchedSchemesPage({
         </div>
       </div>
 
-      {/* 2. Hero Banner with Citizen Profile Summary & Entitlement Metrics (Theme-Matched) */}
+      {/* 2. Hero Banner with Citizen Profile Summary & Entitlement Metrics */}
       <section
         className="category-page-hero matched-page-hero"
         style={{
           background: isGalaxy
-            ? 'linear-gradient(135deg, #1e0b38 0%, #351361 50%, #110524 100%)'
+            ? 'linear-gradient(135deg, #0f172a 0%, #172554 100%)'
             : isCyber
-            ? 'linear-gradient(135deg, #05142b 0%, #0a264a 50%, #030e1f 100%)'
-            : 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%)',
+            ? 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)'
+            : 'linear-gradient(135deg, #0f294a 0%, #1e3a8a 100%)',
           color: '#ffffff',
           padding: '2.25rem 0',
           position: 'relative',
           overflow: 'hidden',
-          borderBottom: '1px solid var(--border-color)',
-          boxShadow: 'var(--card-glow)'
+          borderBottom: '1px solid var(--border-color)'
         }}
       >
-        {/* Cosmic Starlight Overlay for Galaxy Theme */}
-        <div className="hero-starfield-overlay" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 0 }} />
-
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.5rem' }}>
             <div style={{ maxWidth: '760px' }}>
@@ -275,8 +271,8 @@ export function MatchedSchemesPage({
                   border: isGalaxy ? '1px solid rgba(192, 132, 252, 0.5)' : isCyber ? '1px solid rgba(0, 242, 254, 0.5)' : '1px solid rgba(255, 255, 255, 0.35)',
                   color: isGalaxy ? '#f3e8ff' : isCyber ? '#00f2fe' : '#ffffff'
                 }}>
-                  <Sparkles size={14} />
-                  <span>Smart Eligibility Report</span>
+                  <SlidersHorizontal size={14} aria-hidden="true" />
+                  <span>Eligibility Report</span>
                 </span>
 
                 <span style={{
@@ -822,7 +818,7 @@ export function MatchedSchemesPage({
                   height: 44,
                   borderRadius: 'var(--radius-md)',
                   backgroundColor: 'var(--primary)',
-                  color: isCyber ? '#030712' : '#ffffff',
+                  color: 'var(--on-primary)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',

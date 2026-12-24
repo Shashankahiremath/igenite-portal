@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   ExternalLink, 
   BookOpen, 
@@ -12,29 +12,30 @@ import {
   CheckCircle
 } from 'lucide-react';
 import { RELIGIONS_FAITHS_DATA, NATIONAL_UNITY_STATEMENT } from '../../data/religionsData';
-import religionsFooterSymbolsImg from '../../assets/religions-footer-symbols.jpg';
-import religionsMasterPanoramaImg from '../../assets/religions-master-panoramic.jpg';
+import religionsMasterPanoramaImg from '../../assets/religions-heritage-8-panels.jpg';
 
 const PANORAMA_FAITHS_ORDER = [
   'hinduism',
-  'buddhism',
-  'christianity',
   'islam',
+  'christianity',
   'sikhism',
+  'buddhism',
   'jainism',
-  'maratha',
-  'zoroastrianism'
+  'zoroastrianism',
+  'maratha'
 ];
 
+// Exact pixel-measured interior bounds for each of the 8 panels (1344x756)
+// so selection borders sit strictly inside each panel's vertical dividers.
 const PANORAMA_HOTSPOTS = [
-  { id: 'hinduism', left: '0%', width: '12.5%' },
-  { id: 'buddhism', left: '12.5%', width: '12.5%' },
-  { id: 'christianity', left: '25.0%', width: '12.5%' },
-  { id: 'islam', left: '37.5%', width: '12.5%' },
-  { id: 'sikhism', left: '50.0%', width: '12.5%' },
-  { id: 'jainism', left: '62.5%', width: '12.5%' },
-  { id: 'maratha', left: '75.0%', width: '12.5%' },
-  { id: 'zoroastrianism', left: '87.5%', width: '12.5%' }
+  { id: 'hinduism', left: '0.22%', width: '11.90%' },
+  { id: 'islam', left: '12.57%', width: '12.05%' },
+  { id: 'christianity', left: '25.15%', width: '11.98%' },
+  { id: 'sikhism', left: '37.65%', width: '12.05%' },
+  { id: 'buddhism', left: '50.22%', width: '12.05%' },
+  { id: 'jainism', left: '62.80%', width: '11.98%' },
+  { id: 'zoroastrianism', left: '75.30%', width: '12.05%' },
+  { id: 'maratha', left: '87.80%', width: '11.98%' }
 ];
 
 const FAITH_ARCHITECTURE_SNIPPETS = {
@@ -190,6 +191,19 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification, theme = 'g
   const [activeTabInModal, setActiveTabInModal] = useState('schemes'); // 'schemes', 'philosophy'
   const [selectedSpotlightFaithId, setSelectedSpotlightFaithId] = useState('hinduism');
   const [panoramaSrc] = useState(religionsMasterPanoramaImg);
+
+  // Close faith detail modal or lightbox on Escape
+  useEffect(() => {
+    if (!selectedFaithId && !lightboxOpen) return;
+    const handler = (e) => {
+      if (e.key === 'Escape') {
+        if (lightboxOpen) setLightboxOpen(false);
+        else setSelectedFaithId(null);
+      }
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [selectedFaithId, lightboxOpen]);
 
   const activeFaith = selectedFaithId 
     ? RELIGIONS_FAITHS_DATA.find(f => f.id === selectedFaithId) 
@@ -496,22 +510,23 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification, theme = 'g
             {/* The Artwork Arena */}
             <div style={{ padding: '1.25rem 1.25rem 0.5rem 1.25rem', backgroundColor: 'var(--bg-page)' }}>
               
-              {/* 8-Pillar Master Panoramic Artwork */}
+              {/* 8-Panel Master Panoramic Artwork (1344x756 HD, exact panel-locked borders) */}
               <div style={{
                 position: 'relative',
-                borderRadius: '14px',
+                borderRadius: '12px',
                 overflow: 'hidden',
-                border: isGalaxy ? '1.5px solid rgba(168, 85, 247, 0.5)' : isCyber ? '1.5px solid rgba(0, 242, 254, 0.55)' : '2px solid rgba(217, 119, 6, 0.55)',
-                boxShadow: isGalaxy ? '0 14px 40px rgba(0, 0, 0, 0.8), 0 0 28px rgba(168, 85, 247, 0.25)' : 'var(--shadow-lg)'
+                border: '1px solid var(--border-color)',
+                boxShadow: 'var(--shadow-lg)',
+                backgroundColor: '#18181b',
+                aspectRatio: '16 / 9'
               }}>
                 <img 
                   src={panoramaSrc} 
-                  alt="8 Religions and Faiths in India Master Panoramic Artwork"
-                  loading="lazy"
+                  alt="8 Religions and Faiths in India — Hinduism, Islam, Christianity, Sikhism, Buddhism, Jainism, Zoroastrianism, and Maratha Heritage"
                   decoding="async" 
-                  style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', userSelect: 'none' }}
                 />
-                {/* Interactive Hotspots for the 8 Arches */}
+                {/* Interactive Hotspots locked strictly inside each panel's vertical divider */}
                 <div style={{ position: 'absolute', inset: 0, zIndex: 4, pointerEvents: 'none' }}>
                   {PANORAMA_HOTSPOTS.map((h) => {
                     const faith = RELIGIONS_FAITHS_DATA.find(f => f.id === h.id);
@@ -520,27 +535,37 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification, theme = 'g
                     const isSelected = selectedSpotlightFaithId === faith.id;
 
                     return (
-                      <div
+                      <button
+                        type="button"
                         key={faith.id}
                         onClick={() => setSelectedSpotlightFaithId(faith.id)}
                         onDoubleClick={() => handleOpenFaithModal(faith.id)}
                         onMouseEnter={() => setHoveredHotspot(faith.id)}
                         onMouseLeave={() => setHoveredHotspot(null)}
+                        aria-label={`Select ${faith.title} panel (${faith.tag})`}
+                        aria-pressed={isSelected}
                         style={{
                           position: 'absolute',
                           left: h.left,
                           width: h.width,
                           top: 0,
                           bottom: 0,
+                          padding: 0,
+                          margin: 0,
+                          boxSizing: 'border-box',
                           cursor: 'pointer',
                           pointerEvents: 'auto',
-                          transition: 'all 0.22s ease',
-                          border: isSelected ? `2.5px solid ${faith.themeColor}` : isHovered ? `2px solid ${faith.themeColor}cc` : '1.5px solid transparent',
-                          backgroundColor: isSelected ? `${faith.themeColor}33` : isHovered ? `${faith.themeColor}22` : 'transparent',
-                          boxShadow: isSelected ? `inset 0 0 30px ${faith.themeColor}66, 0 0 18px ${faith.themeColor}88` : isHovered ? `inset 0 0 15px ${faith.themeColor}44` : 'none',
-                          borderRadius: '6px'
+                          transition: 'box-shadow 0.2s ease, background-color 0.2s ease',
+                          border: 'none',
+                          backgroundColor: isSelected ? `${faith.themeColor}18` : isHovered ? `${faith.themeColor}12` : 'transparent',
+                          boxShadow: isSelected
+                            ? `inset 0 0 0 3px ${faith.themeColor}`
+                            : isHovered
+                            ? `inset 0 0 0 2px ${faith.themeColor}b3`
+                            : 'none',
+                          borderRadius: 0
                         }}
-                        title={`Click to select ${faith.title} schemes and teachings • Double-click for full history modal`}
+                        title={`Click to select ${faith.title} • Double-click for full history & schemes`}
                       />
                     );
                   })}
@@ -880,24 +905,50 @@ export function ReligionsPage({ onNavigatePage, onOpenClassification, theme = 'g
 
             </div>
 
-            {/* Authentic Footer Plaque: Symbols at a Glance & Unity */}
+            {/* Clean Theme-Aware Symbols & Unity Footer Strip */}
             <div style={{
-              borderTop: isGalaxy ? '1px solid rgba(168, 85, 247, 0.35)' : '2px solid var(--border-color)',
-              background: isLight ? 'var(--bg-muted)' : '#04060b',
-              position: 'relative'
+              borderTop: '1px solid var(--border-color)',
+              backgroundColor: 'var(--bg-muted)',
+              padding: '1rem 1.25rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '0.85rem'
             }}>
-              <img 
-                src={religionsFooterSymbolsImg} 
-                alt="Symbols at a Glance - All 8 Faiths of India and Vasudhaiva Kutumbakam Statement"
-                loading="lazy"
-                decoding="async" 
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                  display: 'block',
-                  userSelect: 'none'
-                }}
-              />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+                {panoramaFaiths.map((f) => {
+                  const isActive = selectedSpotlightFaithId === f.id;
+                  return (
+                    <button
+                      type="button"
+                      key={f.id}
+                      onClick={() => setSelectedSpotlightFaithId(f.id)}
+                      title={f.title}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        padding: '0.3rem 0.6rem',
+                        borderRadius: 'var(--radius-full)',
+                        border: isActive ? `1.5px solid ${f.themeColor}` : '1px solid var(--border-color)',
+                        backgroundColor: isActive ? `${f.themeColor}18` : 'var(--bg-card)',
+                        color: isActive ? 'var(--text-main)' : 'var(--text-muted)',
+                        fontSize: '0.72rem',
+                        fontWeight: isActive ? 700 : 500,
+                        cursor: 'pointer',
+                        transition: 'border-color 0.15s ease, background-color 0.15s ease'
+                      }}
+                    >
+                      <FaithSymbolGlyph faith={f} size={13} color={f.themeColor} />
+                      <span>{f.id === 'zoroastrianism' ? 'Parsi' : f.id === 'maratha' ? 'Maratha' : f.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+                {NATIONAL_UNITY_STATEMENT.sanskrit} — &ldquo;The world is one family&rdquo;
+              </div>
             </div>
 
           </div>
