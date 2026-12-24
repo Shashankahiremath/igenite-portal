@@ -24,12 +24,19 @@ const styleTag = styleMatches.map(m => `<style>${m[1]}</style>`).join('\n    ');
 const scriptMatch =
   html.match(/<script[^>]*type=["']module["'][^>]*>([\s\S]*?)<\/script>/i) ||
   html.match(/<script[^>]*>([\s\S]*?)<\/script>/i);
-const scriptContent = scriptMatch ? scriptMatch[1] : '';
+let scriptContent = scriptMatch ? scriptMatch[1] : '';
 
 if (!scriptContent.trim()) {
   console.error('Failed to extract bundled script from dist/index.html.');
   process.exit(1);
 }
+
+// Classic <script> tags (used for file:/// compatibility) cannot contain `import.meta`.
+// Replace Vite's modulepreload/motion `import.meta` references with safe classic-script equivalents.
+scriptContent = scriptContent
+  .replace(/import\.meta\.resolve\s*\?\s*import\.meta\.resolve\(([^)]+)\)\s*:\s*new URL\([^,]+,\s*import\.meta\.url\)\.href/g, 'String($1)')
+  .replace(/import\.meta\.resolve/g, '(u=>String(u))')
+  .replace(/import\.meta\.url/g, 'window.location.href');
 
 // Extract favicon and fonts and meta from head
 const title = 'IGENITE | National Schemes & Scholarships Portal of India';
