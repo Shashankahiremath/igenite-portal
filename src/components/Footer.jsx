@@ -4,6 +4,7 @@ import {
   ExternalLink,
   ShieldCheck
 } from 'lucide-react';
+import { t } from '../i18n/translations';
 
 const OFFICIAL_PORTALS = [
   { name: 'National Scholarship Portal (NSP)', url: 'https://scholarships.gov.in' },
@@ -15,18 +16,18 @@ const OFFICIAL_PORTALS = [
 ];
 
 const SECTOR_PAGES = [
-  { id: 'all', label: 'All Government Schemes' },
-  { id: 'scholarships', label: 'Scholarships & Education' },
-  { id: 'agriculture', label: 'Agriculture & Farmers' },
-  { id: 'health', label: 'Health & Insurance' },
-  { id: 'business', label: 'Business & MSME' },
-  { id: 'housing', label: 'Housing & Clean Energy' },
-  { id: 'women_child', label: 'Women & Child Welfare' },
-  { id: 'social_security', label: 'Social Security & Pensions' },
-  { id: 'banks', label: 'Bank & Branch Locator' }
+  { id: 'all', key: 'cat_all' },
+  { id: 'scholarships', key: 'cat_scholarships' },
+  { id: 'agriculture', key: 'cat_agriculture' },
+  { id: 'health', key: 'cat_health' },
+  { id: 'business', key: 'cat_business' },
+  { id: 'housing', key: 'cat_housing' },
+  { id: 'women_child', key: 'cat_women_child' },
+  { id: 'social_security', key: 'cat_social_security' },
+  { id: 'banks', key: 'cat_banks' }
 ];
 
-export function Footer({ onOpenHelpline, onOpenDbtGuide, onOpenDocTool, onNavigatePage }) {
+export function Footer({ onOpenHelpline, onOpenDbtGuide, onOpenDocTool, onNavigatePage, language = 'en' }) {
   return (
     <footer
       className="no-print"
@@ -64,7 +65,7 @@ export function Footer({ onOpenHelpline, onOpenDbtGuide, onOpenDocTool, onNaviga
             </div>
 
             <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', lineHeight: 1.6, maxWidth: '38ch', marginBottom: '1.15rem' }}>
-              Unified directory for Central and State Government welfare schemes, Direct Benefit Transfers (DBT), and scholarships across India.
+              {t('footerDesc', language)}
             </p>
 
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.78rem', color: 'var(--india-green)', fontWeight: 600 }}>
@@ -75,7 +76,7 @@ export function Footer({ onOpenHelpline, onOpenDbtGuide, onOpenDocTool, onNaviga
 
           {/* Sector Portals Column */}
           <div>
-            <h4 className="footer-heading">Sector Portals</h4>
+            <h4 className="footer-heading">{t('sectorPortalsHeading', language)}</h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
               {SECTOR_PAGES.map((page) => (
                 <li key={page.id}>
@@ -84,7 +85,7 @@ export function Footer({ onOpenHelpline, onOpenDbtGuide, onOpenDocTool, onNaviga
                     className="footer-link"
                     onClick={() => onNavigatePage?.(page.id)}
                   >
-                    {page.label}
+                    {t(page.key, language)}
                   </button>
                 </li>
               ))}
@@ -93,7 +94,7 @@ export function Footer({ onOpenHelpline, onOpenDbtGuide, onOpenDocTool, onNaviga
 
           {/* Guidance Tools Column */}
           <div>
-            <h4 className="footer-heading">Citizen Tools</h4>
+            <h4 className="footer-heading">{t('citizenTools', language)}</h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
               <li>
                 <button type="button" className="footer-link" onClick={onOpenDbtGuide}>
@@ -127,7 +128,7 @@ export function Footer({ onOpenHelpline, onOpenDbtGuide, onOpenDocTool, onNaviga
 
           {/* Verified Official Portals Column */}
           <div>
-            <h4 className="footer-heading">Official Portals</h4>
+            <h4 className="footer-heading">{t('officialPortalsHeading', language)}</h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
               {OFFICIAL_PORTALS.map((portal) => (
                 <li key={portal.url}>
@@ -161,7 +162,7 @@ export function Footer({ onOpenHelpline, onOpenDbtGuide, onOpenDocTool, onNaviga
             color: 'var(--text-light)'
           }}
         >
-          <span>© 2026–27 IGENITE. Built for Indian citizens under Digital India standards.</span>
+          <span>{t('footerCopyright', language)}</span>
 
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '1.25rem' }}>
             <span>Privacy Policy</span>

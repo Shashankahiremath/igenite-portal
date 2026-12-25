@@ -344,10 +344,10 @@ export function AllSchemesPage({
               </div>
               <div>
                 <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-main)' }}>
-                  Filter by Your State / Union Territory (All 28 States & 8 UTs)
+                  {t('stateFilterTitle', language)}
                 </div>
                 <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
-                  Displays dedicated State Government schemes at the top + All-India Central schemes valid in your State
+                  {t('stateFilterSubtitle', language)}
                 </div>
               </div>
             </div>
@@ -369,7 +369,7 @@ export function AllSchemesPage({
                 }}
                 aria-label="Filter schemes by State or Union Territory"
               >
-                <option value="all">All India (28 States & 8 UTs)</option>
+                <option value="all">{t('allIndiaOption', language)}</option>
                 {INDIA_STATES_UTS.map((st) => (
                   <option key={st} value={st}>
                     {st}
@@ -380,9 +380,9 @@ export function AllSchemesPage({
               {setSelectedLevel && (
                 <div style={{ display: 'inline-flex', backgroundColor: 'var(--bg-muted)', padding: '0.2rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)', gap: '0.15rem' }}>
                   {[
-                    { id: 'all', label: `Central + State (${levelCounts.all})` },
-                    { id: 'central', label: `Central Only (${levelCounts.central})` },
-                    { id: 'state', label: `State Only (${levelCounts.state})` }
+                    { id: 'all', label: `${t('centralPlusState', language)} (${levelCounts.all})` },
+                    { id: 'central', label: `${t('centralShort', language)} (${levelCounts.central})` },
+                    { id: 'state', label: `${t('stateShort', language)} (${levelCounts.state})` }
                   ].map((lvl) => (
                     <button
                       key={lvl.id}
@@ -425,7 +425,7 @@ export function AllSchemesPage({
           {/* Quick State Pills & Browse All Toggle */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.65rem', flexWrap: 'wrap', fontSize: '0.75rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-              <span style={{ color: 'var(--text-muted)', fontWeight: 700 }}>Quick States:</span>
+              <span style={{ color: 'var(--text-muted)', fontWeight: 700 }}>{t('quickStates', language)}</span>
               {QUICK_STATE_CHIPS.map((st) => {
                 const active = selectedState === st;
                 return (
@@ -466,7 +466,7 @@ export function AllSchemesPage({
                   }}
                 >
                   <Clock size={12} />
-                  <span>Closing Soon ({statusCounts.urgent})</span>
+                  <span>{t('closingSoon', language)} ({statusCounts.urgent})</span>
                 </button>
               )}
 
@@ -484,7 +484,7 @@ export function AllSchemesPage({
                 }}
               >
                 <Layers size={13} />
-                <span>{showAllCatalog ? 'Hide Full Catalog' : `Browse All (${liveTotalCount})`}</span>
+                <span>{showAllCatalog ? t('hideFullCatalog', language) : `${t('browseAll', language)} (${liveTotalCount})`}</span>
               </button>
             </div>
           </div>
@@ -664,7 +664,7 @@ export function AllSchemesPage({
                   className={`status-pill-btn ${statusFilter === 'all' ? 'active' : ''}`}
                 >
                   <Layers size={13} aria-hidden="true" />
-                  <span>All ({statusCounts.all ?? (activeSchemes.length + expiredSchemes.length)})</span>
+                  <span>{t('allLabel', language)} ({statusCounts.all ?? (activeSchemes.length + expiredSchemes.length)})</span>
                 </button>
                 <button
                   onClick={() => setStatusFilter('active')}
@@ -758,7 +758,7 @@ export function AllSchemesPage({
                       className="btn btn-outline"
                       style={{ fontWeight: 800, padding: '0.65rem 1.75rem', gap: '0.45rem' }}
                     >
-                      <span>Show More Schemes ({activeSchemes.length - visibleLimit} remaining)</span>
+                      <span>{t('showMoreSchemes', language, { count: activeSchemes.length - visibleLimit })}</span>
                       <ArrowRight size={15} />
                     </button>
                   </div>
@@ -833,10 +833,10 @@ export function AllSchemesPage({
                     gap: '0.35rem'
                   }}>
                     <Lock size={12} />
-                    <span>Concluded Application Cycles</span>
+                    <span>{t('concludedCycles', language)}</span>
                   </span>
                   <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
-                    Expired / Closed Schemes ({expiredSchemes.length})
+                    {t('expiredClosedTitle', language)} ({expiredSchemes.length})
                   </h4>
                 </div>
                 <div style={{
@@ -897,9 +897,7 @@ export function AllSchemesPage({
             {SECTOR_CARDS_DATA.map((sector) => {
               const SectorIcon = sector.icon;
               const count = categoryCounts[sector.id] || (sector.id === 'banks' ? '12+ Banks' : sector.id === 'religions' ? '8 Faiths' : 0);
-              const translatedSectorTitle = sector.id === 'religions'
-                ? sector.title
-                : t('cat_' + sector.id, language);
+              const translatedSectorTitle = t('cat_' + sector.id, language);
               const primaryTitle = translatedSectorTitle && translatedSectorTitle !== 'cat_' + sector.id
                 ? translatedSectorTitle
                 : (language === 'hi' && sector.hindi)

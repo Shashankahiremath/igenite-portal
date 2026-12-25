@@ -883,6 +883,7 @@ function MainApp() {
         onOpenDbtGuide={() => setIsDbtGuideOpen(true)}
         onOpenDocTool={() => setIsDocToolOpen(true)}
         onNavigatePage={handleNavigatePage}
+        language={language}
       />
 
       {/* 4. Modals & Interactive Overlays */}

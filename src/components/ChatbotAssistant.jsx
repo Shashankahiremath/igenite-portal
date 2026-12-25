@@ -819,7 +819,7 @@ export function ChatbotAssistant({
                 border: '1px solid rgba(255, 255, 255, 0.35)'
               }}
             />
-            <span>Assistant</span>
+            <span>{t('assistantLabel', language)}</span>
           </button>
         </div>
       )}

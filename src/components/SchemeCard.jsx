@@ -395,7 +395,7 @@ export function SchemeCard({
             title={`Opens official government website (${scheme.portalName || 'gov.in'}) in a new tab`}
             aria-label={`Apply for ${scheme.name} on official government portal ${scheme.portalName || 'gov.in'} (opens in a new tab)`}
           >
-            <span>Apply Now</span>
+            <span>{t('applyNow', language)}</span>
             <ExternalLink size={13} aria-hidden="true" />
           </a>
 

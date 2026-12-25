@@ -457,7 +457,7 @@ export function Navbar({
               title="Open Citizen Readiness & Verification Tools"
             >
               <Wrench size={15} strokeWidth={1.75} aria-hidden="true" />
-              <span className="btn-label-desktop">Citizen Tools</span>
+              <span className="btn-label-desktop">{t('citizenTools', language)}</span>
               <ChevronDown
                 size={13}
                 strokeWidth={1.75}
@@ -777,8 +777,6 @@ export function Navbar({
                 <span style={{ position: 'relative', zIndex: 1 }}>
                   {item.id === 'nsp'
                     ? t('nspHub', language)
-                    : item.id === 'religions'
-                    ? item.label
                     : t('cat_' + item.id, language)}
                 </span>
                 {typeof count === 'number' && (
@@ -853,8 +851,6 @@ export function Navbar({
                   <span>
                     {item.id === 'nsp'
                       ? t('nspHub', language)
-                      : item.id === 'religions'
-                      ? item.label
                       : t('cat_' + item.id, language)}
                   </span>
                 </span>
