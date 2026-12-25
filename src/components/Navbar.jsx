@@ -243,7 +243,7 @@ export function Navbar({
             </button>
 
             {/* Custom 22-Language Dropdown */}
-            <div style={{ position: 'relative' }}>
+            <div className="notranslate" style={{ position: 'relative' }}>
               <button
                 type="button"
                 onClick={() => {

@@ -177,10 +177,10 @@ export function CurrencyLanguageModal({
                 >
                   <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.4rem' }}>
                     <div>
-                      <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.2 }}>
+                      <div className="notranslate" style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.2 }}>
                         {lang.nativeName}
                       </div>
-                      <div style={{ fontSize: '0.825rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                      <div className="notranslate" style={{ fontSize: '0.825rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                         {lang.name}
                       </div>
                     </div>

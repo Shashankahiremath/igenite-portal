@@ -33,6 +33,7 @@ import { BankPage } from './components/pages/BankPage';
 import { ReligionsPage } from './components/pages/ReligionsPage';
 
 import { t } from './i18n/translations';
+import { applyFullPageTranslation } from './utils/googleTranslate';
 import { 
   parseQualificationQuery, 
   evaluateSchemeAcademicEligibility,
@@ -410,7 +411,7 @@ function MainApp() {
     }
   }, [theme]);
 
-  // Persist language & update html lang attribute for accessibility/screen readers
+  // Persist language, update html lang attribute, and trigger full-page translation
   useEffect(() => {
     if (typeof document !== 'undefined' && document.documentElement) {
       document.documentElement.lang = language || 'en';
@@ -420,6 +421,7 @@ function MainApp() {
     } catch (err) {
       console.error(err);
     }
+    applyFullPageTranslation(language);
   }, [language]);
 
   // Sync saved bookmarks with localStorage
