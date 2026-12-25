@@ -229,11 +229,7 @@ export function HeroBanner({
             margin: '0 auto 1.1rem'
           }}
         >
-          {language === 'hi'
-            ? 'भारत की सरकारी योजनाएं और छात्रवृत्तियां खोजें'
-            : language === 'kn'
-            ? 'ಭಾರತ ಸರ್ಕಾರದ ಯೋಜನೆಗಳು ಮತ್ತು ವಿದ್ಯಾರ್ಥಿವೇತನಗಳನ್ನು ಹುಡುಕಿ'
-            : 'Find Indian government schemes and scholarships'}
+          {`${t('heroTitle1', language)} ${t('heroTitle2', language)}`}
         </motion.h1>
 
         {/* Subtitle */}
@@ -249,8 +245,7 @@ export function HeroBanner({
             margin: '0 auto 2rem'
           }}
         >
-          Check your eligibility in minutes and apply directly on verified .gov.in portals.
-          Covers Central &amp; State DBT programs, NSP scholarships, healthcare, farming, and MSME loans.
+          {t('heroSubtitle', language)}
         </motion.p>
 
         {/* Single Wide Search Bar */}
@@ -268,7 +263,7 @@ export function HeroBanner({
             type="search"
             value={localInput}
             onChange={(e) => handleInputChange(e.target.value)}
-            placeholder="Search schemes, states, or marks (e.g. PM-KISAN)"
+            placeholder={t('searchPlaceholder', language)}
             aria-label="Search schemes and scholarships"
             style={{
               flex: 1,
@@ -411,7 +406,7 @@ export function HeroBanner({
             }}
           >
             <MessageSquare size={15} aria-hidden="true" />
-            <span>Ask Scheme Assistant</span>
+            <span>{t('askAiAssistant', language)}</span>
           </motion.button>
         </motion.div>
 
@@ -431,7 +426,7 @@ export function HeroBanner({
           }}
         >
           <span style={{ color: 'var(--text-light)', fontWeight: 500, marginRight: '0.15rem' }}>
-            Popular:
+            {t('trending', language)}
           </span>
           {QUICK_SEARCH_TAGS.map((tag) => (
             <button

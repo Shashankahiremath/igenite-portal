@@ -774,7 +774,13 @@ export function Navbar({
                   />
                 )}
                 <ItemIcon size={15} strokeWidth={1.75} style={{ position: 'relative', zIndex: 1, flexShrink: 0 }} aria-hidden="true" />
-                <span style={{ position: 'relative', zIndex: 1 }}>{item.label}</span>
+                <span style={{ position: 'relative', zIndex: 1 }}>
+                  {item.id === 'nsp'
+                    ? t('nspHub', language)
+                    : item.id === 'religions'
+                    ? item.label
+                    : t('cat_' + item.id, language)}
+                </span>
                 {typeof count === 'number' && (
                   <span style={{
                     position: 'relative',
@@ -844,7 +850,13 @@ export function Navbar({
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
                   <ItemIcon size={16} />
-                  <span>{item.label}</span>
+                  <span>
+                    {item.id === 'nsp'
+                      ? t('nspHub', language)
+                      : item.id === 'religions'
+                      ? item.label
+                      : t('cat_' + item.id, language)}
+                  </span>
                 </span>
                 {typeof count === 'number' && (
                   <span style={{ fontSize: '0.75rem', opacity: 0.85 }}>({count})</span>
@@ -869,7 +881,7 @@ export function Navbar({
             onClick={() => { if (onOpenAssistant) onOpenAssistant(); setMobileMenuOpen(false); }} 
             className="btn btn-outline" style={{ justifyContent: 'flex-start', color: 'var(--saffron)', fontWeight: 600 }}
           >
-            {language === 'kn' ? 'ವಿದ್ಯಾರ್ಥಿವೇತನ ಸಹಾಯಕ' : language === 'hi' ? 'योजना सहायक' : 'Scheme & Scholarship Assistant'}
+            {t('askAiAssistant', language)}
           </button>
           <button 
             onClick={() => { onOpenDocTool(); setMobileMenuOpen(false); }} 

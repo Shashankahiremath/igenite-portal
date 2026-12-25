@@ -897,14 +897,17 @@ export function AllSchemesPage({
             {SECTOR_CARDS_DATA.map((sector) => {
               const SectorIcon = sector.icon;
               const count = categoryCounts[sector.id] || (sector.id === 'banks' ? '12+ Banks' : sector.id === 'religions' ? '8 Faiths' : 0);
-              const primaryTitle = (language === 'hi' && sector.hindi)
+              const translatedSectorTitle = sector.id === 'religions'
+                ? sector.title
+                : t('cat_' + sector.id, language);
+              const primaryTitle = translatedSectorTitle && translatedSectorTitle !== 'cat_' + sector.id
+                ? translatedSectorTitle
+                : (language === 'hi' && sector.hindi)
                 ? sector.hindi
                 : (language === 'kn' && sector.kannada)
                 ? sector.kannada
                 : sector.title;
-              const secondaryTitle = (language === 'hi' && sector.hindi) || (language === 'kn' && sector.kannada)
-                ? sector.title
-                : null;
+              const secondaryTitle = primaryTitle !== sector.title ? sector.title : null;
 
               return (
                 <button
